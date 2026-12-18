@@ -2535,7 +2535,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
     <div class="db-card" onclick="showPage('esrs')">
       <div class="db-card-ico">🇪🇺</div>
       <div class="db-card-name">ESRS &amp; CSRD</div>
-      <div class="db-card-desc">Scope against the Omnibus thresholds, then a double materiality assessment across all twelve ESRS. States what the pending simplified set changes rather than hiding it.</div>
+      <div class="db-card-desc">Scope against the Omnibus thresholds, then a double materiality assessment across all twelve ESRS. Covers what the revised, simplified ESRS change.</div>
       <div class="db-card-tags"><span class="db-card-tag">ESRS</span><span class="db-card-tag">CSRD</span><span class="db-card-tag">Double materiality</span></div>
       <button class="db-card-open">Open Tool →</button>
     </div>
@@ -3753,7 +3753,22 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
  <select id="c-industry"><option value="">Select sector</option><option>Energy &amp; Utilities</option><option>Oil &amp; Gas</option><option>Mining &amp; Metals</option><option>Manufacturing</option><option>Chemicals</option><option>Construction &amp; Real Estate</option><option>Transportation &amp; Logistics</option><option>Agriculture &amp; Food</option><option>Financial Services — Banking</option><option>Financial Services — Insurance</option><option>Financial Services — Asset Management</option><option>Technology</option><option>Healthcare &amp; Pharmaceuticals</option><option>Retail &amp; Consumer</option><option>Other</option></select>
  </div>
  <div class="fg"><label>Reporting Period <span class="req">*</span></label>
- <select id="c-period"><option value="">Select</option><option>FY 2024 (Jan–Dec 2024)</option><option>FY 2024–25 (Apr 2024–Mar 2025)</option><option>FY 2023 (Jan–Dec 2023)</option><option>FY 2023–24 (Apr 2023–Mar 2024)</option></select>
+<script>
+/* Reporting-period options, generated from today's date so the pickers never
+   go stale again (they once stopped at FY2024). Offers calendar years plus
+   July–June and April–March years, newest first. */
+function rgFillPeriods(id, short) {
+  var el = document.getElementById(id); if (!el || el.options.length > 1) return;
+  var top = new Date().getFullYear() + 1;
+  for (var y = top; y >= top - 5; y--) {
+    var opts = short ? ['FY ' + (y - 1) + '–' + String(y).slice(2), 'FY ' + y]
+      : ['FY ' + y + ' (Jan–Dec ' + y + ')', 'FY ' + (y - 1) + '–' + String(y).slice(2) + ' (Jul ' + (y - 1) + '–Jun ' + y + ')', 'FY ' + (y - 1) + '–' + String(y).slice(2) + ' (Apr ' + (y - 1) + '–Mar ' + y + ')'];
+    opts.forEach(function(t){ var o = document.createElement('option'); o.textContent = t; el.appendChild(o); });
+  }
+}
+function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
+</script>
+ <select id="c-period"><option value="">Select</option></select><script>rgFillPeriods('c-period')</script>
  </div>
  <div class="fg"><label>Headquarters Country</label><input id="c-hq" placeholder="e.g. Germany"></div>
  <div class="fg"><label>Operating Countries</label><input id="c-ops" placeholder="e.g. Germany, UK, USA, Singapore"></div>
@@ -4082,7 +4097,7 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
  <div class="fg"><label>Assets at Physical Risk — % (Para 29(c))</label><input id="m-phys-pct" type="number" placeholder="e.g. 12" min="0" max="100"><div class="hint">% of total assets or business activities</div></div>
  <div class="fg"><label>Assets Aligned to Opportunities — Amount (Para 29(d))</label><input id="m-opp-amt" placeholder="e.g. $15M in green product lines"></div>
  <div class="fg"><label>Assets Aligned to Opportunities — % (Para 29(d))</label><input id="m-opp-pct" type="number" placeholder="e.g. 20" min="0" max="100"></div>
- <div class="fg"><label>Capital Deployed to Climate (Para 29(e))</label><input id="m-capex" placeholder="e.g. $8M capex + $2M financing in FY2024"></div>
+ <div class="fg"><label>Capital Deployed to Climate (Para 29(e))</label><input id="m-capex" placeholder="e.g. $8M capex + $2M financing in FY2025"></div>
  <div class="fg"><label>Total Energy Consumption (MWh)</label><input id="m-energy" type="number" placeholder="e.g. 50000"></div>
  <div class="fg"><label>Renewable Energy (MWh)</label><input id="m-re" type="number" placeholder="e.g. 15000"></div>
  <div class="fg"><label>Renewable Energy %</label><input id="m-re-pct" type="number" placeholder="e.g. 30" min="0" max="100"></div>
@@ -4166,7 +4181,7 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
  <div class="fg"><label>Ownership &amp; Legal Form</label><select id="gri-legal-form"><option value="">Select</option><option>Publicly listed company</option><option>Private limited company</option><option>State-owned enterprise</option><option>Partnership</option><option>NGO / Non-profit</option></select></div>
  <div class="fg"><label>Location of Headquarters</label><input id="gri-hq" placeholder="City, Country"></div>
  <div class="fg"><label>Countries of Operation</label><input id="gri-ops" placeholder="e.g. Germany, France, UK, USA"></div>
- <div class="fg"><label>Reporting Period</label><select id="gri-period"><option value="">Select</option><option>FY 2024 (Jan–Dec 2024)</option><option>FY 2024–25 (Apr 2024–Mar 2025)</option><option>FY 2023 (Jan–Dec 2023)</option></select></div>
+ <div class="fg"><label>Reporting Period</label><select id="gri-period"><option value="">Select</option></select><script>rgFillPeriods('gri-period')</script></div>
  <div class="fg"><label>GRI Content Index Location</label><input id="gri-index-loc" placeholder="URL or page reference"></div>
  <div class="fg full"><label>Nature of Ownership &amp; Legal Form — Description</label><textarea id="gri-ownership-desc" placeholder="Describe the ownership structure, listed exchanges, major shareholders, and legal form of the organisation..."></textarea></div>
  </div>
@@ -4776,7 +4791,7 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
  </div>
  <div class="ghg-field">
  <label>REPORTING PERIOD</label>
- <input type="text" id="g-period" placeholder="e.g. FY 2024–25 (Apr 2024 – Mar 2025)">
+ <input type="text" id="g-period" placeholder="e.g. FY 2025 (Jan–Dec 2025)">
  </div>
  <div class="ghg-field">
  <label>BASE YEAR</label>
@@ -5930,7 +5945,7 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
  <div class="t-field"><label>SECTOR / INDUSTRY</label><select id="s3-sector"><option value="">Select</option><option>Steel &amp; Metals</option><option>Automotive</option><option>FMCG / Consumer Goods</option><option>Apparel &amp; Textiles</option><option>Electronics &amp; Technology</option><option>Food &amp; Beverages</option><option>Chemicals &amp; Plastics</option><option>Construction</option><option>Financial Services</option><option>Healthcare &amp; Pharma</option><option>Other Manufacturing</option></select></div>
  <div class="t-field"><label>TOTAL ANNUAL SPEND (€mn)</label><input type="number" id="s3-spend" placeholder="e.g. 15000"></div>
  <div class="t-field"><label>NO. OF DIRECT SUPPLIERS</label><input type="number" id="s3-suppliers" placeholder="e.g. 350"></div>
- <div class="t-field"><label>REPORTING YEAR</label><select id="s3-year"><option>FY 2024–25</option><option>FY 2023–24</option><option>FY 2022–23</option></select></div>
+ <div class="t-field"><label>REPORTING YEAR</label><select id="s3-year"><option value="">Select</option></select><script>rgFillPeriods('s3-year', true)</script></div>
  <div class="t-field"><label>SCOPE 1+2 EMISSIONS (tCO₂e)</label><input type="number" id="s3-s12" placeholder="e.g. 85000" oninput="s3Calc()"><div class="hint">Used to contextualise Scope 3 relative materiality</div></div>
  <div class="t-field"><label>PRIOR SCOPE 3 ASSESSMENT DONE?</label><select id="s3-prior"><option>No — first assessment</option><option>Yes — informal / partial</option><option>Yes — full GHG Protocol Cat 1–15</option></select></div>
  <div class="t-field"><label>SBTi STATUS</label><select id="s3-sbti"><option>Not committed</option><option>Committed — target in submission</option><option>Approved — 1.5°C pathway</option><option>FLAG sector — land-use target needed</option></select></div>
@@ -9426,10 +9441,14 @@ function dbUpdateMarket() {
   // Deadline countdown — reporting deadlines recur annually, so roll the
   // month-day forward to the next occurrence instead of pinning a year
   // (the previous fixed 2025 dates all read "0 days remaining" forever).
+  /* A countdown to the end of the current reporting year, not a filing
+     deadline: due dates depend on the entity, so exact obligations live in
+     the Workspace timeline. */
   var deadlines = {
-    sg: { flag:'🇸🇬', title:'SGX ISSB S2 — Large-Cap Mandatory', sub:'Annual reports due · MAS ERM guidelines active', md:'06-30' },
-    au: { flag:'🇦🇺', title:'AASB S2 — Group 1 Mandatory Reporting', sub:'Annual reporting periods · APRA CPS 229 CVA applies', md:'12-31' },
-    other: { flag:'🌐', title:'IFRS S2 — Annual Reporting Cycle', sub:'40+ jurisdictions now require ISSB S2 disclosures', md:'12-31' }
+    eu: { flag:'EU', title:'CSRD / ESRS — current reporting year', sub:'Days to 31 December. Your exact obligations are in the Workspace timeline.', md:'12-31' },
+    sg: { flag:'SG', title:'SGX / ACRA — current reporting year', sub:'Days to 31 December. Listed issuers report Scope 1 and 2 from FY2025.', md:'12-31' },
+    au: { flag:'AU', title:'AASB S2 — current reporting year', sub:'Days to 30 June, the most common Australian year-end. Check yours in the Workspace.', md:'06-30' },
+    other: { flag:'INTL', title:'IFRS S2 — current reporting year', sub:'Days to 31 December. Local adoption of ISSB standards varies.', md:'12-31' }
   };
   var dl = deadlines[mkt] || deadlines.other;
   var flag = document.getElementById('db-dl-flag'); if (flag) flag.textContent = dl.flag;
@@ -9439,7 +9458,7 @@ function dbUpdateMarket() {
   var due = new Date(now.getFullYear() + '-' + dl.md + 'T23:59:59');
   if (due < now) due = new Date((now.getFullYear() + 1) + '-' + dl.md + 'T23:59:59');
   var days = Math.max(0, Math.ceil((due - now) / 86400000));
-  var cd = document.getElementById('db-dl-countdown'); if (cd) cd.innerHTML = days + '<span>days remaining</span>';
+  var cd = document.getElementById('db-dl-countdown'); if (cd) cd.innerHTML = days + '<span>days to period end</span>';
 }
 
 function _onSignedOut() {
@@ -11997,12 +12016,12 @@ document.addEventListener('DOMContentLoaded', function() {
     // 27 factors · oldest vintage in use 2022
     var RG_FACTORS = {
     "gwp-co2": 1,
-    "gwp-r134a": 1430,
-    "gwp-r22": 1810,
-    "gwp-r32": 675,
-    "gwp-r404a": 3922,
-    "gwp-r407c": 1774,
-    "gwp-r410a": 2088,
+    "gwp-r134a": 1530,
+    "gwp-r22": 1960,
+    "gwp-r32": 771,
+    "gwp-r404a": 4728,
+    "gwp-r407c": 1908,
+    "gwp-r410a": 2256,
     "s1-diesel-fleet": 2.68,
     "s1-diesel-stationary": 2.68,
     "s1-lpg": 2.98,
@@ -12079,7 +12098,7 @@ document.addEventListener('DOMContentLoaded', function() {
   s1 += line('Scope 1', 'LPG · fuel-based', v('g-lpg-vol').toLocaleString() + ' kg × ' + lpgEF + ' kg/kg ÷ 1000', v('g-lpg-vol') * lpgEF / 1000, 'g-lpg-src', ['s1-lpg']);
   s1 += line('Scope 1', 'Fleet petrol · fuel-based', v('g-petrol-vol').toLocaleString() + ' L × ' + petrolEF + ' kg/L ÷ 1000', v('g-petrol-vol') * petrolEF / 1000, 'g-mob-src', ['s1-petrol-fleet']);
   s1 += line('Scope 1', 'Fleet diesel · fuel-based', v('g-mob-diesel-vol').toLocaleString() + ' L × ' + fleetDieselEF + ' kg/L ÷ 1000', v('g-mob-diesel-vol') * fleetDieselEF / 1000, 'g-mob-src', ['s1-diesel-fleet']);
-  s1 += line('Scope 1', 'Refrigerant ' + refType + ' · GWP100 AR4', v('g-refrig-vol').toLocaleString() + ' kg × GWP ' + gwp + ' ÷ 1000', v('g-refrig-vol') * gwp / 1000, 'g-refrig-src', [gwpId]);
+  s1 += line('Scope 1', 'Refrigerant ' + refType + ' · GWP100 AR6', v('g-refrig-vol').toLocaleString() + ' kg × GWP ' + gwp + ' ÷ 1000', v('g-refrig-vol') * gwp / 1000, 'g-refrig-src', [gwpId]);
 
   var s2 = 0;
   s2 += line('Scope 2', 'Purchased electricity · location-based', v('g-elec-mwh').toLocaleString() + ' MWh × ' + gridEF + ' t/MWh', v('g-elec-mwh') * gridEF, 'g-elec-src', ['s2-grid-in']);
@@ -12261,7 +12280,7 @@ document.addEventListener('DOMContentLoaded', function() {
  window.ghg_generate = async function() {
    ghg_calc();
    var org    = ghg_str('g-entity') !== '—' ? ghg_str('g-entity') : 'the organisation';
-   var period = ghg_str('g-period') || 'FY2024';
+   var period = ghg_str('g-period') || rgDefaultPeriod();
    var sector = ghg_sel('g-sector') !== '—' ? ghg_sel('g-sector') : 'financial services';
    var s1     = (document.getElementById('ghg-r-s1')||{}).textContent || '0';
    var s2     = (document.getElementById('ghg-r-s2')||{}).textContent || '0';
@@ -12269,10 +12288,11 @@ document.addEventListener('DOMContentLoaded', function() {
    var total  = (document.getElementById('ghg-r-total')||{}).textContent || '0';
    var intens = (document.getElementById('ghg-r-intensity')||{}).textContent || '—';
 
-   var mkt = localStorage.getItem('rg_market') || 'in';
+   var mkt = localStorage.getItem('rg_market') || 'other';
    var mktFramework = {
-     sg: 'MAS Environmental Risk Management (ERM), SGX Climate Reporting (IFRS S2 mandatory from FY2024), Singapore Green Finance Action Plan',
-     au: 'AASB S2 (mandatory for Group 1 from 1 Jan 2025), APRA CPS 229 Climate Vulnerability Assessment, ASIC RG 247',
+     sg: 'MAS Environmental Risk Management (ERM) guidelines; SGX climate reporting (Scope 1 and 2 for every listed issuer from FY2025, full ISSB-based disclosure phased FY2025–FY2030)',
+     eu: 'CSRD and ESRS (revised set), EU Taxonomy Article 8, GHG Protocol Corporate Standard',
+     au: 'AASB S2 (Group 1 from 1 Jan 2025, Group 2 from 1 Jul 2026, Group 3 from 1 Jul 2027), APRA CPG 229 climate guidance, ASIC RG 247',
      other: 'IFRS S2 / ISSB, GHG Protocol Corporate Standard, TCFD recommendations'
    }[mkt] || 'IFRS S2, GHG Protocol';
 
@@ -12310,7 +12330,7 @@ document.addEventListener('DOMContentLoaded', function() {
  window.ghgExportReport = function() {
    var el = document.getElementById('ghg-ai-report-text'); if (!el || !el.innerHTML.trim()) return;
    var org    = ghg_str('g-entity') !== '—' ? ghg_str('g-entity') : 'Organisation';
-   var period = ghg_str('g-period') || 'FY2024';
+   var period = ghg_str('g-period') || rgDefaultPeriod();
    var sector = ghg_sel('g-sector') !== '—' ? ghg_sel('g-sector') : '';
    var date   = new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});
    var s1     = (document.getElementById('ghg-r-s1')||{}).textContent || '—';
@@ -12380,7 +12400,7 @@ document.addEventListener('DOMContentLoaded', function() {
            '<div class="cmeta-row"><span>Status</span><strong>Draft — For Review</strong></div>' +
          '</div>' +
        '</div>' +
-       '<div class="cfoot">This document was prepared using ReGenesis Impact AI Engine. Emission factors: DEFRA UK GHG Conversion Factors 2024, IEA 2024 grid factors, IPCC AR6 GWP100, PCAF 2022. All figures should be verified and approved by a qualified sustainability professional before external reporting. · regenesisimpact.in</div>' +
+       '<div class="cfoot">Draft prepared with ReGenesis Impact. Emission factors: the ReGenesis Impact factor register (DESNZ/DEFRA 2024 conversion factors; national grid factors for Australia, Singapore, the UK and India; PCAF 2022) or the factors you entered, each listed in the audit trail with its source. Global warming potentials: IPCC AR6 GWP100. Not reviewed or assured: verify every figure with a qualified professional before any external use. · regenesisimpact.in</div>' +
      '</div>' +
      '<div class="page">' +
        '<div class="hdr"><div><div class="hdr-logo">ReGenesis<span> Impact</span></div><div class="hdr-meta">' + org + ' · GHG Inventory · ' + period + '</div></div><div style="text-align:right"><div class="hdr-badge">GHG Protocol · IFRS S2</div><div class="hdr-meta">Generated ' + date + '</div></div></div>' +
@@ -12393,7 +12413,7 @@ document.addEventListener('DOMContentLoaded', function() {
          '<div class="kpi kpi-total"><div class="kpi-val">' + total + '</div><div class="kpi-unit">tCO₂e</div><div class="kpi-lbl">Total Emissions</div></div>' +
        '</div>' +
        '<div class="sec"><div class="sec-hdr">AI-Generated Inventory Report</div><div class="content">' + el.innerHTML + '</div></div>' +
-       '<div class="refs">Methodology: GHG Protocol Corporate Standard (Rev 2015) · IFRS S2 (2023) · Emission factors: DEFRA UK GHG Conversion Factors 2024 · IEA Electricity Emission Factors 2024 · IPCC AR6 GWP100 (CH₄ 29.8, N₂O 273) · PCAF Global Standard 2022</div>' +
+       '<div class="refs">Methodology: GHG Protocol Corporate Standard (revised 2015) · IFRS S2 (2023) · Emission factors: the ReGenesis Impact factor register (DESNZ/DEFRA 2024 conversion factors; national grid factors for Australia, Singapore, the UK and India; PCAF 2022) or the factors you entered, each listed in the audit trail with its source. Global warming potentials: IPCC AR6 GWP100.</div>' +
      '</div>' +
    '</body></html>';
    var blob = new Blob([html], {type:'text/html'});
@@ -12404,7 +12424,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
  window.ghgExportCSV = function() {
    var org    = ghg_str('g-entity') !== '—' ? ghg_str('g-entity') : 'Organisation';
-   var period = ghg_str('g-period') || 'FY2024';
+   var period = ghg_str('g-period') || rgDefaultPeriod();
    var rows = [
      ['Category','Subcategory','Activity','Amount','Unit','Emission Factor','EF Unit','tCO2e','Source','EF Reference'],
      ['Org Details','Entity','Organisation Name',org,'','','','','',''],
@@ -12423,7 +12443,7 @@ document.addEventListener('DOMContentLoaded', function() {
      ['Scope 1','Mobile','Diesel (Fleet)',ghg_str('g-mob-diesel-vol'),'litres',String(EF('s1-diesel-fleet')),'kgCO2e/litre',
        String(Math.round(ghg_val('g-mob-diesel-vol')*EF('s1-diesel-fleet')/1000*100)/100),ghg_str('g-mob-src'),'DEFRA 2024'],
      ['Scope 1','Fugitive','Refrigerants',ghg_str('g-refrig-vol'),'kg',ghg_sel('g-refrig-type'),'GWP100',
-       String(Math.round(ghg_val('g-refrig-vol')*ghgGwp(ghg_sel('g-refrig-type'))/1000*100)/100),ghg_str('g-refrig-src'),'IPCC AR4'],
+       String(Math.round(ghg_val('g-refrig-vol')*ghgGwp(ghg_sel('g-refrig-type'))/1000*100)/100),ghg_str('g-refrig-src'),'IPCC AR6'],
      ['Scope 2','Purchased Electricity (LB)',ghg_str('g-elec-mwh'),'MWh',ghg_str('g-elec-ef'),'tCO2e/MWh',
        String(Math.round(ghg_val('g-elec-mwh')*ghg_val('g-elec-ef')*100)/100),ghg_str('g-elec-src'),'IEA 2024'].slice(0,10),
      ['Scope 2','Purchased Heat/Steam',ghg_str('g-heat-gj'),'GJ',ghg_str('g-heat-ef'),'tCO2e/GJ',
@@ -12756,7 +12776,7 @@ window.srGenerateReport = function(fw) {
   var meta = _SR_FW_META[fw] || _SR_FW_META.ifrs2;
   var org    = _srOrgName() || 'Organisation';
   var sector = typeof issb_sel === 'function' ? issb_sel('c-industry') : 'Corporate';
-  var period = typeof issb_sel === 'function' ? (issb_sel('c-period') || 'FY2024') : 'FY2024';
+  var period = typeof issb_sel === 'function' ? (issb_sel('c-period') || rgDefaultPeriod()) : rgDefaultPeriod();
   var date   = new Date().toLocaleDateString('en-GB', {year:'numeric',month:'long',day:'numeric'});
   var v = function(id){ var x=issb_v(id); return (x&&x!=='—')?x:'—'; };
   var rptContent = document.getElementById('rpt-content');
@@ -12789,7 +12809,7 @@ window.srGenerateReport = function(fw) {
       '<div><strong style="font-size:.75rem;color:var(--ink-2)">GRI 2-1: Organisation</strong><p style="font-size:.85rem;margin-top:.3rem">' + (griOrg !== '—' ? griOrg : org) + '</p>' +
       '<p style="font-size:.82rem;color:var(--ink-2);margin-top:.2rem">HQ: ' + (griHq !== '—' ? griHq : 'Not specified') + ' &nbsp;·&nbsp; Sector: ' + sector + '</p></div>' +
       '<div><strong style="font-size:.75rem;color:var(--ink-2)">GRI 2-2 to 2-5: Reporting Basis</strong>' +
-      '<p style="font-size:.82rem;margin-top:.3rem">Reporting period: <strong>' + period + '</strong>. This report has been prepared in accordance with the GRI Standards. The reporting boundary covers all wholly owned subsidiaries and controlled entities.</p></div>' +
+      '<p style="font-size:.82rem;margin-top:.3rem">Reporting period: <strong>' + period + '</strong>. Draft prepared with reference to the GRI Standards (to be confirmed by the preparer). The reporting boundary covers all wholly owned subsidiaries and controlled entities.</p></div>' +
     '</div>' +
     '<div class="rpt-grid" style="margin-bottom:1rem">' +
       '<div><strong style="font-size:.75rem;color:var(--ink-2)">GRI 2-9 to 2-18: Governance Structure</strong>' +
@@ -12880,7 +12900,7 @@ window.srGenerateReport = function(fw) {
     '<tr><td>GRI 401-1</td><td>New employee hires and employee turnover</td><td>Section F</td><td>None</td></tr>' +
     '<tr><td>GRI 403-9</td><td>Work-related injuries</td><td>Section F</td><td>None</td></tr>' +
     '</tbody></table></div>' +
-    '<div class="rpt-disclaimer"><strong>Disclaimer:</strong> This GRI-referenced report has been prepared with reference to the GRI Standards 2021. Prepared using the ReGenesis Impact Sustainability Intelligence Platform. Generated ' + date + '.</div>' +
+    '<div class="rpt-disclaimer"><strong>Draft — not for publication as is.</strong> This is a draft generated by ReGenesis Impact from the information you entered. It has not been reviewed, verified or assured, and it is not a statement that the entity complies with the GRI Standards. Before publishing, the preparer must decide whether to report \'in accordance with\' or \'with reference to\' the GRI Standards and meet that option\'s requirements. Generated ' + date + '.</div>' +
     '</div>';
   }
 
@@ -12964,7 +12984,7 @@ window.srGenerateReport = function(fw) {
     '<tr><td>Absolute Scope 1+2 reduction</td><td>2019</td><td>2030</td><td>Scope 1 &amp; 2</td><td>Per annual reporting cycle</td></tr>' +
     '<tr><td>Net-zero Scope 1+2+3</td><td>2019</td><td>' + (aNz !== '—' ? aNz : '2050') + '</td><td>Scope 1, 2 &amp; 3</td><td>Transition plan milestones tracked</td></tr>' +
     '</tbody></table></div>' +
-    '<div class="rpt-disclaimer"><strong>Disclaimer:</strong> Prepared in accordance with AASB S2 Climate-Related Disclosures (effective 1 January 2025) and the Australian Sustainability Reporting Standards (ASRS). This report is subject to limited assurance as required under the Corporations Act 2001. Protected Statements (forward-looking) made under the statutory safe harbour regime. Prepared using the ReGenesis Impact Sustainability Intelligence Platform.</div>' +
+    '<div class="rpt-disclaimer"><strong>Draft — not for publication as is.</strong> This is a draft generated by ReGenesis Impact from the information you entered. It has not been reviewed, verified or assured, and it is not a statement that the entity complies with AASB S2 or the Corporations Act 2001. Assurance requirements, and any statutory protection for forward-looking statements, depend on the entity and the reporting period; confirm them with your adviser and assurance provider.</div>' +
     '</div>';
   }
 
@@ -13043,7 +13063,7 @@ window.srGenerateReport = function(fw) {
     '<tr><td>C12.1</td><td>Supplier climate requirements</td><td>Supplier Code of Conduct includes climate disclosure requirements. Engagement programme in place for Tier 1 suppliers covering &gt;50% of supply chain emissions.</td></tr>' +
     '<tr><td>C12.3</td><td>Policy engagement</td><td>Organisation engages on carbon pricing, renewable energy policy, and disclosure regulation. Positions aligned with Paris Agreement 1.5°C pathway.</td></tr>' +
     '</tbody></table></div>' +
-    '<div class="rpt-disclaimer"><strong>Disclaimer:</strong> This CDP Climate Change response has been prepared for the annual CDP disclosure cycle in accordance with the CDP Climate Change Questionnaire. Submitted via CDP Portal. This response will be publicly disclosed subject to CDP\'s disclosure policy. CDP scoring ranges from D (disclosure) to A (leadership). Prepared using the ReGenesis Impact Sustainability Intelligence Platform.</div>' +
+    '<div class="rpt-disclaimer"><strong>Draft — not a CDP submission.</strong> This is a working draft of answers for a CDP response, generated by ReGenesis Impact from the information you entered. It has not been submitted to CDP; responses are submitted only through the CDP portal, using the questionnaire for the current cycle. Not reviewed or assured.</div>' +
     '</div>';
   }
 
@@ -13063,7 +13083,7 @@ window.srExportPDF = function() {
   var org    = (issb_v('c-name') !== '—' ? issb_v('c-name') : null) ||
                (issb_v('gri-org-name') !== '—' ? issb_v('gri-org-name') : null) ||
                'Organisation';
-  var period = (typeof issb_sel === 'function' ? issb_sel('c-period') : '') || 'FY2024';
+  var period = (typeof issb_sel === 'function' ? issb_sel('c-period') : '') || rgDefaultPeriod();
   var fwMeta = (typeof _SR_FW_META !== 'undefined' && typeof _SR_FW !== 'undefined') ? (_SR_FW_META[_SR_FW] || {}) : {};
   var fwLabel = fwMeta.name || 'Sustainability Report';
   var fwColor = fwMeta.color || '#00a85a';
@@ -13186,7 +13206,7 @@ window.issb_backToForm = function() {
   var org = v('c-name') !== '—' ? v('c-name') : 'Organisation';
   var lei = v('c-lei'); var hq = v('c-hq'); var ops = v('c-ops');
   var sector = issb_sel ? issb_sel('c-industry') : 'Corporate';
-  var period = issb_sel ? (issb_sel('c-period') || 'FY2024') : 'FY2024';
+  var period = issb_sel ? (issb_sel('c-period') || rgDefaultPeriod()) : rgDefaultPeriod();
   var date = new Date().toLocaleDateString('en-GB', {year:'numeric',month:'long',day:'numeric'});
   // Governance
   var gBody=v('g-body'), gFreq=v('g-freq'), gMandate=v('g-mandate'), gSkills=v('g-skills'), gRem=v('g-rem-desc'), gRemPct=v('g-rem-pct');
@@ -13288,7 +13308,7 @@ window.issb_backToForm = function() {
     '<div><strong style="font-size:.75rem;color:var(--ink-2)">Base Year</strong><p style="font-size:.82rem;margin-top:.2rem">' + (ghBase!=='—'?ghBase:'2019') + '</p></div>' +
   '</div>' +
   '<div class="rpt-grid" style="margin-bottom:1rem">' +
-    '<div><strong style="font-size:.75rem;color:var(--ink-2)">Emission Factors</strong><p style="font-size:.82rem;margin-top:.2rem">' + (ghFact!=='—'?ghFact:'IEA 2023, DEFRA 2023, EPA 2023 — consistent with IPCC AR6 GWP values (100-year)') + '</p></div>' +
+    '<div><strong style="font-size:.75rem;color:var(--ink-2)">Emission Factors</strong><p style="font-size:.82rem;margin-top:.2rem">' + (ghFact!=='—'?ghFact:'Not stated — enter the factor sources you used (paragraph B29)') + '</p></div>' +
     '<div><strong style="font-size:.75rem;color:var(--ink-2)">Third-Party Verification</strong><p style="font-size:.82rem;margin-top:.2rem">' + (ghVerify!=='—'?ghVerify:'Limited assurance by independent verifier per ISAE 3410') + '</p></div>' +
   '</div>' +
   '<table class="rpt-table"><thead><tr><th>Emission Source</th><th>GHG Types</th><th>tCO₂e</th><th>GWP Source</th></tr></thead><tbody>' +
@@ -13360,7 +13380,7 @@ window.issb_backToForm = function() {
   '<p style="font-size:.85rem;color:var(--line-2);line-height:1.6;margin:.4rem 0">' + (tCrExt!=='—'?tCrExt:'Carbon credit use to be disclosed.') + (tCrType!=='—'?' Type: '+tCrType:'') + '</p>' +
   '</div>' +
 
-  '<div class="rpt-disclaimer"><strong>Disclaimer:</strong> This report has been prepared in accordance with IFRS S2 Climate-Related Disclosures issued by the International Sustainability Standards Board (ISSB), effective for annual periods beginning on or after 1 January 2024. Forward-looking statements reflect current assumptions and may differ from actual outcomes. GHG data subject to third-party verification as noted. Prepared using the ReGenesis Impact Sustainability Intelligence Platform.</div>' +
+  '<div class="rpt-disclaimer"><strong>Draft — not for publication as is.</strong> This is a draft generated by ReGenesis Impact from the information you entered. It has not been reviewed, verified or assured, and it is not a statement that the entity complies with IFRS S2. Forward-looking statements reflect the assumptions entered and may differ from actual outcomes. GHG figures are unverified unless you state otherwise.</div>' +
   '</div>';
 
   var rpt = document.getElementById('rpt-content'); if(rpt) rpt.innerHTML = html;
@@ -15701,13 +15721,12 @@ table.fx tr:hover td{background:rgba(var(--acc-rgb),.03)}
     measured factor. A line takes the worst tier among the factors behind it &mdash; the
     reading an assurance provider would take.
     <br><br>
-    <b style="color:var(--ink-1)">How the GWP assessment set was established.</b>
-    Refrigerant blends are defined mass fractions, so the set is recoverable by arithmetic
-    without an external table. Solving R-410A (50/50 R-32/R-125) against our R-32 of 675
-    implies R-125 = <code>3501</code> — the AR4 value. That component set then reproduces
-    our R-407C (<code>1774.1</code> vs 1774) and R-404A (<code>3922.0</code> vs 3922).
-    Five of six values are mutually consistent on AR4, which is why the set is recorded as
-    AR4 rather than the AR6 the superseded code claimed.
+    <b style="color:var(--ink-1)">Which GWP set the register uses.</b>
+    IFRS S2 and ESRS E1 ask for the latest IPCC values, so refrigerants use AR6 GWP100
+    (IPCC AR6 WG1, Table 7.SM.7). Blends are computed from their mass fractions, so each value
+    can be re-derived: R-410A is 50/50 R-32 (771) and R-125 (3740), giving <code>2256</code>.
+    An earlier version of this register used AR4 values. Australian reporters aligning to
+    NGER use AR5 values instead.
   </div>
 </div>
 </div>
@@ -16096,18 +16115,21 @@ function axsClassify(jur, rev, assets, emp, listed){
     if (g3>=2) return {group:'GROUP 3', due:'FY from 1 Jul 2027', level:'FROM YEAR 2', scope:'Limited assurance applies from your second reporting year. Use the lead time to harden data.'};
     return {group:'NOT IN SCOPE', due:'Voluntary', level:'OPTIONAL', scope:'Below mandatory thresholds — voluntary reporting under AASB S1/ISSB still builds investor credibility.'};
   }
-  if (jur === 'sg') return {group: listed==='yes'?'SGX LISTED':'LARGE NON-LISTED', due: listed==='yes'?'FY2025':'FY2027 (≥S$1B revenue)', level:'ENCOURAGED', scope:'ISSB-aligned climate reporting applies; external assurance is strongly signalled on the regulatory roadmap — prepare as if mandatory.'};
+  // Singapore, per the 25 August 2025 ACRA / SGX RegCo update.
+  if (jur === 'sg') return listed === 'yes'
+    ? {group:'SGX LISTED', due:'Scope 1 & 2 from FY2025', level:'LIMITED FROM FY2029', scope:'Every listed issuer reports Scope 1 and 2 from FY2025. Full ISSB-based disclosure: FY2025 for STI constituents (Scope 3 from FY2026), FY2028 for other issuers with market cap of S$1bn or more, FY2030 below that. External limited assurance over Scope 1 and 2 from FY2029.'}
+    : {group:'LARGE NON-LISTED', due:'FY2030 (revenue ≥ S$1bn and assets ≥ S$500mn)', level:'CHECK ACRA', scope:'Large non-listed companies were deferred from FY2027 to FY2030 in August 2025. Both the revenue and the asset test must be met.'};
   /* CSRD thresholds are both-or-neither, unlike the AASB group tests which are
      any-two-of-three. Getting that wrong would put companies in scope who are
      not. Turnover is read in EUR mn from the same field as the other regimes. */
   if (jur === 'eu'){
     var inScope = (emp > 1000) && (rev > 450);
-    if (inScope) return {group:'CSRD IN SCOPE', due:'Wave 2 — FY2027, reported 2028', level:'LIMITED',
-      scope:'ESRS 1 and ESRS 2 apply in full; topical standards follow your double materiality assessment. The simplified ESRS set is still pending — see the ESRS tool.'};
+    if (inScope) return {group:'CSRD IN SCOPE', due:'Already reporting: continue · Newly in scope: FY2027, reported 2028', level:'LIMITED',
+      scope:'Companies already reporting (wave 1) continue; others report from FY2027 under the revised, simplified ESRS. Topical standards follow your double materiality assessment. The Workspace gives the exact timeline, including Member State options.'};
     return {group:'BELOW CSRD THRESHOLDS', due:'Voluntary', level:'OPTIONAL',
       scope:'Below 1,000 employees or €450mn turnover — both are required post-Omnibus. You may still be asked for data by an in-scope customer or lender.'};
   }
-  return {group:'IFRS S2 BASELINE', due:'Jurisdiction-specific', level:'CHECK LOCAL', scope:'40+ jurisdictions are adopting ISSB standards; most pair them with phased limited→reasonable assurance. Prepare to the AASB S2 pattern.'};
+  return {group:'IFRS S2 BASELINE', due:'Jurisdiction-specific', level:'CHECK LOCAL', scope:'A growing number of jurisdictions are adopting ISSB standards, usually with phased limited then reasonable assurance. Check your local regulator; the Australian pattern is a reasonable planning baseline.'};
 }
 
 function axsRunReadiness(){
@@ -16815,20 +16837,20 @@ var _DEMO_PROJECTS = {
   // ── IFRS S2: illustrative universal bank ─────────────────────
   sr_ifrs2: {
     id:'sr_ifrs2', tool:'issb', fw:'ifrs2',
-    name:'Northwind Banking Group plc — IFRS S2 Climate Disclosure FY2024',
+    name:'Northwind Banking Group plc — IFRS S2 Climate Disclosure FY2025',
     badge:'IFRS S2 · TCFD · NGFS v5 · London', color:'#4187EE',
-    desc:'Full IFRS S2 mandatory climate-related financial disclosures for a large illustrative universal bank. 10 sections covering governance, strategy, scenario analysis (NGFS v5), physical & transition risk quantification, Scope 1/2/3 financed emissions (PCAF), and net-zero 2050 target. Benchmarked against the Group\'s published Climate Risk disclosures.',
+    desc:'Full IFRS S2 mandatory climate-related financial disclosures for a large illustrative universal bank. 10 sections covering governance, strategy, scenario analysis (NGFS v5), physical & transition risk quantification, Scope 1/2/3 financed emissions (PCAF), and net-zero 2050 target. All names, figures and identifiers are fictional.',
     data: {
       'c-name':'Northwind Banking Group plc',
-      'c-lei':'MLU0ZO3ML4LN2LL2TL39',
+      'c-lei':'DEMO00ILLUSTRATIVE01',
       'c-hq':'United Kingdom',
-      'c-ops':'United Kingdom, Hong Kong SAR, USA, France, Germany, UAE, Singapore, Mexico, Canada — 62 countries and territories',
-      'c-desc':'Northwind Banking Group plc is an illustrative large universal bank. The Group serves approximately 41 million customers through its global businesses: Wealth and Personal Banking, Commercial Banking, and Global Banking & Markets. Total assets: USD 3.0 trillion (FY2024).',
+      'c-ops':'United Kingdom, Ireland, France, Germany, the Netherlands, Singapore and Australia — 14 countries',
+      'c-desc':'Northwind Banking Group plc is an illustrative large universal bank. The Group serves approximately 6 million customers through retail, commercial and corporate banking. Total assets: USD 420 billion (FY2025). All names and figures are invented for this example.',
       'g-body':'Dedicated Sustainability/ESG Committee',
       'g-freq':'At every board meeting',
       'g-mandate':'The Board\'s Group Risk Committee (GRC) has board-level oversight of climate-related risks and opportunities. The GRC Charter explicitly mandates review of the Group\'s climate risk appetite, TCFD/IFRS S2 disclosures, and net-zero transition plan progress. Climate is embedded in the Group\'s Enterprise Risk Management Framework (ERMF). The Chief Sustainability Officer (CSO) has a formal reporting line to the Group CEO and presents to the GRC quarterly. Climate-related matters are a standing Board agenda item.',
       'g-skills':'The Nomination & Corporate Governance Committee conducts an annual skills matrix assessment for climate and sustainability competencies. As of 2024, four independent Non-Executive Directors hold relevant qualifications: FSB TCFD expertise (2), climate science background (1), and sustainable finance (1). All directors completed mandatory 6-hour IFRS S2 and climate risk training in 2024. External climate advisors (Cambridge Institute for Sustainability Leadership) provide quarterly briefings.',
-      'g-rem-desc':'25% of Group CEO and Group CFO annual short-term incentive (STI) is formally linked to: (i) absolute reduction in financed emissions across Power, Oil & Gas, and Automotive sectors (15% weight); (ii) mobilisation of sustainable finance and investment (USD 750bn target by 2030, 10% weight). Long-term incentive plan (LTIP) incorporates ESG modifier of ±20% based on net-zero pathway adherence and transition plan delivery. 100% of Group Executive Committee compensation includes a climate performance component.',
+      'g-rem-desc':'25% of Group CEO and Group CFO annual short-term incentive (STI) is formally linked to: (i) absolute reduction in financed emissions across Power, Oil & Gas, and Automotive sectors (15% weight); (ii) mobilisation of sustainable finance and investment (USD 60bn target by 2030, 10% weight). Long-term incentive plan (LTIP) incorporates ESG modifier of ±20% based on net-zero pathway adherence and transition plan delivery. 100% of Group Executive Committee compensation includes a climate performance component.',
       'r-st':'0–2 years (to 2026)',
       'r-mt':'2–5 years (to 2029)',
       'r-lt':'5–30 years (to 2050+)',
@@ -16880,7 +16902,7 @@ var _DEMO_PROJECTS = {
   // ── GRI: illustrative consumer goods group ────────────────────
   sr_gri: {
     id:'sr_gri', tool:'issb', fw:'gri',
-    name:'Calder Consumer Brands PLC — GRI Standards Sustainability Report FY2024',
+    name:'Calder Consumer Brands PLC — GRI Standards Sustainability Report FY2025',
     badge:'GRI Standards · Universal + Topic · London/Rotterdam', color:'#16AD6E',
     desc:'A worked GRI report for an illustrative global consumer goods group. GRI 2 Universal Standards + GRI 302 (Energy), 305 (Emissions), 303 (Water), 306 (Waste), 401 (Employment), 414 (Supply Chain). Covers 400+ brands across 190 countries. Carbon-negative target by 2030.',
     data: {
@@ -16888,7 +16910,7 @@ var _DEMO_PROJECTS = {
       'gri-legal-form':'Public Limited Company (LSE: ULVR; NYSE: UL)',
       'gri-hq':'London, United Kingdom',
       'gri-ops':'190 countries; manufacturing in 264 factories across 60 countries; primary markets: Europe, North America, South & Southeast Asia, Africa',
-      'gri-period':'FY2024 (January – December 2024)',
+      'gri-period':'FY 2025 (Jan–Dec 2025)',
       'gri-sector':'Fast-Moving Consumer Goods (FMCG) — Personal Care, Home Care, Foods & Wellbeing',
       'gri-emp-total':'128000',
       'gri-emp-female':'51000',
@@ -16911,12 +16933,12 @@ var _DEMO_PROJECTS = {
   // ── GHG: illustrative trade bank ─────────────────────────────
   ghg_mfg: {
     id:'ghg_mfg', tool:'ghg', fw:null,
-    name:'Meridian Trade Bank plc — GHG Inventory FY2024',
+    name:'Meridian Trade Bank plc — GHG Inventory FY2025',
     badge:'GHG Protocol · PCAF · Scope 1+2+3 · London/Singapore', color:'#ff6b6b',
     desc:'Full GHG Protocol Scope 1, 2 and 3 inventory for an illustrative emerging-market trade bank. 1,200 branches across 59 markets. Includes PCAF-methodology financed emissions (Cat 15) across corporate lending, project finance and retail mortgage book. Third-party verified (KPMG, limited assurance).',
     data: {
       'g-entity':'Meridian Trade Bank plc',
-      'g-period':'FY2024 (January – December 2024)',
+      'g-period':'FY 2025 (Jan–Dec 2025)',
       'g-baseyear':'FY2019',
       'g-sector':'banking',
       'g-consolidation':'operational',
@@ -16948,7 +16970,7 @@ var _DEMO_PROJECTS = {
   // ── CLIMATE: illustrative large US bank ──────────────────────
   climate_bank: {
     id:'climate_bank', tool:'climate', fw:null,
-    name:'Hudson Federal Group — Climate Risk Assessment FY2024',
+    name:'Hudson Federal Group — Climate Risk Assessment FY2025',
     badge:'TCFD · NGFS v5 · Physical & Transition Risk · New York', color:'#9163E6',
     desc:'Comprehensive climate risk assessment for an illustrative large US bank. Physical risk (flood, heat, hurricane) modelled across USD 1.3tn loan book using RCP 4.5/8.5. Transition risk across energy, oil & gas, power, automotive clients. NZE 2050 financed emissions targets. IPCC AR6 scenario analysis.',
     data: {
