@@ -10,7 +10,8 @@
     "source": {
       "publisher": "Central Electricity Authority (India)",
       "document": "CO2 Baseline Database for the Indian Power Sector",
-      "url": "https://cea.nic.in/cdm-co2-baseline-database/"
+      "url": "https://cea.nic.in/cdm-co2-baseline-database/",
+      "licence": null
     },
     "vintage": 2024,
     "editable": true,
@@ -35,12 +36,15 @@
     "source": {
       "publisher": "DCCEEW",
       "document": "National Greenhouse Accounts Factors",
-      "url": "https://www.dcceew.gov.au/climate-change/publications/national-greenhouse-accounts-factors"
+      "url": "https://www.dcceew.gov.au/climate-change/publications/national-greenhouse-accounts-factors",
+      "licence": "CC BY 4.0"
     },
     "vintage": 2024,
     "editable": true,
     "input_id": "g-elec-ef",
-    "applies_to": ["ghg_compute:Scope 2 purchased electricity"],
+    "applies_to": [
+      "ghg_compute:Scope 2 purchased electricity"
+    ],
     "confidence": "medium",
     "reviewed": "2026-08",
     "note": "Reference value for the market selector. Not a default — the user enters it into g-elec-ef."
@@ -56,12 +60,15 @@
     "source": {
       "publisher": "Energy Market Authority (Singapore)",
       "document": "Singapore Energy Statistics — grid emission factor",
-      "url": "https://www.ema.gov.sg/resources/singapore-energy-statistics"
+      "url": "https://www.ema.gov.sg/resources/singapore-energy-statistics",
+      "licence": null
     },
     "vintage": 2024,
     "editable": true,
     "input_id": "g-elec-ef",
-    "applies_to": ["ghg_compute:Scope 2 purchased electricity"],
+    "applies_to": [
+      "ghg_compute:Scope 2 purchased electricity"
+    ],
     "confidence": "medium",
     "reviewed": "2026-08",
     "note": "Reference value for the market selector."
@@ -77,12 +84,15 @@
     "source": {
       "publisher": "DESNZ",
       "document": "UK Government GHG Conversion Factors — UK electricity",
-      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting"
+      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting",
+      "licence": "Open Government Licence v3.0"
     },
     "vintage": 2024,
     "editable": true,
     "input_id": "g-elec-ef",
-    "applies_to": ["ghg_compute:Scope 2 purchased electricity"],
+    "applies_to": [
+      "ghg_compute:Scope 2 purchased electricity"
+    ],
     "confidence": "medium",
     "reviewed": "2026-08",
     "note": "Reference value for the market selector."
@@ -98,7 +108,8 @@
     "source": {
       "publisher": "DEFRA",
       "document": "UK Government GHG Conversion Factors — heat and steam",
-      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting"
+      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting",
+      "licence": "Open Government Licence v3.0"
     },
     "vintage": 2024,
     "editable": true,

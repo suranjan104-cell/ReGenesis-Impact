@@ -105,7 +105,7 @@
     "Decarbonisation MACC roadmap",
     "SBTi net zero target setting",
     "Published emission factor register with source, vintage and confidence",
-    "Sage AI advisory grounded in a sourced knowledge base"
+    "Ask ReGenesis advisory grounded in a sourced knowledge base"
   ],
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Free tier, no sign-up"},
   "creator": {"@type": "Organization", "name": "ReGenesis Impact", "url": "https://regenesisimpact.in"}
@@ -140,12 +140,12 @@
     {
       "@type": "Question",
       "name": "Where do the emission factors come from?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Every factor the calculators apply is published in a public register with its value, unit, source, vintage and confidence grade, including the ones with no establishable source \u2014 those warn you at the point of entry and are named in the assurance pack."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Every factor the calculators apply is published in a public register with its value, unit, source, vintage and confidence grade, including the ones with no establishable source \u2014 those warn you at the point of entry and are named in the evidence pack."}
     },
     {
       "@type": "Question",
       "name": "Is the platform free, and where does my data go?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Free, with no sign-up required. Tool inputs are saved in your own browser and are not sent to our servers. Two things do leave your device: questions you ask Sage AI (and any document text you attach) go to our AI provider to produce an answer, and usage analytics are collected only if you allow them. See regenesisimpact.in/privacy.html."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Free, with no sign-up required. Tool inputs are saved in your own browser and are not sent to our servers. Two things do leave your device: questions you ask Ask ReGenesis (and any document text you attach) go to our AI provider to produce an answer, and usage analytics are collected only if you allow them. See regenesisimpact.in/privacy.html."}
     }
   ]
 }
@@ -2334,7 +2334,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
       <div class="lm-title">Thank you</div>
       <div class="lm-sub" id="lm-success-sub" role="status">Your request is saved. We will reply by email.</div>
       <div style="display:flex;flex-direction:column;gap:.6rem;margin-top:1.5rem">
-        <button onclick="closeLeadModal();showPage('advisor')" style="background:rgba(var(--acc-rgb),.08);border:1px solid rgba(var(--acc-rgb),.2);color:var(--acc);padding:.7rem;border-radius:var(--r-2);cursor:pointer;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.06em;transition:all .2s">💬 Chat with Sage AI now →</button>
+        <button onclick="closeLeadModal();showPage('advisor')" style="background:rgba(var(--acc-rgb),.08);border:1px solid rgba(var(--acc-rgb),.2);color:var(--acc);padding:.7rem;border-radius:var(--r-2);cursor:pointer;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.06em;transition:all .2s">💬 Chat with Ask ReGenesis now →</button>
         <button onclick="closeLeadModal();navTo('features')" style="background:none;border:1px solid rgba(var(--ink-rgb),.1);color:var(--ink-2);padding:.65rem;border-radius:var(--r-2);cursor:pointer;font-family:var(--font-mono);font-size:.72rem;transition:all .2s">Explore the platform</button>
       </div>
     </div>
@@ -2377,7 +2377,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
       </ul>
     </li>
     <li><button onclick="rgCmdkOpen()" id="nb-cmdk" title="Search everything (Ctrl+K)" style="display:inline-flex;align-items:center;gap:.35rem;border:1px solid rgba(var(--acc-rgb),.25);border-radius:var(--r-1);padding:.28rem .8rem!important">⌘K <span style="opacity:.6">Search</span></button></li>
-    <li><button onclick="showPage('advisor')" id="nb-advisor">🌿 Sage AI</button></li>
+    <li><button onclick="showPage('advisor')" id="nb-advisor">Ask ReGenesis</button></li>
     <li id="nav-user-wrap" style="display:none;align-items:center;gap:0.5rem">
       <button onclick="showPage('dashboard')" style="background:rgba(var(--acc-rgb),0.12);border:1px solid rgba(var(--acc-rgb),0.3);color:var(--acc);padding:0.3rem 0.75rem;border-radius:var(--r-1);font-size:0.68rem;cursor:pointer;font-family:var(--font-mono)">◳ Dashboard</button>
       <span id="nav-user-email" style="font-size:0.7rem;color:var(--acc);font-family:var(--font-mono);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
@@ -2389,7 +2389,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
     <span></span><span></span><span></span>
   </button>
   <div class="nl-tool" id="nl-dashboard"><span class="nl-pill" style="background:linear-gradient(135deg,rgba(var(--acc-rgb),.15),rgba(var(--acc-rgb),.08));color:var(--acc)">⚡ ReGenesis Impact · Dashboard</span><button class="nl-back" onclick="authSignOut()" style="color:var(--crit-tx);border-color:var(--crit-tx)">Sign Out</button></div>
-  <div class="nl-tool" id="nl-advisor"><span class="nl-pill">🌿 Sage AI · Live</span><a class="nl-back nl-ws" href="app/">Workspace</a><button class="nl-back" onclick="showPage('home')">← Home</button></div>
+  <div class="nl-tool" id="nl-advisor"><span class="nl-pill">Ask ReGenesis · Live</span><a class="nl-back nl-ws" href="app/">Workspace</a><button class="nl-back" onclick="showPage('home')">← Home</button></div>
   <div class="nl-tool" id="nl-issb"><span class="nl-pill nl-blue">Sustainability Report · IFRS S2 · GRI · AASB S2 · CDP</span><span class="nl-prog-wrap" id="prog-issb"><span class="nl-prog-bar" id="prog-issb-fill"></span><span class="nl-prog-label" id="prog-issb-label">0%</span></span><a class="nl-back nl-ws" href="app/">Workspace</a><button class="nl-back" onclick="showPage('home')">← Home</button></div>
   <div class="nl-tool" id="nl-ghg"><span class="nl-pill nl-amber">GHG Inventory · PCAF Protocol</span><span class="nl-prog-wrap" id="prog-ghg"><span class="nl-prog-bar" id="prog-ghg-fill"></span><span class="nl-prog-label" id="prog-ghg-label">0%</span></span><a class="nl-back nl-ws" href="app/">Workspace</a><button class="nl-back" onclick="showPage('home')">← Home</button></div>
   <div class="nl-tool" id="nl-climate"><span class="nl-pill nl-teal">Climate Intelligence · TCFD · NGFS v5</span><span class="nl-prog-wrap" id="prog-climate"><span class="nl-prog-bar" id="prog-climate-fill"></span><span class="nl-prog-label" id="prog-climate-label">0%</span></span><a class="nl-back nl-ws" href="app/">Workspace</a><button class="nl-back" onclick="showPage('home')">← Home</button></div>
@@ -2421,7 +2421,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
   <button onclick="closeMobileMenu();requireLogin('ghg')">⚖️ GHG Inventory</button>
   <button onclick="closeMobileMenu();requireLogin('climate')">🌍 Climate Intelligence</button>
   <button onclick="closeMobileMenu();requireLogin('tools')">🔍 ESG Due Diligence</button>
-  <button onclick="closeMobileMenu();showPage('advisor')">🌿 Sage AI</button>
+  <button onclick="closeMobileMenu();showPage('advisor')">Ask ReGenesis</button>
   <button onclick="closeMobileMenu();requireLogin('credits')">🪙 Carbon Credits Exchange</button>
   <button onclick="closeMobileMenu();requireLogin('esrs')">🇪🇺 ESRS &amp; CSRD</button>
   <button onclick="closeMobileMenu();requireLogin('assurance')">🛡️ Assurance Studio</button>
@@ -2542,7 +2542,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
     <div class="db-card" onclick="showPage('climate')">
       <div class="db-card-ico">🌍</div>
       <div class="db-card-name">Climate Intelligence</div>
-      <div class="db-card-desc">NGFS scenario analysis, TCFD narrative generator, physical risk mapping, decarbonisation pathways. Auto-narrated by Sage AI.</div>
+      <div class="db-card-desc">NGFS scenario analysis, TCFD narrative generator, physical risk mapping, decarbonisation pathways. Auto-narrated by Ask ReGenesis.</div>
       <div class="db-card-tags"><span class="db-card-tag">TCFD</span><span class="db-card-tag">NGFS v5</span><span class="db-card-tag">IFRS S2</span></div>
       <button class="db-card-open">Open Tool →</button>
     </div>
@@ -2576,10 +2576,10 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
     </div>
     <div class="db-card sage-card" onclick="showPage('advisor')">
       <div class="db-card-ico">🌿</div>
-      <div class="db-card-name">Sage AI Advisor</div>
+      <div class="db-card-name">Ask ReGenesis</div>
       <div class="db-card-desc">Ask anything — ESG frameworks, carbon accounting, net-zero strategy. Upload your annual report for instant gap analysis.</div>
       <div class="db-card-tags"><span class="db-card-tag">15+ Frameworks</span><span class="db-card-tag">PDF Upload</span><span class="db-card-tag">24/7</span></div>
-      <button class="db-card-open">Chat with Sage →</button>
+      <button class="db-card-open">Open Ask ReGenesis →</button>
     </div>
   </div>
 
@@ -2613,7 +2613,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem;margin-bottom:1.25rem" id="db-ins-kpis">
       <div class="db-ins-kpi"><div class="db-ins-v" id="ins-visitors">—</div><div class="db-ins-k">Unique visitors</div></div>
       <div class="db-ins-kpi"><div class="db-ins-v" id="ins-views">—</div><div class="db-ins-k">Page views</div></div>
-      <div class="db-ins-kpi"><div class="db-ins-v" id="ins-queries">—</div><div class="db-ins-k">Sage queries</div></div>
+      <div class="db-ins-kpi"><div class="db-ins-v" id="ins-queries">—</div><div class="db-ins-k">Assistant queries</div></div>
       <div class="db-ins-kpi"><div class="db-ins-v" id="ins-leads">—</div><div class="db-ins-k">Leads captured</div></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem" id="db-ins-panels">
@@ -2622,7 +2622,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
         <div id="ins-tools" class="db-ins-list"><span style="color:var(--ink-2)">Press Refresh to load…</span></div>
       </div>
       <div class="db-ins-panel">
-        <div class="db-ins-title">💬 Recent Sage questions</div>
+        <div class="db-ins-title">Recent assistant questions</div>
         <div id="ins-recent-q" class="db-ins-list"><span style="color:var(--ink-2)">Press Refresh to load…</span></div>
       </div>
       <div class="db-ins-panel">
@@ -3127,7 +3127,7 @@ body.rg-editorial #rg-scrollbar{background:linear-gradient(90deg,var(--emerald),
       </div>
       <div class="ed-row" onclick="showPage('advisor')" role="link" tabindex="0" onkeydown="if(event.key==='Enter')showPage('advisor')">
         <span class="num">08</span>
-        <span class="name">Sage AI Advisor<span class="free">FREE</span></span>
+        <span class="name">Ask ReGenesis<span class="free">FREE</span></span>
         <span class="desc">Ask anything, upload a report for gap analysis — answers cite a public knowledge base.</span>
         <span class="go">→</span>
       </div>
@@ -3416,7 +3416,7 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
     <div class="ed-steps">
       <div class="ed-step fade-up"><div class="big">1</div><h3>Pick your framework</h3><p>ESRS, IFRS S2, AASB S2, GRI or CDP — the wizard knows your market's thresholds and deadlines.</p></div>
       <div class="ed-step fade-up"><div class="big">2</div><h3>Feed it your data</h3><p>Fuel, energy, travel, portfolio exposures. Everything autosaves on your device; nothing needs an account.</p></div>
-      <div class="ed-step fade-up"><div class="big">3</div><h3>Sage drafts &amp; checks</h3><p>AI writes disclosure language and flags assurance gaps — grounded in a sourced, public knowledge base, not vibes.</p></div>
+      <div class="ed-step fade-up"><div class="big">3</div><h3>Ask ReGenesis drafts, you approve</h3><p>AI writes disclosure language and flags assurance gaps — grounded in a sourced, public knowledge base, not vibes.</p></div>
       <div class="ed-step fade-up"><div class="big">4</div><h3>Export &amp; assure</h3><p>Branded PDFs, CSVs and evidence packs your assurance practitioner can actually trace.</p></div>
     </div>
   </div>
@@ -3470,7 +3470,7 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
       <div class="ed-price fade-up">
         <span class="tier">Explorer</span>
         <div class="amt">Free <small>forever</small></div>
-        <ul><li>All seven instruments</li><li>Sage AI with sourced answers</li><li>On-device autosave</li><li>Watermarked exports</li></ul>
+        <ul><li>All seven instruments</li><li>Ask ReGenesis with sourced answers</li><li>On-device autosave</li><li>Watermarked exports</li></ul>
         <button class="ed-btn ed-btn-ghost" onclick="showPage('issb')">Start now</button>
       </div>
       <div class="ed-price ink fade-up">
@@ -3520,8 +3520,8 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
     </div>
     <div class="ed-faq">
       <details><summary>Is it really free?</summary><p>Yes — every instrument works without an account or card. Paid tiers add cloud sync, unwatermarked exports and year-on-year features; the free tier is not a trial.</p></details>
-      <details><summary>Where does my data live?</summary><p>Tool inputs autosave to your browser's local storage on your device; they are not sent to our servers. If you ask Sage AI a question, the question and any document text you attach are sent to our AI provider to generate the answer, and the question is logged only if you have allowed analytics. Details are in the <a href="privacy.html">privacy notice</a>.</p></details>
-      <details><summary>Can I trust the AI's numbers?</summary><p>Sage answers are grounded in a public knowledge base where every entry carries a source URL and review date — you can inspect the exact corpus on GitHub. AI drafts still deserve professional review before filing.</p></details>
+      <details><summary>Where does my data live?</summary><p>Tool inputs autosave to your browser's local storage on your device; they are not sent to our servers. If you ask Ask ReGenesis a question, the question and any document text you attach are sent to our AI provider to generate the answer, and the question is logged only if you have allowed analytics. Details are in the <a href="privacy.html">privacy notice</a>.</p></details>
+      <details><summary>Can I trust the AI's numbers?</summary><p>Ask ReGenesis answers are grounded in a public knowledge base where every entry carries a source URL and review date — you can inspect the exact corpus on GitHub. AI drafts still deserve professional review before filing.</p></details>
       <details><summary>Which frameworks are covered?</summary><p>ESRS and the CSRD (scoping, double materiality, disclosure requirements), EU Taxonomy Article 8, IFRS S1/S2 (ISSB), AASB S2, GRI, CDP, TCFD, the GHG Protocol Corporate Standard (all scopes, conformance-checked), ISO 14064-1 category reporting, PCAF financed emissions, NGFS scenarios, SBTi target math and ISSA 5000 assurance readiness.</p></details>
       <details><summary>Is this professional advice?</summary><p>No — it's tooling plus educational guidance. For assurance sign-off or legal positions, use the outputs as your working draft and involve qualified professionals (we can help — see Advisory).</p></details>
       <details><summary>We're a consultancy — can we use this for clients?</summary><p>Yes, that's the Partner tier: white-label exports and multi-client workspaces. Talk to us and we'll set you up.</p></details>
@@ -3561,7 +3561,7 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
         <button onclick="showPage('tools')">ESG Due Diligence</button>
         <button onclick="showPage('credits')">Carbon Credit Simulator</button>
         <button onclick="showPage('assurance')">Assurance Studio</button>
-        <button onclick="showPage('advisor')">Sage AI Advisor</button>
+        <button onclick="showPage('advisor')">Ask ReGenesis</button>
         <a href="platform/">IMM Platform</a>
       </div>
       <div class="ed-fcol">
@@ -3602,7 +3602,7 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
 <div id="sr-landing">
   <div class="sr-landing-hdr">
     <div class="sr-landing-title">Sustainability <em style="color:var(--lime)">Disclosure</em> Hub</div>
-    <div class="sr-landing-sub">AI-powered report generation · 5 global frameworks · Sage AI drafting</div>
+    <div class="sr-landing-sub">AI-powered report generation · 5 global frameworks · Ask ReGenesis drafting</div>
   </div>
   <div class="sr-fw-grid">
     <div class="sr-fw-card" onclick="srSwitchFw('ifrs2')" data-fw="ifrs2">
@@ -3811,7 +3811,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg full"><label>How Management Monitors &amp; Manages Climate Risks (Para 6(b))</label><textarea id="g-mgmt-desc" placeholder="Describe management's role, oversight of sustainability team, and how controls integrate with other internal functions..."></textarea></div>
  </div>
  <div id="issb-sec-sage-wrap-2" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">🌿 Sage AI — Section 2 Draft</div>
+ <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">Ask ReGenesis — Section 2 Draft</div>
  <div id="issb-sec-sage-2" style="font-size:.79rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
@@ -3862,7 +3862,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  </div>
  <div class="fg" style="margin-top:1rem;"><label>Where Opportunities are Concentrated (Para 29(d))</label><input id="r-opp-conc" placeholder="e.g. EV transition advisory, green building retrofits, sustainable agriculture"></div>
  <div id="issb-sec-sage-wrap-3" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">🌿 Sage AI — Section 3 Draft</div>
+ <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">Ask ReGenesis — Section 3 Draft</div>
  <div id="issb-sec-sage-3" style="font-size:.79rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
@@ -3900,7 +3900,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg full"><label>Key Dependencies the Plan Relies On (Para 14(a)(iv))</label><textarea id="tp-dependencies" placeholder="Government policy support, grid decarbonisation, supplier capability development, technology cost reductions..." style="min-height:70px;"></textarea></div>
  </div>
  <div id="issb-sec-sage-wrap-4" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">🌿 Sage AI — Section 4 Draft</div>
+ <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">Ask ReGenesis — Section 4 Draft</div>
  <div id="issb-sec-sage-4" style="font-size:.79rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
@@ -3945,7 +3945,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg full"><label>How Internal Carbon Price Applied in Decision-Making (Para 29(f)(i))</label><textarea id="fi-icp-desc" placeholder="Describe use in investment decisions, transfer pricing, scenario analysis, project NPV calculations..." style="min-height:70px;"></textarea></div>
  </div>
  <div id="issb-sec-sage-wrap-5" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">🌿 Sage AI — Section 5 Draft</div>
+ <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">Ask ReGenesis — Section 5 Draft</div>
  <div id="issb-sec-sage-5" style="font-size:.79rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
@@ -3987,7 +3987,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label>Asset Redeployment Capacity (Para 22(a)(iii)(2))</label><textarea id="sc-assets" placeholder="Capacity to redeploy, repurpose, upgrade or decommission existing assets..." style="min-height:70px;"></textarea></div>
  </div>
  <div id="issb-sec-sage-wrap-6" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">🌿 Sage AI — Section 6 Draft</div>
+ <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">Ask ReGenesis — Section 6 Draft</div>
  <div id="issb-sec-sage-6" style="font-size:.79rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
@@ -4014,7 +4014,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label>ERM Integration (Para 25(c))</label><textarea id="rm-erm" placeholder="Extent to which climate risk processes are integrated into overall ERM framework, risk committees, board reporting..." style="min-height:70px;"></textarea></div>
  </div>
  <div id="issb-sec-sage-wrap-7" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">🌿 Sage AI — Section 7 Draft</div>
+ <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">Ask ReGenesis — Section 7 Draft</div>
  <div id="issb-sec-sage-7" style="font-size:.79rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
@@ -4074,7 +4074,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label>NF3 (tCO2e)</label><input id="gas-nf3" type="number" placeholder="0"></div>
  </div>
  <div id="issb-sec-sage-wrap-8" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">🌿 Sage AI — Section 8 Draft</div>
+ <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">Ask ReGenesis — Section 8 Draft</div>
  <div id="issb-sec-sage-8" style="font-size:.79rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
@@ -4105,7 +4105,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label>Waste Generated (tonnes)</label><input id="m-waste" placeholder="e.g. 1200 tonnes"></div>
  </div>
  <div id="issb-sec-sage-wrap-9" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">🌿 Sage AI — Section 9 Draft</div>
+ <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">Ask ReGenesis — Section 9 Draft</div>
  <div id="issb-sec-sage-9" style="font-size:.79rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
@@ -4154,7 +4154,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg full"><label>Target Revisions &amp; Explanation (Para 34(d))</label><textarea id="t-revisions" placeholder="Any revisions to targets since last reporting period and rationale..." style="min-height:60px;"></textarea></div>
  </div>
  <div id="issb-sec-sage-wrap-10" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">🌿 Sage AI — Section 10 Draft</div>
+ <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--info-tx);margin-bottom:.5rem;text-transform:uppercase">Ask ReGenesis — Section 10 Draft</div>
  <div id="issb-sec-sage-10" style="font-size:.79rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
@@ -4190,7 +4190,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div id="gri-sage-text-1" style="font-size:.79rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
- <button class="btn-s" onclick="sr_ask('gri-org','gri','gri-sage-wrap-1','gri-sage-text-1')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">📊 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('gri-org','gri','gri-sage-wrap-1','gri-sage-text-1')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">📊 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_gri(2)">Next: Activities &amp; Workers →</button>
  </div>
 </div>
@@ -4218,7 +4218,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_gri(1)">← Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('gri-activities','gri','gri-sage-wrap-2','gri-sage-text-2')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">📊 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('gri-activities','gri','gri-sage-wrap-2','gri-sage-text-2')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">📊 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_gri(3)">Next: Governance →</button>
  </div>
  </div>
@@ -4246,7 +4246,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_gri(2)">← Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('gri-governance','gri','gri-sage-wrap-3','gri-sage-text-3')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">📊 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('gri-governance','gri','gri-sage-wrap-3','gri-sage-text-3')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">📊 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_gri(4)">Next: Material Topics →</button>
  </div>
  </div>
@@ -4270,7 +4270,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_gri(3)">← Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('gri-material','gri','gri-sage-wrap-4','gri-sage-text-4')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">📊 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('gri-material','gri','gri-sage-wrap-4','gri-sage-text-4')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">📊 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_gri(5)">Next: Energy →</button>
  </div>
  </div>
@@ -4299,7 +4299,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_gri(4)">← Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('gri-energy','gri','gri-sage-wrap-5','gri-sage-text-5')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">📊 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('gri-energy','gri','gri-sage-wrap-5','gri-sage-text-5')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">📊 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_gri(6)">Next: Emissions →</button>
  </div>
  </div>
@@ -4329,7 +4329,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_gri(5)">← Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('gri-emissions','gri','gri-sage-wrap-6','gri-sage-text-6')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">📊 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('gri-emissions','gri','gri-sage-wrap-6','gri-sage-text-6')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">📊 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_gri(7)">Next: Water &amp; Waste →</button>
  </div>
  </div>
@@ -4363,7 +4363,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_gri(6)">← Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('gri-water','gri','gri-sage-wrap-7','gri-sage-text-7')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">📊 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('gri-water','gri','gri-sage-wrap-7','gri-sage-text-7')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">📊 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_gri(8)">Next: Employment →</button>
  </div>
  </div>
@@ -4396,7 +4396,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_gri(7)">← Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('gri-employment','gri','gri-sage-wrap-8','gri-sage-text-8')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">📊 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('gri-employment','gri','gri-sage-wrap-8','gri-sage-text-8')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">📊 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="srGenerateReport('gri')" style="background:var(--acc-fill);color:var(--acc-ink);border:none;padding:.8rem 1.9rem;border-radius:var(--r-1);font-weight:700;cursor:pointer">📊 Generate GRI Report</button>
  </div>
  </div>
@@ -4431,7 +4431,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div id="assb-sage-text-1" style="font-size:.79rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
- <button class="btn-s" onclick="sr_ask('assb-gov','assb','assb-sage-wrap-1','assb-sage-text-1')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">🇦🇺 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('assb-gov','assb','assb-sage-wrap-1','assb-sage-text-1')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">🇦🇺 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_assb(2)">Next: Strategy →</button>
  </div>
 </div>
@@ -4459,7 +4459,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_assb(1)">← Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('assb-strategy','assb','assb-sage-wrap-2','assb-sage-text-2')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">🇦🇺 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('assb-strategy','assb','assb-sage-wrap-2','assb-sage-text-2')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">🇦🇺 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_assb(3)">Next: Scenario Analysis →</button>
  </div>
  </div>
@@ -4485,7 +4485,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_assb(2)">← Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('assb-resilience','assb','assb-sage-wrap-3','assb-sage-text-3')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">🇦🇺 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('assb-resilience','assb','assb-sage-wrap-3','assb-sage-text-3')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">🇦🇺 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_assb(4)">Next: Risk Management →</button>
  </div>
  </div>
@@ -4510,7 +4510,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_assb(3)">← Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('assb-risk','assb','assb-sage-wrap-4','assb-sage-text-4')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">🇦🇺 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('assb-risk','assb','assb-sage-wrap-4','assb-sage-text-4')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">🇦🇺 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_assb(5)">Next: GHG &amp; Metrics →</button>
  </div>
  </div>
@@ -4540,7 +4540,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_assb(4)">← Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('assb-metrics','assb','assb-sage-wrap-5','assb-sage-text-5')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">🇦🇺 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('assb-metrics','assb','assb-sage-wrap-5','assb-sage-text-5')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">🇦🇺 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_assb(6)">Next: Targets →</button>
  </div>
  </div>
@@ -4568,7 +4568,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_assb(5)">← Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('assb-targets','assb','assb-sage-wrap-6','assb-sage-text-6')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">🇦🇺 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('assb-targets','assb','assb-sage-wrap-6','assb-sage-text-6')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">🇦🇺 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="srGenerateReport('assb')" style="background:var(--acc-fill);color:var(--acc-ink);border:none;padding:.8rem 1.9rem;border-radius:var(--r-1);font-weight:700;cursor:pointer">🇦🇺 Generate ASSB Report</button>
  </div>
  </div>
@@ -4600,7 +4600,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div id="cdp-sage-text-1" style="font-size:.79rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
- <button class="btn-s" onclick="sr_ask('cdp-c1','cdp','cdp-sage-wrap-1','cdp-sage-text-1')" style="background:rgba(var(--warn-rgb),.08);border-color:var(--warn);color:var(--warn)">📋 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('cdp-c1','cdp','cdp-sage-wrap-1','cdp-sage-text-1')" style="background:rgba(var(--warn-rgb),.08);border-color:var(--warn);color:var(--warn)">📋 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_cdp(2)">Next: C2 Risks →</button>
  </div>
 </div>
@@ -4626,7 +4626,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_cdp(1)">← Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('cdp-c2','cdp','cdp-sage-wrap-2','cdp-sage-text-2')" style="background:rgba(var(--warn-rgb),.08);border-color:var(--warn);color:var(--warn)">📋 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('cdp-c2','cdp','cdp-sage-wrap-2','cdp-sage-text-2')" style="background:rgba(var(--warn-rgb),.08);border-color:var(--warn);color:var(--warn)">📋 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_cdp(3)">Next: C3/C4 Strategy →</button>
  </div>
  </div>
@@ -4657,7 +4657,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_cdp(2)">← Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('cdp-c3c4','cdp','cdp-sage-wrap-3','cdp-sage-text-3')" style="background:rgba(var(--warn-rgb),.08);border-color:var(--warn);color:var(--warn)">📋 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('cdp-c3c4','cdp','cdp-sage-wrap-3','cdp-sage-text-3')" style="background:rgba(var(--warn-rgb),.08);border-color:var(--warn);color:var(--warn)">📋 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_cdp(4)">Next: C6/C7 Emissions →</button>
  </div>
  </div>
@@ -4693,7 +4693,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_cdp(3)">← Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('cdp-c6c7','cdp','cdp-sage-wrap-4','cdp-sage-text-4')" style="background:rgba(var(--warn-rgb),.08);border-color:var(--warn);color:var(--warn)">📋 Draft with Sage AI</button>
+ <button class="btn-s" onclick="sr_ask('cdp-c6c7','cdp','cdp-sage-wrap-4','cdp-sage-text-4')" style="background:rgba(var(--warn-rgb),.08);border-color:var(--warn);color:var(--warn)">📋 Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="srGenerateReport('cdp')" style="background:var(--acc-fill);color:var(--acc-ink);border:none;padding:.8rem 1.9rem;border-radius:var(--r-1);font-weight:700;cursor:pointer">📋 Generate CDP Response</button>
  </div>
  </div>
@@ -5452,7 +5452,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <button class="btn-ghg-p" onclick="ghg_generate()">⚡ Generate AI Inventory Report</button>
  <div id="ghg-ai-report" style="display:none;margin-top:1.25rem;background:rgba(var(--warn-rgb),.04);border:1px solid rgba(var(--warn-rgb),.15);border-radius:var(--r-2);padding:1.1rem 1.25rem;">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
-    <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;color:var(--warn);text-transform:uppercase">🌿 Sage AI — GHG Inventory Report</div>
+    <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;color:var(--warn);text-transform:uppercase">Ask ReGenesis — GHG Inventory Report</div>
     <div style="display:flex;gap:.5rem">
       <button onclick="ghgCopyReport()" style="background:rgba(var(--warn-rgb),.1);border:1px solid rgba(var(--warn-rgb),.25);color:var(--warn);padding:.25rem .65rem;border-radius:var(--r-1);font-size:.62rem;font-family:var(--mono);cursor:pointer;letter-spacing:.06em" id="ghg-copy-btn">Copy</button>
       <button onclick="ghgExportReport()" style="background:rgba(var(--warn-rgb),.1);border:1px solid rgba(var(--warn-rgb),.25);color:var(--warn);padding:.25rem .65rem;border-radius:var(--r-1);font-size:.62rem;font-family:var(--mono);cursor:pointer;letter-spacing:.06em">Export PDF</button>
@@ -5655,7 +5655,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="tool-actions">
  <button class="btn-tool-s" onclick="am_tab('company')">← Back</button>
  <button class="btn-tool-p" onclick="am_add_company()">Add to Portfolio →</button>
- <button class="btn-tool-s sage-trigger" onclick="am_sage_quick()" style="margin-left:.5rem;">🌿 Sage Commentary</button>
+ <button class="btn-tool-s sage-trigger" onclick="am_sage_quick()" style="margin-left:.5rem;">Assistant commentary</button>
  </div>
  </div>
 
@@ -6078,7 +6078,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="av-ring"></div>
  <div class="av-dot"></div>
  </div>
- <div class="ai-name">Sage — <em>AI Advisor</em></div>
+ <div class="ai-name">Ask <em>ReGenesis</em></div>
  <div class="ai-desc">Expert sustainability intelligence. Powered by advanced AI across 15+ ESG frameworks and global climate regulations.</div>
  </div>
 
@@ -6179,7 +6179,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="msgs" id="msgs">
  <div class="welcome" id="welcome">
  <div class="w-icon"></div>
- <h2>Meet <em>Sage</em>, Your AI<br>Sustainability Advisor</h2>
+ <h2>Ask <em>ReGenesis</em> — a supervised<br>disclosure assistant</h2>
  <p>Ask anything about ESG reporting, carbon accounting, climate frameworks, or net-zero strategy. Upload a report for instant AI-powered gap analysis.</p>
  <div class="wcards">
  <div class="wc" onclick="askQ('What are the key requirements of IFRS S2 and what are the most commonly missed disclosures?')">
@@ -6213,7 +6213,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  </div>
  <div class="irow">
  <div class="iwrap">
- <textarea id="msg-input" maxlength="1000" aria-label="Ask Sage AI a question about ESG, climate risk, or sustainability" placeholder="Ask about ESG frameworks, carbon accounting, net-zero strategy — or upload a PDF for instant analysis..." rows="1" onkeydown="hkey(event)" oninput="arz(this);ucc()"></textarea>
+ <textarea id="msg-input" maxlength="1000" aria-label="Ask Ask ReGenesis a question about ESG, climate risk, or sustainability" placeholder="Ask about ESG frameworks, carbon accounting, net-zero strategy — or upload a PDF for instant analysis..." rows="1" onkeydown="hkey(event)" oninput="arz(this);ucc()"></textarea>
  <div class="ibtns">
  <button class="voice-btn" id="vbtn" onclick="toggleVoice()" title="Voice input"></button>
  </div>
@@ -6224,7 +6224,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <span class="ihint">↵ Send · Shift+↵ New line · Voice input</span>
  <span class="cc" id="cc">0 / 1000</span>
  </div>
- <div class="disc">Sage provides guidance based on public ESG frameworks. Verify with qualified professionals for formal reporting.</div>
+ <div class="disc">Answers are AI-generated from public frameworks and the ReGenesis knowledge base. They can be wrong: check every cited source, and verify with a qualified professional before formal reporting.</div>
  </div>
 </div>
 </div>
@@ -6233,7 +6233,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <div class="moverlay" id="exp-modal" role="dialog" aria-modal="true" aria-labelledby="exp-modal-title">
  <div class="modal">
  <div class="modal-t" id="exp-modal-title">Export <em>Chat Transcript</em></div>
- <div class="modal-d">Download your full conversation with Sage as a formatted PDF — including all ESG guidance, IFRS S2 snippets, and strategic recommendations. Perfect for sharing with your sustainability team or board.</div>
+ <div class="modal-d">Download your full conversation with Ask ReGenesis as a formatted PDF — including all ESG guidance, IFRS S2 snippets, and strategic recommendations. Perfect for sharing with your sustainability team or board.</div>
  <div class="mbtns">
  <button class="mbtn s" onclick="hideExport()">Cancel</button>
  <button class="mbtn p" onclick="doExport()">⬇ Download PDF</button>
@@ -6246,7 +6246,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 
 <!-- ===== SAGE WIDGET ===== -->
 <div class="sage-widget" id="sage-widget">
- <button type="button" class="sage-fab" onclick="showPage('advisor')" aria-label="Ask Sage, the AI advisor">Ask Sage</button>
+ <button type="button" class="sage-fab" onclick="showPage('advisor')" aria-label="Ask ReGenesis, the AI assistant">Ask ReGenesis</button>
 </div>
 
 <!-- ===== CLIMATE INTELLIGENCE PAGE ===== -->
@@ -6373,7 +6373,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 .cip-canvas-wrap { background:var(--bg2); border:1px solid var(--bdr); border-radius:var(--r-2); padding:1rem; margin-bottom:1rem; }
 canvas { display:block; max-width:100%; }
 
-/* ── Sage AI panel ───────────────────────────────────────────────── */
+/* ── Ask ReGenesis panel ───────────────────────────────────────────────── */
 .cip-sage { background:rgba(var(--acc-rgb),.03); border:1px solid var(--bdr); border-radius:var(--r-2); padding:1.1rem 1.2rem; margin-top:1.25rem; }
 .cip-sage-hdr { display:flex; align-items:center; justify-content:space-between; margin-bottom:.9rem; }
 .cip-sage-title { font-family:var(--mono); font-size:.58rem; letter-spacing:.1em; color:var(--g); text-transform:uppercase; }
@@ -6629,7 +6629,7 @@ canvas { display:block; max-width:100%; }
       <!-- ── Auto Narrative Panel ──────────────────────────────── -->
       <div id="cip-narrative-panel" style="background:rgba(var(--acc-rgb),.04);border:1px solid rgba(var(--acc-rgb),.15);border-radius:var(--r-2);padding:1rem 1.1rem;margin-bottom:1.25rem;display:none">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem">
-          <span style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;color:var(--g);text-transform:uppercase" id="cip-narrative-label">🌿 Sage AI · Scenario Narrative</span>
+          <span style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;color:var(--g);text-transform:uppercase" id="cip-narrative-label">Ask ReGenesis · Scenario Narrative</span>
           <div style="display:flex;gap:.5rem">
             <button class="cip-sage-btn" id="cip-narrative-copy-btn" onclick="cipCopyNarrative()">Copy</button>
             <button class="cip-sage-btn" onclick="cipRegenerateNarrative()">↺ Regenerate</button>
@@ -6730,7 +6730,7 @@ canvas { display:block; max-width:100%; }
             <div class="cip-csa-tcfd" id="csa-tcfd-text">Running analysis…</div>
 
             <div style="display:flex;gap:.65rem;margin-top:.75rem;flex-wrap:wrap">
-              <button class="cip-sage-btn" onclick="cipAskCompanyScenario()">🌿 Sage AI — Deepen Analysis</button>
+              <button class="cip-sage-btn" onclick="cipAskCompanyScenario()">Ask ReGenesis — Deepen Analysis</button>
               <button class="cip-sage-btn" onclick="cipExportScenarioText()">⬇ Copy TCFD Text</button>
             </div>
             <div class="cip-sage-out" id="cipo-csa" style="margin-top:.75rem;display:none"></div>
@@ -6740,7 +6740,7 @@ canvas { display:block; max-width:100%; }
 
       <div class="cip-sage" style="margin-top:1.25rem">
         <div class="cip-sage-hdr">
-          <span class="cip-sage-title">🌿 Sage AI — Deep Analysis</span>
+          <span class="cip-sage-title">Ask ReGenesis — Deep Analysis</span>
           <div class="cip-sage-btns">
             <button class="cip-sage-btn" onclick="cipAsk('scenario','sc')">Risk Overview</button>
             <button class="cip-sage-btn" onclick="cipAsk('scenario-financial','sc')">Financial Impact</button>
@@ -6814,7 +6814,7 @@ canvas { display:block; max-width:100%; }
 
       <div class="cip-sage">
         <div class="cip-sage-hdr">
-          <span class="cip-sage-title">🌿 Sage AI — Decarbonisation</span>
+          <span class="cip-sage-title">Ask ReGenesis — Decarbonisation</span>
           <div class="cip-sage-btns">
             <button class="cip-sage-btn" onclick="cipAsk('decarb','dc')">Reduction Strategy</button>
             <button class="cip-sage-btn" onclick="cipAsk('decarb-invest','dc')">Investment Plan</button>
@@ -6884,7 +6884,7 @@ canvas { display:block; max-width:100%; }
 
       <div class="cip-sage">
         <div class="cip-sage-hdr">
-          <span class="cip-sage-title">🌿 Sage AI — Targets & Gaps</span>
+          <span class="cip-sage-title">Ask ReGenesis — Targets & Gaps</span>
           <div class="cip-sage-btns">
             <button class="cip-sage-btn" onclick="cipAsk('targets','tg')">Gap Analysis</button>
             <button class="cip-sage-btn" onclick="cipAsk('targets-sbti','tg')">SBTi Guidance</button>
@@ -6937,7 +6937,7 @@ canvas { display:block; max-width:100%; }
 
       <div class="cip-sage">
         <div class="cip-sage-hdr">
-          <span class="cip-sage-title">🌿 Sage AI — Physical Risk</span>
+          <span class="cip-sage-title">Ask ReGenesis — Physical Risk</span>
           <div class="cip-sage-btns">
             <button class="cip-sage-btn" onclick="cipAsk('physical','ph')">Risk Assessment</button>
             <button class="cip-sage-btn" onclick="cipAsk('adaptation','ph')">Adaptation Plan</button>
@@ -7029,7 +7029,7 @@ canvas { display:block; max-width:100%; }
 
       <div class="cip-sage">
         <div class="cip-sage-hdr">
-          <span class="cip-sage-title">🌿 Sage AI — Spatial Risk Analysis</span>
+          <span class="cip-sage-title">Ask ReGenesis — Spatial Risk Analysis</span>
           <div class="cip-sage-btns">
             <button class="cip-sage-btn" onclick="cipAsk('geo-risk','geo')">Portfolio Risk Summary</button>
             <button class="cip-sage-btn" onclick="cipAsk('geo-adaptation','geo')">Adaptation Recommendations</button>
@@ -7111,7 +7111,7 @@ canvas { display:block; max-width:100%; }
 
         <div class="cip-sage">
           <div class="cip-sage-hdr">
-            <span class="cip-sage-title">🌿 Sage AI — Himalaya Capital Analysis</span>
+            <span class="cip-sage-title">Ask ReGenesis — Himalaya Capital Analysis</span>
             <div class="cip-sage-btns">
               <button class="cip-sage-btn" onclick="cipAskFixed('full-report','Himalaya Capital Management','Asset Management','cs')">Full IFRS S2 Report</button>
               <button class="cip-sage-btn" onclick="cipAskFixed('tcfd-strategy','Himalaya Capital Management','Asset Management','cs')">TCFD Strategy</button>
@@ -7133,7 +7133,7 @@ canvas { display:block; max-width:100%; }
         </div>
         <div class="cip-sage">
           <div class="cip-sage-hdr">
-            <span class="cip-sage-title">🌿 Sage AI — TCFD Report</span>
+            <span class="cip-sage-title">Ask ReGenesis — TCFD Report</span>
             <div class="cip-sage-btns">
               <button class="cip-sage-btn" onclick="cipAsk('tcfd-governance','tcfd')">Governance Draft</button>
               <button class="cip-sage-btn" onclick="cipAsk('tcfd-strategy','tcfd')">Strategy Draft</button>
@@ -7162,7 +7162,7 @@ canvas { display:block; max-width:100%; }
               </select>
             </div>
           </div>
-          <button class="cip-btn cip-btn-full" onclick="cipGenReport()">⚡ Generate Report with Sage AI</button>
+          <button class="cip-btn cip-btn-full" onclick="cipGenReport()">⚡ Generate Report with Ask ReGenesis</button>
         </div>
         <div class="cip-sage">
           <div class="cip-sage-hdr"><span class="cip-sage-title">🌿 Generated Report</span></div>
@@ -7260,7 +7260,7 @@ canvas { display:block; max-width:100%; }
 
       <div class="cip-sage">
         <div class="cip-sage-hdr">
-          <span class="cip-sage-title">🌿 Sage AI — Transition Planning</span>
+          <span class="cip-sage-title">Ask ReGenesis — Transition Planning</span>
           <div class="cip-sage-btns">
             <button class="cip-sage-btn" onclick="cipAsk('transition-plan','tp')">Draft Plan</button>
             <button class="cip-sage-btn" onclick="cipAsk('transition-engagement','tp')">Engagement Strategy</button>
@@ -7363,7 +7363,7 @@ canvas { display:block; max-width:100%; }
 
       <div class="cip-sage">
         <div class="cip-sage-hdr">
-          <span class="cip-sage-title">🌿 Sage AI — TNFD &amp; Nature Risk</span>
+          <span class="cip-sage-title">Ask ReGenesis — TNFD &amp; Nature Risk</span>
           <div class="cip-sage-btns">
             <button class="cip-sage-btn" onclick="cipAsk('tnfd-leap','tn')">LEAP Assessment</button>
             <button class="cip-sage-btn" onclick="cipAsk('tnfd-disclosure','tn')">Draft Disclosures</button>
@@ -7452,7 +7452,7 @@ canvas { display:block; max-width:100%; }
 
           <div class="cip-sage">
             <div class="cip-sage-hdr">
-              <span class="cip-sage-title">🌿 Sage AI — Himalaya Capital Analysis</span>
+              <span class="cip-sage-title">Ask ReGenesis — Himalaya Capital Analysis</span>
               <div class="cip-sage-btns">
                 <button class="cip-sage-btn" onclick="cipAskFixed('full-report','Himalaya Capital Management','Asset Management','cs2')">Full IFRS S2 Report</button>
                 <button class="cip-sage-btn" onclick="cipAskFixed('tcfd-strategy','Himalaya Capital Management','Asset Management','cs2')">TCFD Strategy</button>
@@ -7476,7 +7476,7 @@ canvas { display:block; max-width:100%; }
           </div>
           <div class="cip-sage">
             <div class="cip-sage-hdr">
-              <span class="cip-sage-title">🌿 Sage AI — Infra Fund Analysis</span>
+              <span class="cip-sage-title">Ask ReGenesis — Infra Fund Analysis</span>
               <div class="cip-sage-btns">
                 <button class="cip-sage-btn" onclick="cipAskFixed('full-report','National Infrastructure Fund','Infrastructure','csi')">IFRS S2 Analysis</button>
               </div>
@@ -7499,7 +7499,7 @@ canvas { display:block; max-width:100%; }
           </div>
           <div class="cip-sage">
             <div class="cip-sage-hdr">
-              <span class="cip-sage-title">🌿 Sage AI — Regional Bank Analysis</span>
+              <span class="cip-sage-title">Ask ReGenesis — Regional Bank Analysis</span>
               <div class="cip-sage-btns">
                 <button class="cip-sage-btn" onclick="cipAskFixed('full-report','Coastal Regional Bank','Banking &amp; Finance','csb')">IFRS S2 Analysis</button>
               </div>
@@ -7585,7 +7585,7 @@ window.rgJson = (function(){
 // ── KNOWLEDGE BASE (RAG) ─────────────────────────────────────────────
 // The repo's knowledge/ corpus, compiled to kb.json, is fetched once and
 // retrieved per-question: the top-scoring entries are injected into every
-// Sage AI prompt so answers are grounded in curated, sourced facts.
+// Ask ReGenesis prompt so answers are grounded in curated, sourced facts.
 var _RG_KB = null;
 (function rgKbPreload(){
   try {
@@ -7766,17 +7766,25 @@ window.cipScenario = function(key) {
 // ── Auto-narrative on scenario change ──────────────────────────────
 var _cipNarrCache = {};   // (scenario|org|sector) → generated text
 var _cipNarrReq = 0;      // monotonic id so stale responses can't overwrite newer ones
-function cipAutoNarrative(key, sc) {
+/* The narrative used to be requested from the AI the moment a scenario was
+   shown — sending text off the device without the user asking. Now the panel
+   offers it, and only a click (force) sends anything. */
+function cipAutoNarrative(key, sc, force) {
   var panel = document.getElementById('cip-narrative-panel');
   var textEl = document.getElementById('cip-narrative-text');
   var label  = document.getElementById('cip-narrative-label');
   if (!panel || !textEl) return;
   panel.style.display = 'block';
-  if (label) label.textContent = '🌿 Sage AI · ' + sc.label + ' Narrative';
+  if (label) label.textContent = 'Ask ReGenesis · ' + sc.label + ' Narrative';
   var org = (document.getElementById('cip-org')||{}).value || 'your organisation';
   var sec = (document.getElementById('cip-sector')||{}).value || 'corporate';
   var cacheKey = key + '|' + org + '|' + sec;
   if (_cipNarrCache[cacheKey]) { textEl.innerHTML = _cipNarrCache[cacheKey]; return; }
+  if (!force) {
+    textEl.innerHTML = '<button type="button" class="btn-tool-s" onclick="cipAutoNarrative(\'' + key + '\', _SC_DATA[\'' + key + '\'], true)">Draft a ' + rgEsc(sc.label) + ' narrative with Ask ReGenesis</button>' +
+      '<div style="font-size:.75rem;color:var(--ink-2);margin-top:.4rem">Sends the organisation name, sector and scenario to the AI provider. Nothing else.</div>';
+    return;
+  }
   var reqId = ++_cipNarrReq;
   textEl.innerHTML = '<em style="color:var(--tx3)">Generating scenario narrative…</em>';
   var mkt = localStorage.getItem('rg_market') || 'other';
@@ -7851,7 +7859,7 @@ window.cipGenerateTCFD = function() {
     'Tone: Board-ready, suitable for annual report. ~450 words. Reference specific ' + fwLabel + ' paragraph numbers.';
 
   cipCallSage(prompt, function(reply) {
-    textEl.innerHTML = cipFmt(reply);
+    textEl.innerHTML = '<div class="rg-ai-draft">AI-generated draft — review before use</div>' + cipFmt(reply);
   }, function() {
     textEl.innerHTML = '<em style="color:var(--rd)">Could not generate disclosure — check AI connection.</em>';
   });
@@ -7965,7 +7973,7 @@ window.cipDcCalc = function() {
   set('cip-dc-rate', rate.toLocaleString());
 };
 
-// ── Sage AI: one client for every call site ─────────────────────────
+// ── Ask ReGenesis: one client for every call site ─────────────────────────
 /* Every request to the AI worker goes through here, so each one gets the
    same safeguards: a timeout, a refusal to treat an error body as an answer,
    and a short cool-down so a stuck button cannot hammer the endpoint.
@@ -7973,20 +7981,42 @@ window.cipDcCalc = function() {
    by the worker itself; this is the polite client side of that contract. */
 var RG_SAGE_URL = 'https://sageai.suranjan104.workers.dev';
 var _rgSageLast = 0;
+/* Supervision rules added to every assistant request in one place, so no
+   tool can ship a prompt without them. The assistant drafts and explains; it
+   never introduces numbers or citations that are not in front of it. */
+var RG_AI_RULES = '\n\nRules you must follow: (1) Do not invent figures. Only use numbers that appear in the user\'s message or the context provided, and say where each comes from. (2) Cite a standard, paragraph or regulation only if it appears in the context provided; otherwise say "check the standard" rather than guessing a reference. (3) If you are unsure, say so plainly. (4) Your output is a draft for a person to review, not a final disclosure; do not describe it as compliant or assured.';
+var RG_AI_OK = 'rg_ai_ok_v1';
+/* Nothing typed into a tool leaves the browser except through this
+   assistant, so the first use asks once, naming who receives the text. */
+function rgAiConsent() {
+  try { if (localStorage.getItem(RG_AI_OK) === '1') return true; } catch (e) {}
+  var ok = window.confirm('Ask ReGenesis sends your question, and any document text you attach, through our server to an AI provider (Groq, running an open-weights Llama model) to generate an answer. Nothing else you have entered is sent. Answers can be wrong: check every source before relying on them.\n\nContinue?');
+  if (ok) { try { localStorage.setItem(RG_AI_OK, '1'); } catch (e) {} }
+  return ok;
+}
+window.rgAiConsent = rgAiConsent;
 function rgSageRequest(opts) {
+  if (!rgAiConsent()) return Promise.reject(new Error('Not sent — you chose not to use the assistant.'));
+  try {
+    var body = JSON.parse((opts && opts.body) || '{}');
+    if (typeof body.system === 'string' && body.system.indexOf('Rules you must follow') < 0) {
+      body.system += RG_AI_RULES;
+      opts = Object.assign({}, opts, { body: JSON.stringify(body) });
+    }
+  } catch (e) { /* a non-JSON body is sent as is */ }
   var now = Date.now();
-  if (now - _rgSageLast < 1500) return Promise.reject(new Error('Sage is busy — try again in a moment.'));
+  if (now - _rgSageLast < 1500) return Promise.reject(new Error('The assistant is busy — try again in a moment.'));
   _rgSageLast = now;
   var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
   var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 45000) : null;
   var o = Object.assign({}, opts || {}, ctl ? { signal: ctl.signal } : {});
   return fetch(RG_SAGE_URL, o).then(function(r) {
     if (timer) clearTimeout(timer);
-    if (!r.ok) throw new Error('Sage is unavailable right now (HTTP ' + r.status + ').');
+    if (!r.ok) throw new Error('The assistant is unavailable right now (HTTP ' + r.status + ').');
     return r;
   }, function(e) {
     if (timer) clearTimeout(timer);
-    throw new Error(e && e.name === 'AbortError' ? 'Sage took too long to answer.' : 'Sage could not be reached.');
+    throw new Error(e && e.name === 'AbortError' ? 'The assistant took too long to answer.' : 'The assistant could not be reached.');
   });
 }
 /** The answer text from any of the worker's response shapes, or an error. */
@@ -7995,11 +8025,11 @@ function rgSageText(d) {
   if (d && d.content && d.content[0] && d.content[0].text) return String(d.content[0].text);
   if (d && typeof d.response === 'string') return d.response;
   if (d && typeof d.content === 'string') return d.content;
-  throw new Error('Sage returned no answer.');
+  throw new Error('The assistant returned no answer.');
 }
 window.rgSageRequest = rgSageRequest; window.rgSageText = rgSageText;
 
-// ── Sage AI ─────────────────────────────────────────────────────────
+// ── Ask ReGenesis ─────────────────────────────────────────────────────────
 function cipCallSage(prompt, onOk, onErr) {
   if (typeof rgLogQuery === 'function') rgLogQuery('climate', prompt);
   rgSageRequest({
@@ -8008,7 +8038,7 @@ function cipCallSage(prompt, onOk, onErr) {
     body: JSON.stringify({
       model: 'llama-3.3-70b-versatile',
       max_tokens: 1000,
-      system: 'You are Sage, a climate risk and sustainability AI advisor for ReGenesis Impact. You specialize in TCFD, NGFS, IFRS S2, SBTi, PCAF, and net-zero strategy. Be concise, specific, and professional. Use **bold** for key terms and numbers for key findings.'
+      system: 'You are the ReGenesis Impact assistant, climate risk and sustainability AI advisor for ReGenesis Impact. You specialize in TCFD, NGFS, IFRS S2, SBTi, PCAF, and net-zero strategy. Be concise, specific, and professional. Use **bold** for key terms and numbers for key findings.'
         + (typeof rgKbContext === 'function' ? rgKbContext('climate', prompt) : ''),
       messages: [{ role: 'user', content: prompt }]
     })
@@ -8050,16 +8080,16 @@ function cipRunSage(type, org, sec, outKey) {
   var sage = out.closest('.cip-sage');
   var btns = sage ? sage.querySelectorAll('.cip-sage-btn') : [];
   btns.forEach(function(b){ b.disabled = true; });
-  out.innerHTML = '<div class="cip-think"><span></span><span></span><span></span>&nbsp;Sage AI is analysing…</div>';
+  out.innerHTML = '<div class="cip-think"><span></span><span></span><span></span>&nbsp;Ask ReGenesis is analysing…</div>';
   var t0 = Date.now();
   cipCallSage(prompt,
     function(text) {
-      out.innerHTML = cipFmt(text);
-      if (info) info.textContent = 'Generated in ' + ((Date.now()-t0)/1000).toFixed(1) + 's · Sage AI · llama-3.3-70b';
+      out.innerHTML = '<div class="rg-ai-draft">AI-generated draft — review before use</div>' + cipFmt(text);
+      if (info) info.textContent = 'Generated in ' + ((Date.now()-t0)/1000).toFixed(1) + 's · Ask ReGenesis · llama-3.3-70b';
       btns.forEach(function(b){ b.disabled = false; });
     },
     function(e) {
-      out.innerHTML = '<span style="color:var(--crit-tx)">Sage AI is unavailable. ' + rgEsc(e && e.message ? e.message : 'Check your network.') + '</span>';
+      out.innerHTML = '<span style="color:var(--crit-tx)">Ask ReGenesis is unavailable. ' + rgEsc(e && e.message ? e.message : 'Check your network.') + '</span>';
       btns.forEach(function(b){ b.disabled = false; });
     }
   );
@@ -8437,7 +8467,7 @@ window.cipRunCompanyScenario = function() {
   var result = document.getElementById('csa-result');
   if (result) result.style.display = 'block';
 
-  // Store for Sage AI use
+  // Store for Ask ReGenesis use
   window._CSA_LAST = { name:name, sector:sector, revenue:revenue, scenario:p.name, horizon:horizon, revAtRisk:revAtRisk, capex:capex, stranded:stranded, opp:opp };
 };
 
@@ -9875,9 +9905,118 @@ document.addEventListener('DOMContentLoaded', function() {
      + 'The entity name has been withheld deliberately.\n\n' + p;
  };
 
+/* ── EVIDENCE MODEL ────────────────────────────────────────────────────
+    One structure behind the printable pack, the lineage CSV and the JSON
+    export, so the three can never disagree. Built from a live recompute and
+    the register — nothing is restated by hand.
+
+    Shaped around what an ISSA 5000 engagement asks a preparer for: each
+    figure traced to its activity, factor (publisher, document, vintage,
+    licence, default or overridden) and evidence reference; who prepared and
+    reviewed it; what is in and out of the boundary; which estimates were
+    made; and how the figures changed between versions. */
+ function rgEvStr(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+ function rgEvList(id) { return rgEvStr(id).split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean); }
+ function rgEvHash(str) {   // FNV-1a, enough to tell versions apart; not a security control
+   var h = 0x811c9dc5;
+   for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0; }
+   return ('0000000' + h.toString(16)).slice(-8);
+ }
+ window.rgEvidenceModel = function() {
+   var r = (typeof ghg_compute === 'function') ? ghg_compute() : null;
+   if (!r || !(r.total > 0)) return null;
+   var fx = {};
+   if (typeof _fxData !== 'undefined' && _fxData) _fxData.factors.forEach(function(f){ fx[f.id] = f; });
+   var lines = r.lines.map(function(l, i) {
+     var ev = document.getElementById(l[4]);
+     return {
+       ref: 'L' + ('0' + (i + 1)).slice(-2), scope: l[0], source: l[1], calculation: l[2],
+       tCO2e: Math.round(l[3] * 1000) / 1000, data_quality: l[6],
+       evidence: ev && String(ev.value || '').trim() ? String(ev.value).trim() : null,
+       factors: (l[5] || []).map(function(id) {
+         var f = fx[id] || {}, src = f.source || {}, pv = r.prov[id] || {};
+         return { id: id, name: f.name || id, value_applied: pv.value != null ? pv.value : null,
+                  register_value: f.value != null ? f.value : null, overridden: !!pv.overridden, unit: f.unit || null,
+                  publisher: src.publisher || null, document: src.document || null, url: src.url || null,
+                  vintage: f.vintage || null, licence: src.licence || null, confidence: f.confidence || null };
+       })
+     };
+   });
+   var auto = [];
+   lines.forEach(function(l) {
+     l.factors.forEach(function(f) {
+       if (f.overridden) auto.push(l.ref + ' — factor ' + f.id + ' overridden by the preparer (' + f.value_applied + ' instead of the register value ' + f.register_value + ').');
+       if (f.publisher === 'Not established') auto.push(l.ref + ' — factor ' + f.id + ' has no establishable source.');
+       if (f.publisher === 'ReGenesis Impact') auto.push(l.ref + ' — ' + f.name + ' is a planning assumption, not a published factor.');
+     });
+     if (l.data_quality >= 4 && !l.factors.some(function(f){ return f.publisher === 'Not established'; })) auto.push(l.ref + ' — data quality tier ' + l.data_quality + ' (low-confidence factor or no evidence).');
+   });
+   var m = {
+     schema: 'regenesis-evidence-pack/1',
+     generated: new Date().toISOString(),
+     entity: (typeof ghg_str === 'function' && ghg_str('g-entity') !== '—') ? ghg_str('g-entity') : null,
+     period: (typeof ghg_str === 'function' && ghg_str('g-period') !== '—') ? ghg_str('g-period') : null,
+     totals: { scope1: r.s1, scope2_location: r.s2, scope2_market: r.s2_mkt, scope3_selected: r.s3, scope3_cat15: r.fin, total: r.total, data_quality: r.dq },
+     signoff: { prepared_by: rgEvStr('ev-preparer') || null, reviewed_by: rgEvStr('ev-reviewer') || null, review_date: rgEvStr('ev-review-date') || null },
+     boundary: { included: rgEvList('ev-included'), excluded: rgEvList('ev-excluded') },
+     assumptions: { entered: rgEvList('ev-assumptions'), derived: auto },
+     register: { gwp_set: (typeof _fxData !== 'undefined' && _fxData && _fxData.gwpSet) || null },
+     lines: lines
+   };
+   m.fingerprint = rgEvHash(JSON.stringify([m.lines, m.totals, m.boundary, m.assumptions.entered]));
+   m.versions = rgEvVersions(m);
+   return m;
+ };
+ /* Version history: each time the figures change, the pack records a new
+    version with its totals, so a restatement shows what moved and by how
+    much instead of silently replacing last month's numbers. */
+ var RG_EV_VERSIONS = 'rg_pack_versions';
+ function rgEvVersions(m) {
+   var list = [];
+   try { list = JSON.parse(localStorage.getItem(RG_EV_VERSIONS) || '[]'); } catch (e) { list = []; }
+   if (!Array.isArray(list)) list = [];
+   var last = list[list.length - 1];
+   if (!last || last.fingerprint !== m.fingerprint) {
+     list.push({ version: last ? last.version + 1 : 1, at: m.generated, fingerprint: m.fingerprint,
+                 total: Math.round(m.totals.total * 100) / 100, scope1: Math.round(m.totals.scope1 * 100) / 100,
+                 scope2_location: Math.round(m.totals.scope2_location * 100) / 100, scope3_selected: Math.round(m.totals.scope3_selected * 100) / 100 });
+     list = list.slice(-20);
+     try { localStorage.setItem(RG_EV_VERSIONS, JSON.stringify(list)); } catch (e) {}
+   }
+   return list;
+ }
+ function rgEvDownload(name, mime, body) {
+   var blob = new Blob([body], { type: mime }), a = document.createElement('a');
+   a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+ }
+ function rgEvSlug(m) { return ((m.entity || 'inventory') + '-' + (m.period || '')).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'inventory'; }
+ window.rgEvidenceJSON = function() {
+   var m = rgEvidenceModel();
+   if (!m) { alert('Run the GHG inventory first — the evidence pack is built from a live calculation.'); return; }
+   rgEvDownload('evidence-pack-' + rgEvSlug(m) + '.json', 'application/json', JSON.stringify(m, null, 2));
+   if (typeof rgTrack === 'function') rgTrack('pack_export_json', 'ledger');
+ };
+ window.rgEvidenceCSV = function() {
+   var m = rgEvidenceModel();
+   if (!m) { alert('Run the GHG inventory first — the evidence pack is built from a live calculation.'); return; }
+   var q = function(v){ var t = v == null ? '' : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+   var head = ['ref','scope','source','calculation','tCO2e','data_quality','evidence','factor_id','factor_name','value_applied','register_value','overridden','unit','publisher','document','vintage','licence','confidence','url'];
+   var rows = [head.join(',')];
+   m.lines.forEach(function(l) {
+     (l.factors.length ? l.factors : [{}]).forEach(function(f) {
+       rows.push([l.ref, l.scope, l.source, l.calculation, l.tCO2e, l.data_quality, l.evidence, f.id, f.name, f.value_applied, f.register_value,
+                  f.overridden ? 'yes' : (f.id ? 'no' : ''), f.unit, f.publisher, f.document, f.vintage, f.licence, f.confidence, f.url].map(q).join(','));
+     });
+   });
+   rgEvDownload('figure-lineage-' + rgEvSlug(m) + '.csv', 'text/csv', '\ufeff' + rows.join('\r\n'));
+   if (typeof rgTrack === 'function') rgTrack('pack_export_csv', 'ledger');
+ };
+
  window.rgLedgerPack = function() {
    var r = (typeof ghg_compute === 'function') ? ghg_compute() : null;
    if (!r || !(r.total > 0)) { alert('Run the GHG inventory first — the pack is built from a live calculation.'); return; }
+   var M = rgEvidenceModel();
    var fx = {};
    if (typeof _fxData !== 'undefined' && _fxData) _fxData.factors.forEach(function(f){ fx[f.id] = f; });
 
@@ -9897,7 +10036,7 @@ document.addEventListener('DOMContentLoaded', function() {
    var fig = function(k, v){ return '<tr><th>' + esc(k) + '</th><td class="n">' + v.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2}) + '</td></tr>'; };
 
    var html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">' +
-     '<title>Assurance pack — ' + esc(entity) + ' — ' + esc(period) + '</title><style>' +
+     '<title>Evidence pack — ' + esc(entity) + ' — ' + esc(period) + '</title><style>' +
      'body{font-family:Georgia,serif;color:#111;max-width:52rem;margin:0 auto;padding:2.5rem 1.5rem 4rem;line-height:1.55}' +
      'h1{font-size:1.9rem;margin:0 0 .3rem}h2{font-size:1.15rem;margin:2.2rem 0 .6rem;border-bottom:1px solid #ccc;padding-bottom:.3rem}' +
      '.sub{color:#555;margin-bottom:1.6rem}table{width:100%;border-collapse:collapse;font-size:.85rem;margin-bottom:.8rem}' +
@@ -9907,14 +10046,59 @@ document.addEventListener('DOMContentLoaded', function() {
      '.warn{color:#9a3412}.note{background:#faf7f0;border-left:3px solid #999;padding:.8rem 1rem;margin:1rem 0;font-size:.85rem}' +
      '@media print{body{padding:0}h2{page-break-after:avoid}tr{page-break-inside:avoid}}' +
      '</style></head><body>' +
-     '<h1>Assurance pack</h1><div class="sub">' + esc(entity) + ' · ' + esc(period) + ' · generated ' + now + ' UTC</div>' +
+     '<h1>Evidence pack</h1><div class="sub">' + esc(entity) + ' · ' + esc(period) + ' · generated ' + now + ' UTC</div>' +
 
-     '<h2>1 · Inventory</h2><table>' +
+     '<h2>Inventory</h2><table>' +
      fig('Scope 1', r.s1) + fig('Scope 2 (location-based)', r.s2) + fig('Scope 2 (market-based)', r.s2_mkt) +
      fig('Scope 3 (selected categories)', r.s3) + fig('of which financed (Cat 15)', r.fin) + fig('Total (tCO2e)', r.total) +
      '<tr><th>Inventory data quality</th><td class="n">' + (r.dq != null ? r.dq.toFixed(1) : '—') + ' / 5</td></tr></table>' +
 
-     '<h2>2 · Methodology</h2><table>' +
+     '<div class="note"><b>How to use this pack.</b> It is organised around the evidence ISSA 5000 engagements typically request: ' +
+     'reconciliation of each figure to source records (figure lineage), completeness of the boundary, estimates and assumptions, ' +
+     'review by someone other than the preparer, and the history of changes. It is a starting point for your assurance provider — ' +
+     'not assurance, and not a statement that the figures comply with any standard. Pack fingerprint <span class="mono">' + esc(M.fingerprint) + '</span>.</div>' +
+
+     '<h2>Sign-off</h2><table>' +
+     '<tr><th>Prepared by</th><td>' + (M.signoff.prepared_by ? esc(M.signoff.prepared_by) : '<span class="warn">Not recorded</span>') + '</td></tr>' +
+     '<tr><th>Reviewed by</th><td>' + (M.signoff.reviewed_by ? esc(M.signoff.reviewed_by) : '<span class="warn">Not recorded — an independent review is the first control an assurer looks for</span>') + '</td></tr>' +
+     '<tr><th>Review date</th><td>' + (M.signoff.review_date ? esc(M.signoff.review_date) : '<span class="warn">Not recorded</span>') + '</td></tr>' +
+     ((M.signoff.prepared_by && M.signoff.reviewed_by && M.signoff.prepared_by.toLowerCase() === M.signoff.reviewed_by.toLowerCase())
+       ? '<tr><th></th><td class="warn">The preparer and reviewer are the same person.</td></tr>' : '') +
+     '</table>' +
+
+     '<h2>Boundary and completeness</h2>' +
+     '<table><tr><th>In the boundary</th><td>' + (M.boundary.included.length ? rows(M.boundary.included.map(function(x){ return '<div>' + esc(x) + '</div>'; })) : '<span class="warn">No entities or sites listed — completeness cannot be assessed</span>') + '</td></tr>' +
+     '<tr><th>Excluded, with reason</th><td>' + (M.boundary.excluded.length ? rows(M.boundary.excluded.map(function(x){ return '<div>' + esc(x) + '</div>'; })) : '<span class="muted">None listed</span>') + '</td></tr>' +
+     '<tr><th>Scope 3 categories quantified</th><td>' + esc((function(){ var c = {}; M.lines.forEach(function(l){ if (/^S3 /.test(l.scope)) c[l.scope.replace('S3 ', '')] = 1; }); var k = Object.keys(c); return k.length ? k.join(', ') + ' — the other categories are not quantified in this inventory' : 'None'; })()) + '</td></tr></table>' +
+
+     '<h2>Figure lineage</h2>' +
+     '<p class="muted">Every reported line traced to its activity and calculation, the factor applied (and whether it was the register default), ' +
+     'the factor’s publisher, vintage and licence, and the preparer’s evidence reference. The same table is available as CSV.</p><table>' +
+     '<tr><th>Ref</th><th>Line and calculation</th><th>Factor applied</th><th>Evidence</th><th class="n">tCO2e</th></tr>' +
+     rows(M.lines.map(function(l){
+       return '<tr><td class="mono">' + l.ref + '</td><td>' + esc(l.scope) + ' · ' + esc(l.source) + '<br><span class="muted mono">' + esc(l.calculation) + '</span></td>' +
+         '<td>' + rows(l.factors.map(function(f){
+           return '<div class="mono">' + esc(f.id) + ' = ' + esc(f.value_applied) + (f.overridden ? ' <span class="warn">(overridden; register ' + esc(f.register_value) + ')</span>' : '') + '</div>' +
+             '<div class="muted" style="font-size:.78rem">' + esc(f.publisher || '—') + (f.vintage ? ' · ' + esc(f.vintage) : '') + ' · ' + esc(f.licence || 'licence not recorded') + '</div>';
+         })) + '</td>' +
+         '<td>' + (l.evidence ? esc(l.evidence) : '<span class="warn">none</span>') + '</td>' +
+         '<td class="n mono">' + l.tCO2e.toFixed(2) + '</td></tr>';
+     })) + '</table>' +
+
+     '<h2>Estimates and assumptions</h2>' +
+     (M.assumptions.entered.length ? '<p><b>Stated by the preparer</b></p><ul>' + rows(M.assumptions.entered.map(function(x){ return '<li>' + esc(x) + '</li>'; })) + '</ul>' : '<p class="warn">No estimates or assumptions recorded by the preparer.</p>') +
+     (M.assumptions.derived.length ? '<p><b>Found in the calculation</b></p><ul>' + rows(M.assumptions.derived.map(function(x){ return '<li>' + esc(x) + '</li>'; })) + '</ul>' : '') +
+
+     '<h2>Version history</h2>' +
+     '<p class="muted">A new version is recorded whenever the figures, boundary or stated assumptions change, so a restatement shows what moved.</p><table>' +
+     '<tr><th>Version</th><th>Recorded (UTC)</th><th class="n">Total tCO2e</th><th class="n">Change</th><th>Fingerprint</th></tr>' +
+     rows(M.versions.slice().reverse().map(function(v, i, arr){
+       var prev = arr[i + 1], d = prev ? v.total - prev.total : null;
+       return '<tr><td class="mono">v' + v.version + (v.fingerprint === M.fingerprint ? ' (this pack)' : '') + '</td><td class="mono">' + esc(String(v.at).replace('T', ' ').slice(0, 16)) + '</td>' +
+         '<td class="n mono">' + v.total.toFixed(2) + '</td><td class="n mono">' + (d === null ? '—' : (d >= 0 ? '+' : '') + d.toFixed(2)) + '</td><td class="mono">' + esc(v.fingerprint) + '</td></tr>';
+     })) + '</table>' +
+
+     '<h2>Methodology</h2><table>' +
      '<tr><th>Standard</th><td>GHG Protocol Corporate Standard; PCAF Standard for Category 15</td></tr>' +
      '<tr><th>Consolidation approach</th><td>' + esc(ghg_sel('g-consolidation')) + '</td></tr>' +
      '<tr><th>Base year</th><td>' + esc(ghg_str('g-baseyear')) + '</td></tr>' +
@@ -9922,24 +10106,25 @@ document.addEventListener('DOMContentLoaded', function() {
      '<tr><th>Verification status</th><td>' + esc(ghg_sel('g-verification')) + '</td></tr>' +
      '<tr><th>Scope 2 method</th><td>Location-based and market-based both presented</td></tr></table>' +
 
-     '<h2>3 · Emission factors applied</h2>' +
+     '<h2>Emission factors applied</h2>' +
      '<p class="muted">Only the factors this inventory used. Provenance as published in the register.</p><table>' +
-     '<tr><th>Factor</th><th class="n">Value</th><th>Source</th><th class="n">Vintage</th><th class="n">Confidence</th></tr>' +
+     '<tr><th>Factor</th><th class="n">Value</th><th>Source</th><th class="n">Vintage</th><th>Licence</th><th class="n">Confidence</th></tr>' +
      rows(used.map(function(f){
        return '<tr><td>' + esc(f.name) + '</td><td class="n mono">' + f.value + ' ' + esc(f.unit) + '</td>' +
          '<td>' + esc(f.source.publisher) + (f.source.publisher === 'Not established' ? ' <span class="warn">— unsourced</span>' : '') +
          '<br><span class="muted mono">' + esc(f.source.document) + '</span></td>' +
          '<td class="n mono">' + (f.vintage || '—') + '</td>' +
+         '<td class="mono">' + (f.source.licence ? esc(f.source.licence) : '<span class="muted">not recorded — check the publisher’s terms</span>') + '</td>' +
          '<td class="n mono' + (f.confidence === 'low' ? ' warn' : '') + '">' + esc(f.confidence) + '</td></tr>';
      })) + '</table>' +
 
-     '<h2>4 · Data quality</h2>' +
+     '<h2>Data quality</h2>' +
      '<p class="muted">Scored 1–5, 1 best. Inventory score is emissions-weighted. This is ReGenesis Impact’s scheme, ' +
      'not a published standard — PCAF specifies 1–5 for financed emissions, and no equivalent scale exists for ' +
      'general activity data, so this mirrors its logic without claiming to be it.</p><table>' +
      rows(Object.keys(RG_DQ).map(function(k){ return '<tr><th>Tier ' + k + '</th><td>' + esc(RG_DQ[k]) + '</td></tr>'; })) + '</table>' +
 
-     '<h2>5 · Gaps, largest first</h2>' +
+     '<h2>Gaps, largest first</h2>' +
      (function(){
        var g = r.lines.filter(function(l){ return l[6] >= 4; }).sort(function(a,b){ return b[3] - a[3]; });
        if (!g.length) return '<p>No line scores below data quality tier 3.</p>';
@@ -9952,7 +10137,7 @@ document.addEventListener('DOMContentLoaded', function() {
          })) + '</table>';
      })() +
 
-     '<h2>6 · Audit trail</h2><table>' +
+     '<h2>Audit trail</h2><table>' +
      '<tr><th>Scope / category</th><th>Method</th><th>Calculation</th><th class="n">tCO2e</th><th class="n">DQ</th></tr>' +
      rows(r.lines.map(function(l){
        var ev = document.getElementById(l[4]);
@@ -9970,7 +10155,7 @@ document.addEventListener('DOMContentLoaded', function() {
      (function(){
        if (typeof _std === 'undefined' || !_std || typeof stdIsoView !== 'function') return '';
        var view = stdIsoView(r, _std.iso.line_mapping);
-       return '<h2>7 · ISO 14064-1:2018 category view</h2>' +
+       return '<h2>ISO 14064-1:2018 category view</h2>' +
          '<p class="muted">The same emissions under the six categories of ISO 14064-1:2018 rather than ' +
          'the three scopes. Categories 1 and 2 correspond to Scope 1 and Scope 2; categories 3 to 6 ' +
          'together are Scope 3, split on a different principle. Mapping graded ' + esc(_std.iso.confidence) +
@@ -10003,7 +10188,7 @@ document.addEventListener('DOMContentLoaded', function() {
          : rgLedger.all().filter(function(e){ return e.key !== 'ghg-inventory'; });
        if (!other.length) return '';
        var isoShown = (typeof _std !== 'undefined' && _std) ? 1 : 0;
-       return '<h2>' + (7 + isoShown) + ' · Other assessments recorded</h2>' +
+       return '<h2>Other assessments recorded</h2>' +
          '<p class="muted">Held in the same evidence ledger as the inventory above, and reproduced here so ' +
          'one document covers what the preparer actually did. These are recorded assertions, not computed ' +
          'from activity data, and are marked as such in the limitations below.</p>' +
@@ -10027,9 +10212,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
      /* Section numbering follows what is actually present: the ISO view needs
         the standards data loaded, and the assessments section needs entries. */
-     '<h2>' + (7 + ((typeof _std !== 'undefined' && _std) ? 1 : 0) +
-       ((typeof rgLedger !== 'undefined' && rgLedger.all().filter(function(e){ return e.key !== 'ghg-inventory'; }).length) ? 1 : 0)) +
-       ' · Limitations</h2><div class="note">' +
+     '<h2>Limitations</h2><div class="note">' +
      '<p>Stated so a reviewer does not have to discover them.</p><ul>' +
      '<li>Scope 3 covers selected categories only, not a full screen across all fifteen.</li>' +
      '<li>' + used.filter(function(f){ return f.source.publisher === 'Not established'; }).length +
@@ -10063,7 +10246,7 @@ document.addEventListener('DOMContentLoaded', function() {
      '</body></html>';
 
    var w = window.open('', '_blank');
-   if (!w) { alert('Allow pop-ups to open the assurance pack.'); return; }
+   if (!w) { alert('Allow pop-ups to open the evidence pack.'); return; }
    w.document.write(html); w.document.close();
    if (typeof rgTrack === 'function') rgTrack('pack_export', 'ghg');
  };
@@ -10236,7 +10419,7 @@ document.addEventListener('DOMContentLoaded', function() {
    return '<div style="margin-top:.7rem;padding:.6rem .8rem;border-left:2px solid var(--warn);' +
      'background:rgba(var(--warn-rgb),.07);font-size:.72rem;line-height:1.6;color:var(--warn)">' +
      '⚠ ' + unsupported.map(function(n){ return n.toLocaleString(); }).join(', ') +
-     ' &mdash; not from your register or ledger. Sage may have produced ' +
+     ' &mdash; not from your register or ledger. the assistant may have produced ' +
      (unsupported.length === 1 ? 'this figure' : 'these figures') +
      ' from general knowledge; verify before using ' +
      (unsupported.length === 1 ? 'it' : 'them') + ' in a disclosure.</div>';
@@ -11325,7 +11508,7 @@ document.addEventListener('DOMContentLoaded', function() {
    }
    var el = document.getElementById('std-saved');
    if (el) { el.style.display = 'block'; el.textContent =
-     'Recorded to the evidence ledger — it now appears in the assurance pack alongside the inventory.'; }
+     'Recorded to the evidence ledger — it now appears in the evidence pack alongside the inventory.'; }
    if (typeof rgTrack === 'function') rgTrack('standards_conformance', reqMet + '/' + req.length);
  };
 
@@ -11443,7 +11626,7 @@ document.addEventListener('DOMContentLoaded', function() {
      { v: isoCats, k: 'ISO 14064-1 categories',
        n: 'The same tonnes presented a second way, reconciled to the scope view.' },
      { v: kbCount, k: 'Sourced knowledge entries',
-       n: 'Every Sage answer is grounded in these, with the citation shown.' },
+       n: 'Every assistant answer is grounded in these, with the citation shown.' },
      { v: cohortCount, k: 'Reporting cohorts tracked',
        n: 'Across Europe, Australia, Singapore and the ISSB baseline, each with its own commencement date.' }
    ];
@@ -12523,7 +12706,7 @@ window.issb_ask = async function(section, promptType) {
  var out = document.getElementById(outId);
  if (!wrap || !out) return;
  wrap.style.display = 'block';
- out.innerHTML = '<em style="color:var(--ink-2)">Sage AI is drafting…</em>';
+ out.innerHTML = '<em style="color:var(--ink-2)">Ask ReGenesis is drafting…</em>';
  var prompts = {
   'gov': 'Draft the IFRS S2 Governance disclosure (Para 5-7) for ' + org + ' (' + sector + '). Cover: board oversight body, frequency of climate review, management role, and remuneration linkage. ~200 words. Professional annual-report tone.',
   'strat': 'Draft the IFRS S2 Strategy section (Para 8-12) for ' + org + ' (' + sector + '). Cover: material climate risks/opportunities over ' + (issb_v('r-st') !== '—' ? issb_v('r-st') : '≤2yr') + '/' + (issb_v('r-mt') !== '—' ? issb_v('r-mt') : '2-5yr') + '/' + (issb_v('r-lt') !== '—' ? issb_v('r-lt') : '5-30yr') + ' horizons, physical vs transition risks, strategic response. ~250 words.',
@@ -12731,13 +12914,13 @@ window.sr_nxt = function(fw, i) {
 };
 window.sr_prv = function(fw, i) { _sr_go(fw, i - 1); };
 
-// ── Sage AI drafting for non-IFRS frameworks ─────────────────────────────────
+// ── Ask ReGenesis drafting for non-IFRS frameworks ─────────────────────────────────
 window.sr_ask = async function(section, fw, wrapId, textId) {
   var wrap = document.getElementById(wrapId);
   var out  = document.getElementById(textId);
   if (!wrap || !out) return;
   wrap.style.display = 'block';
-  out.innerHTML = '<em style="color:var(--ink-2)">Sage AI is drafting…</em>';
+  out.innerHTML = '<em style="color:var(--ink-2)">Ask ReGenesis is drafting…</em>';
 
   var org    = _srOrgName() || 'the organisation';
   var sector = typeof issb_sel === 'function' ? issb_sel('c-industry') : 'corporate';
@@ -13187,7 +13370,7 @@ window.srExportPDF = function() {
 
 // ── Override issb_backToForm to work with sr-app ──────────────────────────────
 // (Just closes the report overlay. This used to also fire an unrequested
-// Sage AI network call on every "← Edit Form" click.)
+// Ask ReGenesis network call on every "← Edit Form" click.)
 window.issb_backToForm = function() {
   var app = document.getElementById('sr-app');
   if (app) app.style.display = 'grid';
@@ -13538,7 +13721,7 @@ window.issb_backToForm = function() {
      body: JSON.stringify({
        model:'llama-3.3-70b-versatile',
        max_tokens:1400,
-       system: 'You are Sage, an expert AI sustainability advisor for ReGenesis Impact. The user has uploaded an ESG/sustainability report for gap analysis. Analyse it thoroughly and provide actionable, framework-specific recommendations. Cite IFRS S2, GRI, TCFD, ESRS, AASB S2 paragraph numbers where relevant.'
+       system: 'You are the ReGenesis Impact assistant, expert AI sustainability advisor for ReGenesis Impact. The user has uploaded an ESG/sustainability report for gap analysis. Analyse it thoroughly and provide actionable, framework-specific recommendations. Cite IFRS S2, GRI, TCFD, ESRS, AASB S2 paragraph numbers where relevant.'
          + (typeof rgKbContext === 'function' ? rgKbContext('advisor', 'gap analysis disclosure ifrs s2 tcfd gri esrs coverage ' + filename) : ''),
        messages: _hist.slice(-4) // last 4 messages (includes the uploaded text)
      })
@@ -13550,7 +13733,7 @@ window.issb_backToForm = function() {
      rgAiFeedbackRow(addMsg('ai', fmt(reply)));
    }).catch(function(){
      hideTyping(typing);
-     addMsg('ai', '<span style="color:var(--crit-tx)">⚠ Sage AI is temporarily unavailable — could not analyse the report.</span> <button onclick="sendGapAnalysis(\'' + filename.replace(/['"<>\\\r\n]/g,'') + '\')" style="background:rgba(var(--crit-rgb),.12);border:1px solid rgba(var(--crit-rgb),.35);color:var(--crit-tx);padding:.15rem .55rem;border-radius:var(--r-1);font-size:.72rem;font-family:var(--mono);cursor:pointer;margin-left:.4rem">↺ Retry</button>');
+     addMsg('ai', '<span style="color:var(--crit-tx)">⚠ Ask ReGenesis is temporarily unavailable — could not analyse the report.</span> <button onclick="sendGapAnalysis(\'' + filename.replace(/['"<>\\\r\n]/g,'') + '\')" style="background:rgba(var(--crit-rgb),.12);border:1px solid rgba(var(--crit-rgb),.35);color:var(--crit-tx);padding:.15rem .55rem;border-radius:var(--r-1);font-size:.72rem;font-family:var(--mono);cursor:pointer;margin-left:.4rem">↺ Retry</button>');
    });
  }
 
@@ -13677,7 +13860,7 @@ window.issb_backToForm = function() {
  body: JSON.stringify({
  model:'llama-3.3-70b-versatile',
  max_tokens:1000,
- system: 'You are Sage, an expert AI sustainability advisor for ReGenesis Impact. You have deep expertise in ESG frameworks (GRI, SASB, TCFD, ISSB IFRS S1/S2), climate risk, GHG Protocol, PCAF, net-zero strategies, and corporate sustainability reporting. Be concise, professional, and specific. Always cite relevant frameworks.'
+ system: 'You are the ReGenesis Impact assistant, expert AI sustainability advisor for ReGenesis Impact. You have deep expertise in ESG frameworks (GRI, SASB, TCFD, ISSB IFRS S1/S2), climate risk, GHG Protocol, PCAF, net-zero strategies, and corporate sustainability reporting. Be concise, professional, and specific. Always cite relevant frameworks.'
    + (snipMode ? '\n\nSNIPPET MODE: respond with a ready-to-paste disclosure snippet in formal annual-report language, inside a code block, followed by at most two sentences of usage notes.' : '')
    + (_fileContext ? '\n\nThe user has uploaded a report for analysis. Report extract:\n' + _fileContext.substring(0,2000) : '')
    + (typeof rgKbContext === 'function' ? rgKbContext('advisor', text) : '')
@@ -13696,7 +13879,7 @@ window.issb_backToForm = function() {
  hideTyping(typing);
  _hist.pop(); // remove the failed user message so retry sends a clean request
  _saveHist();
- addMsg('ai', '<span style="color:var(--crit-tx)">⚠ Sage AI is temporarily unavailable.</span> <button onclick="window.retrySage()" style="background:rgba(var(--crit-rgb),.12);border:1px solid rgba(var(--crit-rgb),.35);color:var(--crit-tx);padding:.15rem .55rem;border-radius:var(--r-1);font-size:.72rem;font-family:var(--mono);cursor:pointer;margin-left:.4rem">↺ Retry</button>');
+ addMsg('ai', '<span style="color:var(--crit-tx)">⚠ Ask ReGenesis is temporarily unavailable.</span> <button onclick="window.retrySage()" style="background:rgba(var(--crit-rgb),.12);border:1px solid rgba(var(--crit-rgb),.35);color:var(--crit-tx);padding:.15rem .55rem;border-radius:var(--r-1);font-size:.72rem;font-family:var(--mono);cursor:pointer;margin-left:.4rem">↺ Retry</button>');
  }
  window._sageBusy = false;
  var inpEl2 = window.inp(); if(inpEl2) inpEl2.focus();
@@ -13766,7 +13949,7 @@ window.issb_backToForm = function() {
  if (!msgs.length) { addMsg('ai', 'Nothing to export yet — ask a question first, then export the transcript.'); return; }
  var date = new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});
  var _es = '</' + 'style>'; var _eb = '</bo' + 'dy>';
- var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Sage AI Advisor Transcript</title><sty'+'le>' +
+ var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Ask ReGenesis Transcript</title><sty'+'le>' +
    '@import url("' + new URL('fonts/geist.css', document.baseURI).href + '");' +
    '*{box-sizing:border-box;margin:0;padding:0}' +
    'body{background:#fff;font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;max-width:800px;margin:0 auto;padding:2.5cm 2cm;color:#1a1a1a;font-size:10.5pt;line-height:1.65}' +
@@ -13789,15 +13972,15 @@ window.issb_backToForm = function() {
    '.doc-foot{margin-top:2rem;padding-top:.75rem;border-top:1px solid #eee;font-size:.65rem;color:#bbb;font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;line-height:1.5}' +
  _es + '</'+'head>'+'<bo'+'dy>' +
  '<div class="doc-hdr"><div><div class="doc-logo">ReGenesis<span> Impact</span></div></div><div style="text-align:right"><div class="doc-badge">SAGE AI ADVISOR</div><div class="doc-meta">Generated ' + date + '</div></div></div>' +
- '<div class="doc-title">Sage AI Advisory Session</div>' +
+ '<div class="doc-title">Ask ReGenesisy Session</div>' +
  '<div class="doc-sub">Sustainability advisory conversation — ' + msgs.length + ' exchanges · ReGenesis Impact Platform</div>';
  msgs.forEach(function(m) {
    var isAI = m.classList.contains('ai');
    var bub = m.querySelector('.mbub');
    if (!bub) return;
-   html += '<div class="msg ' + (isAI?'ai':'user') + '"><div class="msg-role">' + (isAI?'Sage AI Advisor':'You') + '</div><div class="msg-body">' + bub.innerHTML + '</div></div>';
+   html += '<div class="msg ' + (isAI?'ai':'user') + '"><div class="msg-role">' + (isAI?'Ask ReGenesis':'You') + '</div><div class="msg-body">' + bub.innerHTML + '</div></div>';
  });
- html += '<div class="doc-foot">Generated by ReGenesis Impact Sage AI · regenesisimpact.in · This transcript is for internal use. All AI-generated guidance should be reviewed by a qualified sustainability professional before acting on it.</div>' + _eb + '</html>';
+ html += '<div class="doc-foot">Generated by ReGenesis Impact Ask ReGenesis · regenesisimpact.in · This transcript is for internal use. All AI-generated guidance should be reviewed by a qualified sustainability professional before acting on it.</div>' + _eb + '</html>';
  var blob = new Blob([html], {type:'text/html'});
  var burl = URL.createObjectURL(blob);
  var w = window.open(burl, '_blank');
@@ -13930,7 +14113,7 @@ window.issb_backToForm = function() {
    var wrap=document.getElementById('s3-targets-sage-wrap'); var out=document.getElementById('s3-targets-sage-out');
    if(!wrap||!out) return;
    wrap.style.display='block';
-   out.innerHTML='<em style="color:var(--ink-2)">Sage AI is building your Scope 3 roadmap…</em>';
+   out.innerHTML='<em style="color:var(--ink-2)">Ask ReGenesis is building your Scope 3 roadmap…</em>';
    var prompt='Build a Scope 3 supply chain decarbonisation roadmap for '+org+' ('+sector+'). Total Scope 3: '+total+' tCO₂e. Target: '+tpct+'% reduction vs '+by+'. Include: 1) Priority categories by reduction potential, 2) Supplier engagement strategy (CDP Supply Chain approach), 3) Green procurement levers, 4) 2025/2030/2050 milestones, 5) ISSB S2 Para 29(a) disclosure language for Scope 3. ~400 words. Use GHG Protocol terminology.';
    call_sage_ai('s3-targets-sage-wrap','s3-targets-sage-out',prompt);
  };
@@ -14079,14 +14262,14 @@ window.issb_backToForm = function() {
  var pc=document.getElementById('bk-port-cos'); if(pc) pc.textContent=_bkPortfolio.length;
  }
 
- /* On window: every "Draft with Sage AI" button in the report generators
+ /* On window: every "Draft with Ask ReGenesis" button in the report generators
     calls this from an inline onclick, and this block is inside a closure, so
     the buttons were throwing ReferenceError and doing nothing. */
  window.call_sage_ai = async function(wrapperId, textId, prompt) {
  var wrapper=document.getElementById(wrapperId); var textEl=document.getElementById(textId);
  if(!wrapper||!textEl) return;
  wrapper.style.display='block';
- textEl.innerHTML='<em style="color:var(--ink-2)">Sage is analysing...</em>';
+ textEl.innerHTML='<em style="color:var(--ink-2)">Ask ReGenesis is analysing…</em>';
  if (typeof rgLogQuery === 'function') rgLogQuery('report_draft', prompt);
  // Route knowledge-base retrieval by which tool's panel is asking
  var kbTool = /^(am|bk|s3)-/.test(wrapperId) ? 'dd'
@@ -14101,19 +14284,19 @@ window.issb_backToForm = function() {
  var res=await rgSageRequest({
  method:'POST',headers:{'Content-Type':'application/json'},
  body:JSON.stringify({model:'llama-3.3-70b-versatile',max_tokens:1500,
- system:'You are Sage, an expert ESG and sustainability advisor at ReGenesis Impact.'+kbCtx,
+ system:'You are the ReGenesis Impact assistant, expert ESG and sustainability advisor at ReGenesis Impact.'+kbCtx,
  messages:[{role:'user',content:prompt}]})
  });
  var d=await res.json();
  var text=(d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content)||
  (d.content&&d.content[0]&&d.content[0].text)||'Unable to generate response.';
- textEl.innerHTML=rgEsc(text).replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+ textEl.innerHTML='<div class="rg-ai-draft">AI-generated draft — review before use</div>' + rgEsc(text).replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
    + ((typeof rgSageGroundCheck === 'function')
       ? rgSageGroundNotice(rgSageGroundCheck(text, _ev.facts)) : '');
  } catch(e) {
  var _p = prompt;
  var _w = wrapperId; var _t = textId;
- textEl.innerHTML='<span style="color:var(--crit-tx)">⚠ Sage AI is temporarily unavailable.</span> <button style="background:rgba(var(--crit-rgb),.12);border:1px solid rgba(var(--crit-rgb),.35);color:var(--crit-tx);padding:.15rem .55rem;border-radius:var(--r-1);font-size:.72rem;font-family:var(--font-mono);cursor:pointer;margin-left:.4rem" onclick="call_sage_ai(this.dataset.w,this.dataset.t,this.dataset.p)" data-w="' + _w + '" data-t="' + _t + '" data-p="">↺ Retry</button>';
+ textEl.innerHTML='<span style="color:var(--crit-tx)">⚠ Ask ReGenesis is temporarily unavailable.</span> <button style="background:rgba(var(--crit-rgb),.12);border:1px solid rgba(var(--crit-rgb),.35);color:var(--crit-tx);padding:.15rem .55rem;border-radius:var(--r-1);font-size:.72rem;font-family:var(--font-mono);cursor:pointer;margin-left:.4rem" onclick="call_sage_ai(this.dataset.w,this.dataset.t,this.dataset.p)" data-w="' + _w + '" data-t="' + _t + '" data-p="">↺ Retry</button>';
  textEl.querySelector('[data-p]').dataset.p = _p;
  }
  }
@@ -14658,7 +14841,7 @@ function ciCallSage(prompt, onOk, onErr) {
     body: JSON.stringify({
       model: 'llama-3.3-70b-versatile',
       max_tokens: 1000,
-      system: 'You are Sage, an expert AI climate risk and sustainability advisor for ReGenesis Impact. You have deep expertise in TCFD, NGFS scenarios, IFRS S2, SBTi, GHG Protocol, PCAF, and net-zero strategy. Be concise, specific, and professional. Use markdown formatting: **bold** for key terms, # for section headers, numbered lists for actions.',
+      system: 'You are the ReGenesis Impact assistant, expert AI climate risk and sustainability advisor for ReGenesis Impact. You have deep expertise in TCFD, NGFS scenarios, IFRS S2, SBTi, GHG Protocol, PCAF, and net-zero strategy. Be concise, specific, and professional. Use markdown formatting: **bold** for key terms, # for section headers, numbered lists for actions.',
       messages: [{role: 'user', content: prompt}]
     })
   })
@@ -14681,11 +14864,11 @@ function ciAskRun(type, org, sec, outKey) {
   var t0 = Date.now();
   ciCallSage(prompt,
     function(text){
-      out.innerHTML = ciFormatResponse(text);
-      if (info) info.textContent = 'Generated in '+(((Date.now()-t0)/1000).toFixed(1))+'s · Sage AI · Groq llama-3.3-70b';
+      out.innerHTML = '<div class="rg-ai-draft">AI-generated draft — review before use</div>' + ciFormatResponse(text);
+      if (info) info.textContent = 'Generated in '+(((Date.now()-t0)/1000).toFixed(1))+'s · Ask ReGenesis · Groq llama-3.3-70b';
     },
     function(e){
-      out.innerHTML = '<span style="color:var(--crit-tx)">Sage AI is unavailable. ' + rgEsc(e && e.message ? e.message : 'Please try again.') + '</span>';
+      out.innerHTML = '<span style="color:var(--crit-tx)">Ask ReGenesis is unavailable. ' + rgEsc(e && e.message ? e.message : 'Please try again.') + '</span>';
     }
   );
 }
@@ -14760,7 +14943,7 @@ window.ciCopy = function(outId) {
   <div class="tr2-cards">
     <div class="tr2-card fade-up"><div class="ic">📋</div><h3>ISSB &amp; GHG setup</h3><p>We build your Scope 1–3 baseline and produce your first IFRS S2 disclosure with you, step by step.</p></div>
     <div class="tr2-card fade-up"><div class="ic">🌍</div><h3>Climate walkthrough</h3><p>Live scenario analysis, your asset geospatial map, and a sector-specific decarbonisation roadmap.</p></div>
-    <div class="tr2-card fade-up"><div class="ic">🌿</div><h3>Meet Sage AI</h3><p>See Sage answer your toughest sustainability questions in real time — TCFD, ISSB, SBTi, carbon accounting.</p></div>
+    <div class="tr2-card fade-up"><div class="ic">🌿</div><h3>Meet Ask ReGenesis</h3><p>See the assistant answer sustainability questions in real time — TCFD, ISSB, SBTi, carbon accounting.</p></div>
   </div>
 
   <div class="tr2-expect">
@@ -14769,7 +14952,7 @@ window.ciCopy = function(outId) {
       <div>45-minute onboarding call</div>
       <div>Full access to every tool</div>
       <div>Walkthrough tailored to your sector</div>
-      <div>Sage AI unlimited during trial</div>
+      <div>Ask ReGenesis unlimited during trial</div>
       <div>First report generated together</div>
       <div>No commitment or credit card</div>
       <div>Ongoing support during the trial</div>
@@ -15223,9 +15406,20 @@ window.ciCopy = function(outId) {
 .lg-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
 .lg-btn{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;padding:.55rem 1.1rem;background:rgba(var(--bg-rgb),.7);border:1px solid rgba(var(--acc-rgb),.25);color:var(--ink-1);cursor:pointer}
 .lg-btn:hover{border-color:var(--acc);color:var(--acc)}
+.lg-btn-primary{border-color:var(--acc);color:var(--acc)}
+.lg-sign{margin-top:1.6rem;border:1px solid rgba(var(--acc-rgb),.18);background:rgba(var(--bg-rgb),.6);padding:1.2rem 1.25rem}
+.lg-sign h2{font-family:var(--font-ui);font-size:1.05rem;font-weight:700;margin-bottom:.4rem}
+.lg-sign-note{font-size:.8rem;color:var(--ink-2);line-height:1.65;margin:.2rem 0 .9rem;max-width:760px}
+.lg-sign-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem}
+.lg-field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.8rem}
+.lg-field label{font-size:.78rem;font-weight:600;color:var(--ink-1)}
+.lg-field label span{font-weight:400;color:var(--ink-2)}
+.lg-field input,.lg-field textarea{font:inherit;font-size:.85rem;color:var(--ink-0);background:var(--bg-1);border:1px solid var(--line-2);border-radius:var(--r-2);padding:.5rem .6rem;min-height:40px}
+.lg-field textarea{resize:vertical;line-height:1.5}
+.lg-field input:focus-visible,.lg-field textarea:focus-visible{outline:2px solid var(--ink-0);outline-offset:1px}
 </style>
 <div class="lg-wrap">
-  <div class="lg-eyebrow">Evidence ledger</div>
+  <div class="lg-eyebrow">Evidence ledger &middot; evidence pack</div>
   <h1>What your numbers <em>rest on</em></h1>
   <p class="lg-lede">
     Every tool records what it computed, which factors it applied, and where the result is
@@ -15238,7 +15432,7 @@ window.ciCopy = function(outId) {
   <div class="lg-share">
     <label class="lg-share-row">
       <input type="checkbox" id="lg-ai" onchange="rgLedgerAiToggle(this.checked)">
-      <span><b>Let Sage read this ledger</b> &mdash; off by default. Sage answers about the
+      <span><b>Let Ask ReGenesis read this ledger</b> &mdash; off by default. Ask ReGenesis answers about the
       regulation; given the ledger it answers about <em>your</em> inventory.</span>
     </label>
     <div class="lg-share-note">
@@ -15250,11 +15444,34 @@ window.ciCopy = function(outId) {
     <pre id="lg-payload" style="display:none"></pre>
   </div>
 
+  <section class="lg-sign" aria-labelledby="lg-sign-h">
+    <h2 id="lg-sign-h">Sign-off and boundary</h2>
+    <p class="lg-sign-note">What an assurance provider asks before testing a single number: who prepared and reviewed
+      the figures, which entities and sites are in the boundary and which are not, and which estimates were made.
+      Saved in this browser with the rest of your work, and printed in the evidence pack.</p>
+    <div class="lg-sign-grid">
+      <div class="lg-field"><label for="ev-preparer">Prepared by</label><input id="ev-preparer" type="text" placeholder="Name, role"></div>
+      <div class="lg-field"><label for="ev-reviewer">Reviewed by</label><input id="ev-reviewer" type="text" placeholder="Name, role (someone other than the preparer)"></div>
+      <div class="lg-field"><label for="ev-review-date">Review date</label><input id="ev-review-date" type="date"></div>
+    </div>
+    <div class="lg-field"><label for="ev-included">Entities and sites in the boundary <span>one per line</span></label>
+      <textarea id="ev-included" rows="3" placeholder="Parent Co Ltd — head office, Dublin&#10;Subsidiary GmbH — plant, Munich"></textarea></div>
+    <div class="lg-field"><label for="ev-excluded">Excluded entities, sites or sources, with the reason <span>one per line</span></label>
+      <textarea id="ev-excluded" rows="2" placeholder="Sales office, Lyon — below 1% of emissions, estimated and disclosed as excluded"></textarea></div>
+    <div class="lg-field"><label for="ev-assumptions">Estimates and assumptions <span>one per line</span></label>
+      <textarea id="ev-assumptions" rows="3" placeholder="December electricity estimated from the November bill&#10;Commuting distance from a 2025 staff survey (62% response)"></textarea></div>
+  </section>
+
   <div class="lg-actions">
-    <button class="lg-btn" style="border-color:var(--acc);color:var(--acc)" onclick="rgLedgerPack()">&rarr; Build assurance pack</button>
+    <button class="lg-btn lg-btn-primary" onclick="rgLedgerPack()">&rarr; Build evidence pack</button>
+    <button class="lg-btn" onclick="rgEvidenceCSV()">&darr; Figure lineage (CSV)</button>
+    <button class="lg-btn" onclick="rgEvidenceJSON()">&darr; Evidence pack (JSON)</button>
     <button class="lg-btn" onclick="rgLedgerExport()">&darr; Export ledger (JSON)</button>
     <button class="lg-btn" onclick="if(confirm('Clear the evidence ledger? This cannot be undone.')) rgLedger.clear()">Clear ledger</button>
   </div>
+  <p class="lg-sign-note">The evidence pack is organised around what ISSA 5000 engagements typically ask for —
+    reconciliation to source records, completeness, estimates, review and lineage. It is a starting point for your
+    assurance provider, not assurance, and it does not mean the figures comply with any standard.</p>
 </div>
 </div>
 
@@ -17053,7 +17270,7 @@ var _DEMO_PROJECTS = {
   advisor_demo: {
     id:'advisor_demo', tool:'advisor', fw:null,
     name:'Global ESG Strategy — Institutional Advisory Session',
-    badge:'Sage AI · Institutional Advisory · Multi-Framework', color:'#9163E6',
+    badge:'Ask ReGenesis · Institutional Advisory · Multi-Framework', color:'#9163E6',
     desc:'Full-length advisory session for a global asset manager: IFRS S2 mandatory disclosure gaps, PCAF financed emissions methodology, SFDR Article 9 reclassification risks, SBTi financial institution pathway, and CDP Climate leadership strategy.',
     conversation: [
       {
@@ -17532,13 +17749,13 @@ document.addEventListener('DOMContentLoaded', function(){
     { l:'⚖️ GHG Inventory — Scope 1·2·3 + PCAF', k:'tool', kw:'ghg emissions carbon inventory pcaf scope', go:function(){ showPage('ghg'); } },
     { l:'🌍 Climate Intelligence — TCFD · NGFS scenarios', k:'tool', kw:'climate risk scenario tcfd ngfs physical transition', go:function(){ showPage('climate'); } },
     { l:'🔍 ESG Due Diligence Suite', k:'tool', kw:'dd esg due diligence pe bank spo', go:function(){ showPage('tools'); } },
-    { l:'🌿 Sage AI Advisor', k:'tool', kw:'chat ai ask advisor', go:function(){ showPage('advisor'); } },
+    { l:'Ask ReGenesis Advisor', k:'tool', kw:'chat ai ask advisor', go:function(){ showPage('advisor'); } },
     { l:'🪙 Carbon Credits Exchange', k:'tool', kw:'credits carbon offset blue plastic biodiversity retire', go:function(){ showPage('credits'); } },
     { l:'🛡️ Assurance Studio — ISSA 5000', k:'tool', kw:'assurance audit readiness materiality evidence', go:function(){ showPage('assurance'); } },
     { l:'📊 IMM Platform — impact measurement', k:'tool', kw:'imm impact fund portfolio metrics iris', go:function(){ window.location.href='platform/'; } },
     { l:'◳ My Dashboard', k:'page', kw:'account dashboard', go:function(){ showPage('dashboard'); } },
     { l:'📅 Book a Trial', k:'action', kw:'demo call trial', go:function(){ showPage('trial'); } },
-    { l:'💬 New Sage chat', k:'action', kw:'clear chat new conversation', go:function(){ showPage('advisor'); setTimeout(function(){ if (typeof newChat==='function') newChat(); }, 200); } }
+    { l:'New assistant chat', k:'action', kw:'clear chat new conversation', go:function(){ showPage('advisor'); setTimeout(function(){ if (typeof newChat==='function') newChat(); }, 200); } }
   ];
   var GUIDE_LIST = [
     ['ifrs-s2-reporting-guide','IFRS S2 Climate Disclosure Guide'],
@@ -17846,6 +18063,7 @@ document.addEventListener('DOMContentLoaded', function(){
 .rg-consent-btns button+button{background:transparent;color:var(--ink-0)}
 .rg-consent-btns button:focus-visible,.linklike:focus-visible{outline:2px solid var(--ink-0);outline-offset:2px}
 .linklike{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.rg-ai-draft{display:inline-block;margin:0 0 .6rem;padding:.15rem .55rem;border:1px solid var(--warn);border-radius:var(--r-1);font:600 .72rem var(--font-ui);color:var(--ink-0)}
 </style>
 <script>try{ if (!localStorage.getItem('rg_consent_v1')) document.getElementById('rg-consent').hidden = false; }catch(e){}</script>
 </body>
