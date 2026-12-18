@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy notice | ReGenesis Impact</title>
+<meta name="description" content="How ReGenesis Impact handles data: tool inputs stay in your browser, Sage AI questions go to an AI provider, and analytics run only with your consent.">
+<link rel="canonical" href="https://regenesisimpact.in/privacy.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy notice — ReGenesis Impact">
+<meta property="og:description" content="How ReGenesis Impact handles data: tool inputs stay in your browser, Sage AI questions go to an AI provider, and analytics run only with your consent.">
+<meta property="og:url" content="https://regenesisimpact.in/privacy.html">
+<meta property="og:image" content="https://regenesisimpact.in/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('rg_ws_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/geist.css">
+<link rel="stylesheet" href="styles/site.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:2.5rem 1.25rem 5rem}
+h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.08;letter-spacing:-.025em;margin:1.4rem 0 .6rem}
+.lede{color:var(--ink-2);font-size:1.05rem;margin-bottom:.6rem}
+.meta{font-size:.85rem;color:var(--ink-3);margin-bottom:2.2rem}
+h2{font-size:1.3rem;letter-spacing:-.01em;margin:2.2rem 0 .6rem}
+p,li{font-size:1rem}
+p{margin:0 0 .9rem}
+ul{margin:0 0 1rem 1.2rem;display:grid;gap:.35rem}
+a{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:.6rem 0 1.2rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+.tbl{overflow-x:auto}
+.ph{background:var(--sunk);padding:0 .25rem;border-radius:3px}
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-top">
+    <a class="brand" href="./"><svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.2C24.8 8.4 27.2 19 16 28.8C4.8 19 7.2 8.4 16 3.2Z" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M16 28.8L16 11.5M16 22L22.6 16.6M16 22L9.4 16.6M16 15.5L21.4 10.4M16 15.5L10.6 10.4" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><circle cx="16" cy="22" r="1.9" style="fill:currentColor"/><circle cx="16" cy="15.5" r="1.9" style="fill:currentColor"/><circle cx="16" cy="8.9" r="3.3" style="fill:var(--eu, currentColor)"/></svg><span>ReGenesis Impact</span></a><span class="sep">/</span>
+    <span class="go"><a class="btn ink" href="app/">What do I owe? →</a></span>
+  </header>
+<h1>Privacy notice</h1>
+<p class="lede">What ReGenesis Impact collects, why, where it goes, and the choices you have.</p>
+<p class="meta">Effective 18 December 2026 · Controller: ReGenesis Impact, <span class="ph">[registered entity name and address]</span> · Contact: <a href="mailto:info@regenesisimpact.in">info@regenesisimpact.in</a></p>
+
+<h2>The short version</h2>
+<ul>
+<li>What you type into the tools stays in your own browser. It is not sent to our servers.</li>
+<li>If you ask Sage AI a question, the question and any document text you attach are sent to an AI provider to produce the answer.</li>
+<li>Usage analytics run only if you choose “Allow”. You can change that at any time from “Analytics settings” in the site footer.</li>
+<li>If you contact us or create an account, we keep the details you give us to reply and to sign you in.</li>
+</ul>
+
+<h2>What stays on your device</h2>
+<p>Tool inputs, drafts, your evidence ledger, Workspace answers, IMM portfolio data and simulator holdings are saved in your browser’s local storage (for example the keys <code>rg_autosave_v1</code>, <code>rg_ledger_v1</code>, <code>rg_entity_v1</code>, <code>rg-imm-platform-v1</code>, <code>rg_credits_v1</code>, <code>rg_sage_hist</code>). They are not transmitted to us. Anyone with access to your browser profile can see them; clearing your browser’s site data removes them.</p>
+
+<h2>What leaves your device, and why</h2>
+<div class="tbl"><table>
+<thead><tr><th>Data</th><th>When</th><th>Purpose and legal basis</th><th>Kept for</th></tr></thead>
+<tbody>
+<tr><td>Your Sage AI question, recent conversation and any document text you attach (up to a few thousand characters)</td><td>When you use Sage AI</td><td>To generate the answer (performance of the service you request). Sent through our Cloudflare worker to Groq, which runs an open-weights Llama model.</td><td>Not stored by us unless you allowed analytics (see next row); the provider’s own retention terms apply</td></tr>
+<tr><td>The text of your Sage AI question, the tool it came from, a random session ID and, if signed in, your email</td><td>Only if you chose “Allow” for analytics</td><td>To improve answers and the knowledge base (consent)</td><td>12 months</td></tr>
+<tr><td>Usage events: page or tool visited, a random session ID, referrer, campaign tags, browser type, script errors and, if signed in, your email</td><td>Only if you chose “Allow” for analytics</td><td>To understand and improve how the tools are used (consent)</td><td>13 months</td></tr>
+<tr><td>Contact and early-access forms: name, email, company, role, market, frameworks of interest</td><td>When you submit a form</td><td>To reply to you (legitimate interests / steps at your request)</td><td>24 months after our last contact</td></tr>
+<tr><td>Account: email and password (handled by Supabase Auth)</td><td>If you create an account</td><td>To sign you in (contract). An account does not sync your tool data.</td><td>Until you ask us to delete it</td></tr>
+</tbody></table></div>
+
+<h2>Who processes data for us</h2>
+<ul>
+<li><strong>Cloudflare</strong> — hosting and the worker that relays Sage AI requests.</li>
+<li><strong>Supabase</strong> — sign-in and the database that stores forms and, with consent, analytics.</li>
+<li><strong>Groq</strong> — AI inference for Sage AI.</li>
+<li><strong>Content delivery networks</strong> (jsDelivr, cdnjs, unpkg) — deliver some open-source scripts the site uses; they see your IP address like any website you load.</li>
+<li><strong>CARTO</strong> — map tiles in the physical-risk map.</li>
+</ul>
+<p>Some of these providers process data outside your country, including in the United States. Where the GDPR applies, we rely on the European Commission’s standard contractual clauses or an adequacy decision for those transfers. For Australian users, this is an overseas disclosure under Australian Privacy Principle 8.</p>
+
+<h2>Your rights</h2>
+<p>Depending on where you live (the EU and UK GDPR, the Australian Privacy Act, Singapore’s PDPA), you can ask to access, correct, delete or export the personal data we hold, object to or restrict its use, and withdraw consent at any time without affecting what happened before. Email <a href="mailto:info@regenesisimpact.in">info@regenesisimpact.in</a>. You can also complain to your data protection authority (for example your EU supervisory authority, the UK ICO, the OAIC in Australia or the PDPC in Singapore).</p>
+
+<h2>How to clear your data</h2>
+<ul>
+<li>Tool data: clear this site’s data in your browser settings, or use the reset options inside each tool.</li>
+<li>Analytics: choose “Analytics settings” in the footer and select “No thanks”; the random session ID is deleted from your browser.</li>
+<li>Anything held by us: email us and we will delete it.</li>
+</ul>
+
+<h2>Changes</h2>
+<p>If we change how data is handled, we will update this page and its effective date.</p>
+<footer><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:info@regenesisimpact.in">info@regenesisimpact.in</a></footer>
+</div>
+</body>
+</html>
