@@ -24,6 +24,7 @@ const PAGES = [
   // not run JavaScript read, so it is held to the same bar as every page.
   'app/index.html',
   'research/financed-emissions.html', 'research/emission-factor-register.html',
+  'privacy.html', 'terms.html',
   ...readdirSync(join(ROOT, 'guides')).filter(f => f.endsWith('.html')).map(f => `guides/${f}`),
 ];
 

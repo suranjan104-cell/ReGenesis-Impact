@@ -3,136 +3,139 @@
     "id": "gwp-r410a",
     "name": "R-410A — GWP100",
     "category": "scope1_fugitive",
-    "value": 2088,
+    "value": 2256,
     "unit": "tCO2e/t",
     "basis": "GWP100",
-    "gwp_set": "AR4",
+    "gwp_set": "AR6",
     "region": "global",
     "source": {
       "publisher": "IPCC",
-      "document": "IPCC Fourth Assessment Report (AR4) — GWP100",
+      "document": "IPCC Sixth Assessment Report (AR6), WG1 Chapter 7 Supplementary Material, Table 7.SM.7 — GWP100 (as tabulated in the GHG Protocol GWP values, August 2024)",
       "url": "https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20(August%202024).pdf"
     },
-    "vintage": 2007,
+    "vintage": 2021,
     "editable": false,
     "applies_to": [
       "ghg_compute:Scope 1 refrigerant"
     ],
     "confidence": "medium",
-    "reviewed": "2026-08"
+    "reviewed": "2026-12",
+    "note": "Blend 50% HFC-32 + 50% HFC-125 by mass: 0.5×771 + 0.5×3740 = 2255.5, rounded to 2256. Check against the GHG Protocol PDF at the next review. AASB S2 reporters aligning to NGER use AR5 values instead."
   },
   {
     "id": "gwp-r32",
     "name": "R-32 — GWP100",
     "category": "scope1_fugitive",
-    "value": 675,
+    "value": 771,
     "unit": "tCO2e/t",
     "basis": "GWP100",
-    "gwp_set": "AR4",
+    "gwp_set": "AR6",
     "region": "global",
     "source": {
       "publisher": "IPCC",
-      "document": "IPCC Fourth Assessment Report (AR4) — GWP100",
+      "document": "IPCC Sixth Assessment Report (AR6), WG1 Chapter 7 Supplementary Material, Table 7.SM.7 — GWP100 (as tabulated in the GHG Protocol GWP values, August 2024)",
       "url": "https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20(August%202024).pdf"
     },
-    "vintage": 2007,
+    "vintage": 2021,
     "editable": false,
     "applies_to": [
       "ghg_compute:Scope 1 refrigerant"
     ],
     "confidence": "medium",
-    "reviewed": "2026-08"
+    "reviewed": "2026-12",
+    "note": "HFC-32, single component: AR6 Table 7.SM.7 GWP100 = 771. Check against the GHG Protocol PDF at the next review. AASB S2 reporters aligning to NGER use AR5 values instead."
   },
   {
     "id": "gwp-r134a",
     "name": "R-134a — GWP100",
     "category": "scope1_fugitive",
-    "value": 1430,
+    "value": 1530,
     "unit": "tCO2e/t",
     "basis": "GWP100",
-    "gwp_set": "AR4",
+    "gwp_set": "AR6",
     "region": "global",
     "source": {
       "publisher": "IPCC",
-      "document": "IPCC Fourth Assessment Report (AR4) — GWP100",
+      "document": "IPCC Sixth Assessment Report (AR6), WG1 Chapter 7 Supplementary Material, Table 7.SM.7 — GWP100 (as tabulated in the GHG Protocol GWP values, August 2024)",
       "url": "https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20(August%202024).pdf"
     },
-    "vintage": 2007,
+    "vintage": 2021,
     "editable": false,
     "applies_to": [
       "ghg_compute:Scope 1 refrigerant"
     ],
     "confidence": "medium",
-    "reviewed": "2026-08"
+    "reviewed": "2026-12",
+    "note": "HFC-134a, single component: AR6 Table 7.SM.7 GWP100 = 1530. Check against the GHG Protocol PDF at the next review. AASB S2 reporters aligning to NGER use AR5 values instead."
   },
   {
     "id": "gwp-r407c",
     "name": "R-407C — GWP100",
     "category": "scope1_fugitive",
-    "value": 1774,
+    "value": 1908,
     "unit": "tCO2e/t",
     "basis": "GWP100",
-    "gwp_set": "AR4",
+    "gwp_set": "AR6",
     "region": "global",
     "source": {
       "publisher": "IPCC",
-      "document": "IPCC Fourth Assessment Report (AR4) — GWP100",
+      "document": "IPCC Sixth Assessment Report (AR6), WG1 Chapter 7 Supplementary Material, Table 7.SM.7 — GWP100 (as tabulated in the GHG Protocol GWP values, August 2024)",
       "url": "https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20(August%202024).pdf"
     },
-    "vintage": 2007,
+    "vintage": 2021,
     "editable": false,
     "applies_to": [
       "ghg_compute:Scope 1 refrigerant"
     ],
     "confidence": "medium",
-    "reviewed": "2026-08",
-    "note": "Not selectable in the current UI."
+    "reviewed": "2026-12",
+    "note": "Blend 23% HFC-32 + 25% HFC-125 + 52% HFC-134a by mass: 0.23×771 + 0.25×3740 + 0.52×1530 = 1907.9, rounded to 1908. Check against the GHG Protocol PDF at the next review. AASB S2 reporters aligning to NGER use AR5 values instead."
   },
   {
     "id": "gwp-r404a",
     "name": "R-404A — GWP100",
     "category": "scope1_fugitive",
-    "value": 3922,
+    "value": 4728,
     "unit": "tCO2e/t",
     "basis": "GWP100",
-    "gwp_set": "AR4",
+    "gwp_set": "AR6",
     "region": "global",
     "source": {
       "publisher": "IPCC",
-      "document": "IPCC Fourth Assessment Report (AR4) — GWP100",
+      "document": "IPCC Sixth Assessment Report (AR6), WG1 Chapter 7 Supplementary Material, Table 7.SM.7 — GWP100 (as tabulated in the GHG Protocol GWP values, August 2024)",
       "url": "https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20(August%202024).pdf"
     },
-    "vintage": 2007,
+    "vintage": 2021,
     "editable": false,
     "applies_to": [
       "ghg_compute:Scope 1 refrigerant"
     ],
     "confidence": "medium",
-    "reviewed": "2026-08",
-    "note": "Not selectable in the current UI."
+    "reviewed": "2026-12",
+    "note": "Blend 44% HFC-125 + 52% HFC-143a + 4% HFC-134a by mass: 0.44×3740 + 0.52×5810 + 0.04×1530 = 4728.0. Check against the GHG Protocol PDF at the next review. AASB S2 reporters aligning to NGER use AR5 values instead."
   },
   {
     "id": "gwp-r22",
     "name": "R-22 — GWP100",
     "category": "scope1_fugitive",
-    "value": 1810,
+    "value": 1960,
     "unit": "tCO2e/t",
     "basis": "GWP100",
-    "gwp_set": "AR4",
+    "gwp_set": "AR6",
     "region": "global",
     "source": {
       "publisher": "IPCC",
-      "document": "IPCC Fourth Assessment Report (AR4) — GWP100",
+      "document": "IPCC Sixth Assessment Report (AR6), WG1 Chapter 7 Supplementary Material, Table 7.SM.7 — GWP100 (as tabulated in the GHG Protocol GWP values, August 2024)",
       "url": "https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20(August%202024).pdf"
     },
-    "vintage": 2007,
+    "vintage": 2021,
     "editable": false,
     "applies_to": [
       "ghg_compute:Scope 1 refrigerant"
     ],
     "confidence": "medium",
-    "reviewed": "2026-08",
-    "note": "Corrected from 1760 to 1810. 1760 is the AR5 value and was the sole outlier in an otherwise AR4 set; the selector label shown to users already read 1810. Raises reported emissions for R-22 users by 2.84%."
+    "reviewed": "2026-12",
+    "note": "HCFC-22, single component: AR6 Table 7.SM.7 GWP100 = 1960. Check against the GHG Protocol PDF at the next review. AASB S2 reporters aligning to NGER use AR5 values instead."
   },
   {
     "id": "gwp-co2",
