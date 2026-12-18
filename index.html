@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ReGenesis Impact — ESG &amp; Climate Disclosure Platform | Europe · Australia · Global | ESRS · CSRD · AASB S2 · IFRS S2</title>
-<meta name="description" content="Free browser-based platform for ESRS and CSRD reporting, EU Taxonomy Article 8 alignment, IFRS S2 and AASB S2 climate disclosure. GHG inventories checked against the GHG Protocol and presented under ISO 14064-1, with every emission factor published with its source, vintage and confidence. Nothing leaves your browser.">
+<meta name="description" content="Free browser-based platform for ESRS and CSRD reporting, EU Taxonomy Article 8 alignment, IFRS S2 and AASB S2 climate disclosure. GHG inventories checked against the GHG Protocol and presented under ISO 14064-1, with every emission factor published with its source, vintage and confidence. Inputs stay in your browser.">
 <meta name="keywords" content="ESRS reporting software, CSRD compliance tool, EU Taxonomy Article 8, double materiality assessment, ESRS disclosure requirements, CSRD scoping Omnibus thresholds, ESRS XBRL taxonomy, IFRS S2 reporting, AASB S2 Australia climate reporting, GHG Protocol Corporate Standard, ISO 14064-1 categories, GHG inventory software, Scope 3 emissions, financed emissions PCAF, emission factor register, TCFD scenario analysis, NGFS scenarios, climate disclosure platform Europe, sustainability assurance ISSA 5000, ESRS E1 climate change">
 <meta name="author" content="ReGenesis Impact">
 <meta name="robots" content="index, follow">
@@ -145,7 +145,7 @@
     {
       "@type": "Question",
       "name": "Is the platform free, and where does my data go?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Free, with no sign-up. Your data stays in your browser \u2014 there is no account and nothing is uploaded, which is why you can use it on live commercial figures before a vendor has been cleared."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Free, with no sign-up required. Tool inputs are saved in your own browser and are not sent to our servers. Two things do leave your device: questions you ask Sage AI (and any document text you attach) go to our AI provider to produce an answer, and usage analytics are collected only if you allow them. See regenesisimpact.in/privacy.html."}
     }
   ]
 }
@@ -1818,6 +1818,8 @@ body.rab-on .page{padding-top:3.1rem;transition:padding-top .4s cubic-bezier(.16
 .lm-progress-dot.done{background:var(--acc)}
 .lm-progress-dot.active{background:rgba(var(--acc-rgb),.5)}
 .lm-market-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.75rem}
+.lm-market-tile,.lm-check-item{font:inherit;color:inherit;width:100%;text-align:inherit}
+.lm-market-tile:focus-visible,.lm-check-item:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .lm-market-tile{background:rgba(var(--bg-rgb),.7);border:1px solid rgba(var(--acc-rgb),.12);border-radius:var(--r-3);padding:1.25rem 1rem;cursor:pointer;transition:all .25s;text-align:center}
 .lm-market-tile:hover{border-color:var(--acc);background:rgba(var(--acc-rgb),.06)}
 .lm-market-tile.selected{border-color:var(--acc);background:rgba(var(--acc-rgb),.1);box-shadow:0 0 16px rgba(var(--acc-rgb),.1)}
@@ -1845,9 +1847,6 @@ body.rab-on .page{padding-top:3.1rem;transition:padding-top .4s cubic-bezier(.16
 .lm-next{background:var(--acc);color:var(--bg-0);border:none;padding:.7rem 1.75rem;border-radius:var(--r-2);font-family:var(--font-mono);font-size:.75rem;font-weight:700;letter-spacing:.06em;cursor:pointer;transition:all .2s}
 .lm-next:hover{background:var(--acc);transform:translateY(-1px)}
 .lm-success-icon{font-size:3rem;text-align:center;margin-bottom:1rem}
-.lm-score-bar{height:6px;background:rgba(var(--acc-rgb),.1);border-radius:var(--r-1);margin:1rem 0;overflow:hidden}
-.lm-score-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc));border-radius:var(--r-1);transition:width 1s ease}
-.lm-score-label{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.65rem;color:var(--ink-2)}
 
 /* Mobile bottom nav removed — the global nav{} rule forced top:0 +
    display:flex!important onto it, stretching it into a full-screen opaque
@@ -2234,7 +2233,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
     <button id="modal-btn" onclick="doModalLogin()" style="width:100%;background:var(--acc);color:var(--bg-0);padding:0.85rem;border-radius:var(--r-2);font-family:var(--font-mono);font-size:0.8rem;font-weight:700;letter-spacing:0.06em;border:none;cursor:pointer;">Sign In →</button>
 
     <p style="font-size:0.72rem;color:var(--ink-2);text-align:center;margin-top:1.25rem;">
-      By continuing you agree to our <a href="#" style="color:var(--acc);">Terms of Service</a><br>
+      By continuing you agree to our <a href="terms.html" style="color:var(--acc);">Terms</a> and <a href="privacy.html" style="color:var(--acc);">Privacy notice</a><br>
       Questions? <a href="mailto:info@regenesisimpact.in" style="color:var(--acc);">info@regenesisimpact.in</a>
     </p>
   </div>
@@ -2254,32 +2253,27 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
       <div class="lm-eyebrow">Step 1 of 3 · Your Market</div>
       <div class="lm-title">Where are you reporting?</div>
       <div class="lm-sub">We'll tailor your experience to your jurisdiction's mandatory frameworks and deadlines.</div>
-      <div class="lm-market-grid">
-        <div class="lm-market-tile" data-market="sg" onclick="lmSelectMarket(this,'sg')">
-          <div class="lm-market-flag">🇸🇬</div>
-          <div class="lm-market-name">Singapore</div>
-          <div class="lm-market-sub">MAS · SGX · SA-Taxonomy</div>
-        </div>
-        <div class="lm-market-tile" data-market="au" onclick="lmSelectMarket(this,'au')">
-          <div class="lm-market-flag">🇦🇺</div>
+      <div class="lm-market-grid" role="group" aria-label="Where are you reporting?">
+        <button type="button" class="lm-market-tile" data-market="eu" aria-pressed="false" onclick="lmSelectMarket(this,'eu')">
+          <div class="lm-market-flag" aria-hidden="true">EU</div>
+          <div class="lm-market-name">Europe</div>
+          <div class="lm-market-sub">CSRD · ESRS · EU Taxonomy</div>
+        </button>
+        <button type="button" class="lm-market-tile" data-market="au" aria-pressed="false" onclick="lmSelectMarket(this,'au')">
+          <div class="lm-market-flag" aria-hidden="true">AU</div>
           <div class="lm-market-name">Australia</div>
           <div class="lm-market-sub">AASB S2 · APRA · ASIC</div>
-        </div>
-        <div class="lm-market-tile" data-market="in" onclick="lmSelectMarket(this,'in')">
-          <div class="lm-market-flag">🇪🇺</div>
-          <div class="lm-market-name">Europe</div>
-          <div class="lm-market-sub">ESRS · CSRD · EU Taxonomy</div>
-        </div>
-        <div class="lm-market-tile" data-market="eu" onclick="lmSelectMarket(this,'eu')">
-          <div class="lm-market-flag">🇪🇺</div>
-          <div class="lm-market-name">Europe</div>
-          <div class="lm-market-sub">CSRD · ESRS · Omnibus</div>
-        </div>
-        <div class="lm-market-tile" data-market="other" onclick="lmSelectMarket(this,'other')">
-          <div class="lm-market-flag">🌐</div>
-          <div class="lm-market-name">Other / Global</div>
-          <div class="lm-market-sub">ISSB S2 · GRI · TCFD</div>
-        </div>
+        </button>
+        <button type="button" class="lm-market-tile" data-market="sg" aria-pressed="false" onclick="lmSelectMarket(this,'sg')">
+          <div class="lm-market-flag" aria-hidden="true">SG</div>
+          <div class="lm-market-name">Singapore</div>
+          <div class="lm-market-sub">SGX · ACRA · MAS</div>
+        </button>
+        <button type="button" class="lm-market-tile" data-market="other" aria-pressed="false" onclick="lmSelectMarket(this,'other')">
+          <div class="lm-market-flag" aria-hidden="true">INTL</div>
+          <div class="lm-market-name">Other / global</div>
+          <div class="lm-market-sub">ISSB · GRI</div>
+        </button>
       </div>
       <div class="lm-nav" style="justify-content:flex-end">
         <button class="lm-next" onclick="lmGoStep(2)" id="lm-next-1" disabled style="opacity:.4;cursor:not-allowed">Select a market →</button>
@@ -2290,25 +2284,25 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
       <div class="lm-eyebrow">Step 2 of 3 · Your Needs</div>
       <div class="lm-title">What do you need to report on?</div>
       <div class="lm-sub">Select all that apply — we'll show you exactly which tools cover each obligation.</div>
-      <div class="lm-check-grid">
-        <div class="lm-check-item" onclick="lmToggleCheck(this,'climate_disclosure')"><div class="lm-check-box">✓</div><div class="lm-check-label">Climate Disclosure</div><div class="lm-check-tag">ISSB S2 / AASB S2 / ESRS</div></div>
-        <div class="lm-check-item" onclick="lmToggleCheck(this,'ghg_inventory')"><div class="lm-check-box">✓</div><div class="lm-check-label">GHG Inventory (Scope 1-2-3)</div><div class="lm-check-tag">GHG Protocol / PCAF</div></div>
-        <div class="lm-check-item" onclick="lmToggleCheck(this,'tcfd_scenario')"><div class="lm-check-box">✓</div><div class="lm-check-label">TCFD Scenario Analysis</div><div class="lm-check-tag">NGFS v5 / Physical Risk CVaR</div></div>
-        <div class="lm-check-item" onclick="lmToggleCheck(this,'esg_dd')"><div class="lm-check-box">✓</div><div class="lm-check-label">ESG Due Diligence</div><div class="lm-check-tag">PRI / ICMA GBP / Basel</div></div>
-        <div class="lm-check-item" onclick="lmToggleCheck(this,'carbon_credits')"><div class="lm-check-box">✓</div><div class="lm-check-label">Carbon / Blue Credits</div><div class="lm-check-tag">Verra / Gold Standard / EPR</div></div>
-        <div class="lm-check-item" onclick="lmToggleCheck(this,'apra_cps')"><div class="lm-check-box">✓</div><div class="lm-check-label">APRA CPS 229 / MAS CVA</div><div class="lm-check-tag">Bank / Insurer Climate Risk</div></div>
+      <div class="lm-check-grid" role="group" aria-label="What do you need to report on?">
+        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'climate_disclosure')"><div class="lm-check-box" aria-hidden="true">✓</div><div class="lm-check-label">Climate Disclosure</div><div class="lm-check-tag">ISSB S2 / AASB S2 / ESRS</div></button>
+        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'ghg_inventory')"><div class="lm-check-box" aria-hidden="true">✓</div><div class="lm-check-label">GHG Inventory (Scope 1-2-3)</div><div class="lm-check-tag">GHG Protocol / PCAF</div></button>
+        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'tcfd_scenario')"><div class="lm-check-box" aria-hidden="true">✓</div><div class="lm-check-label">TCFD Scenario Analysis</div><div class="lm-check-tag">NGFS v5 / Physical Risk CVaR</div></button>
+        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'esg_dd')"><div class="lm-check-box" aria-hidden="true">✓</div><div class="lm-check-label">ESG Due Diligence</div><div class="lm-check-tag">PRI / ICMA GBP / Basel</div></button>
+        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'carbon_credits')"><div class="lm-check-box" aria-hidden="true">✓</div><div class="lm-check-label">Carbon / Blue Credits</div><div class="lm-check-tag">Verra / Gold Standard / EPR</div></button>
+        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'apra_cps')"><div class="lm-check-box" aria-hidden="true">✓</div><div class="lm-check-label">APRA CPG 229 / MAS guidelines</div><div class="lm-check-tag">Bank / Insurer Climate Risk</div></button>
       </div>
       <div class="lm-nav"><button class="lm-back" onclick="lmGoStep(1)">← Back</button><button class="lm-next" onclick="lmGoStep(3)">Continue →</button></div>
     </div>
     <!-- Step 3: Contact -->
     <div class="lm-step" id="lm-step-3">
       <div class="lm-eyebrow">Step 3 of 3 · Your Details</div>
-      <div class="lm-title">Let's set up your account</div>
-      <div class="lm-sub">Our team will reach out within 24 hours with a tailored onboarding plan for your market and frameworks.</div>
-      <div class="lm-field"><label>Full Name</label><input type="text" id="lm-name" placeholder="Jane Smith"></div>
-      <div class="lm-field"><label>Company / Organisation</label><input type="text" id="lm-company" placeholder="Acme Holdings"></div>
-      <div class="lm-field"><label>Work Email</label><input type="email" id="lm-email" placeholder="jane@company.com"></div>
-      <div class="lm-field"><label>Your Role</label>
+      <div class="lm-title">Where should we reply?</div>
+      <div class="lm-sub">We use these details only to reply to you. See our <a href="privacy.html">privacy notice</a>.</div>
+      <div class="lm-field"><label for="lm-name">Full Name</label><input type="text" id="lm-name" placeholder="Jane Smith"></div>
+      <div class="lm-field"><label for="lm-company">Company / Organisation</label><input type="text" id="lm-company" placeholder="Acme Holdings"></div>
+      <div class="lm-field"><label for="lm-email">Work Email</label><input type="email" id="lm-email" placeholder="jane@company.com" autocomplete="email" required></div>
+      <div class="lm-field"><label for="lm-role">Your Role</label>
         <select id="lm-role">
           <option value="">Select your role...</option>
           <option value="cfo">CFO / Finance Director</option>
@@ -2320,7 +2314,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
           <option value="other">Other</option>
         </select>
       </div>
-      <div class="lm-field"><label>Organisation Type</label>
+      <div class="lm-field"><label for="lm-org-type">Organisation Type</label>
         <select id="lm-org-type">
           <option value="">Select type...</option>
           <option value="listed">Listed Company (Euronext / ASX / SGX)</option>
@@ -2336,14 +2330,9 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
     </div>
     <!-- Step 4: Success -->
     <div class="lm-step" id="lm-step-4">
-      <div class="lm-success-icon">✅</div>
-      <div class="lm-eyebrow">You're in the pipeline</div>
-      <div class="lm-title">We'll be in touch shortly</div>
-      <div class="lm-sub" id="lm-success-sub">Your details have been saved. Our team will reach out within 24 hours.</div>
-      <div style="margin:1.25rem 0">
-        <div class="lm-score-label"><span>Your Lead Score</span><span id="lm-score-num">—</span></div>
-        <div class="lm-score-bar"><div class="lm-score-fill" id="lm-score-fill" style="width:0%"></div></div>
-      </div>
+      <div class="lm-eyebrow">Request received</div>
+      <div class="lm-title">Thank you</div>
+      <div class="lm-sub" id="lm-success-sub" role="status">Your request is saved. We will reply by email.</div>
       <div style="display:flex;flex-direction:column;gap:.6rem;margin-top:1.5rem">
         <button onclick="closeLeadModal();showPage('advisor')" style="background:rgba(var(--acc-rgb),.08);border:1px solid rgba(var(--acc-rgb),.2);color:var(--acc);padding:.7rem;border-radius:var(--r-2);cursor:pointer;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.06em;transition:all .2s">💬 Chat with Sage AI now →</button>
         <button onclick="closeLeadModal();navTo('features')" style="background:none;border:1px solid rgba(var(--ink-rgb),.1);color:var(--ink-2);padding:.65rem;border-radius:var(--r-2);cursor:pointer;font-family:var(--font-mono);font-size:.72rem;transition:all .2s">Explore the platform</button>
@@ -2406,7 +2395,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
   <div class="nl-tool" id="nl-climate"><span class="nl-pill nl-teal">Climate Intelligence · TCFD · NGFS v5</span><span class="nl-prog-wrap" id="prog-climate"><span class="nl-prog-bar" id="prog-climate-fill"></span><span class="nl-prog-label" id="prog-climate-label">0%</span></span><a class="nl-back nl-ws" href="app/">Workspace</a><button class="nl-back" onclick="showPage('home')">← Home</button></div>
   <div class="nl-tool" id="nl-tools"><span class="nl-pill nl-purple">ESG Due Diligence Suite</span><span class="nl-prog-wrap" id="prog-tools"><span class="nl-prog-bar" id="prog-tools-fill"></span><span class="nl-prog-label" id="prog-tools-label">0%</span></span><a class="nl-back nl-ws" href="app/">Workspace</a><button class="nl-back" onclick="showPage('home')">← Home</button></div>
   <div class="nl-tool" id="nl-esrs"><span class="nl-pill nl-blue">ESRS · CSRD · Double Materiality</span><a class="nl-back nl-ws" href="app/">Workspace</a><button class="nl-back" onclick="showPage('home')">← Home</button></div>
-  <div class="nl-tool" id="nl-credits"><span class="nl-pill">🪙 Carbon Credit Exchange · ERC-1155 · Polygon</span><a class="nl-back nl-ws" href="app/">Workspace</a><button class="nl-back" onclick="showPage('home')">← Home</button></div>
+  <div class="nl-tool" id="nl-credits"><span class="nl-pill">Carbon credit simulator · illustrative only</span><a class="nl-back nl-ws" href="app/">Workspace</a><button class="nl-back" onclick="showPage('home')">← Home</button></div>
   <div class="nl-tool" id="nl-assurance"><span class="nl-pill" style="background:linear-gradient(90deg,rgba(var(--acc-rgb),.18),rgba(var(--acc-rgb),.1));color:var(--acc)">🛡️ Assurance Studio · ISSA 5000 · AASB S2</span><span class="nl-prog-wrap" id="prog-assurance"><span class="nl-prog-bar" id="prog-assurance-fill"></span><span class="nl-prog-label" id="prog-assurance-label">0%</span></span><a class="nl-back nl-ws" href="app/">Workspace</a><button class="nl-back" onclick="showPage('home')">← Home</button></div>
   <button type="button" class="nav-theme" id="nav-theme" onclick="rgThemeToggle()" aria-label="Switch theme">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
@@ -2567,8 +2556,8 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
     <div class="db-card" onclick="showPage('credits')">
       <div class="db-card-ico">🪙</div>
       <div class="db-card-name">Carbon Credit Exchange</div>
-      <div class="db-card-desc">Browse, buy and retire VCS/Gold Standard carbon, blue carbon and plastic credits. ERC-1155 on Polygon, instant settlement.</div>
-      <div class="db-card-tags"><span class="db-card-tag">VCS</span><span class="db-card-tag">Polygon</span><span class="db-card-tag">Blue Carbon</span></div>
+      <div class="db-card-desc">Practise building a credit portfolio and recording retirements for disclosure. A simulation: nothing is bought, sold or retired.</div>
+      <div class="db-card-tags"><span class="db-card-tag">VCS</span><span class="db-card-tag">Simulation</span><span class="db-card-tag">Blue Carbon</span></div>
       <button class="db-card-open">Open Exchange →</button>
     </div>
     <div class="db-card" onclick="showPage('assurance')">
@@ -3046,7 +3035,7 @@ body.rg-editorial #rg-scrollbar{background:linear-gradient(90deg,var(--emerald),
         <h1>Climate compliance, from <em>months</em> to minutes.</h1>
         <p class="ed-hero-sub">ESRS and CSRD, EU Taxonomy Article 8, IFRS S2 and AASB S2 — turned into finished work.
           Audit-ready GHG inventories checked against the GHG Protocol and presented under ISO 14064-1,
-          with every figure opening to the factor behind it. Nothing leaves your browser.</p>
+          with every figure opening to the factor behind it. Your tool inputs stay in your browser.</p>
         <div class="ed-cta-row">
           <a class="ed-btn ed-btn-ink" href="app/">What do I owe? Open the workspace →</a>
           <button class="ed-btn ed-btn-ghost" onclick="showPage('issb')">Start a report</button>
@@ -3531,7 +3520,7 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
     </div>
     <div class="ed-faq">
       <details><summary>Is it really free?</summary><p>Yes — every instrument works without an account or card. Paid tiers add cloud sync, unwatermarked exports and year-on-year features; the free tier is not a trial.</p></details>
-      <details><summary>Where does my data live?</summary><p>On your device. Tool inputs autosave to your browser's local storage and never touch our servers. A strict Content-Security-Policy locks the site to an explicit allowlist of origins.</p></details>
+      <details><summary>Where does my data live?</summary><p>Tool inputs autosave to your browser's local storage on your device; they are not sent to our servers. If you ask Sage AI a question, the question and any document text you attach are sent to our AI provider to generate the answer, and the question is logged only if you have allowed analytics. Details are in the <a href="privacy.html">privacy notice</a>.</p></details>
       <details><summary>Can I trust the AI's numbers?</summary><p>Sage answers are grounded in a public knowledge base where every entry carries a source URL and review date — you can inspect the exact corpus on GitHub. AI drafts still deserve professional review before filing.</p></details>
       <details><summary>Which frameworks are covered?</summary><p>ESRS and the CSRD (scoping, double materiality, disclosure requirements), EU Taxonomy Article 8, IFRS S1/S2 (ISSB), AASB S2, GRI, CDP, TCFD, the GHG Protocol Corporate Standard (all scopes, conformance-checked), ISO 14064-1 category reporting, PCAF financed emissions, NGFS scenarios, SBTi target math and ISSA 5000 assurance readiness.</p></details>
       <details><summary>Is this professional advice?</summary><p>No — it's tooling plus educational guidance. For assurance sign-off or legal positions, use the outputs as your working draft and involve qualified professionals (we can help — see Advisory).</p></details>
@@ -3560,16 +3549,17 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
     <div class="ed-footer-grid">
       <div>
         <div class="brand">ReGenesis <span>Impact</span></div>
-        <p class="tag">AI-powered climate compliance for Asia-Pacific — reports, inventories, scenarios and credits in one living system.</p>
+        <p class="tag">Free, browser-based climate disclosure tools for the European Union, Australia and Singapore — scoping, inventories, reports and evidence in one place.</p>
         <a class="mail" href="mailto:info@regenesisimpact.in">info@regenesisimpact.in</a>
       </div>
       <div class="ed-fcol">
         <h4>Platform</h4>
+        <a href="app/">Workspace</a>
         <button onclick="showPage('issb')">Sustainability Reports</button>
         <button onclick="showPage('ghg')">GHG Inventory</button>
         <button onclick="showPage('climate')">Climate Intelligence</button>
         <button onclick="showPage('tools')">ESG Due Diligence</button>
-        <button onclick="showPage('credits')">Carbon Credits</button>
+        <button onclick="showPage('credits')">Carbon Credit Simulator</button>
         <button onclick="showPage('assurance')">Assurance Studio</button>
         <button onclick="showPage('advisor')">Sage AI Advisor</button>
         <a href="platform/">IMM Platform</a>
@@ -3596,8 +3586,8 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
       </div>
     </div>
     <div class="ed-footer-bottom">
-      <span>© 2026 REGENESIS IMPACT</span>
-      <span>EUROPEAN UNION · AUSTRALIA · SINGAPORE</span>
+      <span>© 2026 ReGenesis Impact · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <button type="button" class="linklike" onclick="rgConsentOpen()">Analytics settings</button></span>
+      <span>European Union · Australia · Singapore</span>
     </div>
   </div>
 </footer>
@@ -7960,10 +7950,44 @@ window.cipDcCalc = function() {
   set('cip-dc-rate', rate.toLocaleString());
 };
 
+// ── Sage AI: one client for every call site ─────────────────────────
+/* Every request to the AI worker goes through here, so each one gets the
+   same safeguards: a timeout, a refusal to treat an error body as an answer,
+   and a short cool-down so a stuck button cannot hammer the endpoint.
+   Rate limiting, the model allow-list and the system prompt must be enforced
+   by the worker itself; this is the polite client side of that contract. */
+var RG_SAGE_URL = 'https://sageai.suranjan104.workers.dev';
+var _rgSageLast = 0;
+function rgSageRequest(opts) {
+  var now = Date.now();
+  if (now - _rgSageLast < 1500) return Promise.reject(new Error('Sage is busy — try again in a moment.'));
+  _rgSageLast = now;
+  var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+  var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 45000) : null;
+  var o = Object.assign({}, opts || {}, ctl ? { signal: ctl.signal } : {});
+  return fetch(RG_SAGE_URL, o).then(function(r) {
+    if (timer) clearTimeout(timer);
+    if (!r.ok) throw new Error('Sage is unavailable right now (HTTP ' + r.status + ').');
+    return r;
+  }, function(e) {
+    if (timer) clearTimeout(timer);
+    throw new Error(e && e.name === 'AbortError' ? 'Sage took too long to answer.' : 'Sage could not be reached.');
+  });
+}
+/** The answer text from any of the worker's response shapes, or an error. */
+function rgSageText(d) {
+  if (d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) return String(d.choices[0].message.content);
+  if (d && d.content && d.content[0] && d.content[0].text) return String(d.content[0].text);
+  if (d && typeof d.response === 'string') return d.response;
+  if (d && typeof d.content === 'string') return d.content;
+  throw new Error('Sage returned no answer.');
+}
+window.rgSageRequest = rgSageRequest; window.rgSageText = rgSageText;
+
 // ── Sage AI ─────────────────────────────────────────────────────────
 function cipCallSage(prompt, onOk, onErr) {
   if (typeof rgLogQuery === 'function') rgLogQuery('climate', prompt);
-  fetch('https://sageai.suranjan104.workers.dev', {
+  rgSageRequest({
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -7975,35 +7999,29 @@ function cipCallSage(prompt, onOk, onErr) {
     })
   })
   .then(function(r) { return r.json(); })
-  .then(function(d) {
-    var text = '';
-    if (d.choices && d.choices[0] && d.choices[0].message) { text = d.choices[0].message.content || ''; }
-    else if (typeof d.response === 'string') { text = d.response; }
-    else if (typeof d.content === 'string') { text = d.content; }
-    else { text = JSON.stringify(d); }
-    onOk(String(text));
-  })
+  .then(function(d) { onOk(rgSageText(d)); })
   .catch(function(e) { if (onErr) onErr(e); });
 }
 
-function _sanitizeAiHtml(html) {
-  // Strip script/iframe tags and all inline event handlers before injecting AI output
-  return html
-    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-    .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, '')
-    .replace(/\s+on\w+\s*=\s*["'][^"']*["']/gi, '')
-    .replace(/javascript\s*:/gi, '');
+/* AI output is untrusted: it can echo text from an uploaded PDF, and a
+   crafted document can steer it into markup. Every AI formatter on this page
+   escapes first and only then adds its own, fixed markup — never the reverse.
+   A deny-list sanitiser cannot be made safe (an unquoted onerror= slips past). */
+function rgEsc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
+window.rgEsc = rgEsc;
 
 function cipFmt(text) {
-  var html = String(text)
+  return rgEsc(text)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-    .replace(/^#{1,3}\s+(.+)$/gm, '<div style="font-weight:600;color:var(--g2);margin:.6rem 0 .2rem">$1</div>')
-    .replace(/^(\d+)\.\s+/gm, '<strong style="color:var(--g)">$1.</strong> ')
+    .replace(/^#{1,3}\s+(.+)$/gm, '<div style="font-weight:600;margin:.6rem 0 .2rem">$1</div>')
+    .replace(/^(\d+)\.\s+/gm, '<strong>$1.</strong> ')
     .replace(/\n\n/g, '<br><br>')
     .replace(/\n/g, '<br>');
-  return _sanitizeAiHtml(html);
 }
 
 function cipRunSage(type, org, sec, outKey) {
@@ -8026,7 +8044,7 @@ function cipRunSage(type, org, sec, outKey) {
       btns.forEach(function(b){ b.disabled = false; });
     },
     function(e) {
-      out.innerHTML = '<span style="color:var(--rd)">⚠ Connection error: ' + (e && e.message ? e.message : 'Check your network') + '</span>';
+      out.innerHTML = '<span style="color:var(--crit-tx)">Sage AI is unavailable. ' + rgEsc(e && e.message ? e.message : 'Check your network.') + '</span>';
       btns.forEach(function(b){ b.disabled = false; });
     }
   );
@@ -8832,8 +8850,7 @@ function calculateLeadScore(lead) {
   if (lead.company) score += 15;
   if (lead.name) score += 10;
   if (lead.role && lead.role !== '') score += 8;
-  if (lead.market === 'sg' || lead.market === 'au') score += 20;
-  else if (lead.market === 'in') score += 10;
+  if (lead.market === 'eu' || lead.market === 'sg' || lead.market === 'au') score += 20;
   else if (lead.market) score += 5;
   if (lead.org_type === 'bank' || lead.org_type === 'listed' || lead.org_type === 'asset_manager' || lead.org_type === 'insurer') score += 15;
   else if (lead.org_type) score += 7;
@@ -8843,7 +8860,7 @@ function calculateLeadScore(lead) {
 }
 
 async function storeLead(leadData) {
-  if (!_supabase) return false;
+  if (!_supabase) throw new Error('lead store unavailable');
   try {
     var r = await _supabase.from('leads').insert([{
       email: leadData.email || '',
@@ -8851,21 +8868,24 @@ async function storeLead(leadData) {
       company: leadData.company || null,
       role: leadData.role || null,
       market: leadData.market || null,
-      company_type: leadData.org_type || null,
+      org_type: leadData.org_type || null,
       frameworks: leadData.frameworks || [],
       lead_score: calculateLeadScore(leadData),
       source: leadData.source || 'website',
       page_path: window.location.href
     }]);
-    // silenced in production
+    /* supabase-js reports a rejected insert in r.error rather than throwing;
+       ignoring it is how leads went missing without anyone noticing. */
+    if (r && r.error) throw r.error;
     return true;
-  } catch(e) { return false; }
+  } catch(e) { throw e; }
 }
 
 async function notifyLeadByEmail(leadData) {
   // Replace the placeholder below with your Web3Forms access key from web3forms.com
   var KEY = 'REPLACE_WITH_WEB3FORMS_KEY';
-  if (!KEY || KEY === 'REPLACE_WITH_WEB3FORMS_KEY') { console.info('[ReGenesis Lead]', JSON.stringify(leadData)); return; }
+  // No key configured: the Supabase insert is the record. Never log the lead's details to the console.
+  if (!KEY || KEY === 'REPLACE_WITH_WEB3FORMS_KEY') return;
   var mkt = {sg:'Singapore 🇸🇬',au:'Australia 🇦🇺',eu:'Europe 🇪🇺',other:'Global 🌐'};
   try {
     await fetch('https://api.web3forms.com/submit', {
@@ -8883,7 +8903,9 @@ async function notifyLeadByEmail(leadData) {
 }
 
 async function captureLead(leadData) {
-  await Promise.all([storeLead(leadData), notifyLeadByEmail(leadData)]);
+  // The insert decides success; the optional email notification never masks a failed insert.
+  notifyLeadByEmail(leadData);
+  await storeLead(leadData);
 }
 
 // ── Smart Lead Modal ──────────────────────────────────────────
@@ -8912,6 +8934,35 @@ function openLeadModal(source) {
   }
 }
 
+/* Modal focus management for every role="dialog" on the page: when one
+   opens, focus moves into it and Tab cycles inside it; when it closes, focus
+   returns to whatever opened it. */
+(function(){
+  var FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  var openers = new WeakMap(), lastFocus = null;
+  function visible(d){ var cs = getComputedStyle(d); return cs.display !== 'none' && cs.visibility !== 'hidden' && d.getClientRects().length > 0; }
+  function items(d){ return Array.prototype.filter.call(d.querySelectorAll(FOCUSABLE), function(el){ return el.getClientRects().length > 0; }); }
+  function current(){ var ds = document.querySelectorAll('[role="dialog"][aria-modal="true"]'); for (var i = ds.length - 1; i >= 0; i--) if (visible(ds[i])) return ds[i]; return null; }
+  document.addEventListener('focusin', function(e){ var d = current(); if (!d) lastFocus = e.target; else if (!d.contains(e.target)) { var f = items(d)[0]; if (f) f.focus(); } });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Tab') return; var d = current(); if (!d) return;
+    var f = items(d); if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  function watch(d){
+    var was = visible(d);
+    new MutationObserver(function(){
+      var now = visible(d); if (now === was) return; was = now;
+      if (now) { openers.set(d, lastFocus); setTimeout(function(){ var f = items(d); var t = f.find(function(el){ return !el.classList.contains('lm-close'); }) || f[0]; if (t) t.focus(); }, 30); }
+      else { var o = openers.get(d); if (o && document.contains(o)) o.focus(); }
+    }).observe(d, { attributes: true, attributeFilter: ['class', 'style'] });
+  }
+  function init(){ document.querySelectorAll('[role="dialog"][aria-modal="true"]').forEach(watch); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
 function closeLeadModal() {
   var m = document.getElementById('lead-modal');
   if (m) { m.classList.remove('open'); document.body.style.overflow=''; }
@@ -8932,8 +8983,8 @@ function lmGoStep(step) {
 }
 
 function lmSelectMarket(el, market) {
-  document.querySelectorAll('.lm-market-tile').forEach(function(t){ t.classList.remove('selected'); });
-  el.classList.add('selected');
+  document.querySelectorAll('.lm-market-tile').forEach(function(t){ t.classList.remove('selected'); t.setAttribute('aria-pressed','false'); });
+  el.classList.add('selected'); el.setAttribute('aria-pressed','true');
   _leadData.market = market;
   var btn = document.getElementById('lm-next-1');
   if (btn) { btn.disabled=false; btn.style.opacity='1'; btn.style.cursor='pointer'; btn.textContent='Continue →'; }
@@ -8941,6 +8992,7 @@ function lmSelectMarket(el, market) {
 
 function lmToggleCheck(el, fw) {
   el.classList.toggle('selected');
+  el.setAttribute('aria-pressed', el.classList.contains('selected') ? 'true' : 'false');
   var idx = _leadData.frameworks.indexOf(fw);
   if (idx === -1) _leadData.frameworks.push(fw); else _leadData.frameworks.splice(idx,1);
 }
@@ -8967,15 +9019,12 @@ async function lmSubmit() {
   var saveFailed = false;
   try { await captureLead(leadData); } catch (e) { saveFailed = true; }
   if (leadData.market) localStorage.setItem('rg_market', leadData.market);
-  var score = calculateLeadScore(leadData);
   lmGoStep(4);
   var mktNames = {sg:'Singapore (SGX · ACRA)',au:'Australia (AASB S2 · APRA)',eu:'Europe (ESRS · CSRD)',other:'Global'};
   var sub = document.getElementById('lm-success-sub');
   if (sub) sub.textContent = saveFailed
-    ? 'We hit a network hiccup saving your request — please also email hello@regenesisimpact.in so we don’t miss you.'
-    : 'Your '+(mktNames[leadData.market]||'')+" access request is saved. Our team will reach out within 24 hours with a tailored onboarding plan.";
-  var sn = document.getElementById('lm-score-num'); if(sn) sn.textContent = score+'/100';
-  var sf = document.getElementById('lm-score-fill'); setTimeout(function(){ if(sf) sf.style.width=score+'%'; },200);
+    ? 'We could not save your request just now. Please email info@regenesisimpact.in so we don’t miss you.'
+    : 'Your '+(mktNames[leadData.market] ? mktNames[leadData.market] + ' ' : '')+'request is saved. We will reply by email.';
   if (btn) { btn.textContent='Get Access →'; btn.disabled=false; }
 }
 
@@ -9166,6 +9215,16 @@ function isOwnerUser() {
 
 // ── ANALYTICS — anonymous session tracking into Supabase ──────────────
 // Fire-and-forget; never blocks the UI, never throws.
+/* Analytics and query logging run only after an explicit choice to allow
+   them (rg_consent_v1 = "granted"). Until then nothing is sent and no session
+   identifier is created. The choice can be changed from the footer. */
+function rgConsent() { try { return localStorage.getItem('rg_consent_v1'); } catch (e) { return null; } }
+window.rgSetConsent = function(v) {
+  try { localStorage.setItem('rg_consent_v1', v); if (v !== 'granted') localStorage.removeItem('rg_session'); } catch (e) {}
+  var b = document.getElementById('rg-consent'); if (b) b.hidden = true;
+  if (v === 'granted') rgTrack('page_view', 'home');
+};
+window.rgConsentOpen = function() { var b = document.getElementById('rg-consent'); if (b) { b.hidden = false; var y = b.querySelector('button'); if (y) y.focus(); } };
 function rgSession() {
   try {
     var s = localStorage.getItem('rg_session');
@@ -9203,7 +9262,7 @@ window.addEventListener('unhandledrejection', function(e) {
 
 function rgTrack(type, page) {
   try {
-    if (!_supabase) return;
+    if (!_supabase || rgConsent() !== 'granted') return;
     _supabase.from('events').insert([{
       session_id: rgSession(),
       event_type: type,
@@ -9240,7 +9299,7 @@ var RG_PROVENANCE_EVENTS = [
 
 function rgLogQuery(tool, prompt) {
   try {
-    if (!_supabase || !prompt) return;
+    if (!_supabase || !prompt || rgConsent() !== 'granted') return;
     _supabase.from('queries').insert([{
       session_id: rgSession(),
       tool: tool || 'advisor',
@@ -9486,13 +9545,6 @@ async function doModalLogin() {
   _authSetLoading(true);
 
   if (_authMode === 'signin') {
-    // Internal master access (username or email field accepts 'regenesis')
-    if ((email === 'regenesis' || email === 'regenesis@regenesisimpact.in') && pass === 'impact2026') {
-      _authSetLoading(false);
-      _currentUser = { email: 'regenesis@regenesisimpact.in', internal: true };
-      _onSignedIn(_currentUser);
-      return;
-    }
     var r = await _supabase.auth.signInWithPassword({ email: email, password: pass });
     if (r.error) { _authSetLoading(false); _authShowError(r.error.message); }
     // success handled by onAuthStateChange
@@ -13461,7 +13513,7 @@ window.issb_backToForm = function() {
      'Be specific, professional, and reference exact framework paragraphs where possible.';
 
    if (typeof rgLogQuery === 'function') rgLogQuery('gap_analysis', 'Report upload: ' + filename);
-   fetch('https://sageai.suranjan104.workers.dev', {
+   rgSageRequest({
      method:'POST', headers:{'Content-Type':'application/json'},
      body: JSON.stringify({
        model:'llama-3.3-70b-versatile',
@@ -13599,7 +13651,7 @@ window.issb_backToForm = function() {
  var snipMode = !!(snipBtn && snipBtn.classList.contains('on'));
  var typing = showTyping();
  try {
- var res = await fetch('https://sageai.suranjan104.workers.dev', {
+ var res = await rgSageRequest({
  method:'POST',
  headers:{'Content-Type':'application/json'},
  body: JSON.stringify({
@@ -14026,7 +14078,7 @@ window.issb_backToForm = function() {
  var _ev = (typeof rgSageEvidence === 'function') ? rgSageEvidence(prompt) : { context:'', facts:[] };
  if (_ev.context) kbCtx += '\n\n' + _ev.context;
  try {
- var res=await fetch('https://sageai.suranjan104.workers.dev',{
+ var res=await rgSageRequest({
  method:'POST',headers:{'Content-Type':'application/json'},
  body:JSON.stringify({model:'llama-3.3-70b-versatile',max_tokens:1500,
  system:'You are Sage, an expert ESG and sustainability advisor at ReGenesis Impact.'+kbCtx,
@@ -14035,7 +14087,7 @@ window.issb_backToForm = function() {
  var d=await res.json();
  var text=(d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content)||
  (d.content&&d.content[0]&&d.content[0].text)||'Unable to generate response.';
- textEl.innerHTML=text.replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+ textEl.innerHTML=rgEsc(text).replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
    + ((typeof rgSageGroundCheck === 'function')
       ? rgSageGroundNotice(rgSageGroundCheck(text, _ev.facts)) : '');
  } catch(e) {
@@ -14568,19 +14620,19 @@ setTimeout(function(){ ciDrawDonut(12500,8200,145000,165700); ciDrawDcPathway(16
 
 
 function ciFormatResponse(text) {
-  // Format Sage AI responses with light markdown-like styling
-  return text
-    .replace(/\*\*([^*]+)\*\*/g, '<strong style="color:var(--acc)">$1</strong>')
-    .replace(/\*([^*]+)\*/g, '<em style="color:var(--warn);font-style:normal">$1</em>')
+  // Light markdown for Sage answers, on escaped text (see rgEsc).
+  return rgEsc(text)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
     .replace(/^#{1,3}\s+(.+)$/gm, '<span class="s-h">$1</span>')
-    .replace(/^(\d+)\.\s+/gm, '<strong style="color:var(--acc)">$1.</strong> ')
+    .replace(/^(\d+)\.\s+/gm, '<strong>$1.</strong> ')
     .replace(/\n\n/g, '<br><br>')
     .replace(/\n/g, '<br>');
 }
 
 function ciCallSage(prompt, onOk, onErr) {
   if (typeof rgLogQuery === 'function') rgLogQuery('credits', prompt);
-  fetch('https://sageai.suranjan104.workers.dev', {
+  rgSageRequest({
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({
@@ -14591,14 +14643,7 @@ function ciCallSage(prompt, onOk, onErr) {
     })
   })
   .then(function(r){ return r.json(); })
-  .then(function(d){
-    var text = '';
-    if (d.choices && d.choices[0] && d.choices[0].message) { text = d.choices[0].message.content || ''; }
-    else if (typeof d.response === 'string') { text = d.response; }
-    else if (typeof d.content === 'string') { text = d.content; }
-    else { text = JSON.stringify(d); }
-    onOk(String(text));
-  })
+  .then(function(d){ onOk(rgSageText(d)); })
   .catch(function(e){ if(onErr) onErr(e); });
 }
 
@@ -14620,7 +14665,7 @@ function ciAskRun(type, org, sec, outKey) {
       if (info) info.textContent = 'Generated in '+(((Date.now()-t0)/1000).toFixed(1))+'s · Sage AI · Groq llama-3.3-70b';
     },
     function(e){
-      out.innerHTML = '<span style="color:var(--cr)">⚠ Sage AI connection failed. Please check your network. Error: '+(e&&e.message?e.message:'unknown')+'</span>';
+      out.innerHTML = '<span style="color:var(--crit-tx)">Sage AI is unavailable. ' + rgEsc(e && e.message ? e.message : 'Please try again.') + '</span>';
     }
   );
 }
@@ -14822,6 +14867,8 @@ window.ciCopy = function(outId) {
 .cr-cert.show{display:block;animation:fadeUp .4s ease}
 .cr-cert-title{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--lime);margin-bottom:.5rem}
 .cr-cert-id{font-family:var(--font-mono);font-size:.68rem;color:var(--ink-2);margin-bottom:1rem}
+.cr-sim-banner{margin:1rem 0 0;padding:.75rem 1rem;border:1px solid var(--warn);border-radius:var(--r-2);font-size:.82rem;line-height:1.55;color:var(--ink-1)}
+.cr-sim-banner strong{color:var(--ink-0)}
 /* TOKENISATION INFO */
 .cr-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.5rem}
 .cr-info-card{background:var(--bg-sunk);border:1px solid rgba(var(--acc-rgb),.12);border-radius:var(--r-3);padding:1.5rem}
@@ -14865,7 +14912,7 @@ window.ciCopy = function(outId) {
     <div class="cr-stats">
       <div class="cr-stat"><div class="cr-stat-val" id="cr-gross-emissions">—</div><div class="cr-stat-lbl">Gross tCO₂e</div></div>
       <div class="cr-stat"><div class="cr-stat-val" style="color:var(--info-tx)" id="cr-credits-held">0</div><div class="cr-stat-lbl">Credits Held (tCO₂e)</div></div>
-      <div class="cr-stat"><div class="cr-stat-val" style="color:var(--crit-tx)" id="cr-net-position">—</div><div class="cr-stat-lbl">Net Position (tCO₂e)</div></div>
+      <div class="cr-stat"><div class="cr-stat-val" id="cr-net-position">—</div><div class="cr-stat-lbl">Credits retired (reported separately)</div></div>
     </div>
     <div style="padding:.75rem 1rem">
       <button class="demo-load-btn" onclick="showDemoDrawer('credits')" style="width:100%;text-align:center">Load Demo Portfolio</button>
@@ -14878,9 +14925,10 @@ window.ciCopy = function(outId) {
     <!-- MARKETPLACE -->
     <div class="cr-section active" id="crs-marketplace">
       <div class="cr-page-hdr">
-        <div class="cr-eyebrow">Tokenised Carbon Credits · On-chain Verified</div>
-        <h1 class="cr-page-title">Carbon &amp; <em>Blue Credits</em> Exchange</h1>
-        <p class="cr-page-sub">Browse, purchase and retire verified tokenised carbon credits. Each credit is an ERC-1155 token on Polygon — immutable, fractional, and directly linked to your GHG inventory for net emission calculations.</p>
+        <div class="cr-eyebrow">Simulation · Illustrative projects and prices</div>
+        <h1 class="cr-page-title">Carbon credit <em>simulator</em></h1>
+        <p class="cr-page-sub">Practise how a credit portfolio, retirements and the IFRS S2 / ESRS E1 credit disclosures fit together. The projects, prices and quantities below are illustrative; nothing here is bought, sold, transferred or retired, and no record here is evidence for a filing.</p>
+        <div class="cr-sim-banner" role="note"><strong>Simulation.</strong> Real credits are bought from a developer, broker or exchange and retired in the issuing registry (for example Verra or Gold Standard), which issues the retirement record you disclose. Credits are reported separately from gross emissions; they never reduce your Scope 1, 2 or 3 totals.</div>
       </div>
       <div class="cr-filter-bar">
         <span class="cr-filter-label">FILTER:</span>
@@ -14926,7 +14974,7 @@ window.ciCopy = function(outId) {
       <div class="cr-page-hdr">
         <div class="cr-eyebrow">♻️ Plastic Credits · Ocean &amp; River Plastic Prevention</div>
         <h1 class="cr-page-title">Plastic <em>Credits</em></h1>
-        <p class="cr-page-sub">Verified, tokenised plastic credits — each unit represents 1 kg of plastic waste collected and responsibly recycled, prevented from entering the ocean. Aligned with Plastic Bank, rePurpose Global, CleanHub, Verra PWR, and PCX standards.</p>
+        <p class="cr-page-sub">Illustrative plastic credits — each unit represents 1 kg of plastic waste collected and responsibly recycled, prevented from entering the ocean. Aligned with Plastic Bank, rePurpose Global, CleanHub, Verra PWR, and PCX standards.</p>
       </div>
 
       <!-- Competitive landscape band -->
@@ -14935,7 +14983,7 @@ window.ciCopy = function(outId) {
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1rem">
           <div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.85rem">
             <div style="font-size:.72rem;font-weight:700;color:var(--info-tx);margin-bottom:.25rem">Plastic Bank</div>
-            <div style="font-size:.65rem;color:var(--ink-2);line-height:1.5">Exchange Standard · Blockchain-verified · Haiti, Philippines, Indonesia, Kenya · Premium social co-benefits · IBM blockchain tracking · 1 credit = 1 kg</div>
+            <div style="font-size:.65rem;color:var(--ink-2);line-height:1.5">Illustrative · Haiti, Philippines, Indonesia, Kenya · Social co-benefits · 1 credit = 1 kg</div>
           </div>
           <div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.85rem">
             <div style="font-size:.72rem;font-weight:700;color:var(--info-tx);margin-bottom:.25rem">rePurpose Global</div>
@@ -14958,7 +15006,7 @@ window.ciCopy = function(outId) {
             <div style="font-size:.65rem;color:var(--ink-2);line-height:1.5">Bureau Veritas certified · Independent audit · B-Corp aligned supply chains · Widely accepted by FMCG &amp; packaging brands for plastic neutral claims · UK &amp; EU market leader</div>
           </div>
         </div>
-        <div style="font-size:.68rem;color:var(--ink-2);line-height:1.65"><strong style="color:var(--info-tx)">ReGenesis Impact advantage:</strong> We aggregate verified credits across all major standards onto a single ERC-1155 tokenised registry on Polygon — enabling instant purchase, on-chain verification, and direct linkage to your GHG/plastic footprint inventory. No single-registry lock-in.</div>
+        <div style="font-size:.68rem;color:var(--ink-2);line-height:1.65"><strong>How real credits work:</strong> each standard keeps its own registry. A credit is retired in that registry, and the registry’s retirement record — not a screen in this simulator — is the evidence an assurer will ask for.</div>
       </div>
 
       <!-- Why plastic credits -->
@@ -15019,7 +15067,7 @@ window.ciCopy = function(outId) {
           </div>
         </div>
         <div style="margin-top:.75rem;font-size:.68rem;color:var(--ink-2);line-height:1.6">
-          <strong style="color:var(--cat-4-tx)">ReGenesis Impact advantage:</strong> We aggregate TNFD-aligned biodiversity credits from WCS, Terrasos, and Gold Standard BioDiversity into a single ERC-1155 tokenised registry on Polygon. Each credit includes species richness, ecosystem integrity, and threat-reduction metrics — all linkable to your TNFD LEAP disclosure.
+          <strong>Note:</strong> biodiversity credit methodologies are still emerging and are not interchangeable with carbon credits. The entries here are illustrative; check each scheme’s own registry and methodology before relying on one in a TNFD-aligned disclosure.
         </div>
       </div>
 
@@ -15048,12 +15096,12 @@ window.ciCopy = function(outId) {
       <div class="cr-page-hdr">
         <div class="cr-eyebrow">Holdings &amp; Retirements</div>
         <h1 class="cr-page-title">My <em>Carbon Portfolio</em></h1>
-        <p class="cr-page-sub">Track your purchased credits, retirements and net emissions position. Retired credits are permanently burned on-chain — creating an immutable audit trail linked to your GHG inventory.</p>
+        <p class="cr-page-sub">Your simulated holdings and retirements, kept in this browser only. Credits are shown beside your gross inventory, never netted against it.</p>
       </div>
       <div class="cr-portfolio-header">
         <div class="cr-pf-card"><div class="cr-pf-val" style="color:var(--lime)" id="pf-held">0 t</div><div class="cr-pf-lbl">CREDITS HELD (tCO₂e)</div></div>
         <div class="cr-pf-card"><div class="cr-pf-val" style="color:var(--crit-tx)" id="pf-retired">0 t</div><div class="cr-pf-lbl">CREDITS RETIRED (tCO₂e)</div></div>
-        <div class="cr-pf-card"><div class="cr-pf-val" style="color:var(--warn)" id="pf-net">—</div><div class="cr-pf-lbl">NET EMISSIONS POSITION</div></div>
+        <div class="cr-pf-card"><div class="cr-pf-val" id="pf-net">—</div><div class="cr-pf-lbl">Gross emissions (unchanged by credits)</div></div>
       </div>
       <div style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;color:var(--acc);margin-bottom:.75rem;text-transform:uppercase">Holdings</div>
       <table class="cr-holding-table">
@@ -15070,13 +15118,13 @@ window.ciCopy = function(outId) {
     <!-- RETIRE CREDITS -->
     <div class="cr-section" id="crs-retire">
       <div class="cr-page-hdr">
-        <div class="cr-eyebrow">Permanent Retirement · On-chain Burn</div>
+        <div class="cr-eyebrow">Practice retirement · simulation</div>
         <h1 class="cr-page-title">Retire <em>Credits</em></h1>
-        <p class="cr-page-sub">Retire (burn) tokens to permanently offset your emissions. Each retirement generates an on-chain transaction ID and a downloadable certificate for your ISSB S2 / GHG Protocol disclosure.</p>
+        <p class="cr-page-sub">Record a simulated retirement to see how it would appear in an IFRS S2 paragraph 36(e) or ESRS E1-7 disclosure. The record generated here is a practice note, not a registry retirement.</p>
       </div>
       <div class="cr-retire-form">
         <div class="cr-retire-title">Retirement Workflow</div>
-        <div class="cr-retire-sub">Select credits from your portfolio, link to a GHG inventory scope, and retire permanently. The net position in your GHG inventory updates automatically.</div>
+        <div class="cr-retire-sub">Select simulated holdings and record a practice retirement. Your gross inventory never changes: disclosure rules report credits separately from emissions.</div>
         <div class="cr-retire-grid">
           <div class="cr-field"><label>Credit Project (from your holdings)</label><select id="retire-project"><option value="">No carbon credits held — buy some first</option></select></div>
           <div class="cr-field"><label>Amount (tCO₂e)</label><input type="number" id="retire-amount" placeholder="e.g. 500" min="1" oninput="crUpdateRetireImpact()"></div>
@@ -15085,12 +15133,12 @@ window.ciCopy = function(outId) {
           <div class="cr-field" style="grid-column:1/-1"><label>Beneficiary Organisation</label><input id="retire-org" placeholder="Legal entity name for retirement certificate"></div>
         </div>
         <div class="cr-retire-impact" id="retire-impact-box">Enter an amount above to see the emissions impact of this retirement.</div>
-        <button class="cr-retire-btn" onclick="crExecuteRetirement()">🔥 Retire &amp; Burn Tokens →</button>
+        <button class="cr-retire-btn" onclick="crExecuteRetirement()">Record practice retirement →</button>
         <div class="cr-cert" id="retire-cert">
           <div style="font-size:2rem;margin-bottom:.75rem">🎖️</div>
           <div class="cr-cert-title">Retirement Certificate Issued</div>
           <div class="cr-cert-id" id="retire-cert-id"></div>
-          <p style="font-size:.78rem;color:var(--ink-2);margin-top:.75rem;line-height:1.65">This retirement has been permanently recorded on the Polygon blockchain. Your GHG inventory net position has been updated. Download your certificate for ISSB S2 disclosure.</p>
+          <p style="font-size:.78rem;color:var(--ink-2);margin-top:.75rem;line-height:1.65">This simulated retirement is saved in this browser only. Your gross inventory is unchanged; the credit appears separately, as disclosure rules require. The practice note is not a retirement certificate.</p>
           <button onclick="crDownloadCert()" style="margin-top:1rem;background:rgba(var(--acc-rgb),.1);border:1px solid rgba(var(--acc-rgb),.25);color:var(--lime);padding:.55rem 1.25rem;border-radius:var(--r-1);font-size:.72rem;cursor:pointer;font-family:var(--font-mono)">Download Certificate PDF →</button>
         </div>
       </div>
@@ -15099,52 +15147,17 @@ window.ciCopy = function(outId) {
     <!-- HOW IT WORKS -->
     <div class="cr-section" id="crs-how">
       <div class="cr-page-hdr">
-        <div class="cr-eyebrow">Blockchain Infrastructure · Polygon ERC-1155</div>
-        <h1 class="cr-page-title">How <em>Tokenisation</em> Works</h1>
-        <p class="cr-page-sub">Every carbon credit on ReGenesis Impact is a verified, on-chain token. Here is the full lifecycle — from real-world verification to on-chain retirement and GHG inventory update.</p>
+        <div class="cr-eyebrow">How real carbon credits work</div>
+        <h1 class="cr-page-title">From project to <em>disclosure</em></h1>
+        <p class="cr-page-sub">What happens outside this simulator, and what the disclosure standards ask for.</p>
       </div>
       <div class="cr-how-grid">
-        <div class="cr-how-step"><div class="cr-how-num">01</div><div class="cr-how-title">Real-world Verification</div><div class="cr-how-desc">Third-party auditor (Bureau Veritas, TÜV SÜD) validates that 1 tCO₂e has been sequestered or avoided at the project site. Verra VCS or Gold Standard registry confirms credit issuance.</div><div class="cr-arrow">→</div></div>
-        <div class="cr-how-step"><div class="cr-how-num">02</div><div class="cr-how-title">On-chain Minting</div><div class="cr-how-desc">1 verified credit = 1 ERC-1155 token minted on Polygon. Token metadata includes: project GPS coordinates, vintage year, methodology, auditor name, registry ID. Immutable and fractionalisable to 0.001 t.</div><div class="cr-arrow">→</div></div>
-        <div class="cr-how-step"><div class="cr-how-num">03</div><div class="cr-how-title">Exchange &amp; Transfer</div><div class="cr-how-desc">Companies browse the marketplace, purchase tokens at spot price. Ownership transfers on-chain instantly. Portfolio shows real-time holdings. Price discovery via transparent order book.</div><div class="cr-arrow">→</div></div>
-        <div class="cr-how-step"><div class="cr-how-num">04</div><div class="cr-how-title">Retirement &amp; Net Position</div><div class="cr-how-desc">Retiring a token permanently burns it on-chain (irreversible). Smart contract fires an event updating the company's GHG inventory: Net emissions = Gross tCO₂e − Retired tokens. Retirement certificate generated automatically.</div></div>
+        <div class="cr-how-step"><div class="cr-how-num">01</div><div class="cr-how-title">Validation and verification</div><div class="cr-how-desc">An accredited validation and verification body checks the project against a registered methodology. The standard (for example Verra or Gold Standard) then issues credits into its registry.</div><div class="cr-arrow">→</div></div>
+        <div class="cr-how-step"><div class="cr-how-num">02</div><div class="cr-how-title">Purchase</div><div class="cr-how-desc">Credits are bought from a developer, broker or exchange and transferred to the buyer’s registry account. Prices vary widely by project type, vintage and quality.</div><div class="cr-arrow">→</div></div>
+        <div class="cr-how-step"><div class="cr-how-num">03</div><div class="cr-how-title">Retirement</div><div class="cr-how-desc">The holder retires credits in the registry. The registry’s public retirement record, with serial numbers and beneficiary, is the evidence to keep.</div><div class="cr-arrow">→</div></div>
+        <div class="cr-how-step"><div class="cr-how-num">04</div><div class="cr-how-title">Disclosure</div><div class="cr-how-desc">IFRS S2 (paragraph 36(e)) and ESRS E1-7 ask for credits to be disclosed separately from gross emissions: how many, the type, the standard, and whether they are removals or reductions.</div></div>
       </div>
-      <div style="margin-top:2rem;font-family:var(--font-mono);font-size:.65rem;letter-spacing:.12em;color:var(--acc);text-transform:uppercase;margin-bottom:.75rem">Token Flow Architecture</div>
-      <div class="cr-chain-flow">
-        <div class="cr-chain-node">Project Site<br><span style="font-size:.5rem;color:var(--ink-2)">GPS verified</span></div><span class="cr-chain-arrow">→</span>
-        <div class="cr-chain-node">Auditor<br><span style="font-size:.5rem;color:var(--ink-2)">Verra / GS</span></div><span class="cr-chain-arrow">→</span>
-        <div class="cr-chain-node">Registry<br><span style="font-size:.5rem;color:var(--ink-2)">VCU issuance</span></div><span class="cr-chain-arrow">→</span>
-        <div class="cr-chain-node">Smart Contract<br><span style="font-size:.5rem;color:var(--ink-2)">ERC-1155 mint</span></div><span class="cr-chain-arrow">→</span>
-        <div class="cr-chain-node">Marketplace<br><span style="font-size:.5rem;color:var(--ink-2)">Price discovery</span></div><span class="cr-chain-arrow">→</span>
-        <div class="cr-chain-node">Company Wallet<br><span style="font-size:.5rem;color:var(--ink-2)">Portfolio</span></div><span class="cr-chain-arrow">→</span>
-        <div class="cr-chain-node">🔥 Retire<br><span style="font-size:.5rem;color:var(--ink-2)">Burn on-chain</span></div><span class="cr-chain-arrow">→</span>
-        <div class="cr-chain-node">GHG Inventory<br><span style="font-size:.5rem;color:var(--ink-2)">Net position ↓</span></div>
-      </div>
-      <div style="margin-top:2rem">
-        <div style="font-family:var(--font-mono);font-size:.65rem;letter-spacing:.12em;color:var(--acc);text-transform:uppercase;margin-bottom:.75rem">Tracking Financed &amp; Indirect Emissions (Scope 3 Cat 15)</div>
-        <div class="cr-info-grid">
-          <div class="cr-info-card">
-            <div class="cr-info-icon">🏦</div>
-            <div class="cr-info-title">Financed Emissions (PCAF)</div>
-            <div class="cr-info-body">Banks and asset managers use <strong>PCAF attribution factors</strong> to apportion their investee companies' emissions. Formula: Financed Emissions = (Outstanding Loan ÷ Enterprise Value) × Borrower's Total Emissions. Tokenised credits can be allocated back to specific loan portfolios — each retirement is tagged with the investee company ID, automatically reducing the bank's attributed Scope 3 Cat 15 position. Data quality score (1–5) tracked per PCAF Standard v2.</div>
-          </div>
-          <div class="cr-info-card">
-            <div class="cr-info-icon">🏭</div>
-            <div class="cr-info-title">Supply Chain (Cat 1–14)</div>
-            <div class="cr-info-body">Upstream and downstream Scope 3 categories are tracked by linking <strong>purchase orders → supplier emissions data</strong>. Suppliers upload their emissions certificates (tokenised or PDF). The platform uses spend-based and physical unit methods per GHG Protocol Scope 3 Standard. Category 1 (purchased goods), Cat 4 (upstream transport) and Cat 11 (use of sold products) are the highest-materiality categories for most sectors. Each supplier's verified emissions token links directly to your Cat 1 inventory line item.</div>
-          </div>
-          <div class="cr-info-card">
-            <div class="cr-info-icon">📍</div>
-            <div class="cr-info-title">Geospatial Emission Mapping</div>
-            <div class="cr-info-body">Each token carries <strong>GPS coordinates</strong> of the emission source or sequestration site. This allows overlay on our Spatial Intelligence map — you can visualise where your Scope 3 supply chain emissions originate, identify high-risk supplier geographies, and match offset projects to emission hotspots. Blue carbon credits from mangrove coastlines can offset coastal facility emissions with geographic proximity matching.</div>
-          </div>
-          <div class="cr-info-card">
-            <div class="cr-info-icon">⛓️</div>
-            <div class="cr-info-title">Immutable Audit Trail</div>
-            <div class="cr-info-body">Every purchase, transfer and retirement event is permanently recorded on <strong>Polygon blockchain</strong>. This provides regulators, auditors and investors with tamper-proof evidence of emission reductions. Smart contract events automatically push retirement confirmations to the ISSB S2 Report Generator — Para 36(e)(i) carbon credit disclosure is auto-populated with verified on-chain data, including registry, vintage year, and chain transaction ID.</div>
-          </div>
-        </div>
-      </div>
+      <div class="cr-sim-banner" role="note" style="margin-top:1.5rem"><strong>In this simulator</strong> nothing is sent anywhere: holdings and practice retirements are stored on your device, the references are local, and no registry, wallet or payment is involved.</div>
     </div>
 
   </div><!-- /cr-main -->
@@ -16419,26 +16432,30 @@ function crLoad() {
 }
 crLoad();
 
+/* Illustrative catalogue for the simulator. Project names, IDs, quantities and
+   prices are invented for practice; IDs use a DEMO- prefix so they can never be
+   mistaken for real registry serials. Prices sit in plausible public ranges
+   (EUR per tCO2e, per kg of plastic, or per biodiversity unit). */
 var _CR_PROJECTS = [
-  { id:'VCS-4821', name:'Sundarbans Blue Carbon Mangrove Restoration', loc:'Sundarbans, Bangladesh', type:'blue', registry:'Verra VCS', vintage:'2024', methodology:'VM0033 — Tidal Wetlands', available:42000, price:4800, sdgs:['13','14','15'], desc:'Restoration of 2,400 hectares of Sundarbans mangroves. Delivers coastal protection, fisheries habitat and biodiversity co-benefits alongside carbon sequestration.' },
-  { id:'GS-2093', name:'Turkana Solar + Clean Cookstove Community', loc:'Northern Kenya', type:'tech', registry:'Gold Standard', vintage:'2023', methodology:'GS Technology & Practices', available:85000, price:2200, sdgs:['3','7','13'], desc:'Distributed solar and clean cookstove program replacing biomass fuel in 12,000 rural households, reducing indoor air pollution and Scope 1 emissions.' },
-  { id:'VCS-3814', name:'Xingu Basin Avoided Deforestation (REDD+)', loc:'Pará, Brazil', type:'nature', registry:'Verra VCS', vintage:'2024', methodology:'VM0015 — REDD+', available:31000, price:3600, sdgs:['13','15'], desc:'Protecting 6,800 ha of threatened Xingu basin rainforest from agricultural conversion. REDD+ architecture with 30-year permanence buffer.' },
-  { id:'GS-4109', name:'Palawan Seagrass &amp; Coastal Wetland', loc:'Palawan, Philippines', type:'blue', registry:'Gold Standard', vintage:'2025', methodology:'Gold Standard Blue Carbon', available:18500, price:5200, sdgs:['13','14','15'], desc:'First-of-kind seagrass restoration project on the Coral Triangle coast. Seagrass meadows sequester carbon 35× faster than tropical forests per unit area.' },
-  { id:'VCS-2271', name:'Carpathian Watershed Reforestation', loc:'Carpathians, Romania', type:'nature', registry:'Verra VCS', vintage:'2023', methodology:'VM0047 — ARR', available:55000, price:2800, sdgs:['6','13','15'], desc:'Afforestation of 4,200 ha in the southern Carpathians with native beech and fir. Water security and soil erosion co-benefits for downstream communities.' },
-  { id:'VCS-5512', name:'North Sea Basin Direct Air Capture (DAC)', loc:'Jutland, Denmark', type:'removal', registry:'Verra VCS', vintage:'2024', methodology:'VM0049 — DAC', available:8000, price:8500, sdgs:['9','13'], desc:'Industrial direct air capture facility permanently mineralising atmospheric CO₂ into geological storage. Highest permanence rating. Suitable for hard-to-abate sector offsets.' },
-  { id:'GS-3344', name:'Raja Ampat Coral &amp; Seagrass Reef Restoration', loc:'Raja Ampat, Indonesia', type:'blue', registry:'Gold Standard', vintage:'2024', methodology:'Gold Standard Blue Carbon', available:12000, price:6100, sdgs:['13','14'], desc:'Coral reef and seagrass restoration across 800 ha in Raja Ampat waters. Unique dual-ecosystem project providing reef protection, fish habitat and blue carbon sequestration.' },
-  { id:'VCS-1982', name:'Quirimbas Mangrove Plantation Belt', loc:'Quirimbas, Mozambique', type:'blue', registry:'Verra VCS', vintage:'2023', methodology:'VM0033 — Tidal Wetlands', available:28000, price:4200, sdgs:['13','14','15'], desc:'10-year mangrove planting program along 180 km of the Quirimbas coastline, providing storm surge protection to coastal communities and significant blue carbon storage.' },
+  { id:'DEMO-01', name:'Sundarbans Blue Carbon Mangrove Restoration', loc:'Sundarbans, Bangladesh', type:'blue', registry:'Verra VCS', vintage:'2024', methodology:'VM0033 — Tidal Wetlands', available:42000, price:28, sdgs:['13','14','15'], desc:'Restoration of 2,400 hectares of Sundarbans mangroves. Delivers coastal protection, fisheries habitat and biodiversity co-benefits alongside carbon sequestration.' },
+  { id:'DEMO-02', name:'Turkana Solar + Clean Cookstove Community', loc:'Northern Kenya', type:'tech', registry:'Gold Standard', vintage:'2023', methodology:'GS Technology & Practices', available:85000, price:9, sdgs:['3','7','13'], desc:'Distributed solar and clean cookstove program replacing biomass fuel in 12,000 rural households, reducing indoor air pollution and Scope 1 emissions.' },
+  { id:'DEMO-03', name:'Xingu Basin Avoided Deforestation (REDD+)', loc:'Pará, Brazil', type:'nature', registry:'Verra VCS', vintage:'2024', methodology:'VM0015 — REDD+', available:31000, price:12, sdgs:['13','15'], desc:'Protecting 6,800 ha of threatened Xingu basin rainforest from agricultural conversion. REDD+ architecture with 30-year permanence buffer.' },
+  { id:'DEMO-04', name:'Palawan Seagrass &amp; Coastal Wetland', loc:'Palawan, Philippines', type:'blue', registry:'Gold Standard', vintage:'2025', methodology:'Gold Standard Blue Carbon', available:18500, price:34, sdgs:['13','14','15'], desc:'First-of-kind seagrass restoration project on the Coral Triangle coast. Seagrass meadows sequester carbon 35× faster than tropical forests per unit area.' },
+  { id:'DEMO-05', name:'Carpathian Watershed Reforestation', loc:'Carpathians, Romania', type:'nature', registry:'Verra VCS', vintage:'2023', methodology:'VM0047 — ARR', available:55000, price:22, sdgs:['6','13','15'], desc:'Afforestation of 4,200 ha in the southern Carpathians with native beech and fir. Water security and soil erosion co-benefits for downstream communities.' },
+  { id:'DEMO-06', name:'North Sea Basin Direct Air Capture (DAC)', loc:'Jutland, Denmark', type:'removal', registry:'Verra VCS', vintage:'2024', methodology:'VM0049 — DAC', available:8000, price:650, sdgs:['9','13'], desc:'Industrial direct air capture facility permanently mineralising atmospheric CO₂ into geological storage. Highest permanence rating. Suitable for hard-to-abate sector offsets.' },
+  { id:'DEMO-07', name:'Raja Ampat Coral &amp; Seagrass Reef Restoration', loc:'Raja Ampat, Indonesia', type:'blue', registry:'Gold Standard', vintage:'2024', methodology:'Gold Standard Blue Carbon', available:12000, price:36, sdgs:['13','14'], desc:'Coral reef and seagrass restoration across 800 ha in Raja Ampat waters. Unique dual-ecosystem project providing reef protection, fish habitat and blue carbon sequestration.' },
+  { id:'DEMO-08', name:'Quirimbas Mangrove Plantation Belt', loc:'Quirimbas, Mozambique', type:'blue', registry:'Verra VCS', vintage:'2023', methodology:'VM0033 — Tidal Wetlands', available:28000, price:26, sdgs:['13','14','15'], desc:'10-year mangrove planting program along 180 km of the Quirimbas coastline, providing storm surge protection to coastal communities and significant blue carbon storage.' },
   // ── PLASTIC CREDITS ──
-  { id:'PCX-0841', name:'Java Sea Coastline Ocean Plastic Recovery', loc:'Semarang, Indonesia', type:'plastic', creditUnit:'kg plastic', registry:'Plastic Credit Exchange (PCX)', vintage:'2024', methodology:'PCX Standard v2.0', available:420000, price:85, unit:'kg', sdgs:['12','14','17'], desc:'Ocean-bound plastic collection and verified recycling from Java\'s northern coastal communities. Each credit = 1 kg plastic prevented from entering ocean. Partnered with Recykal platform for end-to-end chain of custody. rePurpose Global verified.' },
-  { id:'PCX-0312', name:'Kerala Fishing Net &amp; Ghost Gear Recovery', loc:'Cebu, Philippines', type:'plastic', creditUnit:'kg plastic', registry:'Verra Plastic Waste Reduction', vintage:'2024', methodology:'Verra PWR — Fishing Gear', available:95000, price:120, unit:'kg', sdgs:['14','15'], desc:'Collection and responsible recycling of abandoned fishing nets (ghost gear) from Kerala waters. Ghost gear accounts for 46% of the Great Pacific Garbage Patch. First-of-kind Verra PWR certified project in the region.' },
-  { id:'PCX-1155', name:'Volta Basin Plastic Interception Program', loc:'Accra &amp; Kumasi, Ghana', type:'plastic', creditUnit:'kg plastic', registry:'CleanHub Certified', vintage:'2024', methodology:'CleanHub Ocean Bound Standard', available:750000, price:65, unit:'kg', sdgs:['6','12','13'], desc:'River plastic interception across 8 collection points on the Volta before it reaches the Gulf of Guinea. Uses WeRobotics drone monitoring for volume verification. Community-led collection with fair wage certification.' },
-  { id:'PCX-2290', name:'Accra Informal Waste Picker Formalisation', loc:'Accra, Ghana', type:'plastic', creditUnit:'kg plastic', registry:'rePurpose Global', vintage:'2025', methodology:'rePurpose Action Standard v3', available:310000, price:95, unit:'kg', sdgs:['1','8','12'], desc:'Formalises and upgrades 2,400 informal waste pickers in Accra, channeling collected plastics to certified recyclers. Delivers strong social co-benefits (fair wages, health insurance, digital IDs). Aligned with Plastic Bank methodology.' },
-  { id:'PCX-0077', name:'Coral Triangle Marine Plastic Cleanup', loc:'Raja Ampat, Indonesia', type:'plastic', creditUnit:'kg plastic', registry:'Plastic Bank', vintage:'2024', methodology:'Plastic Bank Exchange Standard', available:52000, price:145, unit:'kg', sdgs:['1','14'], desc:'Premium ocean plastic removal from pristine Coral Triangle marine protected areas. Plastic Bank members exchange collected ocean plastic for income, food, and digital financial services. Biodiversity co-benefit verified by WWF.' },
+  { id:'DEMO-09', name:'Java Sea Coastline Ocean Plastic Recovery', loc:'Semarang, Indonesia', type:'plastic', creditUnit:'kg plastic', registry:'Plastic Credit Exchange (PCX)', vintage:'2024', methodology:'PCX Standard v2.0', available:420000, price:0.45, unit:'kg', sdgs:['12','14','17'], desc:'Ocean-bound plastic collection and verified recycling from Java\'s northern coastal communities. Each credit = 1 kg plastic prevented from entering ocean. Partnered with Recykal platform for end-to-end chain of custody. rePurpose Global verified.' },
+  { id:'DEMO-10', name:'Visayas Fishing Net &amp; Ghost Gear Recovery', loc:'Cebu, Philippines', type:'plastic', creditUnit:'kg plastic', registry:'Verra Plastic Waste Reduction', vintage:'2024', methodology:'Verra PWR — Fishing Gear', available:95000, price:0.7, unit:'kg', sdgs:['14','15'], desc:'Collection and responsible recycling of abandoned fishing nets (ghost gear) from Kerala waters. Ghost gear accounts for 46% of the Great Pacific Garbage Patch. First-of-kind Verra PWR certified project in the region.' },
+  { id:'DEMO-11', name:'Volta Basin Plastic Interception Program', loc:'Accra &amp; Kumasi, Ghana', type:'plastic', creditUnit:'kg plastic', registry:'CleanHub Certified', vintage:'2024', methodology:'CleanHub Ocean Bound Standard', available:750000, price:0.35, unit:'kg', sdgs:['6','12','13'], desc:'River plastic interception across 8 collection points on the Volta before it reaches the Gulf of Guinea. Uses WeRobotics drone monitoring for volume verification. Community-led collection with fair wage certification.' },
+  { id:'DEMO-12', name:'Accra Informal Waste Picker Formalisation', loc:'Accra, Ghana', type:'plastic', creditUnit:'kg plastic', registry:'rePurpose Global', vintage:'2025', methodology:'rePurpose Action Standard v3', available:310000, price:0.5, unit:'kg', sdgs:['1','8','12'], desc:'Formalises and upgrades 2,400 informal waste pickers in Accra, channeling collected plastics to certified recyclers. Delivers strong social co-benefits (fair wages, health insurance, digital IDs). Aligned with Plastic Bank methodology.' },
+  { id:'DEMO-13', name:'Coral Triangle Marine Plastic Cleanup', loc:'Raja Ampat, Indonesia', type:'plastic', creditUnit:'kg plastic', registry:'Plastic Bank', vintage:'2024', methodology:'Plastic Bank Exchange Standard', available:52000, price:0.9, unit:'kg', sdgs:['1','14'], desc:'Premium ocean plastic removal from pristine Coral Triangle marine protected areas. Plastic Bank members exchange collected ocean plastic for income, food, and digital financial services. Biodiversity co-benefit verified by WWF.' },
   /* ── NATURE & BIODIVERSITY CREDITS ── */
-  { id:'BIO-0101', name:'Cerrado Biodiversity Corridor', loc:'Cerrado, Brazil', type:'biodiversity', creditUnit:'Biodiversity Unit', registry:'Gold Standard BioDiversity', vintage:'2024', methodology:'Gold Standard BDU + WCS BAC Standard', available:8500, price:4200, unit:'BDU', sdgs:['14','15','13'], desc:'Restoration and protection of 12,400 ha of critical biodiversity corridor linking four protected reserves across the Brazilian Cerrado. Credits quantify species richness, ecosystem integrity improvement, and threat reduction. Dual certified: Gold Standard BDU + VCS carbon credit.' },
-  { id:'BIO-0205', name:'Kaziranga Wetland Biodiversity Bank', loc:'Danube Delta, Romania', type:'biodiversity', creditUnit:'Biodiversity Unit', registry:'WCS Biodiversity Action Credits', vintage:'2024', methodology:'WCS BAC Methodology v2.1', available:3200, price:6800, unit:'BDU', sdgs:['14','15','6'], desc:'Protecting and restoring 4,800 ha of floodplain wetland habitat adjacent to Kaziranga National Park — home to 2/3 of world\'s one-horned rhinoceros. WCS BAC credits combine species-based (rhino, tiger, elephant) and ecosystem metrics. Biodiversity monitoring via satellite + community rangers.' },
-  { id:'BIO-0318', name:'Sundarbans Mangrove Biodiversity Credit', loc:'Sundarbans, Bangladesh', type:'biodiversity', creditUnit:'Biodiversity Unit', registry:'Terrasos Habitat Bank', vintage:'2025', methodology:'Terrasos Habitat Unit (HU) Standard', available:15000, price:3100, unit:'HU', sdgs:['14','13','15'], desc:'Habitat banking for the Sundarbans mangrove ecosystem — protecting 8,200 ha from encroachment, saltwater aquaculture, and cyclone damage. Habitat Units (HU) measure ecosystem services including fish nursery, coastal protection, and bird habitat. Combined carbon + HU dual credit.' },
-  { id:'BIO-0422', name:'Albertine Rift Montane Meadow Restoration', loc:'Albertine Rift, Uganda', type:'biodiversity', creditUnit:'Biodiversity Unit', registry:'NatureFinance / NatureBase', vintage:'2025', methodology:'NatureBase Ecosystem Integrity Index v1', available:5700, price:5500, unit:'BDU', sdgs:['15','13','6'], desc:'Ecological restoration of 3,400 ha of degraded alpine meadows and montane forests in the Albertine Rift biodiversity hotspot. Monitored via eDNA sampling, drone LiDAR, and community biodiversity surveys. Snow leopard and red panda habitat co-benefit verified.' }
+  { id:'DEMO-14', name:'Cerrado Biodiversity Corridor', loc:'Cerrado, Brazil', type:'biodiversity', creditUnit:'Biodiversity Unit', registry:'Gold Standard BioDiversity', vintage:'2024', methodology:'Gold Standard BDU + WCS BAC Standard', available:8500, price:40, unit:'BDU', sdgs:['14','15','13'], desc:'Restoration and protection of 12,400 ha of critical biodiversity corridor linking four protected reserves across the Brazilian Cerrado. Credits quantify species richness, ecosystem integrity improvement, and threat reduction. Dual certified: Gold Standard BDU + VCS carbon credit.' },
+  { id:'DEMO-15', name:'Danube Delta Wetland Biodiversity Bank', loc:'Danube Delta, Romania', type:'biodiversity', creditUnit:'Biodiversity Unit', registry:'WCS Biodiversity Action Credits', vintage:'2024', methodology:'WCS BAC Methodology v2.1', available:3200, price:55, unit:'BDU', sdgs:['14','15','6'], desc:'Protecting and restoring 4,800 ha of floodplain wetland habitat adjacent to Kaziranga National Park — home to 2/3 of world\'s one-horned rhinoceros. WCS BAC credits combine species-based (rhino, tiger, elephant) and ecosystem metrics. Biodiversity monitoring via satellite + community rangers.' },
+  { id:'DEMO-16', name:'Sundarbans Mangrove Biodiversity Credit', loc:'Sundarbans, Bangladesh', type:'biodiversity', creditUnit:'Biodiversity Unit', registry:'Terrasos Habitat Bank', vintage:'2025', methodology:'Terrasos Habitat Unit (HU) Standard', available:15000, price:30, unit:'HU', sdgs:['14','13','15'], desc:'Habitat banking for the Sundarbans mangrove ecosystem — protecting 8,200 ha from encroachment, saltwater aquaculture, and cyclone damage. Habitat Units (HU) measure ecosystem services including fish nursery, coastal protection, and bird habitat. Combined carbon + HU dual credit.' },
+  { id:'DEMO-17', name:'Albertine Rift Montane Meadow Restoration', loc:'Albertine Rift, Uganda', type:'biodiversity', creditUnit:'Biodiversity Unit', registry:'NatureFinance / NatureBase', vintage:'2025', methodology:'NatureBase Ecosystem Integrity Index v1', available:5700, price:45, unit:'BDU', sdgs:['15','13','6'], desc:'Ecological restoration of 3,400 ha of degraded alpine meadows and montane forests in the Albertine Rift biodiversity hotspot. Monitored via eDNA sampling, drone LiDAR, and community biodiversity surveys. Mountain gorilla and golden monkey habitat co-benefits.' }
 ];
 
 function crNav(section, el) {
@@ -16581,10 +16598,9 @@ function crConfirmBuy() {
   crRenderPortfolio();
   crPopulateRetireSelect();
   document.getElementById('buy-modal').style.display = 'none';
-  var txId = '0x' + Math.random().toString(16).slice(2,10) + Math.random().toString(16).slice(2,18);
   var total = Math.round(qty * p.price).toLocaleString();
   document.getElementById('buy-toast-msg').innerHTML = '<strong>' + qty.toLocaleString() + ' ' + unitName + '</strong> from <em>' + p.name + '</em> added to portfolio. Total: €' + total;
-  document.getElementById('buy-toast-tx').textContent = 'TX: ' + txId + ' · Polygon';
+  document.getElementById('buy-toast-tx').textContent = 'Simulation — no purchase made, no payment taken.';
   var toast = document.getElementById('buy-toast'); toast.style.display = 'block';
   setTimeout(function(){ toast.style.display = 'none'; }, 5000);
 }
@@ -16596,7 +16612,7 @@ function crUpdateRetireImpact() {
   if (!box) return;
   if (amt <= 0) { box.textContent = 'Enter an amount above to see the emissions impact of this retirement.'; return; }
   var scopeLabel = {s1:'Scope 1 (direct)', s2:'Scope 2 (energy)', s3:'Scope 3 (value chain / financed)', total:'Total inventory'}[scope] || 'total inventory';
-  box.innerHTML = 'Retiring <strong>' + amt.toLocaleString() + ' tCO₂e</strong> will permanently offset <strong>' + scopeLabel + '</strong> emissions. Net position will decrease by ' + amt.toLocaleString() + ' tCO₂e. This retirement will be linked to your ISSB S2 report under <strong>Para 36(e)(i) — Carbon Credits Disclosure</strong> with on-chain verification.';
+  box.innerHTML = 'Recording <strong>' + amt.toLocaleString() + ' tCO₂e</strong> as a practice retirement. In a real disclosure this appears beside <strong>' + scopeLabel + '</strong>, not deducted from it: IFRS S2 paragraph 36(e) and ESRS E1-7 report credits separately from gross emissions. Nothing is retired in any registry.';
 }
 
 function crExecuteRetirement() {
@@ -16608,21 +16624,22 @@ function crExecuteRetirement() {
   var h = _crHoldings.find(function(x){ return x.id === holdingId; });
   if (!h) { rgToast('Pick a project you actually hold — buy credits in the Marketplace first', true); return; }
   if (amt > h.amount) { rgToast('You hold only ' + h.amount.toLocaleString() + ' from this project', true); return; }
-  var txId = '0x' + Math.random().toString(16).slice(2,12) + Math.random().toString(16).slice(2,22);
-  var certId = 'RGI-RET-' + Date.now();
-  _crRetired.push({ date: new Date().toLocaleDateString('en-IN'), project: h.name, amount: amt, scope: scope, tx: txId, cert: certId, org: org });
-  // Retirement burns the tokens — deduct from the holding
+  // A local reference only: nothing is written to any registry or ledger.
+  var certId = 'PRACTICE-' + Date.now().toString(36).toUpperCase();
+  var today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  _crRetired.push({ date: today, project: h.name, amount: amt, scope: scope, tx: 'local', cert: certId, org: org });
+  // The practice retirement comes out of the simulated holding
   h.amount -= amt;
   if (h.amount <= 0) _crHoldings = _crHoldings.filter(function(x){ return x.id !== holdingId; });
   crSave();
   crUpdateSidebarPosition();
   crRenderPortfolio();
   crPopulateRetireSelect();
-  window._crLastCert = { certId: certId, tx: txId, amount: amt, project: h.name, scope: scope, org: org, date: new Date().toLocaleDateString('en-IN') };
+  window._crLastCert = { certId: certId, amount: amt, project: h.name, registry: h.registry, vintage: h.vintage, scope: scope, org: org, date: today };
   var certEl = document.getElementById('retire-cert');
   var certIdEl = document.getElementById('retire-cert-id');
   if (certEl) certEl.classList.add('show');
-  if (certIdEl) certIdEl.textContent = 'Certificate ID: ' + certId + ' · TX: ' + txId.slice(0,18) + '... · Polygon Mainnet';
+  if (certIdEl) certIdEl.textContent = 'Practice record ' + certId + ' · simulation, not a registry retirement';
 }
 
 function crPopulateRetireSelect() {
@@ -16675,19 +16692,22 @@ window.crGoRetire = function(holdingId) {
 window.crDownloadCert = function() {
   var c = window._crLastCert;
   if (!c) { rgToast('Retire credits first — the certificate is generated from the retirement', true); return; }
-  var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Retirement Certificate ' + c.certId + '</title>' +
-    '<style>body{font-family:Georgia,serif;max-width:700px;margin:3rem auto;padding:2.5rem;border:3px double #1a5c33;color:#1a1a1a}' +
-    'h1{color:#1a5c33;font-size:1.5rem;letter-spacing:.05em}.k{color:#777;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-top:1.1rem}' +
-    '.v{font-size:1.02rem;margin-top:.15rem}.foot{margin-top:2.5rem;font-size:.72rem;color:#888;border-top:1px solid #ddd;padding-top:1rem}</style></head><body>' +
-    '<h1>🎖️ Carbon Credit Retirement Certificate</h1>' +
-    '<div class="k">Certificate ID</div><div class="v">' + c.certId + '</div>' +
-    '<div class="k">Beneficiary</div><div class="v">' + String(c.org).replace(/</g,'&lt;') + '</div>' +
-    '<div class="k">Project</div><div class="v">' + String(c.project).replace(/</g,'&lt;') + '</div>' +
-    '<div class="k">Quantity Retired</div><div class="v">' + c.amount.toLocaleString() + ' tCO₂e</div>' +
-    '<div class="k">Linked Emission Scope</div><div class="v">' + String(c.scope).toUpperCase() + '</div>' +
-    '<div class="k">Retirement Date</div><div class="v">' + c.date + '</div>' +
-    '<div class="k">Blockchain Transaction</div><div class="v" style="font-family:monospace;font-size:.85rem">' + c.tx + ' · Polygon Mainnet</div>' +
-    '<div class="foot">Issued by ReGenesis Impact · regenesisimpact.in · These credits have been permanently retired and cannot be transferred or re-used. Suitable for IFRS S2 Para 36(e) carbon credit disclosure.</div>' +
+  var e = function(v){ return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+  var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Practice record ' + e(c.certId) + '</title>' +
+    '<style>body{font-family:system-ui,sans-serif;max-width:700px;margin:3rem auto;padding:2.5rem;border:2px solid #14171C;color:#14171C}' +
+    'h1{font-size:1.4rem;letter-spacing:-.01em;margin:0 0 .4rem}.warn{border:2px solid #70500B;color:#70500B;padding:.8rem 1rem;font-weight:600;margin:1rem 0 1.5rem}' +
+    '.k{color:#5b6068;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-top:1.1rem}' +
+    '.v{font-size:1.02rem;margin-top:.15rem}.foot{margin-top:2.5rem;font-size:.75rem;color:#5b6068;border-top:1px solid #ddd;padding-top:1rem}</style></head><body>' +
+    '<h1>Practice record: simulated carbon credit retirement</h1>' +
+    '<div class="warn">NOT A RETIREMENT CERTIFICATE. Produced by the ReGenesis Impact simulator. No credits were bought, held or retired, and this record must not be used as evidence in any disclosure, claim or filing.</div>' +
+    '<div class="k">Practice reference</div><div class="v">' + e(c.certId) + '</div>' +
+    '<div class="k">Organisation (as typed)</div><div class="v">' + e(c.org) + '</div>' +
+    '<div class="k">Illustrative project</div><div class="v">' + e(c.project) + '</div>' +
+    '<div class="k">Standard / vintage (illustrative)</div><div class="v">' + e(c.registry || '—') + ' · ' + e(c.vintage || '—') + '</div>' +
+    '<div class="k">Quantity</div><div class="v">' + e(c.amount.toLocaleString()) + ' tCO₂e</div>' +
+    '<div class="k">Scope it would be disclosed beside</div><div class="v">' + e(String(c.scope).toUpperCase()) + ' — reported separately, never netted</div>' +
+    '<div class="k">Date recorded</div><div class="v">' + e(c.date) + '</div>' +
+    '<div class="foot">For a real disclosure, retire credits in the issuing registry (for example Verra or Gold Standard) and keep the registry’s retirement record with serial numbers. IFRS S2 paragraph 36(e) and ESRS E1-7 require credits to be disclosed separately from gross emissions. regenesisimpact.in</div>' +
     '</body></html>';
   var blob = new Blob([html], { type: 'text/html' });
   var url = URL.createObjectURL(blob);
@@ -16706,13 +16726,13 @@ function crUpdateSidebarPosition() {
   // Try to get gross from GHG inventory
   var ghgTotal = document.getElementById('ghg-r-total');
   var gross = ghgTotal ? parseFloat(ghgTotal.textContent) || 0 : 0;
+  // Credits never reduce gross emissions; they are shown beside them.
+  el('cr-net-position', totalRetired.toFixed(1) + ' t');
   if (gross > 0) {
-    var net = gross - totalRetired;
     el('cr-gross-emissions', gross.toFixed(1) + ' t');
-    el('cr-net-position', net.toFixed(1) + ' t');
-    el('pf-net', net.toFixed(1) + ' t');
+    el('pf-net', gross.toFixed(1) + ' t');
   } else {
-    el('pf-net', totalRetired > 0 ? '−' + totalRetired.toFixed(1) + ' t offset' : '—');
+    el('pf-net', '—');
   }
 }
 
@@ -16947,14 +16967,14 @@ var _DEMO_PROJECTS = {
     id:'exchange_portfolio', tool:'credits', fw:null,
     name:'Global Net-Zero Portfolio — 28,500 tCO₂e · 6 Projects',
     badge:'Net-Zero Portfolio · Multi-Registry · International', color:'#16AD6E',
-    desc:'Institutional-grade, diversified carbon credit portfolio for a Fortune 500 multinational. Blends permanent removals (DAC, biochar) with high-quality nature-based credits (REDD+, blue carbon, peatland). All credits 2022+ vintage, Gold Standard or Verra VCS + CCB co-benefits. Science-based neutralisation plan aligned to SBTi Corporate Net-Zero Standard.',
+    desc:'Illustrative, diversified simulator portfolio for a fictional multinational. Blends permanent removals (DAC, biochar) with high-quality nature-based credits (REDD+, blue carbon, peatland). All credits 2022+ vintage, Gold Standard or Verra VCS + CCB co-benefits. Science-based neutralisation plan aligned to SBTi Corporate Net-Zero Standard.',
     holdings: [
-      { id:'VCS-4821', name:'Sundarbans Blue Carbon Mangrove Restoration', type:'blue', registry:'Verra VCS + CCB', vintage:'2024', amount:5000, price:6850 },
-      { id:'GS-9182', name:'Kenya Cookstove + Solar Lantern Programme', type:'tech', registry:'Gold Standard', vintage:'2024', amount:8000, price:1850 },
-      { id:'VCS-3814', name:'Amazon Basin REDD+ Forest Protection (Brazil)', type:'nature', registry:'Verra VCS + CCB', vintage:'2023', amount:9000, price:3800 },
-      { id:'VCS-5512', name:'North Sea Basin Direct Air Capture (DAC)', type:'removal', registry:'Verra VCS', vintage:'2024', amount:2500, price:8500 },
-      { id:'GS-7741', name:'Scottish Peatland Restoration (UK)', type:'nature', registry:'Gold Standard', vintage:'2023', amount:3500, price:4200 },
-      { id:'VCS-6623', name:'Indonesia Mangrove & Seagrass Blue Carbon', type:'blue', registry:'Verra VCS + CCB + SD Vista', vintage:'2024', amount:500, price:9800 }
+      { id:'DEMO-01', name:'Sundarbans Blue Carbon Mangrove Restoration', type:'blue', registry:'Verra VCS + CCB', vintage:'2024', amount:5000, price:28 },
+      { id:'DEMO-02', name:'Kenya Cookstove + Solar Lantern Programme', type:'tech', registry:'Gold Standard', vintage:'2024', amount:8000, price:9 },
+      { id:'DEMO-03', name:'Amazon Basin REDD+ Forest Protection (Brazil)', type:'nature', registry:'Verra VCS + CCB', vintage:'2023', amount:9000, price:12 },
+      { id:'DEMO-06', name:'North Sea Basin Direct Air Capture (DAC)', type:'removal', registry:'Verra VCS', vintage:'2024', amount:2500, price:650 },
+      { id:'DEMO-18', name:'Scottish Peatland Restoration (UK)', type:'nature', registry:'Gold Standard', vintage:'2023', amount:3500, price:24 },
+      { id:'DEMO-19', name:'Indonesia Mangrove & Seagrass Blue Carbon', type:'blue', registry:'Verra VCS + CCB + SD Vista', vintage:'2024', amount:500, price:34 }
     ]
   },
 
@@ -17299,7 +17319,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <button onclick="document.getElementById('buy-modal').style.display='none'" style="flex:1;background:none;border:1px solid rgba(var(--ink-rgb),.12);color:var(--ink-2);padding:.75rem;border-radius:var(--r-1);cursor:pointer;font-size:.85rem">Cancel</button>
       <button onclick="crConfirmBuy()" style="flex:2;background:var(--lime);color:var(--forest);border:none;padding:.75rem;border-radius:var(--r-1);cursor:pointer;font-size:.85rem;font-weight:700">Confirm Purchase →</button>
     </div>
-    <div style="text-align:center;margin-top:.85rem;font-size:.62rem;color:var(--ink-2);font-family:var(--font-mono)">ERC-1155 token minted on Polygon · VCS/Gold Standard verified · Verra registry</div>
+    <div style="text-align:center;margin-top:.85rem;font-size:.72rem;color:var(--ink-2)">Simulation only — no purchase is made and no payment is taken.</div>
   </div>
 </div>
 
@@ -17790,5 +17810,21 @@ document.addEventListener('DOMContentLoaded', function(){
 <div id="rg-aurora-field" aria-hidden="true"></div>
 
 <div id="rg-rail" aria-live="polite"></div>
+<div id="rg-consent" class="rg-consent" role="region" aria-label="Analytics choice" hidden>
+  <p>May we measure how the site is used? We record pages visited and a random session ID to improve the tools. No advertising, no tool inputs. <a href="privacy.html">Privacy notice</a></p>
+  <div class="rg-consent-btns"><button type="button" onclick="rgSetConsent('granted')">Allow</button><button type="button" onclick="rgSetConsent('denied')">No thanks</button></div>
+</div>
+<style>
+.rg-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:9000;max-width:640px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;justify-content:space-between;padding:.85rem 1rem;background:var(--bg-1);color:var(--ink-0);border:1px solid var(--line-2);border-radius:var(--r-3);box-shadow:0 8px 28px rgba(var(--ink-rgb),.18);font-family:var(--font-ui);font-size:.85rem;line-height:1.45}
+.rg-consent[hidden]{display:none}
+.rg-consent p{margin:0;flex:1 1 280px}
+.rg-consent a{color:var(--ink-0);text-decoration:underline}
+.rg-consent-btns{display:flex;gap:.5rem}
+.rg-consent-btns button{min-height:40px;padding:.45rem 1rem;border-radius:var(--r-2);border:1px solid var(--ink-0);background:var(--ink-0);color:var(--bg-0);font:600 .85rem var(--font-ui);cursor:pointer}
+.rg-consent-btns button+button{background:transparent;color:var(--ink-0)}
+.rg-consent-btns button:focus-visible,.linklike:focus-visible{outline:2px solid var(--ink-0);outline-offset:2px}
+.linklike{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+</style>
+<script>try{ if (!localStorage.getItem('rg_consent_v1')) document.getElementById('rg-consent').hidden = false; }catch(e){}</script>
 </body>
 </html>

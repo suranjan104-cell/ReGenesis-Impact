@@ -164,6 +164,9 @@ const RESEARCH = [
   { path: 'research/financed-emissions.html', priority: '0.9' },
   { path: 'research/emission-factor-register.html', priority: '0.9' },
   { path: 'demo/how-it-works.html', priority: '0.8' },
+  // Legal pages: indexable so the privacy notice and terms are findable.
+  { path: 'privacy.html', priority: '0.3' },
+  { path: 'terms.html', priority: '0.3' },
 ];
 const urls = [
   `  <url><loc>${SITE}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>`,
