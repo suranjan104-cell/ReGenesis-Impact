@@ -10,7 +10,8 @@
     "source": {
       "publisher": "Not established",
       "document": "No source recorded in the code this replaces",
-      "url": "https://carbonaccountingfinancials.com/en/standard"
+      "url": "https://carbonaccountingfinancials.com/en/standard",
+      "licence": null
     },
     "vintage": null,
     "editable": true,
@@ -33,7 +34,8 @@
     "source": {
       "publisher": "PCAF",
       "document": "The Global GHG Accounting and Reporting Standard for the Financial Industry",
-      "url": "https://carbonaccountingfinancials.com/en/standard"
+      "url": "https://carbonaccountingfinancials.com/en/standard",
+      "licence": null
     },
     "vintage": 2022,
     "editable": true,
@@ -56,7 +58,8 @@
     "source": {
       "publisher": "Not established",
       "document": "No source recorded in the code this replaces",
-      "url": "https://carbonaccountingfinancials.com/en/standard"
+      "url": "https://carbonaccountingfinancials.com/en/standard",
+      "licence": null
     },
     "vintage": null,
     "editable": true,

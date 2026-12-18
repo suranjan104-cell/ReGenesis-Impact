@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy notice | ReGenesis Impact</title>
-<meta name="description" content="How ReGenesis Impact handles data: tool inputs stay in your browser, Sage AI questions go to an AI provider, and analytics run only with your consent.">
+<meta name="description" content="How ReGenesis Impact handles data: tool inputs stay in your browser, Ask ReGenesis (the assistant) questions go to an AI provider, and analytics run only with your consent.">
 <link rel="canonical" href="https://regenesisimpact.in/privacy.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Privacy notice — ReGenesis Impact">
-<meta property="og:description" content="How ReGenesis Impact handles data: tool inputs stay in your browser, Sage AI questions go to an AI provider, and analytics run only with your consent.">
+<meta property="og:description" content="How ReGenesis Impact handles data: tool inputs stay in your browser, Ask ReGenesis questions go to an AI provider, and analytics run only with your consent.">
 <meta property="og:url" content="https://regenesisimpact.in/privacy.html">
 <meta property="og:image" content="https://regenesisimpact.in/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -53,7 +53,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);font-
 <h2>The short version</h2>
 <ul>
 <li>What you type into the tools stays in your own browser. It is not sent to our servers.</li>
-<li>If you ask Sage AI a question, the question and any document text you attach are sent to an AI provider to produce the answer.</li>
+<li>If you ask Ask ReGenesis a question, the question and any document text you attach are sent to an AI provider to produce the answer.</li>
 <li>Usage analytics run only if you choose “Allow”. You can change that at any time from “Analytics settings” in the site footer.</li>
 <li>If you contact us or create an account, we keep the details you give us to reply and to sign you in.</li>
 </ul>
@@ -65,8 +65,8 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);font-
 <div class="tbl"><table>
 <thead><tr><th>Data</th><th>When</th><th>Purpose and legal basis</th><th>Kept for</th></tr></thead>
 <tbody>
-<tr><td>Your Sage AI question, recent conversation and any document text you attach (up to a few thousand characters)</td><td>When you use Sage AI</td><td>To generate the answer (performance of the service you request). Sent through our Cloudflare worker to Groq, which runs an open-weights Llama model.</td><td>Not stored by us unless you allowed analytics (see next row); the provider’s own retention terms apply</td></tr>
-<tr><td>The text of your Sage AI question, the tool it came from, a random session ID and, if signed in, your email</td><td>Only if you chose “Allow” for analytics</td><td>To improve answers and the knowledge base (consent)</td><td>12 months</td></tr>
+<tr><td>Your Ask ReGenesis question, recent conversation and any document text you attach (up to a few thousand characters)</td><td>When you use Ask ReGenesis</td><td>To generate the answer (performance of the service you request). Sent through our Cloudflare worker to Groq, which runs an open-weights Llama model.</td><td>Not stored by us unless you allowed analytics (see next row); the provider’s own retention terms apply</td></tr>
+<tr><td>The text of your Ask ReGenesis question, the tool it came from, a random session ID and, if signed in, your email</td><td>Only if you chose “Allow” for analytics</td><td>To improve answers and the knowledge base (consent)</td><td>12 months</td></tr>
 <tr><td>Usage events: page or tool visited, a random session ID, referrer, campaign tags, browser type, script errors and, if signed in, your email</td><td>Only if you chose “Allow” for analytics</td><td>To understand and improve how the tools are used (consent)</td><td>13 months</td></tr>
 <tr><td>Contact and early-access forms: name, email, company, role, market, frameworks of interest</td><td>When you submit a form</td><td>To reply to you (legitimate interests / steps at your request)</td><td>24 months after our last contact</td></tr>
 <tr><td>Account: email and password (handled by Supabase Auth)</td><td>If you create an account</td><td>To sign you in (contract). An account does not sync your tool data.</td><td>Until you ask us to delete it</td></tr>
@@ -74,9 +74,9 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);font-
 
 <h2>Who processes data for us</h2>
 <ul>
-<li><strong>Cloudflare</strong> — hosting and the worker that relays Sage AI requests.</li>
+<li><strong>Cloudflare</strong> — hosting and the worker that relays Ask ReGenesis requests.</li>
 <li><strong>Supabase</strong> — sign-in and the database that stores forms and, with consent, analytics.</li>
-<li><strong>Groq</strong> — AI inference for Sage AI.</li>
+<li><strong>Groq</strong> — AI inference for Ask ReGenesis.</li>
 <li><strong>Content delivery networks</strong> (jsDelivr, cdnjs, unpkg) — deliver some open-source scripts the site uses; they see your IP address like any website you load.</li>
 <li><strong>CARTO</strong> — map tiles in the physical-risk map.</li>
 </ul>

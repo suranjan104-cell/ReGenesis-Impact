@@ -10,12 +10,15 @@
     "source": {
       "publisher": "Not established",
       "document": "Spend-based EEIO average — no specific EEIO model recorded in the code this replaces",
-      "url": "https://ghgprotocol.org/scope-3-calculation-guidance-2"
+      "url": "https://ghgprotocol.org/scope-3-calculation-guidance-2",
+      "licence": null
     },
     "vintage": null,
     "editable": true,
     "input_id": "g-cat1-ef",
-    "applies_to": ["ghg_compute:S3 Cat 1 purchased goods & services"],
+    "applies_to": [
+      "ghg_compute:S3 Cat 1 purchased goods & services"
+    ],
     "confidence": "low",
     "reviewed": "2026-08",
     "note": "Provenance not established. EEIO intensities vary by model, region and sector by more than an order of magnitude, so a single global default is a placeholder rather than a factor. Users should override it. Flagged for sourcing."
@@ -31,7 +34,8 @@
     "source": {
       "publisher": "DEFRA",
       "document": "UK Government GHG Conversion Factors — waste disposal",
-      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting"
+      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting",
+      "licence": "Open Government Licence v3.0"
     },
     "vintage": 2024,
     "editable": false,
@@ -54,7 +58,8 @@
     "source": {
       "publisher": "DEFRA",
       "document": "UK Government GHG Conversion Factors — business travel, air",
-      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting"
+      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting",
+      "licence": "Open Government Licence v3.0"
     },
     "vintage": 2024,
     "editable": false,
@@ -77,11 +82,14 @@
     "source": {
       "publisher": "Not established",
       "document": "No source recorded in the code this replaces",
-      "url": "https://ghgprotocol.org/scope-3-calculation-guidance-2"
+      "url": "https://ghgprotocol.org/scope-3-calculation-guidance-2",
+      "licence": null
     },
     "vintage": null,
     "editable": false,
-    "applies_to": ["ghg_compute:S3 Cat 6 hotel nights"],
+    "applies_to": [
+      "ghg_compute:S3 Cat 6 hotel nights"
+    ],
     "confidence": "low",
     "reviewed": "2026-08",
     "note": "Provenance not established. Hotel-night factors are strongly country-dependent. Flagged for sourcing."
@@ -97,7 +105,8 @@
     "source": {
       "publisher": "DEFRA",
       "document": "UK Government GHG Conversion Factors — passenger transport, average",
-      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting"
+      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting",
+      "licence": "Open Government Licence v3.0"
     },
     "vintage": 2024,
     "editable": false,
@@ -120,12 +129,15 @@
     "source": {
       "publisher": "ReGenesis Impact",
       "document": "Planning assumption, not an emission factor",
-      "url": "https://regenesisimpact.in/"
+      "url": "https://regenesisimpact.in/",
+      "licence": null
     },
     "vintage": null,
     "editable": true,
     "input_id": "g-cat7-days",
-    "applies_to": ["ghg_compute:S3 Cat 7 employee commuting"],
+    "applies_to": [
+      "ghg_compute:S3 Cat 7 employee commuting"
+    ],
     "confidence": "medium",
     "reviewed": "2026-08",
     "note": "An assumption rather than a factor, registered because it multiplies into the result exactly like one. The superseded GHG_EF table assumed 250 days; the field default of 240 is what reached users."
@@ -141,12 +153,15 @@
     "source": {
       "publisher": "ReGenesis Impact",
       "document": "Placeholder default — product-specific by nature",
-      "url": "https://regenesisimpact.in/"
+      "url": "https://regenesisimpact.in/",
+      "licence": null
     },
     "vintage": null,
     "editable": true,
     "input_id": "g-cat11-kwh",
-    "applies_to": ["ghg_compute:S3 Cat 11 use of sold products"],
+    "applies_to": [
+      "ghg_compute:S3 Cat 11 use of sold products"
+    ],
     "confidence": "low",
     "reviewed": "2026-08",
     "note": "Lifetime energy per unit is product-specific; no general default is defensible. Present so the calculation runs, and combined with the grid factor to produce the result. Users must override it."

@@ -11,12 +11,15 @@
       "publisher": "DEFRA",
       "document": "UK Government GHG Conversion Factors for Company Reporting",
       "table": "Fuels — gaseous and liquid fuels",
-      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting"
+      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting",
+      "licence": "Open Government Licence v3.0"
     },
     "vintage": 2024,
     "editable": true,
     "input_id": "g-diesel-ef",
-    "applies_to": ["ghg_compute:Scope 1 diesel stationary"],
+    "applies_to": [
+      "ghg_compute:Scope 1 diesel stationary"
+    ],
     "confidence": "medium",
     "reviewed": "2026-08",
     "note": "Attribution taken from the code comment it replaces. Exact DEFRA table and row not yet confirmed against the primary source."
@@ -33,12 +36,15 @@
       "publisher": "DEFRA",
       "document": "UK Government GHG Conversion Factors for Company Reporting",
       "table": "Fuels — gaseous fuels",
-      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting"
+      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting",
+      "licence": "Open Government Licence v3.0"
     },
     "vintage": 2024,
     "editable": true,
     "input_id": "g-gas-ef",
-    "applies_to": ["ghg_compute:Scope 1 natural gas"],
+    "applies_to": [
+      "ghg_compute:Scope 1 natural gas"
+    ],
     "confidence": "medium",
     "reviewed": "2026-08",
     "note": "Energy basis (per GJ). The superseded GHG_EF table carried an unused volumetric value of 2.02 kgCO2e/L for the same fuel; the two are different bases, not a disagreement."
@@ -55,12 +61,15 @@
       "publisher": "DEFRA",
       "document": "UK Government GHG Conversion Factors for Company Reporting",
       "table": "Fuels — liquid fuels",
-      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting"
+      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting",
+      "licence": "Open Government Licence v3.0"
     },
     "vintage": 2024,
     "editable": true,
     "input_id": "g-lpg-ef",
-    "applies_to": ["ghg_compute:Scope 1 LPG"],
+    "applies_to": [
+      "ghg_compute:Scope 1 LPG"
+    ],
     "confidence": "medium",
     "reviewed": "2026-08",
     "note": "Mass basis (per kg). The superseded GHG_EF table carried 1.51 kgCO2e/L on a volumetric basis; different bases, not a disagreement."
@@ -77,11 +86,14 @@
       "publisher": "DEFRA",
       "document": "UK Government GHG Conversion Factors for Company Reporting",
       "table": "Fuels — liquid fuels",
-      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting"
+      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting",
+      "licence": "Open Government Licence v3.0"
     },
     "vintage": 2024,
     "editable": false,
-    "applies_to": ["ghg_compute:Scope 1 fleet petrol"],
+    "applies_to": [
+      "ghg_compute:Scope 1 fleet petrol"
+    ],
     "confidence": "medium",
     "reviewed": "2026-08",
     "note": "Not user-editable. Before the register this value existed twice — once in the arithmetic and once in the audit-trail label — so editing one left the other misstating the factor applied."
@@ -98,11 +110,14 @@
       "publisher": "DEFRA",
       "document": "UK Government GHG Conversion Factors for Company Reporting",
       "table": "Fuels — liquid fuels",
-      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting"
+      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting",
+      "licence": "Open Government Licence v3.0"
     },
     "vintage": 2024,
     "editable": false,
-    "applies_to": ["ghg_compute:Scope 1 fleet diesel"],
+    "applies_to": [
+      "ghg_compute:Scope 1 fleet diesel"
+    ],
     "confidence": "medium",
     "reviewed": "2026-08",
     "note": "Fuel-based, same factor as stationary diesel. The superseded GHG_EF table also held an unused distance-based value of 0.268 kgCO2e/vehicle-km for HGV diesel."

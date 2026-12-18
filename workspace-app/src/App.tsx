@@ -26,7 +26,7 @@ const INSTRUMENTS = [
   { href: '/#/climate', label: 'Climate scenarios & physical risk', hint: 'NGFS pathways, hazard map' },
   { href: '/#/tools', label: 'ESG due diligence', hint: 'PE diligence, SPO, supply chain' },
   { href: '/#/credits', label: 'Carbon credits', hint: 'Browse, retire, link to inventory' },
-  { href: '/#/advisor', label: 'Sage advisor', hint: 'Ask about any framework' },
+  { href: '/#/advisor', label: 'Ask ReGenesis', hint: 'A supervised assistant: drafts you review' },
 ];
 
 function useTheme() {
