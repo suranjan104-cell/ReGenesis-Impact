@@ -1,0 +1,1830 @@
+{
+ "meta": {
+  "title": "Australia's year-one climate reports defer Scope 3",
+  "description": "Our coding of 30 ASX-listed AASB S2 reports for 2025: 28 used the Scope 3 relief, 19 printed no Scope 3 figure and every readable assurance conclusion was clean. The first statutory Scope 3, due around March 2027, will most likely carry no mandatory assurance.",
+  "status": "draft",
+  "published": "2026-12-19",
+  "reviewed": "2026-12-19",
+  "cover_chart": "c-s3",
+  "faq": [
+   [
+    "How many of the first ASX-listed reporters used the Scope 3 relief?",
+    "In our cohort of 30 ASX-listed Group 1 companies with a 31 December 2025 year end, 28 of 30 (93.3%) used the one-year relief in AASB S2 C4(b). ASIC’s review of 40 reports found 82.5%. Only Rio Tinto and Santos reported full Scope 3 without the relief."
+   ],
+   [
+    "Were any first-year assurance conclusions modified?",
+    "None of the 25 readable conclusions in our cohort was modified; the other 5 assurance reports are images. ASIC found no modified opinions in its sample of 40 and two emphasis-of-matter paragraphs, both on directors’ judgement about climate-related risks. One snapshot reports 4 of 241 qualified, all for late lodgement; that is unverified."
+   ],
+   [
+    "Will the first mandatory Scope 3 be assured?",
+    "For December-year-end Group 1 companies, most likely not. On the reading of ASSA 5010 shared by PwC, KPMG, BDO and Grant Thornton, their FY2026 reports, due around 31 March 2027, still fall in the Year-1 band: limited assurance over governance, risks and opportunities, and Scope 1 and 2. The first statutory Scope 3 under limited assurance will come from June-year-end Group 1 reporters in September–October 2027."
+   ],
+   [
+    "Who assured the first reports?",
+    "At all 30 cohort companies, the company’s own financial-statement auditor: EY, KPMG and PwC eight each, Deloitte four, and two non-Big 4 firms. The law does not require the same firm, except for superannuation funds."
+   ],
+   [
+    "How large will Scope 3 be compared with Scope 1 and 2?",
+    "Among the six companies in our table that publish both, Scope 3 runs about 5 to 71 times location-based Scope 1+2, with a median of about 18 times. Boundaries and category coverage differ, so the multiples are indicative."
+   ],
+   [
+    "Has mandatory Scope 3 reporting been scrapped?",
+    "Not as at 19 December 2026. The Coalition’s Scrapping Scope 3 Bill was introduced on 14 October 2026 and was before the Senate; no vote or passage was found. Treasury’s consultation treats removing Scope 3 as out of scope and says FY2026–27 reporting is unaffected."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "id": "regenesis-cohort",
+   "publisher": "ReGenesis Impact",
+   "title": "Cohort coding of 30 ASX-listed Group 1 AASB S2 reports, year one (31 December 2025 year ends)",
+   "url": "https://regenesisimpact.in/research/australia-year-one-climate-reports.html",
+   "date": "2026-12",
+   "verified": "primary",
+   "note": "ReGenesis Impact's own coding of the 30 ASX-lodged reports: Scope 3 treatment, and a 42-field assurance and reporting file with a page cite for every field. One coder, from automatically extracted text. The link is this page; the 30 documents coded are listed in section 11."
+  },
+  {
+   "id": "asic-rep839",
+   "publisher": "ASIC",
+   "title": "REP 839 ASIC's review of sustainability reports lodged for 31 December 2025",
+   "url": "https://www.asic.gov.au/regulatory-resources/find-a-document/reports/rep-839-asic-s-review-of-sustainability-reports-lodged-for-31-december-2025",
+   "date": "2026-09-21",
+   "verified": "primary",
+   "note": "Read in full (28-page PDF). Counts quoted here are derived from ASIC’s percentages."
+  },
+  {
+   "id": "asx-29m",
+   "publisher": "29Metals (ASX: 29M)",
+   "title": "2025 Annual Report and ESG Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03084035",
+   "date": "2026-04-20",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-ald",
+   "publisher": "Ampol (ASX: ALD)",
+   "title": "2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03063116",
+   "date": "2026-02-23",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-amp",
+   "publisher": "AMP (ASX: AMP)",
+   "title": "2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03059435",
+   "date": "2026-02-12",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-ape",
+   "publisher": "Eagers Automotive (ASX: APE)",
+   "title": "Annual Report 2025",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03085899",
+   "date": "2026-04-24",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-caa",
+   "publisher": "Capral (ASX: CAA)",
+   "title": "2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03078822",
+   "date": "2026-04-02",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-dbi",
+   "publisher": "Dalrymple Bay Infrastructure (ASX: DBI)",
+   "title": "2025 Annual Report and Sustainability Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03077508",
+   "date": "2026-03-30",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-ddr",
+   "publisher": "Dicker Data (ASX: DDR)",
+   "title": "Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03065490",
+   "date": "2026-02-26",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-grr",
+   "publisher": "Grange Resources (ASX: GRR)",
+   "title": "Sustainability Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03066004",
+   "date": "2026-02-27",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-ilu",
+   "publisher": "Iluka Resources (ASX: ILU)",
+   "title": "2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03061353",
+   "date": "2026-02-18",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-ire",
+   "publisher": "Iress (ASX: IRE)",
+   "title": "2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03064386",
+   "date": "2026-02-25",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-kar",
+   "publisher": "Karoon Energy (ASX: KAR)",
+   "title": "FY25 Sustainability Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03065579",
+   "date": "2026-02-26",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-lfs",
+   "publisher": "Latitude Group (ASX: LFS)",
+   "title": "FY25 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03074678",
+   "date": "2026-03-23",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-maf",
+   "publisher": "MA Financial Group (ASX: MAF)",
+   "title": "FY25 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03062095",
+   "date": "2026-02-19",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-nic",
+   "publisher": "Nickel Industries (ASX: NIC)",
+   "title": "Re-issuance of AASB S2 Sustainability Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03070487",
+   "date": "2026-03-10",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-oml",
+   "publisher": "oOh!media (ASX: OML)",
+   "title": "2025 Sustainability Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03060431",
+   "date": "2026-02-16",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-ppm",
+   "publisher": "Pepper Money (ASX: PPM)",
+   "title": "Annual Report to shareholders",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03062026",
+   "date": "2026-02-19",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-qbe",
+   "publisher": "QBE Insurance Group (ASX: QBE)",
+   "title": "2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03062481",
+   "date": "2026-02-20",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-rio",
+   "publisher": "Rio Tinto (ASX: RIO)",
+   "title": "2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03062392",
+   "date": "2026-02-19",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-rsg",
+   "publisher": "Resolute Mining (ASX: RSG)",
+   "title": "2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03075177",
+   "date": "2026-03-24",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-scg",
+   "publisher": "Scentre Group (ASX: SCG)",
+   "title": "2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03063843",
+   "date": "2026-02-24",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-smr",
+   "publisher": "Stanmore Resources (ASX: SMR)",
+   "title": "2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03084283",
+   "date": "2026-04-20",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-sto",
+   "publisher": "Santos (ASX: STO)",
+   "title": "Appendix 4E and 2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03061561",
+   "date": "2026-02-18",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-syr",
+   "publisher": "Syrah Resources (ASX: SYR)",
+   "title": "2025 Sustainability Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03076260",
+   "date": "2026-03-26",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-tlx",
+   "publisher": "Telix Pharmaceuticals (ASX: TLX)",
+   "title": "2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03062607",
+   "date": "2026-02-20",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-tpg",
+   "publisher": "TPG Telecom (ASX: TPG)",
+   "title": "2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03066069",
+   "date": "2026-02-27",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-vea",
+   "publisher": "Viva Energy (ASX: VEA)",
+   "title": "2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03063915",
+   "date": "2026-02-24",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-vnt",
+   "publisher": "Ventia (ASX: VNT)",
+   "title": "2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03061990",
+   "date": "2026-02-19",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-waf",
+   "publisher": "West African Resources (ASX: WAF)",
+   "title": "2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03072810",
+   "date": "2026-03-17",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-wds",
+   "publisher": "Woodside Energy (ASX: WDS)",
+   "title": "Annual Report 2025",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03063879",
+   "date": "2026-02-24",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-yal",
+   "publisher": "Yancoal Australia (ASX: YAL)",
+   "title": "Annual Report 2025",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03085791",
+   "date": "2026-04-23",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asx-syr-ar",
+   "publisher": "Syrah Resources (ASX: SYR)",
+   "title": "2025 Annual Report",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03076259",
+   "date": "2026-03-26",
+   "verified": "primary",
+   "note": "ASX announcement; read in full and coded by ReGenesis Impact. Subject to ASX terms of use."
+  },
+  {
+   "id": "asic-26-222mr",
+   "publisher": "ASIC",
+   "title": "26-222MR ASIC observes improved sustainability reporting and notes areas for further development",
+   "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-222mr-asic-observes-improved-sustainability-reporting-and-notes-areas-for-further-development",
+   "date": "2026-09-21",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "asic-26-098mr",
+   "publisher": "ASIC",
+   "title": "26-098MR ASIC sets financial reporting, audit and sustainability focus areas for FY 2026–27",
+   "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-098mr-asic-sets-financial-reporting-audit-and-sustainability-focus-areas-for-fy-2026-27",
+   "date": "2026-05",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "asic-rg280",
+   "publisher": "ASIC",
+   "title": "Regulatory Guide 280 Sustainability reporting",
+   "url": "https://download.asic.gov.au/media/j4rhwyiz/rg280-published-31-march-2025.pdf",
+   "date": "2025-03-31",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "asic-rg280-2026",
+   "publisher": "ASIC",
+   "title": "Regulatory Guide 280 Sustainability reporting (updated 10 December 2026)",
+   "url": "https://download.asic.gov.au/media/iw1frzlv/rg280-published-31-march-2025-20261210.pdf",
+   "date": "2026-12-10",
+   "verified": "excerpt",
+   "note": "Excerpt-level. The changes in this update were not reviewed."
+  },
+  {
+   "id": "asic-faq",
+   "publisher": "ASIC",
+   "title": "FAQs: Review or audit of sustainability reports",
+   "url": "https://www.asic.gov.au/regulatory-resources/sustainability-reporting/faqs-review-or-audit-of-sustainability-reports",
+   "date": "2025-09",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "asic-instruments",
+   "publisher": "ASIC",
+   "title": "ASIC issues consolidated reporting and auditing relief instruments",
+   "url": "https://www.asic.gov.au/about-asic/news-centre/news-items/asic-issues-consolidated-reporting-and-auditing-relief-instruments",
+   "date": "2026",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Sources date the consolidation to September or November 2026."
+  },
+  {
+   "id": "aasb-s2025-1",
+   "publisher": "AASB",
+   "title": "AASB S2025-1 Amendments to AASB S2",
+   "url": "https://standards.aasb.gov.au/sites/default/files/2025-12/AASBS2025-1_12-25.pdf",
+   "date": "2025-12",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Approved 15 or 17 December 2025, depending on the source."
+  },
+  {
+   "id": "aasb-summary",
+   "publisher": "AASB",
+   "title": "Project summary: amendments to AASB S2",
+   "url": "https://aasb.gov.au/media/bj0bqudh/ps_s2_amendments.pdf",
+   "date": "n.d.",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Undated project summary of the December 2025 amendments."
+  },
+  {
+   "id": "aasb-m221",
+   "publisher": "AASB",
+   "title": "Staff paper M221: AASB S2 implementation monitoring",
+   "url": "https://aasb.gov.au/media/tfnllbob/06-1_sp_aasbs2implementationmonitoring_m221_pp.pdf",
+   "date": "2026",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "auasb-m175",
+   "publisher": "AUASB",
+   "title": "Public papers pack, meeting M175",
+   "url": "https://www.auasb.gov.au/media/rk4phyuc/publicpaperspack_m175.pdf",
+   "date": "2026-06",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Dated about June 2026."
+  },
+  {
+   "id": "auasb-prep",
+   "publisher": "AUASB",
+   "title": "Preparedness of Australian auditors (assurance)",
+   "url": "https://www.auasb.gov.au/media/r3fi4wls/preparedness-of-australian-auditors_-assurance-_web.pdf",
+   "date": "2026-06",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "auasb-ed0224",
+   "publisher": "AUASB",
+   "title": "ED 02/24 Proposed ASSA 5010",
+   "url": "https://auasb.gov.au/media/54jo41tu/ed02_24_assa_5010_final.pdf",
+   "date": "2024-09",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "auasb-ed0225",
+   "publisher": "AUASB",
+   "title": "ED 02/25 Amendments to ASSA 5010",
+   "url": "https://www.auasb.gov.au/media/2qvimjhs/ed-02-25-amendments-to-assa-5010.pdf",
+   "date": "2025",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "auasb-timeline",
+   "publisher": "AUASB",
+   "title": "ASSA 5010 timeline for audits and reviews of information in sustainability reports under the Corporations Act 2001",
+   "url": "https://www.auasb.gov.au/media/yffbehwp/assa-5010-timeline-for-audits-and-reviews-of-information-in-sustainability-reports-under-the-corporations-act-2001.pdf",
+   "date": "n.d.",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Not opened at all: listed as the primary document that would settle the phasing conflict. Undated in our notes."
+  },
+  {
+   "id": "auasb-research",
+   "publisher": "AUASB",
+   "title": "Research reports (index)",
+   "url": "https://www.auasb.gov.au/publications/research-reports/",
+   "date": "n.d.",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Undated index page."
+  },
+  {
+   "id": "auasb-era",
+   "publisher": "AUASB",
+   "title": "Cessation of the AUASB and transfer to External Reporting Australia",
+   "url": "https://www.auasb.gov.au/news/cessation-of-auasb-and-transfer-to-external-reporting-australia/",
+   "date": "2026-12",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "frc-era",
+   "publisher": "Financial Reporting Council",
+   "title": "Establishment of External Reporting Australia's standard-setting boards",
+   "url": "https://frc.gov.au/media/media-release/establishment-external-reporting-australias-standard-setting-boards",
+   "date": "2026-11-20",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "treasury-cp",
+   "publisher": "Australian Treasury",
+   "title": "Consultation paper: improving the efficiency of climate-related financial disclosures",
+   "url": "https://storage.googleapis.com/files-au-treasury/treasury/p/prj3d6017622a05c6ef7f03b/page/c2026_778607_consultation_paper.pdf",
+   "date": "2026-08",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Dated 23 or 24 August 2026, depending on the source."
+  },
+  {
+   "id": "treasury-hub",
+   "publisher": "Australian Treasury",
+   "title": "Consultation hub c2026-778607",
+   "url": "https://consult.treasury.gov.au/c2026-778607",
+   "date": "n.d.",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Undated consultation page for the August 2026 paper."
+  },
+  {
+   "id": "treasury-pia",
+   "publisher": "Australian Treasury",
+   "title": "Policy Impact Analysis: climate-related financial disclosure",
+   "url": "https://treasury.gov.au/sites/default/files/2024-01/c2024-466491-pia.pdf",
+   "date": "2023-09",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Published January 2024."
+  },
+  {
+   "id": "pc-interim",
+   "publisher": "Productivity Commission",
+   "title": "Business reporting inquiry: interim report",
+   "url": "https://www.pc.gov.au/inquiries-and-research/business-reporting/interim/",
+   "date": "2026",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Late 2026."
+  },
+  {
+   "id": "aph",
+   "publisher": "Parliament of Australia",
+   "title": "Bills before the Senate",
+   "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_the_Senate?st=1&sr=1",
+   "date": "2026-12",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Accessed December 2026."
+  },
+  {
+   "id": "kpmg-hub",
+   "publisher": "KPMG Australia",
+   "title": "AASB S2 First Impressions (hub)",
+   "url": "https://kpmg.com/au/en/insights/financial-reporting/sustainability-climate-change/aasb-s2-climate-disclosures.html",
+   "date": "2026-05-01",
+   "verified": "excerpt",
+   "note": "Excerpt-level. December data updated 1 May 2026. Gives the December sample as 60 (\"FAST60\"), where the June PDF says 30."
+  },
+  {
+   "id": "kpmg-june",
+   "publisher": "KPMG Australia",
+   "title": "AASB S2 First Impressions: 30 June 2026 reporters",
+   "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/aasb-s2-first-impressions-30-june-2026.pdf.coredownload.inline.pdf",
+   "date": "2026",
+   "verified": "excerpt",
+   "note": "Excerpt-level. About August–September 2026. Also the source of the December-cohort (FAST30) comparisons quoted here."
+  },
+  {
+   "id": "kpmg-slides",
+   "publisher": "KPMG Australia",
+   "title": "Australian sustainability reporting standards: webinar slides",
+   "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2025/australian-sustainability-reporting-standards-webinar-slides-6-may-2025.pdf",
+   "date": "2025-05-06",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "kpmg-guide",
+   "publisher": "KPMG Australia",
+   "title": "Australian sustainability reporting legislation and standards guide",
+   "url": "https://assets.kpmg.com/content/dam/kpmg/au/pdf/2024/australian-sustainability-reporting-legislation-standards-guide.pdf",
+   "date": "2024",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "pwc-unpacked",
+   "publisher": "PwC Australia",
+   "title": "AASB S2 unpacked",
+   "url": "https://www.pwc.com.au/assurance/sustainability-reporting-and-assurance/aasb-s2-unpacked.html",
+   "date": "2026-03",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Dated about March 2026. Sample: 22 Group 1 reports on the ASX by 27 February 2026."
+  },
+  {
+   "id": "pwc-year2",
+   "publisher": "PwC Australia",
+   "title": "AASB S2: the shift from compliance to credibility",
+   "url": "https://www.pwc.com.au/assurance/sustainability-reporting-and-assurance/aasb-s2-the-shift-from-compliance-to-credibility.html",
+   "date": "2026",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "pwc-asrs",
+   "publisher": "PwC Australia",
+   "title": "Australian sustainability reporting standards",
+   "url": "https://www.pwc.com.au/assurance/sustainability-reporting-and-assurance/australian-sustainability-reporting-standards.html",
+   "date": "2025",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "deloitte-wave1",
+   "publisher": "Deloitte Australia",
+   "title": "Early insights into Wave 1 of Australian climate reporting",
+   "url": "https://www.deloitte.com/au/en/services/audit-assurance/analysis/early-insights-wave-1-australian-climate-reporting.html",
+   "date": "2026-03",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Dated March or 6 April 2026 in different places; the earlier is used. Sample size not retrieved."
+  },
+  {
+   "id": "deloitte-special",
+   "publisher": "Deloitte",
+   "title": "Special Edition: Reporting starts in Australia",
+   "url": "https://www.deloitte.com/content/dam/assets-zone1/apac/en/docs/collections/2026/special-edition-reporting-starts-in-australia.pdf",
+   "date": "2026-03",
+   "verified": "excerpt",
+   "note": "Excerpt-level. The extract carries an implausible date of \"18 Feb 2025\"."
+  },
+  {
+   "id": "deloitte-next",
+   "publisher": "Deloitte Australia",
+   "title": "Next phase of Australia climate reporting",
+   "url": "https://www.deloitte.com/au/en/services/audit-assurance/analysis/next-phase-of-australia-climate-reporting.html",
+   "date": "2026-11",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Dated 16 or 17 November 2026 in different places."
+  },
+  {
+   "id": "deloitte-relief",
+   "publisher": "Deloitte Australia",
+   "title": "Amended relief for specific GHG emission disclosures",
+   "url": "https://www.deloitte.com/au/en/services/audit-assurance/analysis/amended-relief-specific-ghg-emission-disclosures.html",
+   "date": "2026",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "ey-insurance",
+   "publisher": "EY Australia",
+   "title": "AASB S2 Insurance Signals: early insights",
+   "url": "https://www.ey.com/en_au/insights/sustainability/aasb-s2-insurance-signals-early-insights",
+   "date": "n.d.",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Undated. Sample: 12 insurers with December year ends."
+  },
+  {
+   "id": "bdo",
+   "publisher": "BDO Australia",
+   "title": "Timeline for audit and assurance over your sustainability report",
+   "url": "https://www.bdo.com.au/en-au/insights/esg-sustainability/timeline-for-audit-assurance-over-your-sustainability-report",
+   "date": "2025",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "gt",
+   "publisher": "Grant Thornton Australia",
+   "title": "Final phasing for mandatory sustainability assurance released",
+   "url": "https://www.grantthornton.com.au/insights/blogs/final-phasing-for-mandatory-sustainability-assurance-released/",
+   "date": "2025",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "purpose-bureau",
+   "publisher": "Purpose Bureau, Monash University and Foresight",
+   "title": "ASRS Assurance Snapshot 2026",
+   "url": "https://purposebureau.com/asrs-assurance-snapshot-2026/",
+   "date": "2026",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Also unverified: the figures were not checked at the PDF."
+  },
+  {
+   "id": "caanz-tracker",
+   "publisher": "CA ANZ, Purpose Bureau and Monash University (via Medianet)",
+   "title": "One-third of Australia's largest listed entities voluntarily disclose Scope 3 emissions ahead of reporting requirements",
+   "url": "https://newshub.medianet.com.au/2026/10/one-third-of-australias-largest-listed-entities-voluntarily-disclose-scope-3-emissions-ahead-of-reporting-requirements/176510/",
+   "date": "2026-10-14",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Sample: 154 ASX-listed Group 1 entities."
+  },
+  {
+   "id": "aicd",
+   "publisher": "Australian Institute of Company Directors",
+   "title": "Board insights: Australia's first mandatory climate disclosures",
+   "url": "https://www.aicd.com.au/news-media/research-and-reports/board-insights-australias-first-mandatory-climate-disclosures.html",
+   "date": "2026",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Partly verified. Our assurance comparison lists it as undated."
+  },
+  {
+   "id": "mallesons",
+   "publisher": "King & Wood Mallesons",
+   "title": "Mandatory Sustainability Reporting in Practice",
+   "url": "https://www.mallesons.com/content/dam/mallesons/insights/latest-thinking/australia/2026/04/Mandatory-Sustainability-Reporting-in-Practice.pdf",
+   "date": "2026-04",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Sample: 23 reports."
+  },
+  {
+   "id": "betashares",
+   "publisher": "Betashares",
+   "title": "Climate disclosures: year one",
+   "url": "https://www.betashares.com.au/advisers/insights/climate-disclosures-year-one/",
+   "date": "2026",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Cites KPMG."
+  },
+  {
+   "id": "cpa",
+   "publisher": "CPA Australia",
+   "title": "Submission to Treasury: improving the efficiency of climate-related financial disclosures",
+   "url": "https://www.cpaaustralia.com.au/-/media/project/cpa/corporate/documents/policy-and-advocacy/consultations-and-submissions/cross-policy/2026/cpa-australia-submission_treasury-cp_improving-the-efficiency-of-climate-related-financial-discl.pdf?rev=f97bcd3235e6471aa34931f3ac5babdd",
+   "date": "2026-10",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "ifac",
+   "publisher": "IFAC, AICPA and CIMA",
+   "title": "Onset of mandatory sustainability requirements begins to impact global reporting (State of Play release)",
+   "url": "https://www.ifac.org/news-events/2026-06/onset-mandatory-sustainability-requirements-begins-impact-global-reporting-study-ifac-aicpa-and-cima",
+   "date": "2026-06",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "kercher",
+   "publisher": "Kercher (Accounting & Finance)",
+   "title": "Accounting & Finance article on Australian sustainability assurance in the voluntary era",
+   "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/acfi.70185",
+   "date": "2026",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "finity",
+   "publisher": "Insurance Business (Finity)",
+   "title": "Finity flags inconsistencies in first mandatory climate reports",
+   "url": "https://www.insurancebusinessmag.com/au/news/breaking-news/finity-flags-inconsistencies-in-first-mandatory-climate-reports-577558.aspx",
+   "date": "2026",
+   "verified": "excerpt",
+   "note": "Excerpt-level. May–June 2026; 26 reports."
+  },
+  {
+   "id": "sodali",
+   "publisher": "Sodali & Co",
+   "title": "AASB S2 in practice: early structural and governance insights from Australia's first climate reporters",
+   "url": "https://sodali.com/resources/insights/aasb-s2-in-practice-early-structural-and-governance-insights-from-australias-first-climate-reporters",
+   "date": "2026",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "acsi",
+   "publisher": "ACSI",
+   "title": "Promises, Pathways & Performance: climate reporting in the ASX200",
+   "url": "https://acsi.org.au/wp-content/uploads/2024/07/Promises-Pathways-Performance-Climate-reporting-in-the-ASX200.Jul24final.pdf",
+   "date": "2024-07",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Pre-mandate (voluntary) disclosures."
+  },
+  {
+   "id": "continuuiti",
+   "publisher": "Continuuiti",
+   "title": "AASB S2 assurance timeline",
+   "url": "https://continuuiti.com/blog/aasb-s2-assurance-timeline/",
+   "date": "n.d.",
+   "verified": "excerpt",
+   "note": "Secondary. A table compiled from vendor summaries; the source for Reading B. Undated."
+  },
+  {
+   "id": "carbonhalo",
+   "publisher": "Carbonhalo",
+   "title": "Glossary: ASSA 5010",
+   "url": "https://carbonhalo.com/glossary/assa-5010/",
+   "date": "n.d.",
+   "verified": "excerpt",
+   "note": "Secondary. Supports Reading B. Undated."
+  },
+  {
+   "id": "lexology-rep839",
+   "publisher": "Lexology (Ashurst)",
+   "title": "Summary of ASIC REP 839",
+   "url": "https://www.lexology.com/library/detail.aspx?g=6202fb8f-0764-4cf5-b18d-cd5d185c7f1f",
+   "date": "2026-09",
+   "verified": "excerpt",
+   "note": "Secondary. Also reports ASIC’s 6 May 2026 lodgement count (259 reports, 225 unlisted)."
+  },
+  {
+   "id": "regtomorrow",
+   "publisher": "Regulation Tomorrow",
+   "title": "ASIC's review of mandatory sustainability reports: progress noted but work remains",
+   "url": "https://www.regulationtomorrow.com/2026/09/asics-review-of-mandatory-sustainability-reports-progress-noted-but-work-remains/",
+   "date": "2026-09",
+   "verified": "excerpt",
+   "note": "Secondary."
+  },
+  {
+   "id": "allens-santos",
+   "publisher": "Allens",
+   "title": "ACCR v Santos: lessons for mandatory climate reporting and the future direction of ESG litigation in Australia",
+   "url": "https://www.allens.com.au/insights-news/insights/2026/03/accr-v-santos-lessons-for-mandatory-climate-reporting-and-the-future-direction-of-esg-litigation-in-australia/",
+   "date": "2026-03",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "allens-trends",
+   "publisher": "Allens",
+   "title": "2025 regulatory enforcement trends and what they mean for the year ahead: ESG",
+   "url": "https://www.allens.com.au/insights-news/explore/2026/2025-regulatory-enforcement-trends-and-what-they-mean-for-the-year-ahead/esg/",
+   "date": "2026",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "jws",
+   "publisher": "Johnson Winter Slattery",
+   "title": "Climate-related financial disclosure: what directors and officers need to know",
+   "url": "https://jws.com.au/what-we-think/climate-related-financial-disclosure-what-directors-and-officers-need-to-know-2/",
+   "date": "n.d.",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Undated."
+  },
+  {
+   "id": "cowell",
+   "publisher": "Cowell Clarke",
+   "title": "ASIC Regulatory Guide 280: important clarifications for a new era of corporate compliance",
+   "url": "https://cowellclarke.com.au/insights/asic-regulatory-guide-280-important-clarifications-for-a-new-era-of-corporate-compliance",
+   "date": "2025",
+   "verified": "excerpt",
+   "note": "Secondary."
+  },
+  {
+   "id": "ourtrace",
+   "publisher": "our-trace",
+   "title": "AASB S2 transition relief",
+   "url": "https://www.our-trace.com/blog/aasb-s2-transition-relief",
+   "date": "n.d.",
+   "verified": "excerpt",
+   "note": "Secondary. Undated."
+  },
+  {
+   "id": "dentons",
+   "publisher": "Dentons",
+   "title": "Australia: mandatory sustainability reporting regime",
+   "url": "https://www.dentons.com/en/insights/articles/2026/august/27/australia-mandatory-sustainability-reporting-regime",
+   "date": "2026-08-27",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "nrf-asic",
+   "publisher": "Norton Rose Fulbright",
+   "title": "ASIC's review of sustainability reports",
+   "url": "https://www.nortonrosefulbright.com/en-au/knowledge/publications/4d419de5/asics-review-of-sustainability-reports",
+   "date": "n.d.",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Undated in our notes."
+  },
+  {
+   "id": "nrf-treasury",
+   "publisher": "Norton Rose Fulbright",
+   "title": "Improving the efficiency of climate-related financial disclosures",
+   "url": "https://www.nortonrosefulbright.com/en/knowledge/publications/d639abd7/improving-the-efficiency-of-climate-related-financial-disclosures",
+   "date": "n.d.",
+   "verified": "excerpt",
+   "note": "Excerpt-level. Undated in our notes."
+  },
+  {
+   "id": "gt-law",
+   "publisher": "Gilbert + Tobin",
+   "title": "Treasury consults on reforms to Australia's climate-related financial disclosures and releases transition planning guidance",
+   "url": "https://www.gtlaw.com.au/insights/treasury-consults-on-reforms-to-australias-climate-related-financial-disclosures-and-releases-transition-planning-guidance",
+   "date": "2026-08",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "lawcouncil",
+   "publisher": "Law Council of Australia (via Lexology)",
+   "title": "Law Council position on Treasury's climate disclosure consultation",
+   "url": "https://www.lexology.com/library/detail.aspx?g=82891151-4f9a-44da-83d7-daf710dbbc9c",
+   "date": "2026",
+   "verified": "excerpt",
+   "note": "Secondary."
+  },
+  {
+   "id": "accounting-times",
+   "publisher": "Accounting Times",
+   "title": "Treasury considers easing climate reporting requirements",
+   "url": "https://www.accountingtimes.com.au/profession/treasury-considers-easing-climate-reporting-requirements",
+   "date": "2026-08",
+   "verified": "excerpt",
+   "note": "Secondary."
+  },
+  {
+   "id": "acumentis",
+   "publisher": "Acumentis",
+   "title": "Federal Budget 2026–27: what changed for ASRS climate reporting",
+   "url": "https://esg.acumentis.com.au/insights/federal-budget-2026-27-what-changed-for-asrs-climate-reporting/",
+   "date": "n.d.",
+   "verified": "excerpt",
+   "note": "Secondary. Undated."
+  },
+  {
+   "id": "netnada",
+   "publisher": "Netnada",
+   "title": "Budget 2026–27: climate disclosures",
+   "url": "https://www.netnada.com/post/budget-2026-27-climate-disclosures",
+   "date": "n.d.",
+   "verified": "excerpt",
+   "note": "Secondary. Undated."
+  },
+  {
+   "id": "liberal-oct",
+   "publisher": "Liberal Party of Australia",
+   "title": "Coalition to scrap climate reporting red tape",
+   "url": "https://www.liberal.org.au/2026/10/14/coalition-to-scrap-climate-reporting-red-tape",
+   "date": "2026-10-14",
+   "verified": "excerpt",
+   "note": "Partisan: a political party release."
+  },
+  {
+   "id": "liberal-nov",
+   "publisher": "Liberal Party of Australia",
+   "title": "Productivity Commission calls for Labor to back Liberals and Nationals bill on Scope 3",
+   "url": "https://www.liberal.org.au/2026/11/20/productivity-commission-calls-for-labor-to-back-liberals-and-nationals-bill-on-scope-3",
+   "date": "2026-11-20",
+   "verified": "excerpt",
+   "note": "Partisan: a political party release."
+  },
+  {
+   "id": "fca-santos",
+   "publisher": "Federal Court of Australia",
+   "title": "Australasian Centre for Corporate Responsibility v Santos Ltd [2026] FCA 96",
+   "url": "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2026/2026fca0096",
+   "date": "2026-02-17",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "accr-appeal",
+   "publisher": "ACCR",
+   "title": "ACCR to appeal Federal Court judgment",
+   "url": "https://www.accr.org.au/news/accr-to-appeal-federal-court-judgment/",
+   "date": "2026-03-17",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "climatecasechart",
+   "publisher": "Climate Case Chart",
+   "title": "Australasian Centre for Corporate Responsibility v Santos Ltd (case record)",
+   "url": "https://www.climatecasechart.com/document/australasian-centre-for-corporate-responsibility-v-santos-ltd_65f2",
+   "date": "n.d.",
+   "verified": "excerpt",
+   "note": "Unverified. Single source. Records a discontinuance on 25 August 2026, not verified at the court registry. Undated."
+  },
+  {
+   "id": "asic-mercer",
+   "publisher": "ASIC",
+   "title": "24-173MR ASIC's first greenwashing case results in landmark $11.3 million penalty for Mercer",
+   "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2024-releases/24-173mr-asic-s-first-greenwashing-case-results-in-landmark-113-million-penalty-for-mercer",
+   "date": "2024-08",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "asic-vanguard",
+   "publisher": "ASIC",
+   "title": "24-213MR ASIC's Vanguard greenwashing action results in record $12.9 million penalty",
+   "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2024-releases/24-213mr-asics-vanguard-greenwashing-action-results-in-record-129-million-penalty",
+   "date": "2024-09",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "asic-active",
+   "publisher": "ASIC",
+   "title": "25-042MR Active Super ordered to pay $10.5 million penalty in ASIC's third greenwashing court action",
+   "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2025-releases/25-042mr-active-super-ordered-to-pay-105-million-penalty-in-asic-s-third-greenwashing-court-action",
+   "date": "2025-03",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "accc-clorox",
+   "publisher": "ACCC",
+   "title": "Clorox ordered to pay $8.25m in penalties for misleading ocean plastic claims about certain Glad products",
+   "url": "https://www.accc.gov.au/media-release/clorox-ordered-to-pay-825m-in-penalties-for-misleading-ocean-plastic-claims-about-certain-glad-products",
+   "date": "2025-04",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "dechert",
+   "publisher": "Dechert",
+   "title": "Simplification in action: EU CSRD and CSDDD after the Omnibus I",
+   "url": "https://www.dechert.com/content/dechert/en/knowledge/onpoint/2026/9/simplification-in-action---eu-csrd-and-csddd-after-the-omnibus-i.html",
+   "date": "2026-09",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "sgx",
+   "publisher": "SGX RegCo and ACRA",
+   "title": "Extended timelines for most climate reporting requirements to support companies",
+   "url": "https://links.sgx.com/1.0.0/corporate-announcements/RG900L6VYW83ZDYT/856872_20250825%20Extended%20Timelines%20for%20Most%20Climate%20Reporting%20Requirements%20to%20Support%20Companies.pdf",
+   "date": "2025-08-25",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "fca-uk",
+   "publisher": "Financial Conduct Authority",
+   "title": "UK SRS disclosures (PS26/19)",
+   "url": "https://fca.org.uk/publications/consultation-papers/cp26-5-sustainability-disclosures",
+   "date": "2026",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  },
+  {
+   "id": "nz",
+   "publisher": "New Zealand Government",
+   "title": "FMC Climate-related Disclosures Assurance Exemption Amendment Notice 2026",
+   "url": "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2026/47/en/latest/",
+   "date": "2026-03-09",
+   "verified": "excerpt",
+   "note": "Excerpt-level."
+  }
+ ],
+ "figures": [
+  {
+   "id": "relief",
+   "display": "28 of 30 (93.3%)",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: used the AASB S2 C4(b) Scope 3 relief",
+   "value": 93.3
+  },
+  {
+   "id": "no-s3",
+   "display": "19 of 30 (63.3%)",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: printed no Scope 3 figure in the annual or sustainability report",
+   "value": 63.3
+  },
+  {
+   "id": "s3-assured",
+   "display": "4 of 30 (13.3%)",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: Scope 3 inside any assurance scope (4 more unclear)",
+   "value": 13.3
+  },
+  {
+   "id": "s3-assured-n",
+   "display": "4 of our 30 companies (13.3%)",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: Scope 3 inside any assurance scope",
+   "value": 13.3
+  },
+  {
+   "id": "unmod",
+   "display": "All 25",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: readable assurance conclusions, all unmodified (5 more are images)",
+   "value": 25
+  },
+  {
+   "id": "same-auditor",
+   "display": "All 30",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: assurer was also the financial-statement auditor (4 inferred)",
+   "value": 30
+  },
+  {
+   "id": "big4",
+   "display": "28 of 30",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: assurer was a Big 4 firm",
+   "value": 28
+  },
+  {
+   "id": "qual-only",
+   "display": "18 of 30 (60.0%)",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: anticipated financial effects qualitative only",
+   "value": 60
+  },
+  {
+   "id": "s3-due",
+   "display": "28 of the 30",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: relief users that must publish a first statutory Scope 3 for FY2026",
+   "value": 28
+  },
+  {
+   "id": "median-multiple",
+   "display": "about 18 times",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: median of Scope 3 ÷ location-based Scope 1+2 for the six companies that publish both; our calculation",
+   "value": 18
+  },
+  {
+   "id": "any-s3-pct",
+   "display": "36.7%",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: any Scope 3 figure published (11 of 30)",
+   "value": 36.7
+  },
+  {
+   "id": "qual-only-pct",
+   "display": "60%",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: anticipated financial effects qualitative only (18 of 30)",
+   "value": 60
+  },
+  {
+   "id": "fin-quant",
+   "display": "40%",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: anticipated financial effects quantified in $, $ bands or % (12 of 30)",
+   "value": 40
+  },
+  {
+   "id": "karoon-prod",
+   "display": "10.3 MMboe",
+   "source": "regenesis-cohort",
+   "refers_to": "Karoon Energy production in the reporting year, as used in our unit check"
+  },
+  {
+   "id": "santos-stat",
+   "display": "28.4 MtCO2e",
+   "source": "asx-sto",
+   "refers_to": "Santos statutory Scope 3, 2025, equity share (ASX announcement 03061561, p.70)",
+   "value": 28.4
+  },
+  {
+   "id": "santos-vol",
+   "display": "29.7 Mt",
+   "source": "asx-sto",
+   "refers_to": "Santos Scope 3 in its voluntary data table, 2025, Category 1 on a total-operated basis (p.71)",
+   "value": 29.7
+  },
+  {
+   "id": "rio-s3",
+   "display": "575.7 MtCO2e",
+   "source": "asx-rio",
+   "refers_to": "Rio Tinto Scope 3, 2025 (ASX announcement 03062392, pp.333–334)",
+   "value": 575.7
+  },
+  {
+   "id": "rio-s12-loc",
+   "display": "32.5 Mt",
+   "source": "asx-rio",
+   "refers_to": "Rio Tinto Scope 1+2, location-based, 2025, under voluntary reasonable assurance (pp.332–334)",
+   "value": 32.5
+  },
+  {
+   "id": "qbe-inv",
+   "display": "20,410 tCO2e",
+   "source": "asx-qbe",
+   "refers_to": "QBE defined operational Scope 3 inventory, 2025 (ASX announcement 03062481)",
+   "value": 20410
+  },
+  {
+   "id": "karoon-unit",
+   "display": "“4,673 MtCO2-e”",
+   "source": "asx-kar",
+   "refers_to": "Karoon Scope 3 total as printed, 2025 (ASX announcement 03065579, PDF p.59); probably kilotonnes"
+  },
+  {
+   "id": "vea-s1",
+   "display": "994,660 t",
+   "source": "asx-vea",
+   "refers_to": "Viva Energy Scope 1 under statutory reasonable assurance, 2025 (ASX announcement 03063915, p.182)",
+   "value": 994660
+  },
+  {
+   "id": "vea-s2",
+   "display": "361,366 t",
+   "source": "asx-vea",
+   "refers_to": "Viva Energy Scope 2, location-based, under statutory reasonable assurance, 2025 (p.182)",
+   "value": 361366
+  },
+  {
+   "id": "icp-amp",
+   "display": "A$34/t",
+   "source": "asx-amp",
+   "refers_to": "AMP internal carbon price, 2025 report, the lowest disclosed in the cohort",
+   "value": 34
+  },
+  {
+   "id": "icp-rio",
+   "display": "US$250/t",
+   "source": "asx-rio",
+   "refers_to": "Upper end of Rio Tinto’s internal carbon price range, 2025 report",
+   "value": 250
+  },
+  {
+   "id": "asic-relief",
+   "display": "82.5%",
+   "source": "asic-rep839",
+   "refers_to": "Share of ASIC’s sample of 40 reports (31 December 2025 year ends) relying on the Scope 3 relief",
+   "value": 82.5
+  },
+  {
+   "id": "asic-qual",
+   "display": "37.5%",
+   "source": "asic-rep839",
+   "refers_to": "Share of ASIC’s sample of 40 with only qualitative current and anticipated financial effects",
+   "value": 37.5
+  },
+  {
+   "id": "asic-listed-may",
+   "display": "34",
+   "source": "lexology-rep839",
+   "refers_to": "Listed lodgers of sustainability reports counted by ASIC at 6 May 2026",
+   "value": 34
+  },
+  {
+   "id": "lodged-may",
+   "display": "259",
+   "source": "lexology-rep839",
+   "refers_to": "Sustainability reports lodged by 6 May 2026, as counted by ASIC",
+   "value": 259
+  },
+  {
+   "id": "unlisted-may",
+   "display": "225",
+   "source": "lexology-rep839",
+   "refers_to": "Unlisted lodgers among the 259 reports at 6 May 2026",
+   "value": 225
+  },
+  {
+   "id": "aasb-pop",
+   "display": "33",
+   "source": "aasb-m221",
+   "refers_to": "Listed December-year-end Group 1 reporters in the AASB’s 2026 implementation monitoring paper",
+   "value": 33
+  },
+  {
+   "id": "due-date",
+   "display": "31 March 2027",
+   "source": "dentons",
+   "refers_to": "Lodgement deadline for FY2026 reports of December-year-end disclosing entities (three months after year end)"
+  },
+  {
+   "id": "pwc-vol",
+   "display": "55% (12/22)",
+   "source": "pwc-unpacked",
+   "refers_to": "Share of 22 Group 1 reports on the ASX by 27 February 2026 disclosing some Scope 3 voluntarily",
+   "value": 55
+  },
+  {
+   "id": "kpmg-vol-dec",
+   "display": "33%",
+   "source": "kpmg-june",
+   "refers_to": "KPMG FAST30, December year ends: reported at least one Scope 3 category voluntarily",
+   "value": 33
+  },
+  {
+   "id": "kpmg-vol-jun",
+   "display": "57%",
+   "source": "kpmg-june",
+   "refers_to": "KPMG FAST30, June 2026 year ends: reported at least one Scope 3 category voluntarily",
+   "value": 57
+  },
+  {
+   "id": "deloitte-vol",
+   "display": "40%",
+   "source": "deloitte-wave1",
+   "refers_to": "Deloitte Wave 1, early December-year-end reports (n not retrieved): disclosed Scope 3 voluntarily",
+   "value": 40
+  },
+  {
+   "id": "caanz-vol",
+   "display": "35% (54/154)",
+   "source": "caanz-tracker",
+   "refers_to": "CA ANZ / Purpose Bureau / Monash tracker, 154 ASX-listed Group 1 entities, October 2026: disclosed Scope 3",
+   "value": 35
+  },
+  {
+   "id": "caanz-assured",
+   "display": "25 of the 54",
+   "source": "caanz-tracker",
+   "refers_to": "Scope 3 disclosers in the CA ANZ tracker that had Scope 3 assured, October 2026",
+   "value": 25
+  },
+  {
+   "id": "acsi-vol",
+   "display": "58%",
+   "source": "acsi",
+   "refers_to": "ACSI, ASX200, July 2024 (pre-mandate): 115 companies reported Scope 3 voluntarily",
+   "value": 58
+  },
+  {
+   "id": "kpmg-quant-dec",
+   "display": "63%",
+   "source": "kpmg-june",
+   "refers_to": "KPMG, December year ends: at least one climate risk’s financial effect quantified",
+   "value": 63
+  },
+  {
+   "id": "kpmg-quant-jun",
+   "display": "47%",
+   "source": "kpmg-june",
+   "refers_to": "KPMG, June 2026 year ends: at least one climate risk’s financial effect quantified",
+   "value": 47
+  },
+  {
+   "id": "kpmg-all-dec",
+   "display": "17%",
+   "source": "kpmg-june",
+   "refers_to": "KPMG, December year ends: financial effects of all risks quantified",
+   "value": 17
+  },
+  {
+   "id": "kpmg-all-jun",
+   "display": "7%",
+   "source": "kpmg-june",
+   "refers_to": "KPMG, June 2026 year ends: financial effects of all risks quantified",
+   "value": 7
+  },
+  {
+   "id": "pwc-quant",
+   "display": "two-thirds",
+   "source": "pwc-unpacked",
+   "refers_to": "PwC, 22 early Group 1 reports: anticipated financial effects quantified (bar drawn at 66.7%)",
+   "value": 66.7
+  },
+  {
+   "id": "ey-qual",
+   "display": "75%",
+   "source": "ey-insurance",
+   "refers_to": "EY, 12 insurers with December year ends: anticipated financial effects qualitative only",
+   "value": 75
+  },
+  {
+   "id": "ifac-share",
+   "display": "59%",
+   "source": "ifac",
+   "refers_to": "Share of sustainability assurance engagements performed by audit firms globally, 2024 data",
+   "value": 59
+  },
+  {
+   "id": "tsy-trans",
+   "display": "$49,815",
+   "source": "treasury-pia",
+   "refers_to": "Treasury estimate of transitional assurance cost per Group 1/2 entity (September 2023)",
+   "value": 49.815
+  },
+  {
+   "id": "tsy-ongoing",
+   "display": "$82,693",
+   "source": "treasury-pia",
+   "refers_to": "Treasury estimate of ongoing assurance cost per Group 1/2 entity (September 2023)",
+   "value": 82.693
+  },
+  {
+   "id": "pb-fee",
+   "display": "$89,000",
+   "source": "purpose-bureau",
+   "refers_to": "Median disclosed first-season assurance fee, 2026; only 16% of 240+ disclose a separate fee",
+   "value": 89
+  },
+  {
+   "id": "fee-29m",
+   "display": "A$80k",
+   "source": "asx-29m",
+   "refers_to": "29Metals assurance fee required by legislation, 2025 (ASX announcement 03084035, p.175)",
+   "value": 80
+  },
+  {
+   "id": "fee-rsg",
+   "display": "A$140.8k",
+   "source": "asx-rsg",
+   "refers_to": "Resolute Mining assurance fee required by legislation, 2025 (ASX announcement 03075177, p.131)",
+   "value": 140.8
+  },
+  {
+   "id": "fee-maf",
+   "display": "A$204k",
+   "source": "asx-maf",
+   "refers_to": "MA Financial assurance fee required by legislation, 2025 (ASX announcement 03062095, p.167)",
+   "value": 204
+  },
+  {
+   "id": "n-relief",
+   "display": "28",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: used the Scope 3 relief",
+   "value": 28
+  },
+  {
+   "id": "n-inreport",
+   "display": "9",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: Scope 3 figure printed in the annual or sustainability report",
+   "value": 9
+  },
+  {
+   "id": "n-vol",
+   "display": "7",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: Scope 3 printed voluntarily alongside the relief",
+   "value": 7
+  },
+  {
+   "id": "n-outside",
+   "display": "2",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: Scope 3 published only outside the report (Woodside, AMP)",
+   "value": 2
+  },
+  {
+   "id": "n-none",
+   "display": "19",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: no Scope 3 figure",
+   "value": 19
+  },
+  {
+   "id": "n-assured",
+   "display": "4",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: Scope 3 inside any assurance scope (4 more unclear)",
+   "value": 4
+  },
+  {
+   "id": "as-ey",
+   "display": "8 of 30",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: statutory assurer EY (26.7%)",
+   "value": 26.7
+  },
+  {
+   "id": "as-kpmg",
+   "display": "8 of 30",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: statutory assurer KPMG (26.7%)",
+   "value": 26.7
+  },
+  {
+   "id": "as-pwc",
+   "display": "8 of 30",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: statutory assurer PwC (26.7%)",
+   "value": 26.7
+  },
+  {
+   "id": "as-deloitte",
+   "display": "4 of 30",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: statutory assurer Deloitte (13.3%)",
+   "value": 13.3
+  },
+  {
+   "id": "as-other",
+   "display": "2 of 30",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: statutory assurer outside the Big 4 (6.7%)",
+   "value": 6.7
+  },
+  {
+   "id": "mult-ald",
+   "display": "~71×",
+   "source": "asx-ald",
+   "refers_to": "Ampol, 2025: Scope 3 (63.3 Mt, selected categories) ÷ Scope 1+2 location-based (0.89 Mt); our calculation",
+   "value": 71
+  },
+  {
+   "id": "mult-vea",
+   "display": "~36×",
+   "source": "asx-vea",
+   "refers_to": "Viva Energy, 2025: Scope 3 (49.0 Mt, selected categories) ÷ Scope 1+2 location-based (1.36 Mt); our calculation",
+   "value": 36
+  },
+  {
+   "id": "mult-vnt",
+   "display": "~19×",
+   "source": "asx-vnt",
+   "refers_to": "Ventia, 2025: Scope 3 (0.78 Mt) ÷ Scope 1+2 location-based (0.041 Mt); our calculation",
+   "value": 19
+  },
+  {
+   "id": "mult-rio",
+   "display": "~18×",
+   "source": "asx-rio",
+   "refers_to": "Rio Tinto, 2025: Scope 3 (575.7 Mt) ÷ Scope 1+2 (32.5 Mt, equity); our calculation",
+   "value": 18
+  },
+  {
+   "id": "mult-sto",
+   "display": "~7.5×",
+   "source": "asx-sto",
+   "refers_to": "Santos, 2025: Scope 3 (28.4 Mt, equity) ÷ Scope 1+2 (3.81 Mt, equity); our calculation",
+   "value": 7.5
+  },
+  {
+   "id": "mult-tpg",
+   "display": "~5×",
+   "source": "asx-tpg",
+   "refers_to": "TPG Telecom, 2025: Scope 3 (1.12 Mt) ÷ Scope 1+2 location-based (0.21 Mt); our calculation",
+   "value": 5
+  },
+  {
+   "id": "t-relief",
+   "display": "28 of 30",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: used the Scope 3 relief",
+   "value": 28
+  },
+  {
+   "id": "t-no-s3",
+   "display": "19 of 30",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: printed no Scope 3 figure",
+   "value": 19
+  },
+  {
+   "id": "t-mult",
+   "display": "~18×",
+   "source": "regenesis-cohort",
+   "refers_to": "Our cohort, 30 ASX-listed Group 1 reports for 31 December 2025 year ends, lodged January–May 2026: median Scope 3 multiple of Scope 1+2, six companies; our calculation",
+   "value": 18
+  }
+ ],
+ "tiles": [
+  {
+   "id": "t-hero",
+   "items": [
+    {
+     "fig": "t-relief",
+     "label": "companies used the one-year Scope 3 relief"
+    },
+    {
+     "fig": "t-no-s3",
+     "label": "printed no Scope 3 figure in their annual or sustainability report"
+    },
+    {
+     "fig": "unmod",
+     "label": "readable assurance conclusions were unmodified; 5 more are images"
+    },
+    {
+     "fig": "t-mult",
+     "label": "median Scope 3 as a multiple of Scope 1+2, where both are published"
+    }
+   ]
+  }
+ ],
+ "charts": [
+  {
+   "id": "c-s3",
+   "type": "bars",
+   "title": "Most of the cohort deferred Scope 3, and few had it assured",
+   "caption": "Number of companies, of 30 ASX-listed Group 1 reporters with a 31 December 2025 year end (reports lodged January–May 2026). Full bar = 30. Rows overlap: seven companies used the relief and still printed Scope 3. Scope 3 assurance status is unclear for four more.",
+   "max": 30,
+   "rows": [
+    {
+     "label": "Used the one-year Scope 3 relief",
+     "fig": "n-relief"
+    },
+    {
+     "label": "Printed Scope 3 in the report",
+     "fig": "n-inreport"
+    },
+    {
+     "label": "…of which voluntarily, alongside the relief",
+     "fig": "n-vol"
+    },
+    {
+     "label": "Published Scope 3 only outside the report",
+     "fig": "n-outside"
+    },
+    {
+     "label": "Published no Scope 3 figure",
+     "fig": "n-none"
+    },
+    {
+     "label": "Had Scope 3 inside an assurance scope",
+     "fig": "n-assured"
+    }
+   ]
+  },
+  {
+   "id": "c-voluntary",
+   "type": "bars",
+   "title": "About a third of early reporters disclosed some Scope 3",
+   "caption": "Share of each sample disclosing at least some Scope 3. Full bar = 100%. Not like for like: samples differ in size, listing and timing, and definitions differ. Ours counts any Scope 3 figure published (11 of 30), including Rio Tinto’s and Santos’s statutory totals and two published only outside the report; KPMG counts at least one category reported voluntarily. ACSI’s figure predates the mandate. EY’s review of 12 insurers is not shown: it reports relief use (12 of 12), not a disclosure rate.",
+   "max": 100,
+   "legend": [
+    {
+     "label": "Year-one reports, 2026",
+     "color": "var(--eu)"
+    },
+    {
+     "label": "Pre-mandate, 2024",
+     "color": "var(--neutral)"
+    }
+   ],
+   "rows": [
+    {
+     "label": "Our cohort · 30 ASX-listed Group 1, Dec YE · Jan–May 2026",
+     "fig": "any-s3-pct",
+     "color": "var(--eu)"
+    },
+    {
+     "label": "PwC · 22 early Group 1 filers · ~Mar 2026",
+     "fig": "pwc-vol",
+     "color": "var(--eu)"
+    },
+    {
+     "label": "Deloitte Wave 1 · early Dec-YE reports, n not retrieved · Mar/Apr 2026",
+     "fig": "deloitte-vol",
+     "color": "var(--eu)"
+    },
+    {
+     "label": "KPMG FAST30 · Dec YE · 2026",
+     "fig": "kpmg-vol-dec",
+     "color": "var(--eu)"
+    },
+    {
+     "label": "CA ANZ / Purpose Bureau / Monash · 154 ASX-listed Group 1 · Oct 2026",
+     "fig": "caanz-vol",
+     "color": "var(--eu)"
+    },
+    {
+     "label": "KPMG FAST30 · June YE · ~Aug–Sep 2026",
+     "fig": "kpmg-vol-jun",
+     "color": "var(--eu)"
+    },
+    {
+     "label": "ACSI · ASX200, pre-mandate · Jul 2024",
+     "fig": "acsi-vol",
+     "color": "var(--neutral)"
+    }
+   ]
+  },
+  {
+   "id": "c-multiple",
+   "type": "bars",
+   "title": "Where Scope 3 is published, it runs 5 to 71 times Scope 1+2",
+   "caption": "Scope 3 as reported ÷ Scope 1+2 (location-based unless marked), 2025 reports of the six cohort companies that publish both; our calculation from the coded figures. Median about 18×. Boundaries and category coverage differ: Ampol and Viva report selected categories, and Rio Tinto and Santos are on an equity basis. QBE’s partial inventory (about 1.1×, excluding insurance-associated emissions) is not shown.",
+   "rows": [
+    {
+     "label": "Ampol · selected categories",
+     "fig": "mult-ald"
+    },
+    {
+     "label": "Viva Energy · selected categories",
+     "fig": "mult-vea"
+    },
+    {
+     "label": "Ventia",
+     "fig": "mult-vnt"
+    },
+    {
+     "label": "Rio Tinto · Scope 1+2 equity basis",
+     "fig": "mult-rio"
+    },
+    {
+     "label": "Santos · equity share",
+     "fig": "mult-sto"
+    },
+    {
+     "label": "TPG Telecom",
+     "fig": "mult-tpg"
+    }
+   ]
+  },
+  {
+   "id": "c-assurers",
+   "type": "stacked",
+   "title": "Every assurer was the company’s own auditor, and 28 of 30 were Big 4",
+   "caption": "Share of the 30 statutory assurance engagements by firm, ASX-listed Group 1 reports for 31 December 2025 year ends. Counts: EY 8, KPMG 8, PwC 8, Deloitte 4, non-Big 4 2 (HLB Mann Judd; ShineWing Australia / SW Audit). In every case the assurer was also the financial-statement auditor. Four assurers are inferred from the auditor’s fee note because the assurance report is an image.",
+   "segments": [
+    {
+     "key": "ey",
+     "label": "EY",
+     "color": "var(--eu)"
+    },
+    {
+     "key": "kpmg",
+     "label": "KPMG",
+     "color": "var(--au)"
+    },
+    {
+     "key": "pwc",
+     "label": "PwC",
+     "color": "var(--sg)"
+    },
+    {
+     "key": "del",
+     "label": "Deloitte",
+     "color": "var(--dq-1)"
+    },
+    {
+     "key": "oth",
+     "label": "Non-Big 4",
+     "color": "var(--neutral)"
+    }
+   ],
+   "rows": [
+    {
+     "label": "Our cohort, n=30",
+     "parts": {
+      "ey": "as-ey",
+      "kpmg": "as-kpmg",
+      "pwc": "as-pwc",
+      "del": "as-deloitte",
+      "oth": "as-other"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c-fees",
+   "type": "bars",
+   "title": "First-season assurance fees ran above Treasury’s transitional estimate",
+   "caption": "Assurance fee per entity, in dollars as each source gives them; the three cohort lines are A$. Treasury’s figures are September 2023 estimates for a Group 1 or 2 entity. The median comes from a 2026 snapshot in which only 16% of 240+ reporters disclosed a separate fee (excerpt-level, unverified at the PDF). The cohort lines were captured only where the assurance report was an image, so they are illustrative, not a sample. Woodside’s US$444k is not shown because it is in US dollars.",
+   "legend": [
+    {
+     "label": "Treasury estimate",
+     "color": "var(--neutral)"
+    },
+    {
+     "label": "Market median, 2026",
+     "color": "var(--au)"
+    },
+    {
+     "label": "Cohort fee lines, 2025 reports",
+     "color": "var(--eu)"
+    }
+   ],
+   "rows": [
+    {
+     "label": "Treasury, transitional",
+     "fig": "tsy-trans",
+     "color": "var(--neutral)"
+    },
+    {
+     "label": "Treasury, ongoing",
+     "fig": "tsy-ongoing",
+     "color": "var(--neutral)"
+    },
+    {
+     "label": "Median disclosed first-season fee",
+     "fig": "pb-fee",
+     "color": "var(--au)"
+    },
+    {
+     "label": "29Metals",
+     "fig": "fee-29m",
+     "color": "var(--eu)"
+    },
+    {
+     "label": "Resolute Mining",
+     "fig": "fee-rsg",
+     "color": "var(--eu)"
+    },
+    {
+     "label": "MA Financial",
+     "fig": "fee-maf",
+     "color": "var(--eu)"
+    }
+   ]
+  },
+  {
+   "id": "c-fin",
+   "type": "grouped",
+   "title": "Few reports put numbers on anticipated financial effects",
+   "caption": "Share of each sample. Full bar = 100%. Each study uses its own measure, so compare within a study, not across: we count only forward (anticipated) effects stated in $, $ bands or %; ASIC covers current and anticipated effects; KPMG counts reports quantifying at least one risk, and all risks; PwC’s “two-thirds” is as published (bar drawn at 66.7%). Deloitte’s “over half” is not shown. Samples and dates differ, and EY’s source is undated.",
+   "max": 100,
+   "series": [
+    {
+     "key": "q",
+     "label": "Quantified (at least one effect)",
+     "color": "var(--eu)"
+    },
+    {
+     "key": "a",
+     "label": "Quantified all risks",
+     "color": "var(--sg)"
+    },
+    {
+     "key": "o",
+     "label": "Qualitative only",
+     "color": "var(--au)"
+    }
+   ],
+   "rows": [
+    {
+     "label": "Our cohort · n=30 · Jan–May 2026",
+     "values": {
+      "q": "fin-quant",
+      "o": "qual-only-pct"
+     }
+    },
+    {
+     "label": "ASIC REP 839 · n=40 · Sep 2026",
+     "values": {
+      "o": "asic-qual"
+     }
+    },
+    {
+     "label": "KPMG FAST30 · Dec YE",
+     "values": {
+      "q": "kpmg-quant-dec",
+      "a": "kpmg-all-dec"
+     }
+    },
+    {
+     "label": "KPMG FAST30 · June YE",
+     "values": {
+      "q": "kpmg-quant-jun",
+      "a": "kpmg-all-jun"
+     }
+    },
+    {
+     "label": "PwC · 22 early filers · ~Mar 2026",
+     "values": {
+      "q": "pwc-quant"
+     }
+    },
+    {
+     "label": "EY · 12 insurers · undated",
+     "values": {
+      "o": "ey-qual"
+     }
+    }
+   ]
+  }
+ ]
+}
