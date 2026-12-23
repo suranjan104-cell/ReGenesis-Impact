@@ -486,11 +486,17 @@ nav::after{content:'';position:absolute;bottom:-1px;left:0;width:180px;height:1p
 /* MOBILE MENU */
 .nav-mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(var(--bg-rgb),0.98);backdrop-filter:blur(20px);z-index:250;padding:calc(5rem + env(safe-area-inset-top)) 2rem calc(2rem + env(safe-area-inset-bottom));flex-direction:column;gap:.5rem;overflow-y:auto}
 .nav-mobile-menu.open{display:flex}
+.nav-mobile-menu .mob-close{position:fixed;top:calc(.9rem + env(safe-area-inset-top));right:1.25rem;width:40px;height:40px;padding:0;text-align:center;font-size:1.1rem;border:1px solid var(--line-2);border-radius:var(--r-2);background:var(--bg-1);color:var(--ink-0)}
+.nav-mobile-menu>*{flex:none}
 .nav-mobile-menu button,.nav-mobile-menu a{background:none;border:none;color:var(--ink-1);font-size:1rem;font-family:var(--font-ui);font-weight:500;padding:.85rem 1rem;cursor:pointer;text-align:left;text-decoration:none;border-bottom:1px solid rgba(var(--acc-rgb),.07);transition:color .2s}
 .nav-mobile-menu button:hover,.nav-mobile-menu a:hover{color:var(--bio)}
 .nav-mobile-menu .mob-section{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.15em;color:var(--acc);text-transform:uppercase;padding:.75rem 1rem .3rem;margin-top:.5rem}
 .nav-mobile-menu .mob-cta{background:var(--bio)!important;color:var(--bg-0)!important;border-radius:var(--r-2);font-weight:700!important;text-align:center!important;margin-top:1rem;box-shadow:0 0 20px rgba(var(--acc-rgb),.2)!important}
-@media(max-width:768px){.nav-hamburger{display:flex}}
+@media(max-width:768px){
+  .nav-hamburger{display:flex;margin-left:auto}
+  /* The page heading already names the tool; the menu holds Home and Workspace. */
+  nav .nl-tool{display:none!important}
+}
 /* SAGE WIDGET */
 .sage-widget{position:fixed;bottom:calc(1.75rem + env(safe-area-inset-bottom));right:calc(1.75rem + env(safe-area-inset-right));z-index:400;display:flex;flex-direction:column;align-items:flex-end;gap:.65rem}
 .sage-fab{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,rgba(var(--acc-rgb),0.15),rgba(var(--acc-rgb),0.1));border:1.5px solid rgba(var(--acc-rgb),0.35);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.35rem;box-shadow:0 4px 28px rgba(var(--acc-rgb),0.2),0 0 0 0 rgba(var(--acc-rgb),0.3);transition:transform .2s,box-shadow .2s;position:relative;backdrop-filter:blur(8px)}
@@ -1782,7 +1788,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
 /* ===== AGENTIC LEAD SYSTEM STYLES ===== */
 
 /* — Regulatory Alert Bar — */
-#reg-alert-bar{position:fixed;top:64px;left:0;right:0;z-index:190;transform:translateY(-100%);transition:transform .4s cubic-bezier(.16,1,.3,1);pointer-events:none}
+#reg-alert-bar{position:absolute;top:64px;left:0;right:0;z-index:190;transform:translateY(-100%);transition:transform .4s cubic-bezier(.16,1,.3,1);pointer-events:none}
 #reg-alert-bar.visible{transform:translateY(0);pointer-events:all}
 .rab-inner{display:flex;align-items:center;justify-content:space-between;padding:.55rem 2.5rem;gap:1rem;flex-wrap:wrap}
 .rab-alerts{display:flex;align-items:center;gap:0;overflow:hidden;position:relative;flex:1;min-height:32px}
@@ -2049,7 +2055,7 @@ body{font-feature-settings:'ss01','cv11';-webkit-font-smoothing:antialiased;text
 h1,h2{letter-spacing:-.03em}
 h1 em,h2 em,h3 em,.ed-hero h1 em,.fx-hero h1 em,.cr-page-title em{
   font-style:normal!important;font-weight:inherit;color:var(--ink-2)!important;
-  -webkit-text-fill-color:currentColor;background:none!important}
+  -webkit-text-fill-color:currentColor!important;background:none!important}
 
 /* Chrome: solid paper, one hairline. */
 nav,body.rg-editorial nav{background:var(--bg-0)!important;backdrop-filter:none!important;
@@ -2120,7 +2126,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink-0)!important;
 /* Emphasis in any title-like element, not only headings — several page
    titles are divs. */
 [class*="title"] em,[class*="Title"] em{font-style:normal!important;color:var(--ink-2)!important;
-  -webkit-text-fill-color:currentColor;background:none!important}
+  -webkit-text-fill-color:currentColor!important;background:none!important}
 
 /* The climate tool's section list is a <nav>, so the site header's global
    nav rules — fixed, full width, a flex row, on top — pulled it out of its
@@ -2385,10 +2391,10 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
     </li>
     <li id="nav-login-wrap"><button onclick="requireLogin('home')" class="nav-cta">Sign In</button></li>
   </ul>
-  <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+  <button type="button" class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false" aria-controls="nav-mobile-menu">
     <span></span><span></span><span></span>
   </button>
-  <div class="nl-tool" id="nl-dashboard"><span class="nl-pill" style="background:linear-gradient(135deg,rgba(var(--acc-rgb),.15),rgba(var(--acc-rgb),.08));color:var(--acc)">⚡ ReGenesis Impact · Dashboard</span><button class="nl-back" onclick="authSignOut()" style="color:var(--crit-tx);border-color:var(--crit-tx)">Sign Out</button></div>
+  <div class="nl-tool" id="nl-dashboard"><span class="nl-pill" style="background:linear-gradient(135deg,rgba(var(--acc-rgb),.15),rgba(var(--acc-rgb),.08));color:var(--acc)">⚡ ReGenesis Impact · Dashboard</span><button class="nl-back" id="nl-signout" onclick="authSignOut()" style="color:var(--crit-tx);border-color:var(--crit-tx);display:none">Sign Out</button></div>
   <div class="nl-tool" id="nl-advisor"><span class="nl-pill">Ask ReGenesis · Live</span><a class="nl-back nl-ws" href="app/">Workspace</a><button class="nl-back" onclick="showPage('home')">← Home</button></div>
   <div class="nl-tool" id="nl-issb"><span class="nl-pill nl-blue">Sustainability Report · IFRS S2 · GRI · AASB S2 · CDP</span><span class="nl-prog-wrap" id="prog-issb"><span class="nl-prog-bar" id="prog-issb-fill"></span><span class="nl-prog-label" id="prog-issb-label">0%</span></span><a class="nl-back nl-ws" href="app/">Workspace</a><button class="nl-back" onclick="showPage('home')">← Home</button></div>
   <div class="nl-tool" id="nl-ghg"><span class="nl-pill nl-amber">GHG Inventory · PCAF Protocol</span><span class="nl-prog-wrap" id="prog-ghg"><span class="nl-prog-bar" id="prog-ghg-fill"></span><span class="nl-prog-label" id="prog-ghg-label">0%</span></span><a class="nl-back nl-ws" href="app/">Workspace</a><button class="nl-back" onclick="showPage('home')">← Home</button></div>
@@ -2406,16 +2412,18 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
 </nav>
 
 <!-- MOBILE MENU -->
-<div class="nav-mobile-menu" id="nav-mobile-menu">
-  <div class="mob-section">Navigate</div>
-  <button onclick="closeMobileMenu();navTo('features')">Platform Overview</button>
-  <button onclick="closeMobileMenu();navTo('how-it-works')">How It Works</button>
-  <button onclick="closeMobileMenu();navTo('markets')">Our Markets</button>
-  <button onclick="closeMobileMenu();navTo('traction')">Why Us</button>
+<div class="nav-mobile-menu" id="nav-mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <button type="button" class="mob-close" onclick="closeMobileMenu()" aria-label="Close menu">✕</button>
+  <div class="mob-section">Start here</div>
+  <a href="app/">Workspace: what applies, and when</a>
+  <a href="research/">Research briefings</a>
+  <button onclick="closeMobileMenu();navTo('features')">All tools at a glance</button>
+  <button onclick="closeMobileMenu();navTo('how-it-works')">How it works</button>
+  <button onclick="closeMobileMenu();navTo('faq')">Questions</button>
   <div class="mob-section">Markets</div>
-  <button onclick="closeMobileMenu();navTo('markets')">🇸🇬 Singapore — SGX · ACRA</button>
-  <button onclick="closeMobileMenu();navTo('markets')">🇦🇺 Australia — AASB S2 · APRA</button>
-  <button onclick="closeMobileMenu();window.location.href='guides/esrs-csrd-reporting-guide.html'">🇪🇺 Europe — ESRS · CSRD</button>
+  <a href="guides/esrs-csrd-reporting-guide.html">🇪🇺 Europe: ESRS and CSRD</a>
+  <a href="guides/aasb-s2-australia-climate-reporting.html">🇦🇺 Australia: AASB S2</a>
+  <a href="guides/sgx-climate-reporting-singapore.html">🇸🇬 Singapore: SGX and ACRA</a>
   <div class="mob-section">Tools</div>
   <button onclick="closeMobileMenu();requireLogin('issb')">📋 Sustainability Report</button>
   <button onclick="closeMobileMenu();requireLogin('ghg')">⚖️ GHG Inventory</button>
@@ -2497,11 +2505,11 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
   <div class="db-header">
     <div>
       <div style="font-family:var(--font-mono);font-size:.55rem;letter-spacing:.15em;color:var(--acc);text-transform:uppercase;margin-bottom:.3rem">ReGenesis Impact · Platform</div>
-      <div class="db-welcome">Welcome back, <span id="db-user-name">–</span></div>
+      <div class="db-welcome" id="db-welcome">Your tools</div>
     </div>
     <div class="db-meta">
       <div class="db-market-badge" id="db-market-badge">🌐 Global</div>
-      <button class="db-signout" onclick="authSignOut()">Sign Out</button>
+      <button class="db-signout" id="db-signout" onclick="authSignOut()" style="display:none">Sign Out</button>
     </div>
   </div>
 
@@ -2578,7 +2586,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
       <div class="db-card-ico">🌿</div>
       <div class="db-card-name">Ask ReGenesis</div>
       <div class="db-card-desc">Ask anything — ESG frameworks, carbon accounting, net-zero strategy. Upload your annual report for instant gap analysis.</div>
-      <div class="db-card-tags"><span class="db-card-tag">15+ Frameworks</span><span class="db-card-tag">PDF Upload</span><span class="db-card-tag">24/7</span></div>
+      <div class="db-card-tags"><span class="db-card-tag">Sourced answers</span><span class="db-card-tag">PDF upload</span></div>
       <button class="db-card-open">Open Ask ReGenesis →</button>
     </div>
   </div>
@@ -2667,6 +2675,16 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
    dark product windows as the bridge into the instrument suite.
    All classes prefixed .ed- ; scoped to #page-home + body.rg-editorial
    ════════════════════════════════════════════════════════════════ */
+/* Editorial names kept as aliases of the system tokens. Declared on :root
+   because the header and alert bar, outside #page-home, use them too. */
+:root{
+  --paper-rgb:var(--bg-rgb);
+  --paper:var(--bg-0); --paper2:var(--bg-1); --ink:var(--ink-0);
+  --ink2:var(--ink-1); --ink3:var(--ink-2);
+  --line:var(--line-1); --emerald:var(--acc);
+  --glass:var(--bg-1); --glass-line:var(--line-1);
+  --signal:var(--warn); --window:var(--bg-0);
+}
 #page-home{
   /* ── LUMINOUS DEPTH ──────────────────────────────────────────────
      Neutral near-black, no wash, hairline structure. Foreground and surface are
@@ -2681,12 +2699,6 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
   /* The homepage used to pin its own ink and paper here, which would have
      held it dark while the rest of the site followed the theme. It inherits
      the system now; these names survive only as aliases. */
-  --paper-rgb:var(--bg-rgb);
-  --paper:var(--bg-0); --paper2:var(--bg-1); --ink:var(--ink-0);
-  --ink2:var(--ink-1); --ink3:var(--ink-2);
-  --line:var(--line-1); --emerald:var(--acc);
-  --glass:var(--bg-1); --glass-line:var(--line-1);
-  --signal:var(--warn); --window:var(--bg-0);
   font-family:var(--font-ui); background:var(--paper); color:var(--ink);
   position:relative; isolation:isolate;
 }
@@ -2928,13 +2940,14 @@ body.rg-editorial #rg-scrollbar{background:linear-gradient(90deg,var(--emerald),
 
 /* ── HOW IT WORKS ── */
 .ed-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
+.ed-step{padding:1.4rem 1.4rem 1.6rem;border:1px solid var(--line-1);border-radius:var(--r-3)}
 .ed-step .big{font-family:var(--font-display);font-size:4.2rem;font-weight:900;line-height:1;color:transparent;
   -webkit-text-stroke:1.5px color-mix(in oklab, var(--emerald) 55%, transparent)}
 .ed-step h3{font-family:var(--font-display);font-size:1.2rem;margin:.8rem 0 .5rem}
 .ed-step p{font-size:.86rem;color:var(--ink2);line-height:1.6}
 
 /* ── PROOF BAND (traction) ── */
-.ed-proof{text-align:center;max-width:52rem;margin:0 auto}
+.ed-proof{text-align:center;max-width:52rem;margin:0 auto;padding:2.8rem 2rem;border:1px solid var(--line-1);border-radius:var(--r-3)}
 .ed-proof blockquote{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.3rem);font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .ed-proof blockquote em{font-style:italic;color:var(--emerald)}
 .ed-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem}
@@ -2989,8 +3002,6 @@ body.rg-editorial #rg-scrollbar{background:linear-gradient(90deg,var(--emerald),
   radial-gradient(ellipse 60% 70% at 25% 10%,rgba(var(--acc-rgb),.14),transparent 60%),
   radial-gradient(ellipse 50% 60% at 80% 90%,rgba(var(--acc-rgb),.1),transparent 60%);pointer-events:none}
 .ed-cta-band h2{font-family:var(--font-display);font-size:clamp(2rem,4.2vw,3.4rem);font-weight:700;color:var(--ink-0);line-height:1.12;position:relative}
-.ed-cta-band h2 em{font-style:italic;background:linear-gradient(100deg,var(--acc),var(--acc));-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent}
 .ed-cta-band p{color:var(--ink-1);margin:1rem auto 2.2rem;max-width:32rem;position:relative}
 .ed-cta-band .ed-btn-bio{background:linear-gradient(135deg,var(--acc),var(--acc));color:var(--acc-ink);box-shadow:0 10px 40px -8px rgba(var(--acc-rgb),.55)}
 .ed-cta-band .ed-btn-bio:hover{transform:translateY(-2px);box-shadow:0 16px 55px -10px rgba(var(--acc-rgb),.7)}
@@ -3002,7 +3013,7 @@ body.rg-editorial #rg-scrollbar{background:linear-gradient(90deg,var(--emerald),
 .ed-footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2.5rem}
 .ed-footer .brand{font-family:var(--font-display);font-size:1.4rem;font-weight:700}
 .ed-footer .brand span{color:var(--emerald);font-style:italic}
-.ed-footer .tag{color:var(--ink2);font-size:.85rem;margin:.6rem 0 1rem;line-height:1.6}
+.ed-footer .ft-blurb{color:var(--ink2);font-size:.85rem;margin:.6rem 0 1rem;line-height:1.6}
 .ed-footer a.mail{color:var(--emerald);font-weight:600;text-decoration:none;font-size:.88rem}
 .ed-fcol h4{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:1rem}
 .ed-fcol a,.ed-fcol button{display:block;background:none;border:none;padding:0;text-align:left;cursor:pointer;
@@ -3334,7 +3345,8 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
   transition:filter .15s}
 .an-prow .pt i:hover{filter:brightness(1.12)}
 .an-prow .pt em{position:absolute;top:2px;font-family:var(--font-mono);font-size:.6rem;
-  font-style:normal;color:var(--acc-ink);pointer-events:none;line-height:14px}
+  font-style:normal;color:var(--ink-0);background:var(--bg-1);border-radius:var(--r-1);padding:0 4px;
+  pointer-events:none;line-height:14px}
 .an-sub{font-size:.68rem;color:var(--ink3);line-height:1.45;margin-top:.2rem}
 .an-mksub{font-family:var(--font-mono);font-size:.55rem;color:var(--ink3);margin-top:.2rem;letter-spacing:.06em;text-transform:none}
 .an-mx-cap{font-size:.7rem;color:var(--ink3);margin-top:.7rem;line-height:1.6}
@@ -3549,7 +3561,7 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
     <div class="ed-footer-grid">
       <div>
         <div class="brand">ReGenesis <span>Impact</span></div>
-        <p class="tag">Free, browser-based climate disclosure tools for the European Union, Australia and Singapore — scoping, inventories, reports and evidence in one place.</p>
+        <p class="ft-blurb">Free, browser-based climate disclosure tools for the European Union, Australia and Singapore — scoping, inventories, reports and evidence in one place.</p>
         <a class="mail" href="mailto:info@regenesisimpact.in">info@regenesisimpact.in</a>
       </div>
       <div class="ed-fcol">
@@ -6079,7 +6091,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="av-dot"></div>
  </div>
  <div class="ai-name">Ask <em>ReGenesis</em></div>
- <div class="ai-desc">Expert sustainability intelligence. Powered by advanced AI across 15+ ESG frameworks and global climate regulations.</div>
+ <div class="ai-desc">Answers questions on climate disclosure rules from a public, sourced knowledge base. It drafts and explains; you check and approve.</div>
  </div>
 
  <div class="sb-tabs">
@@ -6150,12 +6162,6 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 
  <div style="padding:.75rem 1rem">
   <button class="demo-load-btn" onclick="showDemoDrawer('advisor')" style="width:100%;text-align:center">Load Demo Conversation</button>
- </div>
- <div class="sb-stats">
- <div class="st"><div class="st-v">15+</div><div class="st-l">Frameworks</div></div>
- <div class="st"><div class="st-v">24/7</div><div class="st-l">Available</div></div>
- <div class="st"><div class="st-v">190+</div><div class="st-l">Countries</div></div>
- <div class="st"><div class="st-v">AI</div><div class="st-l">Powered</div></div>
  </div>
 </aside>
 
@@ -8694,17 +8700,25 @@ function closeNavDropdown() {
 function toggleMobileMenu() {
   var menu = document.getElementById('nav-mobile-menu');
   var ham = document.getElementById('nav-hamburger');
-  var isOpen = menu.classList.contains('open');
-  if (isOpen) { menu.classList.remove('open'); ham.classList.remove('open'); document.body.style.overflow = ''; }
-  else { menu.classList.add('open'); ham.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  if (menu.classList.contains('open')) { closeMobileMenu(); return; }
+  menu.classList.add('open'); ham.classList.add('open');
+  ham.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+  var x = menu.querySelector('.mob-close'); if (x) x.focus();
 }
 function closeMobileMenu() {
   var menu = document.getElementById('nav-mobile-menu');
   var ham = document.getElementById('nav-hamburger');
+  var wasOpen = !!(menu && menu.classList.contains('open'));
   if (menu) menu.classList.remove('open');
-  if (ham) ham.classList.remove('open');
+  if (ham) { ham.classList.remove('open'); ham.setAttribute('aria-expanded', 'false'); }
   document.body.style.overflow = '';
+  if (wasOpen && ham && ham.offsetParent) ham.focus();
 }
+document.addEventListener('keydown', function(e) {
+  if (e.key !== 'Escape') return;
+  closeMobileMenu(); closeNavDropdown();
+});
 document.addEventListener('click', function(e) {
   if (!e.target.closest('.nav-dropdown-wrap')) closeNavDropdown();
 });
@@ -8783,6 +8797,7 @@ function showPage(page) {
   // anything; it loads with the page rather than on first click.
   if (page === 'ghg' && typeof stdLoad === 'function') stdLoad();
   if (page === 'ledger' && typeof rgLedgerRender === 'function') rgLedgerRender();
+  if (page === 'dashboard' && typeof dbRenderAccount === 'function') dbRenderAccount();
   if (page === 'esrs' && typeof esrsLoad === 'function') esrsLoad();
   if (typeof rgRailRender === 'function') setTimeout(rgRailRender, 0);
 
@@ -9436,10 +9451,7 @@ function _onSignedIn(user) {
   _currentUser = user;
   closeSageLeadChat();
   closeLeadModal();
-  // Update dashboard with user info
-  var dbName = document.getElementById('db-user-name');
-  if (dbName) dbName.textContent = user.email.split('@')[0];
-  dbUpdateMarket();
+  dbRenderAccount();
   var insWrap = document.getElementById('db-insights-wrap');
   if (insWrap) insWrap.style.display = isOwnerUser() ? 'block' : 'none';
   // Show user email + sign out in nav
@@ -9460,6 +9472,15 @@ function _onSignedIn(user) {
   closeLoginModal();
   if (dest && dest !== 'home') showPage(dest);
   // Don't force-redirect to dashboard on session restore — let home page stay visible
+}
+
+function dbRenderAccount() {
+  var h = document.getElementById('db-welcome');
+  if (h) h.textContent = _currentUser ? 'Welcome back, ' + String(_currentUser.email || '').split('@')[0] : 'Your tools';
+  ['db-signout', 'nl-signout'].forEach(function(id) {
+    var b = document.getElementById(id); if (b) b.style.display = _currentUser ? '' : 'none';
+  });
+  dbUpdateMarket();
 }
 
 function dbUpdateMarket() {
@@ -9493,6 +9514,7 @@ function dbUpdateMarket() {
 
 function _onSignedOut() {
   _currentUser = null;
+  dbRenderAccount();
   var wrap = document.getElementById('nav-user-wrap');
   var loginWrap = document.getElementById('nav-login-wrap');
   if (wrap) wrap.style.display = 'none';
@@ -15376,9 +15398,8 @@ window.ciCopy = function(outId) {
 <style>
 .lg-wrap{max-width:1000px;margin:0 auto;padding:2rem 1.5rem 4rem;padding-top:calc(64px + 2rem);color:var(--ink-0)}
 .lg-eyebrow{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:.6rem}
-.lg-eyebrow::before{content:'\\25B8 ';color:var(--acc)}
+.lg-eyebrow::before{content:'\25B8 ';color:var(--acc)}
 .lg-wrap h1{font-family:var(--font-ui);font-size:clamp(1.7rem,3.2vw,2.5rem);font-weight:700;line-height:1.12;margin-bottom:.6rem}
-.lg-wrap h1 em{font-style:normal;background:linear-gradient(100deg,var(--acc),var(--acc));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .lg-lede{font-size:.92rem;color:var(--ink-2);line-height:1.7;max-width:720px;margin-bottom:1.6rem}
 .lg-priv{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .8rem;border:1px solid rgba(var(--acc-rgb),.28);color:var(--acc);background:rgba(var(--acc-rgb),.05);margin-bottom:1.8rem}
 .lg-card{background:rgba(var(--bg-rgb),.88);border:1px solid rgba(var(--acc-rgb),.16);padding:1.4rem 1.5rem;margin-bottom:1.1rem}
@@ -15481,7 +15502,6 @@ window.ciCopy = function(outId) {
 .es-eyebrow{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:.6rem}
 .es-eyebrow::before{content:'\25B8 ';color:var(--acc)}
 .es-wrap h1{font-family:var(--font-ui);font-size:clamp(1.7rem,3.2vw,2.5rem);font-weight:700;line-height:1.12;margin-bottom:.6rem}
-.es-wrap h1 em{font-style:normal;background:linear-gradient(100deg,var(--acc),var(--acc));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .es-lede{font-size:.92rem;color:var(--ink-2);line-height:1.7;max-width:760px;margin-bottom:1.4rem}
 .es-alert{border:1px solid rgba(var(--warn-rgb),.35);background:rgba(var(--warn-rgb),.06);padding:1rem 1.15rem;margin-bottom:1.4rem;font-size:.8rem;line-height:1.7;color:var(--warn)}
 .es-alert b{color:var(--warn)}
@@ -15855,7 +15875,6 @@ table.es-bm td.us{background:rgba(var(--acc-rgb),.045)}
 .fx-eyebrow{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:.6rem}
 .fx-eyebrow::before{content:'▸ ';color:var(--acc)}
 .fx-wrap h1{font-family:var(--font-ui);font-size:clamp(1.7rem,3.2vw,2.5rem);font-weight:700;line-height:1.12;margin-bottom:.6rem}
-.fx-wrap h1 em{font-style:normal;background:linear-gradient(100deg,var(--acc),var(--acc));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .fx-lede{font-size:.92rem;color:var(--ink-2);line-height:1.7;max-width:760px}
 .fx-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin:1.6rem 0}
 .fx-kpi{background:rgba(var(--bg-rgb),.88);border:1px solid rgba(var(--acc-rgb),.16);padding:.9rem 1rem}
@@ -15955,7 +15974,6 @@ table.fx tr:hover td{background:rgba(var(--acc-rgb),.03)}
 .axs-eyebrow{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:.6rem}
 .axs-eyebrow::before{content:'▸ ';color:var(--acc)}
 .axs-head h1{font-family:var(--font-ui);font-size:clamp(1.7rem,3.2vw,2.5rem);font-weight:700;line-height:1.12;margin-bottom:.6rem}
-.axs-head h1 em{font-style:normal;background:linear-gradient(100deg,var(--acc),var(--acc));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .axs-head p{font-size:.92rem;color:var(--ink-2);line-height:1.7;max-width:720px}
 .axs-badges{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
 .axs-badge{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .7rem;border:1px solid rgba(var(--acc-rgb),.25);color:var(--acc);background:rgba(var(--acc-rgb),.05)}

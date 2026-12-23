@@ -107,13 +107,22 @@ const probe = (width) => `<script>
   function auditContrast(root){
     var bad = [], seen = {};
     Array.prototype.forEach.call(root.querySelectorAll(
-      'h1,h2,h3,h4,p,li,span,button,a,b,td,th,strong,div,label,legend,summary'), function(el){
+      'h1,h2,h3,h4,p,li,span,button,a,b,em,i,td,th,strong,div,label,legend,summary'), function(el){
       if (!el.offsetParent) return;
       if (!Array.prototype.some.call(el.childNodes, function(n){ return n.nodeType===3 && n.textContent.trim(); })) return;
       var cs = getComputedStyle(el);
       if (cs.visibility==='hidden' || parseFloat(cs.opacity) < 0.3) return;
-      if (cs.webkitTextFillColor === 'rgba(0, 0, 0, 0)') return;
-      if (cs.backgroundImage && cs.backgroundImage.indexOf('gradient') >= 0) return;
+      var gradient = cs.backgroundImage && cs.backgroundImage.indexOf('gradient') >= 0;
+      /* Text painted transparent is only legitimate with something behind the
+         glyphs (a clipped gradient) or an outline around them. Five headlines
+         once had neither and read "Every factor, with its ___", while this
+         audit skipped them as "gradient text". */
+      if (cs.webkitTextFillColor === 'rgba(0, 0, 0, 0)') {
+        if (!gradient && !(parseFloat(cs.webkitTextStrokeWidth) > 0))
+          bad.push('invisible text — "' + (el.textContent||'').trim().slice(0,40) + '"');
+        return;
+      }
+      if (gradient) return;
       var bg = bgOf(el), fg = parse(cs.color), bgc = parse(bg);
       if (!fg || !bgc || !fg.a) return;
       var flat = 'rgb(' + Math.round(fg.r*fg.a+bgc.r*(1-fg.a)) + ', ' +
@@ -166,6 +175,25 @@ const probe = (width) => `<script>
       // not make a headless window narrower than ~485px, so without this a
       // "390px" run can quietly be a 485px run.
       out.vw = document.documentElement.clientWidth;
+      /* On a phone the header is the only way into the site. Its menu button
+         was once painted with an undefined colour: present, but invisible. */
+      if (out.vw <= 768) {
+        var ham = document.getElementById('nav-hamburger');
+        var bar = ham && ham.querySelector('span');
+        var theme = document.getElementById('nav-theme');
+        var hb = ham && ham.getBoundingClientRect(), tb = theme && theme.getBoundingClientRect();
+        out.header = [];
+        if (!bar || getComputedStyle(bar).backgroundColor === 'rgba(0, 0, 0, 0)') out.header.push('menu button bars are invisible');
+        if (!hb || !hb.width || hb.right > out.vw) out.header.push('menu button is off screen');
+        if (!tb || tb.right > out.vw + 1) out.header.push('theme switch is pushed off screen');
+        if (ham) {
+          ham.click();
+          var x = document.querySelector('#nav-mobile-menu .mob-close');
+          var xb = x && x.getBoundingClientRect();
+          if (!x || document.elementFromPoint(xb.x + xb.width / 2, xb.y + xb.height / 2) !== x) out.header.push('open menu has no reachable close button');
+          if (window.closeMobileMenu) window.closeMobileMenu();
+        }
+      }
       var bg = (getComputedStyle(document.body).backgroundColor.match(/[\\d.]+/g) || []).map(Number);
       out.ground = bg.length >= 3 ? (0.2126 * bg[0] + 0.7152 * bg[1] + 0.0722 * bg[2]) : -1;
       return report(out);
@@ -258,6 +286,7 @@ for (const r of results) {
     if (p.overflow) fail.push(`${name} @${r.width}px ${r.theme} scrolls sideways — ${p.overflow.what} overhangs by ${p.overflow.over}px`);
   }
   for (const e of r.errors || []) fail.push(`@${r.width}px ${r.theme} console error: ${e}`);
+  for (const h of r.header || []) fail.push(`@${r.width}px ${r.theme} header: ${h}`);
 }
 
 if (fail.length) {
