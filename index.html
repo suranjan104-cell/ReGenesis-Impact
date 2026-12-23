@@ -6070,7 +6070,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="t-grid">
  <div class="t-field"><label for="s3-base-year">BASE YEAR</label><select id="s3-base-year"><option>FY 2019–20</option><option>FY 2020–21</option><option>FY 2021–22</option><option>FY 2022–23</option><option>FY 2023–24</option></select></div>
  <div class="t-field"><label for="s3-target-year">TARGET YEAR</label><select id="s3-target-year"><option>2030</option><option>2035</option><option>2040</option><option>2050</option></select></div>
- <div class="t-field"><label for="s3-target-pct">TARGET REDUCTION (%)</label><input type="number" id="s3-target-pct" placeholder="e.g. 42" min="0" max="100"><div class="hint">SBTi requires ≥ 42% reduction by 2030 for 1.5°C pathway (absolute contraction)</div></div>
+ <div class="t-field"><label for="s3-target-pct">TARGET REDUCTION (%)</label><input type="number" id="s3-target-pct" placeholder="e.g. 42" min="0" max="100"><div class="hint">Your own target. For a science-based one, check the current SBTi Corporate Net-Zero Standard (version 2.0).</div></div>
  <div class="t-field"><label for="s3-lever">PRIORITY REDUCTION LEVERS</label><select id="s3-lever" multiple style="height:120px"><option>Supplier engagement programme</option><option>Switch to low-carbon material inputs</option><option>Green procurement policy</option><option>Logistics fleet electrification</option><option>Product redesign for lower footprint</option><option>CDP Supply Chain programme</option><option>Science-based supplier targets</option></select></div>
  <div class="t-field"><label for="s3-capex">CAPEX BUDGET FOR SUPPLY CHAIN (€mn)</label><input type="number" id="s3-capex" placeholder="e.g. 250"></div>
  <div class="t-field"><label for="s3-cov-target">SUPPLIER COVERAGE TARGET (%)</label><input type="number" id="s3-cov-target" placeholder="e.g. 67"><div class="hint">SBTi requires 67% of Scope 3 covered by supplier targets (or 80% under FLAG)</div></div>
@@ -14074,13 +14074,14 @@ window.issb_backToForm = function() {
    var org=(document.getElementById('s3-co-name')||{}).value||'the organisation';
    var sector=(document.getElementById('s3-sector')||{}).value||'Manufacturing';
    var total=document.getElementById('s3-total-all')?document.getElementById('s3-total-all').textContent:'—';
-   var tpct=(document.getElementById('s3-target-pct')||{}).value||'42';
-   var by=(document.getElementById('s3-base-year')||{}).value||'FY 2019-20';
+   var tpct=(document.getElementById('s3-target-pct')||{}).value;
+   var by=(document.getElementById('s3-base-year')||{}).value||'';
+   var ty=(document.getElementById('s3-target-year')||{}).value||'';
    var wrap=document.getElementById('s3-targets-sage-wrap'); var out=document.getElementById('s3-targets-sage-out');
    if(!wrap||!out) return;
    wrap.style.display='block';
    out.innerHTML='<em style="color:var(--ink-2)">Ask ReGenesis is building your Scope 3 roadmap…</em>';
-   var prompt='Build a Scope 3 supply chain decarbonisation roadmap for '+org+' ('+sector+'). Total Scope 3: '+total+' tCO₂e. Target: '+tpct+'% reduction vs '+by+'. Include: 1) Priority categories by reduction potential, 2) Supplier engagement strategy (CDP Supply Chain approach), 3) Green procurement levers, 4) 2025/2030/2050 milestones, 5) ISSB S2 Para 29(a) disclosure language for Scope 3. ~400 words. Use GHG Protocol terminology.';
+   var prompt='Build a Scope 3 supply chain decarbonisation roadmap for '+org+' ('+sector+'). Total Scope 3: '+total+' tCO₂e. Target: '+(tpct ? tpct+'% reduction by '+ty+' against '+by : 'not set yet')+'. Do not invent figures, targets or progress: write [to be completed: what is needed]. Include: 1) Priority categories by reduction potential, 2) Supplier engagement strategy (CDP Supply Chain approach), 3) Green procurement levers, 4) milestones to the target year, 5) ISSB S2 Para 29(a) disclosure language for Scope 3. ~400 words. Use GHG Protocol terminology.';
    call_sage_ai('s3-targets-sage-wrap','s3-targets-sage-out',prompt);
  };
 
@@ -14096,7 +14097,8 @@ window.issb_backToForm = function() {
    if(!wrap||!out) return;
    wrap.style.display='block';
    out.innerHTML='<em style="color:var(--ink-2)">Drafting engagement letter…</em>';
-   var prompt='Write a formal supply chain sustainability engagement letter from '+buyer+' to supplier '+supplier+' ('+sector+'). Request type: '+type+'. Annual spend: EUR '+spend+' mn. Estimated GHG: '+ghg+' tCO₂e. Response deadline: '+deadline+'. CDP Supply Chain format. Include: why we are requesting, data/commitment needed, GHG Protocol Cat 1 reference, SBTi supplier expectations, next steps. Formal but collaborative tone. ~350 words.';
+   var facts=[spend?'Annual spend: EUR '+spend+' mn':'', ghg?'Estimated GHG: '+ghg+' tCO₂e':''].filter(Boolean).join('. ');
+   var prompt='Write a formal supply chain sustainability engagement letter from '+buyer+' to supplier '+supplier+(sector?' ('+sector+')':'')+'. Request type: '+type+'. '+(facts?facts+'. ':'')+'Response deadline: '+deadline+'. CDP Supply Chain format. Include: why we are requesting, data or commitment needed, GHG Protocol Category 1 reference, next steps. Do not state targets or commitments the buyer has not given: write [to be completed]. Formal but collaborative tone. About 350 words.';
    call_sage_ai('s3-engage-sage-wrap','s3-engage-sage-out',prompt);
  };
 
