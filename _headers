@@ -1,0 +1,20 @@
+# Applied by Cloudflare's asset layer to every file it serves. Real pages are
+# served without running worker.js, so headers set only there never reached them.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Permissions-Policy: camera=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+
+# Content-hashed or version-named files never change under the same name.
+/app/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/platform/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=2592000
