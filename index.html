@@ -1496,6 +1496,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
 #page-ghg .audit-row .ar-val { color:var(--cream); font-weight:500; }
 #page-ghg .pcaf-score { display:inline-flex; align-items:center; gap:.4rem; background:rgba(var(--acc-rgb),0.1); border:1px solid rgba(var(--acc-rgb),0.2); border-radius:var(--r-2); padding:.25rem .6rem; font-size:.7rem; font-family:var(--font-mono); color:var(--lime); }
 #page-ghg .ghg-actions { display:flex; gap:1rem; margin-top:2rem; }
+/* The results step keeps its totals and report inside the actions row: give each its own line. */
+#page-ghg #ghg-s8 .ghg-actions { flex-wrap:wrap; }
+#page-ghg #ghg-s8 .ghg-actions > div { flex:1 0 100%; min-width:0; }
+@media (max-width:640px) { #page-ghg #ghg-s8 .ghg-kpi-row { grid-template-columns:repeat(2,1fr) !important; } }
 #page-ghg .btn-ghg-p { background:var(--lime); color:var(--forest); border:none; padding:.75rem 2rem; border-radius:var(--r-3); font-family:var(--font-ui); font-weight:700; font-size:.88rem; cursor:pointer; transition:all .2s; }
 #page-ghg .btn-ghg-p:hover { transform:translateY(-1px); box-shadow:0 4px 20px rgba(var(--acc-rgb),0.3); }
 #page-ghg .btn-ghg-s { background:transparent; color:var(--cream); border:1px solid rgba(var(--ink-rgb),0.2); padding:.75rem 2rem; border-radius:var(--r-3); font-family:var(--font-ui); font-size:.88rem; cursor:pointer; transition:all .2s; }
