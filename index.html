@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>ReGenesis Impact — ESG &amp; Climate Disclosure Platform | Europe · Australia · Global | ESRS · CSRD · AASB S2 · IFRS S2</title>
+<title>ESRS, CSRD, IFRS S2 &amp; AASB S2 reporting | ReGenesis Impact</title>
 <meta name="description" content="Free browser-based platform for ESRS and CSRD reporting, EU Taxonomy Article 8 alignment, IFRS S2 and AASB S2 climate disclosure. GHG inventories checked against the GHG Protocol and presented under ISO 14064-1, with every emission factor published with its source, vintage and confidence. Inputs stay in your browser.">
 <meta name="keywords" content="ESRS reporting software, CSRD compliance tool, EU Taxonomy Article 8, double materiality assessment, ESRS disclosure requirements, CSRD scoping Omnibus thresholds, ESRS XBRL taxonomy, IFRS S2 reporting, AASB S2 Australia climate reporting, GHG Protocol Corporate Standard, ISO 14064-1 categories, GHG inventory software, Scope 3 emissions, financed emissions PCAF, emission factor register, TCFD scenario analysis, NGFS scenarios, climate disclosure platform Europe, sustainability assurance ISSA 5000, ESRS E1 climate change">
 <meta name="author" content="ReGenesis Impact">
@@ -2033,7 +2033,7 @@ table td,table th{font-variant-numeric:tabular-nums}
 /* ── Page transitions ────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: no-preference){
   .page.active{animation:rg-page-in var(--dur-2) var(--ease)}
-  @keyframes rg-page-in{from{opacity:0}to{opacity:1}}
+  @keyframes rg-page-in{from{opacity:.01}to{opacity:1}}
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -2184,6 +2184,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
 </head>
 <body class="rg-editorial">
 <a class="skip-link" href="#main" onclick="event.preventDefault();var m=document.getElementById('main');m.focus();m.scrollIntoView();">Skip to content</a>
+<script>try{if(!localStorage.getItem('rab_dismissed'))document.body.classList.add('rab-on')}catch(e){}</script>
 <!-- REGULATORY ALERT BAR -->
 <div id="reg-alert-bar">
   <div class="rab-inner" style="background:rgba(var(--bg-rgb),0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(var(--acc-rgb),0.1)">
@@ -2821,7 +2822,7 @@ body.rg-editorial #rg-scrollbar{background:linear-gradient(90deg,var(--emerald),
   box-shadow:0 14px 40px -18px rgba(var(--ink-rgb),.35)}
 .ed-research-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
 @media(max-width:760px){.ed-research-grid{grid-template-columns:1fr}}
-.ed-research-all{font-weight:600;color:var(--ink-0)}
+.ed-research-all{font-weight:600;color:var(--ink-0);display:inline-block;padding:.35rem 0}
 .ed-research-meta{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.16em;
   text-transform:uppercase;color:var(--ink3);margin-bottom:.7rem}
 .ed-research h3{font-family:var(--font-display);font-size:1.45rem;line-height:1.1;
@@ -8523,7 +8524,7 @@ window.cipAskCompanyScenario = function() {
 
 // ── Charts ───────────────────────────────────────────────────────────
 function cipDrawPathway() {
-  var cv = document.getElementById('cip-pathway-cv'); if (!cv) return;
+  var cv = document.getElementById('cip-pathway-cv'); if (!cv || !cv.offsetParent) return; // hidden: drawn when shown
   cv.width = (cv.parentElement.clientWidth > 32 ? cv.parentElement.clientWidth : 600) - 32;
   var ctx = cv.getContext('2d'); if (!ctx) return;
   var W = cv.width, H = cv.height || 160;
@@ -8575,7 +8576,7 @@ function cipDrawPathway() {
 }
 
 function cipDrawMacc() {
-  var cv = document.getElementById('cip-macc-cv'); if (!cv) return;
+  var cv = document.getElementById('cip-macc-cv'); if (!cv || !cv.offsetParent) return; // hidden: drawn when shown
   cv.width = (cv.parentElement.clientWidth > 32 ? cv.parentElement.clientWidth : 600) - 32;
   var ctx = cv.getContext('2d'); if (!ctx) return;
   var W = cv.width, H = cv.height || 180;
@@ -8645,7 +8646,7 @@ function cipDrawGauge() {
 }
 
 function cipDrawPhysical() {
-  var cv = document.getElementById('cip-phys-cv'); if (!cv) return;
+  var cv = document.getElementById('cip-phys-cv'); if (!cv || !cv.offsetParent) return; // hidden: drawn when shown
   cv.width = (cv.parentElement.clientWidth > 32 ? cv.parentElement.clientWidth : 600) - 32;
   var ctx = cv.getContext('2d'); if (!ctx) return;
   var W = cv.width, H = cv.height || 180;
@@ -8674,14 +8675,6 @@ function cipDrawPhysical() {
 
 // ── Init on page load ────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', function() {
-  // Draw scenario pathway (the default visible tab)
-  requestAnimationFrame(function(){ requestAnimationFrame(cipDrawPathway); });
-  // Pre-draw hidden tabs after a short delay so they're ready when opened
-  setTimeout(function() {
-    cipDrawMacc();
-    cipDrawGauge();
-    cipDrawPhysical();
-  }, 400);
   // Redraw on resize
   window.addEventListener('resize', function() {
     var active = document.querySelector('.cip-sec.on');
@@ -8827,6 +8820,9 @@ function showPage(page) {
   if (page === 'ghg' && typeof stdLoad === 'function') stdLoad();
   if (page === 'ledger' && typeof rgLedgerRender === 'function') rgLedgerRender();
   if (page === 'dashboard' && typeof dbRenderAccount === 'function') dbRenderAccount();
+  if (page === 'climate') requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    [cipDrawPathway, cipDrawMacc, cipDrawGauge, cipDrawPhysical].forEach(function(draw){ try { draw(); } catch (e) {} });
+  }); });
   if (page === 'esrs' && typeof esrsLoad === 'function') esrsLoad();
   if (typeof rgRailRender === 'function') setTimeout(rgRailRender, 0);
 
@@ -9185,7 +9181,7 @@ function initRegAlertBar() {
   if (localStorage.getItem('rab_dismissed')) return;
   var savedMarket = localStorage.getItem('rg_market');
   var items = Array.from(document.querySelectorAll('.rab-item'));
-  if (!items.length) return;
+  if (!items.length) { document.body.classList.remove('rab-on'); return; }
 
   // Filter to user's market if known — show only their alerts
   if (savedMarket && savedMarket !== 'other') {
@@ -9199,7 +9195,7 @@ function initRegAlertBar() {
     return rabFill(el).then(function(ok){ if (!ok) el.style.display = 'none'; return ok; });
   })).then(function(oks) {
     _rabItems = items.filter(function(el, i){ return oks[i]; });
-    if (!_rabItems.length) return;
+    if (!_rabItems.length) { document.body.classList.remove('rab-on'); return; }
     _rabIdx = 0;
     _rabItems[0].classList.add('rab-active');
     setTimeout(function(){
@@ -9207,7 +9203,7 @@ function initRegAlertBar() {
       if (bar) bar.classList.add('visible');
       document.body.classList.add('rab-on');
       if (_rabItems.length > 1) _rabTimer = setInterval(rotateRabAlert, 5000);
-    }, 2000);
+    }, 0);
   });
 }
 
