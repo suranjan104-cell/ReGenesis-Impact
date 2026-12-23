@@ -2566,7 +2566,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
     <div class="db-card" onclick="showPage('tools')">
       <div class="db-card-ico">🔍</div>
       <div class="db-card-name">ESG Due Diligence</div>
-      <div class="db-card-desc">Asset manager ESG scoring (PRI), bank SPO + ESG credit risk (ICMA GBP). Grade A–E output with AI commentary.</div>
+      <div class="db-card-desc">ESG screening for investors and lenders, a green bond pre-check against the ICMA principles, and A–E grades with drafted commentary.</div>
       <div class="db-card-tags"><span class="db-card-tag">PRI</span><span class="db-card-tag">ICMA GBP</span><span class="db-card-tag">ESG Rating</span></div>
       <button class="db-card-open">Open Tool →</button>
     </div>
@@ -3134,7 +3134,7 @@ body.rg-editorial #rg-scrollbar{background:linear-gradient(90deg,var(--emerald),
       <div class="ed-row" onclick="showPage('tools')" role="link" tabindex="0" onkeydown="if(event.key==='Enter')showPage('tools')">
         <span class="num">05</span>
         <span class="name">ESG Due Diligence<span class="free">FREE</span></span>
-        <span class="desc">PRI-aligned portfolio scoring, SPO generation and Scope 3 supplier screening.</span>
+        <span class="desc">Portfolio ESG screening, green bond pre-checks and Scope 3 supplier screening.</span>
         <span class="go">→</span>
       </div>
       <div class="ed-row" onclick="showPage('credits')" role="link" tabindex="0" onkeydown="if(event.key==='Enter')showPage('credits')">
@@ -5538,28 +5538,22 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="tc-icon"></div>
  <div class="tc-tag">ASSET MANAGEMENT · PRIVATE EQUITY</div>
  <div class="tc-title">ESG Due Diligence Tool</div>
- <div class="tc-desc">Full PRI ESG due diligence for PE portfolios. Assess individual companies across E, S, G pillars and generate portfolio-level ratings with AI commentary and peer benchmarks.</div>
+ <div class="tc-desc">Screen portfolio companies across E, S and G, keep a portfolio view, and draft due-diligence commentary from your own ratings.</div>
  <div class="tc-frameworks">
- <span class="tc-fw">PRI DDQ 2024</span>
- <span class="tc-fw">UNPRI LP DD</span>
- <span class="tc-fw">TCFD</span>
- <span class="tc-fw">GRI</span>
- <span class="tc-fw">SFDR Art 8/9</span>
- <span class="tc-fw">ILPA ESG</span>
+ <span class="tc-fw">PRI-informed</span>
+ <span class="tc-fw">E · S · G screening</span>
+ <span class="tc-fw">Portfolio view</span>
  </div>
  </div>
  <div class="tool-card" onclick="open_tool('bank')" id="tc-bank">
  <div class="tc-icon"></div>
  <div class="tc-tag">BANKING · SUSTAINABLE FINANCE</div>
- <div class="tc-title">SPO Generator + ESG Credit Risk</div>
- <div class="tc-desc">Generate Second Party Opinions for Green/Social/Sustainability bonds. Integrated ESG credit risk assessment for banking portfolios with company-level and portfolio-level ratings.</div>
+ <div class="tc-title">Bond Pre-check + ESG Credit Screen</div>
+ <div class="tc-desc">Check a green, social or sustainability bond against the ICMA principles and see what is missing. Screen borrowers on E, S and G and keep a portfolio view. Not a Second Party Opinion or a credit rating.</div>
  <div class="tc-frameworks">
- <span class="tc-fw">ICMA GBP 2021</span>
+ <span class="tc-fw">ICMA GBP</span>
  <span class="tc-fw">ICMA SBP</span>
  <span class="tc-fw">LMA GLP</span>
- <span class="tc-fw">PCAF</span>
- <span class="tc-fw">BASEL ESG</span>
- <span class="tc-fw">RBI SFD</span>
  </div>
  </div>
  <div class="tool-card" onclick="open_tool('scope3')" id="tc-scope3">
@@ -5617,17 +5611,17 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="t-section-title"><span>🌱</span> GP-LEVEL ESG POLICY — PRI MODULE 1</div>
  <div class="t-grid">
  <div class="t-field"><label for="am-esg-policy">ESG POLICY IN PLACE?</label>
- <select id="am-esg-policy"><option>Yes — standalone ESG policy</option><option>Yes — integrated in investment policy</option><option>In development</option><option>No</option></select></div>
+ <select id="am-esg-policy"><option value="">Select</option><option>Yes — standalone ESG policy</option><option>Yes — integrated in investment policy</option><option>In development</option><option>No</option></select></div>
  <div class="t-field"><label for="am-pri">PRI SIGNATORY?</label>
- <select id="am-pri"><option>Yes — active signatory</option><option>No</option><option>In process of signing</option></select></div>
+ <select id="am-pri"><option value="">Select</option><option>Yes — active signatory</option><option>No</option><option>In process of signing</option></select></div>
  <div class="t-field"><label for="am-esg-team">DEDICATED ESG RESOURCE?</label>
- <select id="am-esg-team"><option>Yes — dedicated ESG team</option><option>Yes — ESG integrated in investment team</option><option>External ESG advisor only</option><option>No dedicated resource</option></select></div>
+ <select id="am-esg-team"><option value="">Select</option><option>Yes — dedicated ESG team</option><option>Yes — ESG integrated in investment team</option><option>External ESG advisor only</option><option>No dedicated resource</option></select></div>
  <div class="t-field"><label for="am-dd-process">ESG DUE DILIGENCE PROCESS</label>
- <select id="am-dd-process"><option>Formal ESG DD pre-investment</option><option>ESG checklist only</option><option>Ad hoc / deal-by-deal</option><option>No formal process</option></select></div>
+ <select id="am-dd-process"><option value="">Select</option><option>Formal ESG DD pre-investment</option><option>ESG checklist only</option><option>Ad hoc / deal-by-deal</option><option>No formal process</option></select></div>
  <div class="t-field"><label for="am-lp-reporting">ESG REPORTING TO LPs</label>
- <select id="am-lp-reporting"><option>Annual ESG report to LPs</option><option>ESG data in quarterly reports</option><option>On request only</option><option>No ESG reporting</option></select></div>
+ <select id="am-lp-reporting"><option value="">Select</option><option>Annual ESG report to LPs</option><option>ESG data in quarterly reports</option><option>On request only</option><option>No ESG reporting</option></select></div>
  <div class="t-field"><label for="am-exclusions">EXCLUSION LIST IN PLACE?</label>
- <select id="am-exclusions"><option>Yes — IFC exclusion list + custom</option><option>Yes — IFC exclusion list only</option><option>Partial exclusions</option><option>No exclusion list</option></select></div>
+ <select id="am-exclusions"><option value="">Select</option><option>Yes — IFC exclusion list + custom</option><option>Yes — IFC exclusion list only</option><option>Partial exclusions</option><option>No exclusion list</option></select></div>
  </div>
  <div class="tool-actions">
  <button class="btn-tool-p" onclick="am_tab('company')">Next: Add Portfolio Company →</button>
@@ -5650,11 +5644,11 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="t-section-title"><span>⚠️</span> MATERIAL ESG RISKS — PRI PRE-INVESTMENT SCREENING</div>
  <div class="t-grid three">
  <div class="t-field"><label for="am-ifc">IFC EXCLUSION LIST STATUS</label>
- <select id="am-ifc"><option value="clear">Clear — no exclusions</option><option value="flag">Flagged — review required</option><option value="exclude">Excluded activity identified</option></select></div>
+ <select id="am-ifc"><option value="">Select</option><option value="clear">Clear — no exclusions</option><option value="flag">Flagged — review required</option><option value="exclude">Excluded activity identified</option></select></div>
  <div class="t-field"><label for="am-controversy">CONTROVERSY FLAG</label>
- <select id="am-controversy"><option value="none">None identified</option><option value="minor">Minor — resolved</option><option value="moderate">Moderate — ongoing</option><option value="severe">Severe — material risk</option></select></div>
+ <select id="am-controversy"><option value="">Select</option><option value="none">None identified</option><option value="minor">Minor — resolved</option><option value="moderate">Moderate — ongoing</option><option value="severe">Severe — material risk</option></select></div>
  <div class="t-field"><label for="am-legal">REGULATORY / LEGAL FLAGS</label>
- <select id="am-legal"><option value="none">None</option><option value="minor">Minor — non-material</option><option value="material">Material — disclosure required</option></select></div>
+ <select id="am-legal"><option value="">Select</option><option value="none">None</option><option value="minor">Minor — non-material</option><option value="material">Material — disclosure required</option></select></div>
  </div>
  <div class="tool-actions">
  <button class="btn-tool-s" onclick="am_tab('fund')">← Back</button>
@@ -5715,7 +5709,6 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="bench-card"><div class="bench-val" id="am-port-score">—</div><div class="bench-label">Portfolio ESG Score</div></div>
  <div class="bench-card"><div class="bench-val" id="am-port-grade">—</div><div class="bench-label">Portfolio Grade</div></div>
  <div class="bench-card"><div class="bench-val" id="am-port-cos">0</div><div class="bench-label">Companies Assessed</div></div>
- <div class="bench-card"><div class="bench-val" id="am-port-bench">52</div><div class="bench-label">PE Peer Average</div></div>
  </div>
  <div style="overflow-x:auto">
  <table class="portfolio-table" id="am-portfolio-table">
@@ -5754,13 +5747,13 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="tw-header">
  <div>
  <div style="font-family:var(--font-mono);font-size:.62rem;color:var(--acc);letter-spacing:.08em;margin-bottom:.3rem">BANKING · ICMA GBP/SBP · ESG CREDIT RISK</div>
- <div class="tw-title">Bank SPO Generator + ESG Credit Risk Tool</div>
+ <div class="tw-title">Bond Pre-check + ESG Credit Screen</div>
  </div>
  <button class="tw-back" onclick="close_tool('bank')">← Back to Tools</button>
  </div>
 
  <div class="tool-tabs" id="bank-tabs">
- <div class="tool-tab active" onclick="bank_tab('spo')">SPO Generator</div>
+ <div class="tool-tab active" onclick="bank_tab('spo')">Bond pre-check</div>
  <div class="tool-tab" onclick="bank_tab('company')">Company Assessment</div>
  <div class="tool-tab" onclick="bank_tab('credit')">ESG Credit Risk</div>
  <div class="tool-tab" onclick="bank_tab('portfolio')">📈 Portfolio Rating</div>
@@ -5782,7 +5775,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="t-field"><label for="bk-tenor">TENOR (years)</label><input type="number" id="bk-tenor" placeholder="e.g. 5"></div>
  <div class="t-field"><label for="bk-fw-date">FRAMEWORK DATE</label><input type="text" id="bk-fw-date" placeholder="e.g. February 2026"></div>
  <div class="t-field"><label for="bk-credit-rating">ISSUER CREDIT RATING</label>
- <select id="bk-credit-rating">
+ <select id="bk-credit-rating"><option value="">Select</option>
  <option>AAA</option><option>AA+</option><option>AA</option><option>AA-</option>
  <option>A+</option><option>A</option><option>A-</option>
  <option>BBB+</option><option>BBB</option><option>BBB-</option>
@@ -5806,19 +5799,19 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="t-grid">
  <div class="t-field">
  <label for="bk-p1">USE OF PROCEEDS — ALIGNMENT</label>
- <select id="bk-p1"><option value="full">Full alignment with ICMA categories</option><option value="substantial">Substantial alignment</option><option value="partial">Partial — clarification needed</option><option value="weak">Weak alignment</option></select>
+ <select id="bk-p1"><option value="">Select</option><option value="full">Full alignment with ICMA categories</option><option value="substantial">Substantial alignment</option><option value="partial">Partial — clarification needed</option><option value="weak">Weak alignment</option></select>
  </div>
  <div class="t-field">
  <label for="bk-p2">PROCESS FOR PROJECT EVALUATION</label>
- <select id="bk-p2"><option value="strong">Strong — Board-approved, documented</option><option value="adequate">Adequate — formal process</option><option value="developing">Developing — informal</option><option value="weak">Weak — no formal process</option></select>
+ <select id="bk-p2"><option value="">Select</option><option value="strong">Strong — Board-approved, documented</option><option value="adequate">Adequate — formal process</option><option value="developing">Developing — informal</option><option value="weak">Weak — no formal process</option></select>
  </div>
  <div class="t-field">
  <label for="bk-p3">MANAGEMENT OF PROCEEDS</label>
- <select id="bk-p3"><option value="strong">Strong — ring-fenced sub-account</option><option value="adequate">Adequate — tracked separately</option><option value="partial">Partial tracking</option><option value="weak">Weak — not tracked</option></select>
+ <select id="bk-p3"><option value="">Select</option><option value="strong">Strong — ring-fenced sub-account</option><option value="adequate">Adequate — tracked separately</option><option value="partial">Partial tracking</option><option value="weak">Weak — not tracked</option></select>
  </div>
  <div class="t-field">
  <label for="bk-p4">REPORTING COMMITMENT</label>
- <select id="bk-p4"><option value="strong">Strong — annual impact + allocation report</option><option value="adequate">Adequate — annual allocation only</option><option value="partial">Partial — on request</option><option value="weak">Weak — no commitment</option></select>
+ <select id="bk-p4"><option value="">Select</option><option value="strong">Strong — annual impact + allocation report</option><option value="adequate">Adequate — annual allocation only</option><option value="partial">Partial — on request</option><option value="weak">Weak — no commitment</option></select>
  </div>
  </div>
  <div class="t-section-title"><span>🎯</span> IMPACT METRICS COMMITMENT</div>
@@ -5831,7 +5824,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="t-field"><label for="bk-verifier">EXTERNAL VERIFIER</label><input type="text" id="bk-verifier" placeholder="e.g. KPMG, DNV, Sustainalytics"></div>
  </div>
  <div class="tool-actions">
- <button class="btn-tool-p" onclick="bk_gen_spo()">🌿 🌿 Generate SPO →</button>
+ <button class="btn-tool-p" onclick="bk_gen_spo()">Check against ICMA principles →</button>
  </div>
  <div class="ai-commentary" id="bk-spo-output" style="display:none">
  <div class="ai-label"> SECOND PARTY OPINION — REGENESIS IMPACT</div>
@@ -5845,7 +5838,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="t-grid">
  <div class="t-field"><label for="bk-co-name">COMPANY NAME</label><input type="text" id="bk-co-name" placeholder="e.g. Northwind Steel plc"></div>
  <div class="t-field"><label for="bk-co-sector">SECTOR</label>
- <select id="bk-co-sector">
+ <select id="bk-co-sector"><option value="">Select</option>
  <option>Metals & Mining</option><option>Oil & Gas</option><option>Power & Utilities</option>
  <option>Real Estate</option><option>Infrastructure</option><option>Manufacturing</option>
  <option>Financial Services</option><option>Healthcare</option><option>Consumer</option><option>Technology</option><option>Agriculture</option>
@@ -5854,7 +5847,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="t-field"><label for="bk-co-tenor">LOAN TENOR (years)</label><input type="number" id="bk-co-tenor" placeholder="e.g. 7"></div>
  <div class="t-field"><label for="bk-co-purpose">LOAN PURPOSE</label><input type="text" id="bk-co-purpose" placeholder="e.g. Capex for new steel plant"></div>
  <div class="t-field"><label for="bk-co-collateral">COLLATERAL TYPE</label>
- <select id="bk-co-collateral"><option>Secured — fixed assets</option><option>Secured — mixed</option><option>Partially secured</option><option>Unsecured</option></select></div>
+ <select id="bk-co-collateral"><option value="">Select</option><option>Secured — fixed assets</option><option>Secured — mixed</option><option>Partially secured</option><option>Unsecured</option></select></div>
  </div>
  <div class="t-section-title"><span>📊</span> TRADITIONAL CREDIT METRICS</div>
  <div class="t-grid four">
@@ -5866,7 +5859,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="t-field"><label for="bk-rev-growth">REVENUE GROWTH YoY (%)</label><input type="number" id="bk-rev-growth" placeholder="e.g. 8.5" step="0.1"></div>
  <div class="t-field"><label for="bk-ebitda">EBITDA MARGIN (%)</label><input type="number" id="bk-ebitda" placeholder="e.g. 22.0" step="0.1"></div>
  <div class="t-field"><label for="bk-int-rating">CREDIT RATING (INTERNAL)</label>
- <select id="bk-int-rating"><option>AAA</option><option>AA</option><option>A</option><option>BBB</option><option>BB</option><option>B</option><option>CCC</option></select></div>
+ <select id="bk-int-rating"><option value="">Select</option><option>AAA</option><option>AA</option><option>A</option><option>BBB</option><option>BB</option><option>B</option><option>CCC</option></select></div>
  </div>
  <div class="t-section-title"><span>🌍</span> ESG RISK FACTORS — INTEGRATED CREDIT ASSESSMENT</div>
  <div class="t-card">
@@ -5899,28 +5892,28 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="tab-panel" id="bank-credit">
  <div class="t-section-title"><span>🔬</span> ESG CREDIT RISK METHODOLOGY</div>
  <div class="t-card">
- <div class="ghg-badge" style="margin-bottom:.75rem">BASEL III ESG INTEGRATION · RBI SUSTAINABLE FINANCE DIRECTIVE · TCFD SCENARIO</div>
+ <div class="ghg-badge" style="margin-bottom:.75rem">ESG SCREENING · NOT A CREDIT RATING</div>
  <div style="font-size:.82rem;color:var(--ink-1);line-height:1.9">
- <strong style="color:var(--lime)">Methodology:</strong> This tool integrates ESG risk factors into traditional credit assessment using a modified Altman Z-score approach, adjusted for sector-specific ESG materiality weights per SASB standards.<br><br>
- <strong style="color:var(--lime)">ESG Adjustment Factor:</strong> The composite ESG score (0–100) generates a credit adjustment of ±15% on the base probability of default (PD), consistent with ECB supervisory expectations and RBI's draft Climate Risk guidelines (2024).<br><br>
- <strong style="color:var(--lime)">Sector Materiality:</strong> ESG risk weights are adjusted by sector. High-carbon sectors (O&G, Steel, Power) carry higher E-weight (40%). Financial services carry higher G-weight (45%). Consumer/Healthcare carry higher S-weight (35%).<br><br>
- <strong style="color:var(--lime)">TCFD Scenarios:</strong> Transition risk is assessed under IEA Net Zero 2050 and Delayed Transition scenarios. Physical risk is assessed under RCP 4.5 and RCP 8.5.<br><br>
- <strong style="color:var(--lime)">Regulatory References:</strong> Basel III Pillar 2, EBA Guidelines on ESG risks (2021), ECB Guide on climate-related and environmental risks, ECB Guide on climate-related and environmental risks, NGFS Climate Scenarios.
+ <strong style="color:var(--lime)">How the score is built:</strong> you rate each question from 0 to 100. Each pillar is the plain average of its sliders. The composite is a weighted average of the three pillars. Grades: A from 80, B from 65, C from 50, D from 35, E below.<br><br>
+ <strong style="color:var(--lime)">Pillar weights (E / S / G):</strong> Singapore and Australia 40 / 25 / 35; EU 35 / 35 / 30; elsewhere 35 / 30 / 35. These are this tool's own choice. No regulator or standard prescribes them.<br><br>
+ <strong style="color:var(--lime)">What it does not do:</strong> it does not change probability of default, price risk or run scenario analysis, and it is not an external review or a credit rating.<br><br>
+ <strong style="color:var(--lime)">Guidance a credit process should work from:</strong> <a href="https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-its-final-guidelines-management-esg-risks" target="_blank" rel="noopener">EBA Guidelines on the management of ESG risks</a> (from 11 January 2026; small and non-complex institutions by 11 January 2027); <a href="https://www.apra.gov.au/practice-guides/cpg-229" target="_blank" rel="noopener">APRA CPG 229</a>; the ECB Guide on climate-related and environmental risks; the MAS Guidelines on Environmental Risk Management.
  </div>
  </div>
- <div class="t-section-title"><span>⚖️</span> SECTOR ESG MATERIALITY WEIGHTS</div>
+ </div>
+ <div class="t-section-title"><span>⚖️</span> WHERE ESG RISK OFTEN SITS, BY SECTOR (NOT USED IN THE SCORE)</div>
  <div style="overflow-x:auto">
  <table class="portfolio-table">
- <thead><tr><th>SECTOR</th><th>E WEIGHT</th><th>S WEIGHT</th><th>G WEIGHT</th><th>KEY ESG RISK</th><th>REGULATORY REF</th></tr></thead>
+ <thead><tr><th>SECTOR</th><th>COMMON ESG RISKS</th><th>WHERE TO LOOK</th></tr></thead>
  <tbody>
- <tr><td>Oil & Gas</td><td>45%</td><td>25%</td><td>30%</td><td>Stranded assets, transition risk</td><td>TCFD, NGFS</td></tr>
- <tr><td>Metals & Mining</td><td>40%</td><td>35%</td><td>25%</td><td>Environmental liability, community</td><td>IFC PS6, ICMM</td></tr>
- <tr><td>Power & Utilities</td><td>45%</td><td>20%</td><td>35%</td><td>Carbon pricing, grid transition</td><td>IEA NZE 2050</td></tr>
- <tr><td>Real Estate</td><td>35%</td><td>25%</td><td>40%</td><td>Physical risk, green building codes</td><td>CRREM, PCAF</td></tr>
- <tr><td>Financial Services</td><td>20%</td><td>35%</td><td>45%</td><td>Governance, financed emissions</td><td>PCAF, Basel ESG</td></tr>
- <tr><td>Manufacturing</td><td>35%</td><td>35%</td><td>30%</td><td>Supply chain, emissions</td><td>GHG Protocol, IFC PS</td></tr>
- <tr><td>Healthcare</td><td>25%</td><td>40%</td><td>35%</td><td>Access, pricing, data privacy</td><td>SASB HL, UNPRI</td></tr>
- <tr><td>Technology</td><td>20%</td><td>35%</td><td>45%</td><td>Data privacy, tax, governance</td><td>SASB TC, GRI 418</td></tr>
+ <tr><td>Oil & Gas</td><td>Stranded assets, transition risk</td><td>TCFD, NGFS</td></tr>
+ <tr><td>Metals & Mining</td><td>Environmental liability, community</td><td>IFC PS6, ICMM</td></tr>
+ <tr><td>Power & Utilities</td><td>Carbon pricing, grid transition</td><td>IEA NZE 2050</td></tr>
+ <tr><td>Real Estate</td><td>Physical risk, green building codes</td><td>CRREM, PCAF</td></tr>
+ <tr><td>Financial Services</td><td>Governance, financed emissions</td><td>PCAF, Basel ESG</td></tr>
+ <tr><td>Manufacturing</td><td>Supply chain, emissions</td><td>GHG Protocol, IFC PS</td></tr>
+ <tr><td>Healthcare</td><td>Access, pricing, data privacy</td><td>SASB HL, UNPRI</td></tr>
+ <tr><td>Technology</td><td>Data privacy, tax, governance</td><td>SASB TC, GRI 418</td></tr>
  </tbody>
  </table>
  </div>
@@ -5933,7 +5926,6 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="bench-card"><div class="bench-val" id="bk-port-score">—</div><div class="bench-label">Portfolio ESG Score</div></div>
  <div class="bench-card"><div class="bench-val" id="bk-port-grade">—</div><div class="bench-label">Portfolio Grade</div></div>
  <div class="bench-card"><div class="bench-val" id="bk-port-cos">0</div><div class="bench-label">Companies Assessed</div></div>
- <div class="bench-card"><div class="bench-val" id="bk-port-bench">48</div><div class="bench-label">EU Bank Peer Avg</div></div>
  </div>
  <div style="overflow-x:auto">
  <table class="portfolio-table" id="bk-portfolio-table">
@@ -5947,10 +5939,10 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 
  <!-- TAB 5: Report -->
  <div class="tab-panel" id="bank-report">
- <div class="t-section-title"><span>📄</span> GENERATE SPO + CREDIT RISK REPORT</div>
+ <div class="t-section-title"><span>📄</span> BOND PRE-CHECK + ESG CREDIT SCREEN</div>
  <div class="t-grid">
  <div class="t-field"><label for="bk-rpt-type">REPORT TYPE</label>
- <select id="bk-rpt-type"><option>Second Party Opinion (SPO)</option><option>ESG Credit Risk Assessment</option><option>Combined SPO + Credit Report</option></select></div>
+ <select id="bk-rpt-type"><option>Bond framework pre-check</option><option>ESG credit screen</option><option>Pre-check and credit screen</option></select></div>
  <div class="t-field"><label for="bk-rpt-date">REPORT DATE</label><input type="text" id="bk-rpt-date" placeholder="e.g. March 2026"></div>
  <div class="t-field"><label for="bk-rpt-by">PREPARED BY</label><input type="text" id="bk-rpt-by" placeholder="e.g. ReGenesis Impact Advisory"></div>
  <div class="t-field"><label for="bk-rpt-class">CLASSIFICATION</label>
@@ -14089,10 +14081,10 @@ window.issb_backToForm = function() {
  }
 
  var _ESG_WEIGHTS = {
-   sg:    {e:0.40, s:0.25, g:0.35, label:'MAS ERM / SGX Climate Disclosure'},
-   au:    {e:0.40, s:0.25, g:0.35, label:'AASB S2 / APRA CPS 229'},
-   eu:    {e:0.35, s:0.35, g:0.30, label:'ESRS double materiality / CSRD'},
-   other: {e:0.35, s:0.30, g:0.35, label:'PRI DDQ / ICMA GBP'}
+   sg:    {e:0.40, s:0.25, g:0.35, label:'Singapore weighting'},
+   au:    {e:0.40, s:0.25, g:0.35, label:'Australia weighting'},
+   eu:    {e:0.35, s:0.35, g:0.30, label:'EU weighting'},
+   other: {e:0.35, s:0.30, g:0.35, label:'General weighting'}
  };
  function _mktWeights() {
    var mkt = localStorage.getItem('rg_market') || 'other';
@@ -14241,47 +14233,69 @@ window.issb_backToForm = function() {
  }
  }
 
- window.am_ai_comment = function(name, score, grade) {
- var prompt='Write a 3-paragraph ESG due diligence commentary for private equity investment in "'+name+'" (ESG score '+score+'/100, Grade '+grade+'). Cover: strengths, material risks per PRI framework, value creation opportunities.';
- call_sage_ai('am-ai-report','am-ai-report-text',prompt);
- am_tab('report');
- }
-
-window.am_sage_quick = function() {
-  var coName = document.getElementById('am-co-name') ? (document.getElementById('am-co-name').value || 'the company') : 'the company';
-  var coSector = document.getElementById('am-co-sector') ? (document.getElementById('am-co-sector').value || 'technology') : 'technology';
-  var totalEl = document.getElementById('am-score-num');
-  var score = totalEl ? (totalEl.textContent || '50') : '50';
-  var gradeEl = document.getElementById('am-score-grade');
-  var grade = gradeEl ? (gradeEl.textContent || 'B') : 'B';
-  var prompt = 'Write a 4-paragraph PRI-aligned ESG due diligence commentary for PE investment in "' + coName + '" (' + coSector + '). ESG composite score: ' + score + '/100, Grade: ' + grade + '.\n\nParagraph 1: ESG strengths and what sets this company apart.\nParagraph 2: Material ESG risks identified and their financial implications.\nParagraph 3: Value creation opportunities through ESG improvements (100-day plan highlights).\nParagraph 4: Key conditions precedent and ongoing monitoring requirements.\n\nTone: Professional LP-ready language. Specific and actionable.';
-  call_sage_ai('am-ai-report', 'am-ai-report-text', prompt);
+ // The drafts are written from what the reader rated, and told to add nothing.
+var TOOL_RULE = '\n\nUse only the information above. The ratings are the reader\'s own judgements: explain them, do not add evidence for them. Where something is needed and not given, write [to be completed: what is needed]. Do not invent facts about the company or fund, and do not say that anything complies with a standard, has been verified or has been rated.';
+function toolRatings(prefix, ids) {
+  return ids.map(function(k){
+    var el = document.getElementById(prefix + k); if (!el) return '';
+    var name = el.closest('.slider-row').querySelector('.slider-name').textContent.trim();
+    return '• ' + name + ': ' + el.value + '/100';
+  }).filter(Boolean).join('\n');
+}
+var AM_IDS = ['e1','e2','e3','e4','e5','s1','s2','s3','s4','s5','g1','g2','g3','g4','g5'];
+function amCompanyPrompt(name, sector, score, grade) {
+  return 'Draft a due-diligence commentary for a private equity investment in "' + name + '"' + (sector ? ' (' + sector + ')' : '') +
+    '. ESG composite score ' + score + '/100, grade ' + grade + '. Cover, in four short paragraphs: the higher-rated areas, the lower-rated areas and why they can matter financially, ' +
+    'actions for the first 100 days, and what to verify before signing.\n\nRatings entered:\n' + toolRatings('am-', AM_IDS) + TOOL_RULE;
+}
+window.am_ai_comment = function(name, score, grade) {
+  var c = _amPortfolio.filter(function(x){ return x.name === name; })[0];
+  var prompt = 'Draft a three-paragraph due-diligence commentary for a private equity investment in "' + name + '". ESG composite score ' + score + '/100, grade ' + grade +
+    (c ? '. Pillar scores: environmental ' + c.eS + ', social ' + c.sS + ', governance ' + c.gS : '') +
+    '. Cover: the stronger pillar, the weaker pillar and why it can matter financially, and what to verify next.' + TOOL_RULE;
+  call_sage_ai('am-ai-report','am-ai-report-text',prompt);
   am_tab('report');
 };
 
- window.am_gen_ai_report = function() {
- var fundName=document.getElementById('am-fund-name')?document.getElementById('am-fund-name').value||'the fund':'the fund';
- var cos=_amPortfolio.map(function(c){return c.name+'('+c.comp+'/100 Grade '+c.grade+')';}).join(', ')||'No companies assessed';
- var avg=_amPortfolio.length?Math.round(_amPortfolio.reduce(function(a,c){return a+c.comp;},0)/_amPortfolio.length):0;
- var prompt='Write a full LP-ready ESG due diligence summary for "'+fundName+'". Portfolio: '+cos+'. Average ESG score: '+avg+'/100. Include: Executive Summary, GP ESG Governance, Portfolio Highlights, Material Risks, Recommendations. Reference PRI LP DDQ 2024.';
- call_sage_ai('am-ai-report','am-ai-report-text',prompt);
- };
+window.am_sage_quick = function() {
+  var val = function(id){ var e = document.getElementById(id); return e ? e.value.trim() : ''; };
+  var txt = function(id){ var e = document.getElementById(id); return e ? e.textContent.trim() : ''; };
+  call_sage_ai('am-ai-report', 'am-ai-report-text',
+    amCompanyPrompt(val('am-co-name') || 'the company', val('am-co-sector'), txt('am-score-num'), txt('am-score-grade')));
+  am_tab('report');
+};
 
- window.bk_gen_spo = function() {
- var issuer=document.getElementById('bk-issuer')?document.getElementById('bk-issuer').value||'the issuer':'the issuer';
- var bondType=document.getElementById('bk-bond-type')?document.getElementById('bk-bond-type').value:'Green Bond';
- var size=document.getElementById('bk-size')?document.getElementById('bk-size').value:'—';
- var uop=document.getElementById('bk-uop')?document.getElementById('bk-uop').value:'—';
- var prompt='Generate a Second Party Opinion (SPO) for a '+bondType+' by '+issuer+', size USD '+size+'mn, use of proceeds: '+uop+'. Structure: Executive Summary & SPO Rating, ICMA 4 Pillars Assessment, Eligibility Assessment, Impact Metrics, Recommendations, Overall Verdict. Reference ICMA GBP 2021.';
- call_sage_ai('bk-spo-output','bk-spo-text',prompt);
- };
+window.am_gen_ai_report = function() {
+  var fund = (document.getElementById('am-fund-name') || {}).value || 'the fund';
+  var cos = _amPortfolio.map(function(c){ return '• ' + c.name + ': ' + c.comp + '/100, grade ' + c.grade + ' (E ' + c.eS + ', S ' + c.sS + ', G ' + c.gS + ')'; }).join('\n');
+  var avg = _amPortfolio.length ? Math.round(_amPortfolio.reduce(function(a,c){ return a + c.comp; },0) / _amPortfolio.length) : 'none';
+  call_sage_ai('am-ai-report','am-ai-report-text',
+    'Draft an ESG due-diligence summary for investors in "' + fund + '". Sections: summary, how the portfolio screens, main risks, recommendations.\n\nCompanies screened:\n' +
+    (cos || '(none yet)') + '\nAverage score: ' + avg + TOOL_RULE);
+};
 
- window.bk_gen_ai_report = function() {
- var cos=_bkPortfolio.map(function(c){return c.name+'(ESG '+c.comp+'/100,'+c.impact+')';}).join(', ')||'No companies';
- var avg=_bkPortfolio.length?Math.round(_bkPortfolio.reduce(function(a,c){return a+c.comp;},0)/_bkPortfolio.length):0;
- var prompt='Write an ESG credit risk assessment report. Portfolio companies: '+cos+'. Portfolio ESG score: '+avg+'/100. Include: Methodology (Basel III ESG integration), Company Risk Highlights, Portfolio Concentration Risk, Credit Adjustment Recommendations, Regulatory Compliance (CSRD, EU Taxonomy, SFDR). Be authoritative.';
- call_sage_ai('bk-ai-report','bk-ai-report-text',prompt);
- };
+window.bk_gen_spo = function() {
+  var val = function(id){ var e = document.getElementById(id); return e ? String(e.value).trim() : ''; };
+  var rows = [['Issuer','bk-issuer'],['Instrument','bk-bond-type'],['Size (USD mn)','bk-size'],['Tenor (years)','bk-tenor'],['Primary use of proceeds','bk-uop'],
+    ['Share of proceeds to that category (%)','bk-uop-pct'],['Eligibility criteria','bk-criteria'],['Indicator 1','bk-kpi1'],['Target 1','bk-kpi1t'],
+    ['Indicator 2','bk-kpi2'],['Target 2','bk-kpi2t'],['External reviewer','bk-verifier']]
+    .map(function(r){ return val(r[1]) ? '• ' + r[0] + ': ' + val(r[1]) : ''; }).filter(Boolean)
+    .concat([['bk-p1','Use of proceeds'],['bk-p2','Project evaluation and selection'],['bk-p3','Management of proceeds'],['bk-p4','Reporting']]
+      .map(function(r){ var e = document.getElementById(r[0]); return val(r[0]) ? '• Reader\'s own rating, ' + r[1] + ': ' + e.options[e.selectedIndex].text : ''; }).filter(Boolean))
+    .join('\n');
+  call_sage_ai('bk-spo-output','bk-spo-text',
+    'Pre-check this bond framework against the four core components of the ICMA Green Bond Principles (use of proceeds; project evaluation and selection; management of proceeds; reporting). ' +
+    'For each, say what has been provided and what is missing. End with a list of what to prepare before asking an independent reviewer. ' +
+    'This is not a Second Party Opinion: give no rating, score, shade or verdict.\n\nDetails entered:\n' + (rows || '(none yet)') + TOOL_RULE);
+};
+
+window.bk_gen_ai_report = function() {
+  var cos = _bkPortfolio.map(function(c){ return '• ' + c.name + ' (' + c.sector + '): ' + c.comp + '/100, E ' + c.eS + ', S ' + c.sS + ', G ' + c.gS + ', exposure USD ' + c.exp + ' mn'; }).join('\n');
+  var avg = _bkPortfolio.length ? Math.round(_bkPortfolio.reduce(function(a,c){ return a + c.comp; },0) / _bkPortfolio.length) : 'none';
+  call_sage_ai('bk-ai-report','bk-ai-report-text',
+    'Draft an ESG screening note on a loan portfolio. Sections: what the screen measures (a weighted average of the reader\'s E, S and G ratings), how each borrower screens, concentration by sector and exposure, and questions for the credit team. ' +
+    'Do not recommend changes to probability of default, pricing or limits.\n\nBorrowers screened:\n' + (cos || '(none yet)') + '\nAverage score: ' + avg + TOOL_RULE);
+};
 
  // ── Initial page state — honour a deep-linked #hash ──────────
  showPage(location.hash ? location.hash.replace(/^#\/?/, '') || 'home' : 'home');
@@ -15549,17 +15563,17 @@ table.fx tr:hover td{background:rgba(var(--acc-rgb),.03)}
         <div class="axs-field"><label for="axs-dq-ry">Reporting year</label><input id="axs-dq-ry" type="number" value="2026"></div>
         <div class="axs-field"><label for="axs-dq-ef">Oldest emission factor vintage in use</label><input id="axs-dq-ef" type="number" placeholder="e.g. 2023"></div>
         <div class="axs-field"><label for="axs-dq-bound">Consolidation approach documented?</label>
-          <select id="axs-dq-bound"><option value="yes">Yes — equity share or operational control memo exists</option><option value="no">No / unsure</option></select></div>
+          <select id="axs-dq-bound"><option value="">Select</option><option value="yes">Yes — equity share or operational control memo exists</option><option value="no">No / unsure</option></select></div>
         <div class="axs-field"><label for="axs-dq-ent">All controlled entities (&gt;50%) included?</label>
-          <select id="axs-dq-ent"><option value="yes">Yes — traced to corporate structure</option><option value="no">No / not verified</option></select></div>
+          <select id="axs-dq-ent"><option value="">Select</option><option value="yes">Yes — traced to corporate structure</option><option value="no">No / not verified</option></select></div>
         <div class="axs-field"><label for="axs-dq-cert">Scope 2 market-based claims backed by certificates?</label>
-          <select id="axs-dq-cert"><option value="yes">Yes — valid RECs / LGCs / PPAs held</option><option value="na">N/A — location-based only</option><option value="no">No — claims without instruments</option></select></div>
+          <select id="axs-dq-cert"><option value="">Select</option><option value="yes">Yes — valid RECs / LGCs / PPAs held</option><option value="na">N/A — location-based only</option><option value="no">No — claims without instruments</option></select></div>
         <div class="axs-field"><label for="axs-dq-dbl">Scope 1 vs Scope 3 mapping reviewed for double counting?</label>
-          <select id="axs-dq-dbl"><option value="yes">Yes</option><option value="no">No</option></select></div>
+          <select id="axs-dq-dbl"><option value="">Select</option><option value="yes">Yes</option><option value="no">No</option></select></div>
         <div class="axs-field"><label for="axs-dq-est">Estimated vs measured data ratio disclosed?</label>
-          <select id="axs-dq-est"><option value="yes">Yes</option><option value="no">No</option></select></div>
+          <select id="axs-dq-est"><option value="">Select</option><option value="yes">Yes</option><option value="no">No</option></select></div>
         <div class="axs-field"><label for="axs-dq-units">Unit conversions independently recalculated?</label>
-          <select id="axs-dq-units"><option value="yes">Yes — sample re-performed</option><option value="no">No</option></select></div>
+          <select id="axs-dq-units"><option value="">Select</option><option value="yes">Yes — sample re-performed</option><option value="no">No</option></select></div>
       </div>
       <button class="axs-btn" onclick="axsRunDQ()">Run Diagnostics →</button>
       <div class="axs-result" id="axs-dq-result"><h3>Diagnostic results</h3><div id="axs-dq-flags"></div></div>
@@ -15821,22 +15835,29 @@ function axsRunDQ(){
   var ry = parseInt(document.getElementById('axs-dq-ry').value)||2026;
   var ef = parseInt(document.getElementById('axs-dq-ef').value)||0;
   var tests = [];
+  function yes(id){ var v = document.getElementById(id).value; return v ? v === 'yes' : null; }
   var age = ef ? ry-ef : 99;
-  tests.push([age<=2,'Emission factor vintage','Oldest factor is '+(ef? age+' year(s) old':'not provided')+'. Factors 3+ years old are a classic finding — verify each factor’s year matches the reporting year (NGER/NGA, IPCC, IEA sources).']);
-  tests.push([document.getElementById('axs-dq-bound').value==='yes','Organisational boundary','Document equity-share vs operational-control consolidation in a boundary memo — practitioners trace it to the corporate structure.']);
-  tests.push([document.getElementById('axs-dq-ent').value==='yes','Entity completeness','Untraced subsidiaries are how facilities silently drop out of inventories. Reconcile the entity list to the corporate structure (ownership &gt;50%).']);
+  tests.push([ef ? age<=2 : null,'Emission factor vintage','Oldest factor is '+(ef? age+' year(s) old':'not provided')+'. Factors 3+ years old are a classic finding — verify each factor’s year matches the reporting year (NGER/NGA, IPCC, IEA sources).']);
+  tests.push([yes('axs-dq-bound'),'Organisational boundary','Document equity-share vs operational-control consolidation in a boundary memo — practitioners trace it to the corporate structure.']);
+  tests.push([yes('axs-dq-ent'),'Entity completeness','Untraced subsidiaries are how facilities silently drop out of inventories. Reconcile the entity list to the corporate structure (ownership &gt;50%).']);
   var cert = document.getElementById('axs-dq-cert').value;
-  tests.push([cert!=='no','Scope 2 market-based instruments', cert==='na' ? 'Location-based only — no certificate risk.' : 'Market-based claims without valid RECs/LGCs/PPAs will be reversed to location-based. Hold the certificates.']);
-  tests.push([document.getElementById('axs-dq-dbl').value==='yes','Double counting','Map every source to exactly one scope category — the same emissions appearing in Scope 1 and Scope 3 is a recurring error.']);
-  tests.push([document.getElementById('axs-dq-est').value==='yes','Estimation disclosure','Estimated data presented as measured is a misstatement. Disclose measurement vs estimation ratios.']);
-  tests.push([document.getElementById('axs-dq-units').value==='yes','Unit conversions','GJ vs MWh vs kWh confusion is one of the most common calculation errors. Independently recalculate a sample.']);
+  tests.push([cert ? cert!=='no' : null,'Scope 2 market-based instruments', cert==='na' ? 'Location-based only — no certificate risk.' : 'Market-based claims without valid RECs/LGCs/PPAs will be reversed to location-based. Hold the certificates.']);
+  tests.push([yes('axs-dq-dbl'),'Double counting','Map every source to exactly one scope category — the same emissions appearing in Scope 1 and Scope 3 is a recurring error.']);
+  tests.push([yes('axs-dq-est'),'Estimation disclosure','Estimated data presented as measured is a misstatement. Disclose measurement vs estimation ratios.']);
+  tests.push([yes('axs-dq-units'),'Unit conversions','GJ vs MWh vs kWh confusion is one of the most common calculation errors. Independently recalculate a sample.']);
 
-  var h='', risks=0;
+  var h='', risks=0, open=0;
   tests.forEach(function(t){
-    if (!t[0]) risks++;
-    h += '<div class="axs-flag '+(t[0]?'pass':'risk')+'"><span class="tag">'+(t[0]?'PASS':'RISK')+'</span><span><b>'+t[1]+'</b><br>'+t[2]+'</span></div>';
+    var state = t[0] === null ? 'open' : t[0] ? 'pass' : 'risk';
+    if (state === 'risk') risks++;
+    if (state === 'open') open++;
+    h += '<div class="axs-flag '+(state==='pass'?'pass':'risk')+'"><span class="tag">'+(state==='open'?'OPEN':state.toUpperCase())+'</span><span><b>'+t[1]+'</b><br>'+(state==='open'?'Not answered yet.':t[2])+'</span></div>';
   });
-  h = '<p style="font-size:.85rem;margin-bottom:.8rem;color:var(--ink-1)">'+(risks? '<b style="color:var(--warn)">'+risks+' risk flag'+(risks>1?'s':'')+'</b> — each one is a likely practitioner finding. Remediate before fieldwork.' : '<b style="color:var(--acc)">Clean diagnostics</b> — your data hygiene matches what reasonable-assurance testing expects.')+'</p>'+h;
+  var head = [];
+  if (risks) head.push('<b style="color:var(--warn)">'+risks+' risk flag'+(risks>1?'s':'')+'</b>, each a likely practitioner finding. Fix before fieldwork.');
+  if (open) head.push('<b>'+open+' not answered</b>, so this check is not complete.');
+  if (!head.length) head.push('<b style="color:var(--acc)">All seven checks pass</b> on your answers. This is not assurance: a practitioner will test the evidence behind them.');
+  h = '<p style="font-size:.85rem;margin-bottom:.8rem;color:var(--ink-1)">'+head.join(' ')+'</p>'+h;
   document.getElementById('axs-dq-flags').innerHTML = h;
   var dr = document.getElementById('axs-dq-result');
   dr.classList.add('show');
@@ -16630,8 +16651,8 @@ var _DEMO_PROJECTS = {
   spo_bond: {
     id:'spo_bond', tool:'tools_bank', fw:null,
     name:'Continental Development Bank — Climate Awareness Bond USD 5bn',
-    badge:'ICMA GBP · Climate Awareness Bond · AAA Rated · Luxembourg', color:'#4187EE',
-    desc:'Second Party Opinion for an illustrative multilateral development bank\'s USD 5bn Climate Awareness Bond. ICMA Green Bond Principles full alignment. Use of proceeds: 100% renewable energy and energy efficiency projects across EU member states. CICERO Dark Green shading. ESG Credit Rating: AAA.',
+    badge:'Illustrative · Green bond · Development bank', color:'#4187EE',
+    desc:'Pre-check inputs for a made-up development bank\'s USD 5bn green bond, with renewable energy and energy efficiency as the use of proceeds. The issuer, targets and reviewer are invented.',
     data: {
       'bk-issuer':'Continental Development Bank (CDB)',
       'bk-bond-type':'Green Bond (ICMA GBP)',
@@ -16641,7 +16662,7 @@ var _DEMO_PROJECTS = {
       'bk-credit-rating':'AAA',
       'bk-uop':'Renewable Energy',
       'bk-uop-pct':'65',
-      'bk-criteria':'Renewable energy projects (solar, wind, hydro) delivering >75% GHG reduction vs fossil baseline; Energy efficiency projects achieving >30% primary energy savings; Projects with ex-ante GHG impact assessments per EIB CAB Evaluation Framework v4.0',
+      'bk-criteria':'Renewable energy projects (solar, wind, hydro) delivering >75% GHG reduction vs fossil baseline; Energy efficiency projects achieving >30% primary energy savings; Projects with ex-ante GHG impact assessments',
       'bk-p1':'full',
       'bk-p2':'strong',
       'bk-p3':'strong',
@@ -16651,7 +16672,7 @@ var _DEMO_PROJECTS = {
       'bk-kpi1b':'FY2023',
       'bk-kpi2':'tCO₂e avoided annually vs. EU coal/gas baseline',
       'bk-kpi2t':'9,000,000 tCO₂e/year avoided',
-      'bk-verifier':'CICERO Shades of Green (Oslo) — Dark Green shading confirmed'
+      'bk-verifier':'Illustrative external reviewer (not yet appointed)'
     }
   },
 

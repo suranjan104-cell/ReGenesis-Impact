@@ -1,4 +1,4 @@
-/* The four report tools.
+/* The report tools, and what the drafting tools claim.
    Run:  node test/reports.mjs
 
    Each framework's form has to be on screen when it is picked. Three of the
@@ -105,6 +105,30 @@ const FIRST = { ifrs2: 'c-name', gri: 'gri-org-name', assb: 'assb-gov-body', cdp
     await w.issb_ask(2, 'gov');
     out.grounded = prompt.includes('Set out in the audit committee charter') && /Never invent/.test(prompt);
 
+    // The investor and lender tools: claim only what the code does.
+    w.location.hash = '#tools'; await sleep(300);
+    const prompts = [];
+    w.call_sage_ai = (a, b, p) => { prompts.push(p); };
+    w.open_tool('am'); w.am_add_company(); w.am_sage_quick(); w.am_gen_ai_report();
+    w.am_ai_comment('Company', 50, 'C');
+    w.open_tool('bank'); w.bk_add_company(); w.bk_gen_spo(); w.bk_gen_ai_report();
+    const tools = d.getElementById('page-tools').textContent;
+    out.tools = {
+      prompts: prompts.length,
+      unruled: prompts.filter(p => !/Do not invent facts/.test(p)).length,
+      rated: prompts.some(p => p.includes(': 50/100')),
+      opinion: prompts.some(p => p.startsWith('Generate a Second Party Opinion')),
+      claims: ['Altman', 'probability of default (PD)', 'RCP 4.5', 'Peer Average', 'Peer Avg', 'Generate SPO', 'SPO Generator'].filter(t => tools.includes(t))
+    };
+
+    // Nothing is answered for the reader, and an unanswered check does not pass.
+    w.location.hash = '#assurance'; await sleep(300);
+    out.preset = ['am-esg-policy', 'am-pri', 'am-controversy', 'am-legal', 'bk-credit-rating', 'bk-p1', 'bk-p4', 'axs-dq-bound', 'axs-dq-units']
+      .filter(id => !['', null].includes(w.__initial ? w.__initial[id] : d.getElementById(id).querySelector('option').value));
+    w.axsRunDQ();
+    const tags = [...d.querySelectorAll('#axs-dq-flags .tag')].map(e => e.textContent);
+    out.dq = { n: tags.length, open: tags.filter(t => t === 'OPEN').length, pass: tags.filter(t => t === 'PASS').length };
+
     // Tick boxes and multi-selects come back after a reload.
     for (const id of ['g-mandate', 'assb-sc-scenarios']) d.getElementById(id).dispatchEvent(new w.Event('input', { bubbles: true }));
     await sleep(900);
@@ -151,6 +175,11 @@ try {
   check(r.escaped, 'typed markup is shown as text');
   check(r.exported, 'the exported copy escapes it too, and does not claim an AI wrote it');
   check(r.grounded, 'section drafting is given the entered facts and told not to add any');
+  check(r.tools?.prompts === 5 && r.tools.unruled === 0, `tools: all ${r.tools?.prompts} drafting buttons are told to add no facts`);
+  check(r.tools?.rated && !r.tools.opinion, 'tools: drafts work from the ratings, and no Second Party Opinion is generated');
+  check(r.tools?.claims.length === 0, `tools: no method or benchmark the code does not have${r.tools?.claims.length ? ': ' + r.tools.claims.join(', ') : ''}`);
+  check(r.preset?.length === 0, `no claim is pre-selected for the reader${r.preset?.length ? ': ' + r.preset.join(', ') : ''}`);
+  check(r.dq?.n === 7 && r.dq.open === 7 && r.dq.pass === 0, `an unanswered data check passes nothing (${r.dq?.open} of ${r.dq?.n} open)`);
   check(r.restored?.cards === 16, `tick boxes survive a reload (${r.restored?.cards} of 16)`);
   check(r.restored?.scenarios === 2, `multi-select choices survive a reload (${r.restored?.scenarios} of 2)`);
   check(r.errs.length === 0, `no script errors${r.errs.length ? ': ' + r.errs.join(' | ') : ''}`);
