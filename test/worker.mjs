@@ -2,9 +2,10 @@
    like `html_handling: "none"`: exact files only, 404 otherwise.
    Run:  node test/worker.mjs */
 import { existsSync, statSync, readFileSync } from 'node:fs';
-import worker from '../worker.js';
-
 const ROOT = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+// worker.js is an ES module in a package that is not typed as one (deck/*.js is
+// CommonJS), so load its source as a module explicitly.
+const { default: worker } = await import('data:text/javascript,' + encodeURIComponent(readFileSync(`${ROOT}/worker.js`, 'utf8')));
 const env = {
   ASSETS: {
     async fetch(req) {
