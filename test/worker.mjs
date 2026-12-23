@@ -49,9 +49,18 @@ const ignore = readFileSync(`${ROOT}/.assetsignore`, 'utf8').split('\n');
 for (const need of ['test', 'worker.js', '*.md', '*.sql', 'workspace-app', 'platform-app'])
   if (!ignore.includes(need)) fail.push(`.assetsignore no longer excludes ${need}`);
 
+/* The privacy promise: no page loads code or styling from another host, so
+   visiting tells no third party. Libraries live in vendor/. */
+const pages = ['index.html', '404.html', 'privacy.html', 'terms.html', 'app/index.html', 'platform/index.html', 'research/index.html', 'esrs/index.html'];
+for (const f of pages) {
+  const html = readFileSync(`${ROOT}/${f}`, 'utf8');
+  for (const m of html.matchAll(/<script[^>]+src=["'](https?:\/\/[^"']+)|<link[^>]+rel=["'](?:stylesheet|preload|modulepreload)["'][^>]*href=["'](https?:\/\/[^"']+)|\.(?:src|href)\s*=\s*'(https?:\/\/[^']+\.(?:js|css|mjs))'/g))
+    fail.push(`${f} loads from another host: ${m[1] || m[2] || m[3]}`);
+}
+
 if (fail.length) {
   console.error(`✗ worker — ${fail.length} problem${fail.length > 1 ? 's' : ''}:`);
   for (const f of fail) console.error('  - ' + f);
   process.exit(1);
 }
-console.log(`  ✓ worker — ${urls.length} sitemap URLs answer 200 without redirects; old links, directories and missing pages behave`);
+console.log(`  ✓ worker — ${urls.length} sitemap URLs answer 200 without redirects; old links, directories and missing pages behave; no page loads code from another host`);

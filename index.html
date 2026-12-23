@@ -18,7 +18,7 @@
      can't send headers, so this ships as a meta CSP. 'unsafe-inline' is
      required by the inline architecture, but injected EXTERNAL scripts,
      rogue connects and object embeds are all blocked. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; font-src 'self' data:; img-src 'self' data: blob: https://*.basemaps.cartocdn.com; connect-src 'self' https://xhymjcgtfuionagqjmio.supabase.co https://sageai.suranjan104.workers.dev https://api.web3forms.com https://cdnjs.cloudflare.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.basemaps.cartocdn.com; connect-src 'self' https://xhymjcgtfuionagqjmio.supabase.co https://sageai.suranjan104.workers.dev https://api.web3forms.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://regenesisimpact.in/">
 <!-- App icons & install -->
@@ -40,7 +40,6 @@
 <link rel="preload" href="fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/geist.css">
 <link rel="preconnect" href="https://xhymjcgtfuionagqjmio.supabase.co">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://regenesisimpact.in/">
@@ -1858,7 +1857,8 @@ body.rab-on .page{padding-top:3.1rem;transition:padding-top .4s cubic-bezier(.16
    display:flex!important onto it, stretching it into a full-screen opaque
    overlay that buried the whole homepage. Hamburger menu handles mobile nav. */
 </style>
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0"></script>
+<!-- Libraries are served from this site, so loading a page tells no third party. -->
+<script defer src="vendor/supabase-2.50.0/supabase.js"></script>
 <script>
 // Lazy loaders — fire once, return a Promise that resolves when ready
 var _leafletReady = null;
@@ -1866,9 +1866,9 @@ function loadLeaflet(){
   if(_leafletReady) return _leafletReady;
   _leafletReady = new Promise(function(res){
     var lnk=document.createElement('link');lnk.rel='stylesheet';
-    lnk.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(lnk);
+    lnk.href='vendor/leaflet-1.9.4/leaflet.css';document.head.appendChild(lnk);
     var s=document.createElement('script');
-    s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.src='vendor/leaflet-1.9.4/leaflet.js';
     s.onload=res; document.head.appendChild(s);
   });
   return _leafletReady;
@@ -1876,15 +1876,12 @@ function loadLeaflet(){
 var _pdfjsReady = null;
 function loadPdfJs(){
   if(_pdfjsReady) return _pdfjsReady;
-  _pdfjsReady = new Promise(function(res){
-    var s=document.createElement('script');
-    s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-    s.onload=function(){
-      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      res();
-    };
-    document.head.appendChild(s);
-  });
+  // 4.10.38: versions below 4.2.67 let a crafted PDF run script (CVE-2024-4367).
+  var base = 'vendor/pdfjs-4.10.38/';
+  _pdfjsReady = import(new URL(base + 'pdf.min.mjs', document.baseURI).href).then(function(m){
+    m.GlobalWorkerOptions.workerSrc = new URL(base + 'pdf.worker.min.mjs', document.baseURI).href;
+    window.pdfjsLib = m;
+  }).catch(function(e){ _pdfjsReady = null; throw e; });
   return _pdfjsReady;
 }
 </script>
@@ -13728,7 +13725,7 @@ window.issb_backToForm = function() {
      loadPdfJs().then(function(){
      var reader = new FileReader();
      reader.onload = function(ev) {
-       pdfjsLib.getDocument({data: new Uint8Array(ev.target.result)}).promise.then(function(pdf) {
+       pdfjsLib.getDocument({data: new Uint8Array(ev.target.result), isEvalSupported: false}).promise.then(function(pdf) {
          var pages = [], total = Math.min(pdf.numPages, 20); // cap at 20 pages
          for (var i = 1; i <= total; i++) { pages.push(i); }
          Promise.all(pages.map(function(pg){
@@ -13739,7 +13736,7 @@ window.issb_backToForm = function() {
        }).catch(function(){ addMsg('ai', '⚠️ Could not extract text from this PDF. Try copy-pasting the text instead.'); });
      };
      reader.readAsArrayBuffer(f);
-     }); // end loadPdfJs
+     }).catch(function(){ addMsg('ai', '⚠️ The PDF reader did not load. Check your connection, or paste the text instead.'); });
    } else {
      var r = new FileReader();
      r.onload = function(ev){ onText(ev.target.result); };
