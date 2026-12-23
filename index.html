@@ -10583,10 +10583,42 @@ document.addEventListener('DOMContentLoaded', function() {
  var _esrs = null;
  var _esrsMat = {};
 
+ /* Keeping work. Materiality, disclosure statuses, Taxonomy rows and tags are
+    clicks rather than form fields, so the shared field saving never saw them
+    and a reload lost them. A worked example is not the reader's work: while one
+    is loaded nothing is written, and clearing it brings their own back. */
+ var ESRS_KEY = 'rg_esrs_v1';
+ var _esrsInCase = false;
+ function esrsStore() {
+   var note = document.getElementById('es-saved');
+   var work = { mat: _esrsMat, dr: _esrsDr, tx: _esrsTx, seq: _esrsTxSeq, tag: _esrsTag };
+   if (_esrsInCase) return;
+   try {
+     localStorage.setItem(ESRS_KEY, JSON.stringify(work));
+     if (note) note.hidden = false;
+   } catch (e) { if (note) note.hidden = true; }
+ }
+ function esrsRestore() {
+   var w = null;
+   try { w = JSON.parse(localStorage.getItem(ESRS_KEY) || 'null'); } catch (e) {}
+   _esrsMat = (w && w.mat) || {};
+   _esrsDr = (w && w.dr) || {};
+   _esrsTx = (w && Array.isArray(w.tx)) ? w.tx : [];
+   _esrsTxSeq = (w && w.seq) || 0;
+   _esrsTag = (w && w.tag) || {};
+   var note = document.getElementById('es-saved');
+   if (note) note.hidden = !w;
+ }
+ window.esrsReset = function() {
+   if (!window.confirm('Remove your saved materiality choices, disclosure statuses, Taxonomy rows and tags from this browser?')) return;
+   try { localStorage.removeItem(ESRS_KEY); } catch (e) {}
+   esrsCaseClear();
+ };
+
  window.esrsLoad = function() {
    if (_esrs) { esrsRender(); return; }
    fetch('knowledge/esrs.json').then(function(r){ return r.json(); }).then(function(d){
-     _esrs = d; esrsRender();
+     _esrs = d; esrsRestore(); esrsRender();
    }).catch(function(){
      var el = document.getElementById('es-dm-rows');
      if (el) el.innerHTML = '<tr><td colspan="4" style="padding:1.5rem;color:var(--ink-2)">Could not load the ESRS data. It is committed at knowledge/esrs.json.</td></tr>';
@@ -10680,6 +10712,7 @@ document.addEventListener('DOMContentLoaded', function() {
  var _esrsDr = {};
  window.esrsDrSet = function(std, code, status) {
    _esrsDr[std + '|' + code] = status;
+   esrsStore();
    esrsDrRender();
  };
  window.esrsDrEvidence = function(key) {
@@ -10823,6 +10856,7 @@ document.addEventListener('DOMContentLoaded', function() {
  window.esrsMat = function(code, kind, val) {
    _esrsMat[code] = _esrsMat[code] || { i:false, f:false };
    _esrsMat[code][kind] = val;
+   esrsStore();
    // esrsRender re-runs esrsDrRender, so marking a standard material adds its
    // requirements to the disclosure tab in the same click.
    esrsRender();
@@ -10985,16 +11019,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
  window.esrsTxAdd = function() {
    _esrsTx.push({ id: ++_esrsTxSeq, name: '', obj: 'CCM', turnover: 0, capex: 0, opex: 0, sc: false, dnsh: false });
+   esrsStore();
    esrsTxRender();
  };
  window.esrsTxDel = function(id) {
    _esrsTx = _esrsTx.filter(function(r){ return r.id !== id; });
+   esrsStore();
    esrsTxRender();
  };
  window.esrsTxSet = function(id, field, val) {
    var r = _esrsTx.filter(function(x){ return x.id === id; })[0];
    if (!r) return;
    r[field] = (field === 'name' || field === 'obj') ? val : (parseFloat(val) || 0);
+   esrsStore();
    if (field !== 'name') esrsTxRender();
  };
  window.esrsTxGate = function(id, gate) {
@@ -11003,6 +11040,7 @@ document.addEventListener('DOMContentLoaded', function() {
    r[gate] = !r[gate];
    // DNSH is only meaningful once the activity substantially contributes.
    if (gate === 'sc' && !r.sc) r.dnsh = false;
+   esrsStore();
    esrsTxRender();
  };
 
@@ -11177,7 +11215,7 @@ document.addEventListener('DOMContentLoaded', function() {
     figure has one home, which is the same discipline the factor register
     imposed on our own code. */
  var _esrsTag = {};
- window.esrsTagToggle = function(code) { _esrsTag[code] = !_esrsTag[code]; esrsTagRender(); };
+ window.esrsTagToggle = function(code) { _esrsTag[code] = !_esrsTag[code]; esrsStore(); esrsTagRender(); };
  window.esrsTagRender = function() {
    if (!_esrs) return;
    var esc = function(x){ var d=document.createElement('div'); d.textContent = x==null?'':x; return d.innerHTML; };
@@ -12009,6 +12047,7 @@ document.addEventListener('DOMContentLoaded', function() {
    var esc0 = function(x){ var d=document.createElement('div'); d.textContent = x==null?'':x; return d.innerHTML; };
    var c = _esrs.cases.cases.filter(function(x){ return x.id === id; })[0];
    if (!c) return;
+   _esrsInCase = true;
    var set = function(el, v) { var e = document.getElementById(el); if (e) e.value = String(v); };
 
    /* Clear every result panel first. Without this a case that sets only
@@ -12064,7 +12103,9 @@ document.addEventListener('DOMContentLoaded', function() {
  /* Clearing a case puts the tool back to an empty state rather than leaving
     one entity's inputs behind for someone who has moved on to their own. */
  window.esrsCaseClear = function() {
-   _esrsTx = []; _esrsTxSeq = 0; _esrsMat = {}; _esrsDr = {};
+   // Back to the reader's own saved work, or empty if there is none.
+   _esrsInCase = false;
+   esrsRestore();
    ['es-scope-res','es-dm-res','es-dr-res','es-tx-res','es-tag-res'].forEach(function(p) {
      var e = document.getElementById(p);
      if (e) { e.className = 'es-res'; e.innerHTML = ''; }
@@ -15695,6 +15736,8 @@ table.es-bm td.us{background:rgba(var(--acc-rgb),.045)}
 .es-io .ir.esrs-additional{border-color:var(--warn);color:var(--warn)}
 .es-io .ir.issb-additional{border-color:var(--acc);color:var(--acc)}
 .es-io .inote{flex:1;color:var(--ink-2);line-height:1.6}
+.es-saved{font-size:.78rem;color:var(--ink-2);margin:0 0 .8rem}
+.es-saved button{background:none;border:0;padding:.3rem .2rem;font:inherit;color:var(--ink-0);text-decoration:underline;cursor:pointer}
 @media(max-width:720px){
   .es-io{flex-wrap:wrap}.es-io .ic,.es-io .ii{width:auto}
   .es-kv{flex-direction:column;gap:.15rem}.es-kv .k{width:auto}
@@ -15714,6 +15757,8 @@ table.es-bm td.us{background:rgba(var(--acc-rgb),.045)}
   <div class="es-mkt" id="es-mkt"></div>
   <div class="es-alert" id="es-alert"></div>
 
+  <p class="es-saved" id="es-saved" hidden>Your work is saved in this browser only.
+    <button type="button" onclick="esrsReset()">Clear it</button></p>
   <div class="es-caseload" id="es-case-loaded"></div>
 
   <div class="es-tabs" id="es-tabs">
