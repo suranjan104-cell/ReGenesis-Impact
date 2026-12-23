@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ESRS, CSRD, IFRS S2 &amp; AASB S2 reporting | ReGenesis Impact</title>
-<meta name="description" content="Free browser-based platform for ESRS and CSRD reporting, EU Taxonomy Article 8 alignment, IFRS S2 and AASB S2 climate disclosure. GHG inventories checked against the GHG Protocol and presented under ISO 14064-1, with every emission factor published with its source, vintage and confidence. Inputs stay in your browser.">
+<meta name="description" content="Free browser-based platform for ESRS and CSRD reporting, EU Taxonomy Article 8 alignment, IFRS S2 and AASB S2 climate disclosure. GHG inventories checked against the GHG Protocol and presented under ISO 14064-1, with every emission factor published with its source, vintage and confidence. Free, no sign-up.">
 <meta name="keywords" content="ESRS reporting software, CSRD compliance tool, EU Taxonomy Article 8, double materiality assessment, ESRS disclosure requirements, CSRD scoping Omnibus thresholds, ESRS XBRL taxonomy, IFRS S2 reporting, AASB S2 Australia climate reporting, GHG Protocol Corporate Standard, ISO 14064-1 categories, GHG inventory software, Scope 3 emissions, financed emissions PCAF, emission factor register, TCFD scenario analysis, NGFS scenarios, climate disclosure platform Europe, sustainability assurance ISSA 5000, ESRS E1 climate change">
 <meta name="author" content="ReGenesis Impact">
 <meta name="robots" content="index, follow">
@@ -144,7 +144,7 @@
     {
       "@type": "Question",
       "name": "Is the platform free, and where does my data go?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Free, with no sign-up required. Tool inputs are saved in your own browser and are not sent to our servers. Two things do leave your device: questions you ask Ask ReGenesis (and any document text you attach) go to our AI provider to produce an answer, and usage analytics are collected only if you allow them. See regenesisimpact.in/privacy.html."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Free, with no sign-up required. Tool inputs are saved in your own browser. Two things can leave your device: what you send to Ask ReGenesis (your question, any document text you attach and, when you ask for a draft, the entries it is written from) goes through our server to an AI provider, and usage analytics are collected only if you allow them. See regenesisimpact.in/privacy.html."}
     }
   ]
 }
@@ -1068,6 +1068,7 @@ nav::after{content:'';position:absolute;bottom:-1px;left:0;width:180px;height:1p
 .fg .hint{font-size:.68rem;color:var(--ink-2);font-family:var(--font-mono)}
 .req{color:var(--lime)}
 input,select,textarea{background:rgba(var(--ink-rgb),.04);border:1px solid rgba(var(--acc-rgb),.14);color:var(--cream);padding:.75rem .9rem;border-radius:var(--r-2);font-size:.85rem;font-family:var(--font-ui);outline:none;transition:border-color .2s,background .2s;width:100%}
+input[type=checkbox],input[type=radio]{width:auto;flex:none}
 input:focus,select:focus,textarea:focus{border-color:var(--acc);background:rgba(var(--acc-rgb),.03)}
 input::placeholder,textarea::placeholder{color:var(--ink-2)}
 select option{background:var(--bg-0)}
@@ -3059,7 +3060,7 @@ body.rg-editorial #rg-scrollbar{background:linear-gradient(90deg,var(--emerald),
         <h1>Climate compliance, from <em>months</em> to minutes.</h1>
         <p class="ed-hero-sub">ESRS and CSRD, EU Taxonomy Article 8, IFRS S2 and AASB S2 — turned into finished work.
           Audit-ready GHG inventories checked against the GHG Protocol and presented under ISO 14064-1,
-          with every figure opening to the factor behind it. Your tool inputs stay in your browser.</p>
+          with every figure opening to the factor behind it. Your tool inputs stay in your browser unless you ask for an AI draft.</p>
         <div class="ed-cta-row">
           <a class="ed-btn ed-btn-ink" href="app/">What do I owe? Open the workspace →</a>
           <button class="ed-btn ed-btn-ghost" onclick="showPage('issb')">Start a report</button>
@@ -3563,7 +3564,7 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
     </div>
     <div class="ed-faq">
       <details><summary>Is it really free?</summary><p>Yes — every instrument works without an account or card. Paid tiers, now in early access, add cloud sync, your branding on exports and year-on-year features; the free tier is not a trial.</p></details>
-      <details><summary>Where does my data live?</summary><p>Tool inputs autosave to your browser's local storage on your device; they are not sent to our servers. If you ask Ask ReGenesis a question, the question and any document text you attach are sent to our AI provider to generate the answer, and the question is logged only if you have allowed analytics. Details are in the <a href="privacy.html">privacy notice</a>.</p></details>
+      <details><summary>Where does my data live?</summary><p>Tool inputs autosave to your browser's local storage on your device. If you ask Ask ReGenesis a question or for a draft, the question, any document text you attach and the entries the draft is written from are sent through our server to an AI provider. A question you type is logged only if you have allowed analytics; the entries behind a draft are not logged. Details are in the <a href="privacy.html">privacy notice</a>.</p></details>
       <details><summary>Can I trust the AI's numbers?</summary><p>Ask ReGenesis answers are grounded in a public knowledge base where every entry carries a source URL and review date — you can inspect the exact corpus on GitHub. AI drafts still deserve professional review before filing.</p></details>
       <details><summary>Which frameworks are covered?</summary><p>ESRS and the CSRD (scoping, double materiality, disclosure requirements), EU Taxonomy Article 8, IFRS S1/S2 (ISSB), AASB S2, GRI, CDP, TCFD, the GHG Protocol Corporate Standard (all scopes, conformance-checked), ISO 14064-1 category reporting, PCAF financed emissions, NGFS scenarios, SBTi target math and ISSA 5000 assurance readiness.</p></details>
       <details><summary>Is this professional advice?</summary><p>No — it's tooling plus educational guidance. For assurance sign-off or legal positions, use the outputs as your working draft and involve qualified professionals (we can help — see Advisory).</p></details>
@@ -5899,7 +5900,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <strong style="color:var(--lime)">How the score is built:</strong> you rate each question from 0 to 100. Each pillar is the plain average of its sliders. The composite is a weighted average of the three pillars. Grades: A from 80, B from 65, C from 50, D from 35, E below.<br><br>
  <strong style="color:var(--lime)">Pillar weights (E / S / G):</strong> Singapore and Australia 40 / 25 / 35; EU 35 / 35 / 30; elsewhere 35 / 30 / 35. These are this tool's own choice. No regulator or standard prescribes them.<br><br>
  <strong style="color:var(--lime)">What it does not do:</strong> it does not change probability of default, price risk or run scenario analysis, and it is not an external review or a credit rating.<br><br>
- <strong style="color:var(--lime)">Guidance a credit process should work from:</strong> <a href="https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-its-final-guidelines-management-esg-risks" target="_blank" rel="noopener">EBA Guidelines on the management of ESG risks</a> (from 11 January 2026; small and non-complex institutions by 11 January 2027); <a href="https://www.apra.gov.au/practice-guides/cpg-229" target="_blank" rel="noopener">APRA CPG 229</a>; the ECB Guide on climate-related and environmental risks; the MAS Guidelines on Environmental Risk Management.
+ <strong style="color:var(--lime)">Guidance a credit process should work from:</strong> <a href="https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-its-final-guidelines-management-esg-risks" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">EBA Guidelines on the management of ESG risks</a> (from 11 January 2026; small and non-complex institutions by 11 January 2027); <a href="https://www.apra.gov.au/practice-guides/cpg-229" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">APRA CPG 229</a>; the ECB Guide on climate-related and environmental risks; the MAS Guidelines on Environmental Risk Management.
  </div>
  </div>
  </div>
@@ -6455,6 +6456,7 @@ canvas { display:block; max-width:100%; }
 
 /* ── Report tabs ─────────────────────────────────────────────────── */
 .cip-rtabs { display:flex; gap:.5rem; margin-bottom:1.25rem; }
+.cip-example { border:1px dashed var(--line-2); border-radius:var(--r-2); padding:.65rem .9rem; margin-bottom:1rem; font-size:.78rem; line-height:1.55; color:var(--ink-1); }
 .cip-rtab { padding:.4rem 1rem; border-radius:var(--r-2); border:1px solid var(--bdr); background:var(--bg3); color:var(--tx2); font-family:var(--mono); font-size:.6rem; letter-spacing:.07em; cursor:pointer; transition:all .18s; }
 .cip-rtab:hover { border-color:var(--acc); color:var(--tx); }
 .cip-rtab.on { background:rgba(var(--acc-rgb),.1); border-color:var(--acc); color:var(--g); }
@@ -6828,25 +6830,28 @@ canvas { display:block; max-width:100%; }
     <div id="cips-decarb" class="cip-sub-panel">
       <div class="cip-hdr">
         <div class="cip-h1">Decarbonisation Pathway</div>
-        <div class="cip-h1s">Marginal Abatement Cost Curve · SBTi target calculator · Scope 1/2/3</div>
+        <div class="cip-h1s">Marginal abatement cost curve · reduction target calculator</div>
         <div class="cip-htags"><span class="cip-htag">MACC</span><span class="cip-htag">SBTi</span><span class="cip-htag">GHG Protocol</span></div>
       </div>
 
       <div class="cip-krow">
-        <div class="cip-kcard"><div class="cip-klbl">Baseline Emissions</div><div class="cip-kval b" id="cip-dc-base">165,700</div><div class="cip-ksub">tCO₂e / year</div></div>
-        <div class="cip-kcard"><div class="cip-klbl">Required Reduction</div><div class="cip-kval a" id="cip-dc-req">−50%</div><div class="cip-ksub">by 2030 (SBTi 1.5°C)</div></div>
-        <div class="cip-kcard"><div class="cip-klbl">Absolute Target</div><div class="cip-kval r" id="cip-dc-abs">82,850</div><div class="cip-ksub">tCO₂e by 2030</div></div>
-        <div class="cip-kcard"><div class="cip-klbl">Annual Reduction Rate</div><div class="cip-kval g" id="cip-dc-rate">10,356</div><div class="cip-ksub">tCO₂e per year needed</div></div>
+        <div class="cip-kcard"><div class="cip-klbl">Baseline Emissions</div><div class="cip-kval b" id="cip-dc-base">—</div><div class="cip-ksub">tCO₂e / year</div></div>
+        <div class="cip-kcard"><div class="cip-klbl">Required Reduction</div><div class="cip-kval a" id="cip-dc-req">—</div><div class="cip-ksub">by 2030, your target</div></div>
+        <div class="cip-kcard"><div class="cip-klbl">Absolute Target</div><div class="cip-kval r" id="cip-dc-abs">—</div><div class="cip-ksub">tCO₂e to remove by 2030</div></div>
+        <div class="cip-kcard"><div class="cip-klbl">Annual Reduction Rate</div><div class="cip-kval g" id="cip-dc-rate">—</div><div class="cip-ksub">tCO₂e a year until 2030</div></div>
       </div>
 
-      <div class="cip-st">SBTi Target Calculator</div>
-      <div class="cip-form-row">
-        <div class="cip-form-group"><label for="cip-dc-s12" class="cip-label">Scope 1+2 Emissions (tCO₂e)</label><input class="cip-fi" id="cip-dc-s12" value="12500" type="number" min="0" oninput="cipDcCalc()"></div>
-        <div class="cip-form-group"><label for="cip-dc-s3" class="cip-label">Scope 3 Emissions (tCO₂e)</label><input class="cip-fi" id="cip-dc-s3" value="153200" type="number" min="0" oninput="cipDcCalc()"></div>
+      <div class="cip-st">Reduction Target Calculator</div>
+      <p style="font-size:.75rem;color:var(--ink-2);margin:0 0 .6rem">For a science-based target, take the rate from the current <a href="https://sciencebasedtargets.org/corporate-net-zero-standard-v2" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">SBTi Corporate Net-Zero Standard, version 2.0</a>.</p>
+      <div class="cip-form-row" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+        <div class="cip-form-group"><label for="cip-dc-s12" class="cip-label">Scope 1+2 Emissions (tCO₂e)</label><input class="cip-fi" id="cip-dc-s12" type="number" min="0" placeholder="e.g. 12500" oninput="cipDcCalc()"></div>
+        <div class="cip-form-group"><label for="cip-dc-s3" class="cip-label">Scope 3 Emissions (tCO₂e)</label><input class="cip-fi" id="cip-dc-s3" type="number" min="0" placeholder="e.g. 150000" oninput="cipDcCalc()"></div>
+        <div class="cip-form-group"><label for="cip-dc-pct" class="cip-label">Reduction by 2030 (%)</label><input class="cip-fi" id="cip-dc-pct" type="number" min="0" max="100" placeholder="your target" oninput="cipDcCalc()"></div>
         <button class="cip-btn" onclick="cipDcCalc()">Calculate</button>
       </div>
 
       <div class="cip-st">Marginal Abatement Cost Curve</div>
+      <div class="cip-example" role="note"><b>Illustrative levers.</b> Typical shapes to start a discussion, not costed for your organisation.</div>
       <div class="cip-canvas-wrap">
         <canvas id="cip-macc-cv" height="180"></canvas>
       </div>
@@ -6868,6 +6873,7 @@ canvas { display:block; max-width:100%; }
     <!-- ── TARGETS sub-panel (inside cips-scenario) ─────────── -->
     <div id="csap-targets" style="display:none">
     <div id="cips-targets" class="cip-sub-panel">
+      <div class="cip-example" role="note"><b>Worked example.</b> A made-up portfolio that shows what this view holds. None of these figures are yours or your organisation's.</div>
       <div class="cip-hdr">
         <div class="cip-h1">Climate Targets &amp; Gap Analysis</div>
         <div class="cip-h1s">SBTi validation · Paris alignment · Net Zero progress tracking</div>
@@ -6939,6 +6945,7 @@ canvas { display:block; max-width:100%; }
     <!-- ── PHYSICAL RISK sub-panel (inside cips-scenario) ────── -->
     <div id="csap-physical" style="display:none">
     <div id="cips-physical" class="cip-sub-panel">
+      <div class="cip-example" role="note"><b>Worked example.</b> A made-up portfolio that shows what this view holds. None of these figures are yours or your organisation's.</div>
       <div class="cip-hdr">
         <div class="cip-h1">Physical Climate Risk</div>
         <div class="cip-h1s">IPCC AR6 · Acute & chronic hazards · Portfolio heat map</div>
@@ -7097,10 +7104,11 @@ canvas { display:block; max-width:100%; }
 
       <!-- Case Study -->
       <div class="cip-rpanel on" id="ciprp-case">
+        <div class="cip-example" role="note"><b>Fictional case.</b> The company and every figure are invented.</div>
         <div class="cip-card" style="margin-bottom:1rem;border-left:3px solid var(--g)">
           <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;color:var(--g);text-transform:uppercase;margin-bottom:.4rem">Case Study · Asset Manager · Europe</div>
           <div style="font-family:var(--serif);font-size:1.3rem;color:var(--ink-0);margin-bottom:.3rem">Himalaya Capital Management</div>
-          <div style="font-size:.78rem;color:var(--tx2)">AUM €6.0bn · Frankfurt &amp; Singapore · BaFin-regulated Category II AIF</div>
+          <div style="font-size:.78rem;color:var(--tx2)">AUM €52bn · Frankfurt &amp; Singapore · BaFin-regulated Category II AIF</div>
         </div>
 
         <div class="cip-grid2" style="margin-bottom:1rem">
@@ -7225,9 +7233,9 @@ canvas { display:block; max-width:100%; }
       </div>
 
       <div class="cip-krow">
-        <div class="cip-kcard"><div class="cip-klbl">Plan Status</div><div class="cip-kval a" id="ciptp-status">Draft</div><div class="cip-ksub">GFANZ aligned</div></div>
+        <div class="cip-kcard"><div class="cip-klbl">Plan Status</div><div class="cip-kval a" id="ciptp-status">Draft</div><div class="cip-ksub">GFANZ structure</div></div>
         <div class="cip-kcard"><div class="cip-klbl">AUM Committed</div><div class="cip-kval g" id="ciptp-aum">—</div><div class="cip-ksub">to Net Zero pathway</div></div>
-        <div class="cip-kcard"><div class="cip-klbl">Portfolio Temp</div><div class="cip-kval a" id="ciptp-temp">2.8°C</div><div class="cip-ksub">Implied warming score</div></div>
+        <div class="cip-kcard"><div class="cip-klbl">Portfolio Temp</div><div class="cip-kval a" id="ciptp-temp">—</div><div class="cip-ksub">Not calculated here</div></div>
         <div class="cip-kcard"><div class="cip-klbl">Engagement Targets</div><div class="cip-kval b" id="ciptp-eng">0</div><div class="cip-ksub">Companies engaged</div></div>
       </div>
 
@@ -7235,7 +7243,7 @@ canvas { display:block; max-width:100%; }
       <div class="cip-st">Transition Plan Builder</div>
       <div class="cip-card" style="margin-bottom:1.25rem">
         <div class="cip-grid2" style="margin-bottom:1rem">
-          <div class="cip-form-group"><label for="tp-aum" class="cip-label">Total AUM (€mn)</label><input class="cip-fi" id="tp-aum" type="number" placeholder="52000" oninput="cipTpUpdate()"></div>
+          <div class="cip-form-group"><label for="tp-aum" class="cip-label">Total AUM (€mn)</label><input class="cip-fi" id="tp-aum" type="number" placeholder="e.g. 5200" oninput="cipTpUpdate()"></div>
           <div class="cip-form-group"><label for="tp-nz-year" class="cip-label">Net Zero Target Year</label>
             <select class="cip-fi cip-select" id="tp-nz-year" onchange="cipTpUpdate()">
               <option>2040</option><option>2045</option><option>2050</option>
@@ -7245,11 +7253,11 @@ canvas { display:block; max-width:100%; }
         <div class="cip-st" style="margin-top:.5rem">Interim Milestones</div>
         <div style="display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem">
           <div style="display:flex;align-items:center;gap:.75rem">
-            <input type="checkbox" id="tp-m1" checked style="accent-color:var(--g)">
+            <input type="checkbox" id="tp-m1" style="accent-color:var(--g)">
             <label for="tp-m1" style="font-size:.75rem;color:var(--tx2)">By 2025 — Set SBTi-aligned interim target; begin portfolio temperature scoring</label>
           </div>
           <div style="display:flex;align-items:center;gap:.75rem">
-            <input type="checkbox" id="tp-m2" checked style="accent-color:var(--g)">
+            <input type="checkbox" id="tp-m2" style="accent-color:var(--g)">
             <label for="tp-m2" style="font-size:.75rem;color:var(--tx2)">By 2027 — 50% AUM with engagement plans; PCAF data quality score &lt;2.5</label>
           </div>
           <div style="display:flex;align-items:center;gap:.75rem">
@@ -7278,15 +7286,16 @@ canvas { display:block; max-width:100%; }
           </div>
           <div class="cip-card" style="margin:0;border-left:3px solid var(--am)">
             <div class="cip-card-t">3. Client Enablement</div>
-            <div class="cip-card-s">Offer net zero mandates to all institutional clients by 2025. Develop green product suite (climate-tilted funds, ESG overlays, impact mandates). Report portfolio temperature to all clients annually.</div>
+            <div class="cip-card-s">Offer net zero mandates to institutional clients. Develop green product suite (climate-tilted funds, ESG overlays, impact mandates). Report portfolio temperature to all clients annually.</div>
           </div>
           <div class="cip-card" style="margin:0;border-left:3px solid var(--cat-4)">
             <div class="cip-card-t">4. Advocacy &amp; Policy</div>
-            <div class="cip-card-s">Support ESRS E1 climate reporting. Engage EFRAG and national supervisors on climate risk disclosure standards. Participate in NGFS, TCFD, and TNFD working groups. Disclose lobbying alignment with Paris goals.</div>
+            <div class="cip-card-s">Support ESRS E1 climate reporting. Engage EFRAG and national supervisors on climate risk disclosure standards. Follow ISSB and TNFD developments. Disclose lobbying alignment with Paris goals.</div>
           </div>
         </div>
 
         <div class="cip-st">Portfolio Alignment — Temperature Score by Asset Class</div>
+        <div class="cip-example" role="note"><b>Worked example.</b> Illustrative scores for a made-up portfolio, not yours.</div>
         <table class="cip-table" style="margin-bottom:1rem">
           <thead><tr><th>Asset Class</th><th>AUM %</th><th>Implied Temp (°C)</th><th>Pathway</th><th>Action</th></tr></thead>
           <tbody>
@@ -7315,6 +7324,7 @@ canvas { display:block; max-width:100%; }
 
     <!-- ── 8. TNFD / NATURE RISK ──────────────────────────────────── -->
     <div class="cip-sec" id="cips-tnfd">
+      <div class="cip-example" role="note"><b>Worked example.</b> A made-up portfolio that shows what this view holds. None of these figures are yours or your organisation's.</div>
       <div class="cip-hdr">
         <div class="cip-h1">Nature &amp; TNFD Risk</div>
         <div class="cip-h1s">Taskforce on Nature-related Financial Disclosures v1.0 · LEAP framework · Biodiversity risk</div>
@@ -7420,7 +7430,7 @@ canvas { display:block; max-width:100%; }
     <div class="cip-sec" id="cips-cases">
       <div class="cip-hdr">
         <div class="cip-h1">Case Studies &amp; Demos</div>
-        <div class="cip-h1s">See the platform in action with real-world examples — Asset Managers, Banks, Corporates</div>
+        <div class="cip-h1s">Made-up examples for an asset manager, an infrastructure fund and a bank</div>
         <div class="cip-htags">
           <span class="cip-htag">Demo</span><span class="cip-htag">Asset Manager</span>
           <span class="cip-htag">AIFMD</span><span class="cip-htag">Europe</span>
@@ -7434,6 +7444,7 @@ canvas { display:block; max-width:100%; }
         <button class="cip-hz-sc" id="case-bank" onclick="cipCaseStudy('bank',this)">🏦 Regional Bank</button>
       </div>
 
+      <div class="cip-example" role="note"><b>Fictional cases.</b> Every company and figure here is invented.</div>
       <div id="cip-case-content">
 
         <!-- Himalaya Capital (default) -->
@@ -7441,7 +7452,7 @@ canvas { display:block; max-width:100%; }
           <div class="cip-card" style="margin-bottom:1rem;border-left:3px solid var(--g)">
             <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;color:var(--g);text-transform:uppercase;margin-bottom:.4rem">Case Study · Asset Manager · Europe · AIFMD alternative fund</div>
             <div style="font-family:var(--serif);font-size:1.3rem;color:var(--ink-0);margin-bottom:.3rem">Himalaya Capital Management</div>
-            <div style="font-size:.78rem;color:var(--tx2)">AUM €6.0bn · Frankfurt &amp; Singapore · BaFin-regulated Category II AIF</div>
+            <div style="font-size:.78rem;color:var(--tx2)">AUM €52bn · Frankfurt &amp; Singapore · BaFin-regulated Category II AIF</div>
           </div>
 
           <div class="cip-grid2" style="margin-bottom:1rem">
@@ -7697,9 +7708,9 @@ var _PROMPTS = {
   'full-report':          function(o,s){ return 'Write an executive IFRS S2 climate disclosure for '+o+' ('+s+'). Cover all 4 TCFD pillars: Governance, Strategy, Risk Management, Metrics & Targets. ~500 words. Professional tone suitable for annual report.'; },
   'geo-risk':             function(o,s){ return 'Spatial climate risk portfolio summary for '+o+' ('+s+'). Based on the assets plotted, summarise: 1) Top hazard exposures (flood, heat, sea level rise, cyclone), 2) Highest risk assets and why, 3) Financial value-at-risk estimate, 4) TCFD Physical Risk disclosure language. Use IPCC AR6 and NGFS Phase V data for the region plotted.'; },
   'geo-adaptation':       function(o,s){ return 'Asset-level climate adaptation recommendations for '+o+' ('+s+') with the assets plotted. Provide specific measures for: coastal assets (flood/SLR), inland assets (heat/drought), recommendations for each asset class. Include costs and implementation timeline under NZE and Hothouse scenarios.'; },
-  'transition-plan':      function(o,s){ return 'Write a GFANZ-aligned Net Zero Transition Plan for '+o+' ('+s+'). Cover all four GFANZ pillars: 1) Commitments & Targets, 2) Investment & Stewardship actions, 3) Client enablement, 4) Policy advocacy. Include interim milestones 2025-2035-2050. ~500 words, boardroom-ready tone.'; },
+  'transition-plan':      function(o,s){ return 'Write a GFANZ-aligned Net Zero Transition Plan for '+o+' ('+s+'). Cover all four GFANZ pillars: 1) Commitments & Targets, 2) Investment & Stewardship actions, 3) Client enablement, 4) Policy advocacy. Include interim milestones to 2030, 2035 and 2050. ~500 words, boardroom-ready tone.'; },
   'transition-engagement':function(o,s){ return 'Portfolio company engagement strategy for '+o+' ('+s+') to deliver net zero financed emissions. Identify top engagement priorities by sector, set escalation ladder (dialogue → voting → divestment), and provide template engagement letter language. Use NZAMI best practice.'; },
-  'transition-products':  function(o,s){ return 'Green product development roadmap for '+o+' ('+s+'). Recommend: 3-5 new net zero / climate-themed investment products, client demand sizing for the European market, launch sequencing 2024-2030, and regulatory requirements (SFDR Article 8 and 9 classification).'; },
+  'transition-products':  function(o,s){ return 'Green product development roadmap for '+o+' ('+s+'). Recommend: 3-5 new net zero / climate-themed investment products, client demand sizing for the European market, launch sequencing 2027-2030, and regulatory requirements (SFDR Article 8 and 9 classification).'; },
   'tnfd-leap':            function(o,s){ return 'Conduct a TNFD LEAP assessment for '+o+' ('+s+'). For each LEAP step: L-Locate (nature-sensitive locations), E-Evaluate (ecosystem dependencies and impacts using ENCORE), A-Assess (material nature-related risks and opportunities), P-Prepare (strategy and disclosure recommendations). Use TNFD v1.0 framework and SBTN guidance. Be specific to the European context.'; },
   'tnfd-disclosure':      function(o,s){ return 'Draft TNFD v1.0 disclosures for '+o+' ('+s+'). Write the 5 highest-priority disclosures from the 14 recommended: G-A (Board oversight), S-A (Nature risks and opportunities), RM-A (Risk identification process), M-A (Metrics for dependencies), T-A (Nature targets). ~400 words total. Professional annual report tone.'; },
   'tnfd-sbtn':            function(o,s){ return 'Science-Based Targets for Nature (SBTN) guidance for '+o+' ('+s+'). Cover: Step 1 (Assess & prioritise), target areas for freshwater, land, ocean, and biodiversity. Recommend interim targets for 2030 and net positive nature by 2050. Align with CBD Global Biodiversity Framework 30x30 target.'; }
@@ -7883,21 +7894,20 @@ window.cipGenerateTCFD = function() {
   textEl.innerHTML = '<em style="color:var(--tx3)">Generating full climate disclosure…</em>';
 
   var fwContext = {
-    ifrs2:  'Follow IFRS S2 structure: Governance (Para 6-9), Strategy (Para 10-17), Risk Management (Para 25-27), Metrics & Targets (Para 29-33). Include quantitative climate scenario analysis per Para 14.',
-    aasb2:  'Follow AASB S2 (Australian Sustainability Reporting Standard) structure, mandatory for Group 1 entities from 1 January 2025. Reference ASIC RG 247 for materiality guidance.',
-    mas:    'Follow MAS Environmental Risk Management (ERM) guidelines: governance (Board oversight), risk identification, scenario analysis (MAS 2-degree and 4-degree pathways), measurement and monitoring.',
-    tcfd:   'Follow TCFD four-pillar structure: Governance, Strategy (including 2°C scenario analysis), Risk Management, Metrics & Targets. Reference CDP alignment.',
+    ifrs2:  'Follow IFRS S2: governance (paragraphs 5-7), strategy (8-23, with climate resilience in 22), risk management (24-26), metrics and targets (27-37).',
+    aasb2:  'Follow AASB S2: governance (paragraphs 5-7), strategy (8-23, with climate resilience in 22), risk management (24-26), metrics and targets (27-37).',
+    esrs:   'Follow the ESRS E1 climate change topics.',
+    mas:    'Follow the MAS Guidelines on Environmental Risk Management: governance, risk management, scenario analysis and disclosure.',
+    tcfd:   'Follow the four TCFD pillars: governance, strategy, risk management, metrics and targets.'
   }[fw] || '';
 
-  var prompt = 'Draft a complete ' + fwLabel + ' climate-related financial disclosure for ' + org + ' (' + sec + ').\n\n' +
-    'Selected NGFS Scenario: ' + sc.label + ' (' + sc.temp + ') — Transition risk: ' + sc.tr + ', Physical risk: ' + sc.pr + '.\n\n' +
+  var prompt = 'Prepare a drafting outline for a ' + fwLabel + ' climate disclosure for ' + org + ' (sector: ' + sec + '). ' +
+    'Scenario the reader is considering: ' + sc.label + ' (' + sc.temp + '), transition risk ' + sc.tr + ', physical risk ' + sc.pr + '.\n\n' +
     fwContext + '\n\n' +
-    'Structure the disclosure with these four sections using bold headers:\n\n' +
-    '**A. Governance** — Board oversight of climate risks, management role, committee structure, expertise, how climate is integrated into executive remuneration and strategy.\n\n' +
-    '**B. Strategy** — How climate-related risks and opportunities affect the business model, strategy and financial planning over short (1-3yr), medium (3-10yr) and long (10yr+) horizons. Include scenario analysis findings under ' + sc.label + '.\n\n' +
-    '**C. Risk Management** — Process for identifying, assessing and managing climate risks. Integration with enterprise risk management. Priority risks for ' + sec + ' under ' + sc.label + '.\n\n' +
-    '**D. Metrics & Targets** — Scope 1, 2, 3 emissions disclosure, climate targets, progress indicators, carbon pricing exposure, and transition capex.\n\n' +
-    'Tone: Board-ready, suitable for annual report. ~450 words. Reference specific ' + fwLabel + ' paragraph numbers.';
+    'Use four bold headings: Governance, Strategy, Risk Management, Metrics and Targets. Under each, say what has to be disclosed, ' +
+    'and give the climate risks and opportunities usual for this sector, marked as sector examples.\n\n' +
+    'You have only the name, sector and scenario. For everything about the organisation itself (committees, roles, pay, processes, emissions, targets, spending, results) write ' +
+    '[to be completed: what is needed]. Do not state that it has or has done any of them. About 450 words.';
 
   cipCallSage(prompt, function(reply) {
     textEl.innerHTML = '<div class="rg-ai-draft">AI-generated draft — review before use</div>' + cipFmt(reply);
@@ -7916,7 +7926,7 @@ window.cipCopyTCFD = function() {
 
 window.cipExportTCFDPdf = function() {
   var el = document.getElementById('cip-tcfd-text'); if (!el || !el.innerHTML.trim()) return;
-  var org  = (document.getElementById('cip-tcfd-org')||{}).value || 'Organisation';
+  var org  = rgEsc((document.getElementById('cip-tcfd-org')||{}).value || 'Organisation');
   var fw   = (document.getElementById('cip-tcfd-fw')||{}).value || 'ifrs2';
   var fwLabels = { ifrs2:'IFRS S2 (ISSB)', aasb2:'AASB S2', mas:'MAS ERM', tcfd:'TCFD', esrs:'ESRS' };
   var fwLabel = fwLabels[fw] || 'IFRS S2 (ISSB)';
@@ -7971,16 +7981,15 @@ window.cipExportTCFDPdf = function() {
           '<div class="cmeta-row"><span>Climate Scenario</span><strong>' + sc.label + '</strong></div>' +
           '<div class="cmeta-row"><span>Generated</span><strong>' + date + '</strong></div>' +
           '<div class="cmeta-row"><span>Status</span><strong>Draft — For Review</strong></div>' +
-          '<div class="cmeta-row"><span>Prepared by</span><strong>ReGenesis Impact AI Engine</strong></div>' +
         '</div>' +
       '</div>' +
-      '<div class="cfoot">This climate disclosure was prepared using the ReGenesis Impact Climate Intelligence Platform. Content is AI-generated and must be reviewed by a qualified sustainability or climate risk professional before submission to regulators or publication. · regenesisimpact.in</div>' +
+      '<div class="cfoot">This draft outline was prepared with the ReGenesis Impact climate tools. Content is AI-generated and must be reviewed by a qualified sustainability or climate risk professional before submission to regulators or publication. · regenesisimpact.in</div>' +
     '</div>' +
     '<div class="page">' +
       '<div class="hdr"><div><div class="hdr-logo">ReGenesis<span> Impact</span></div><div class="hdr-meta">' + org + ' · Climate Disclosure</div></div><div style="text-align:right"><div class="hdr-badge">' + fwLabel + '</div><div class="hdr-meta">Generated ' + date + '</div></div></div>' +
-      '<div class="scenario-box"><div><div class="sb-label">Climate Scenario</div><div class="sb-val">' + sc.label + '</div></div><div><div class="sb-label">Framework</div><div class="sb-val">' + fwLabel + '</div></div><div><div class="sb-label">Analysis by</div><div class="sb-val">ReGenesis Impact · NGFS Phase V</div></div></div>' +
+      '<div class="scenario-box"><div><div class="sb-label">Climate Scenario</div><div class="sb-val">' + sc.label + '</div></div><div><div class="sb-label">Framework</div><div class="sb-val">' + fwLabel + '</div></div></div>' +
       '<div class="content">' + el.innerHTML + '</div>' +
-      '<div class="refs">References: NGFS Phase V Scenarios (2023) · ' + fwLabel + ' Climate Disclosure Requirements · TCFD Final Recommendations (2017, updated 2023) · IEA World Energy Outlook 2024 · IPCC AR6 (2021-2022)</div>' +
+      '<div class="refs">Drafted with an AI assistant from a name, sector and scenario. Check every requirement against the standard itself.</div>' +
     '</div>' +
     '</body></html>';
   var blob = new Blob([html],{type:'text/html'});
@@ -8001,17 +8010,16 @@ window.cipRtab = function(tab) {
 
 // ── SBTi calculator ─────────────────────────────────────────────────
 window.cipDcCalc = function() {
-  var s12 = parseFloat(document.getElementById('cip-dc-s12').value) || 12500;
-  var s3  = parseFloat(document.getElementById('cip-dc-s3').value)  || 153200;
-  var total = s12 + s3;
-  var req50 = Math.round(total * 0.5);
-  var rate  = Math.round(req50 / (2030 - 2024));
-  function el(id){ return document.getElementById(id); }
-  function set(id,v){ var e=el(id); if(e) e.textContent=v; }
-  set('cip-dc-base', total.toLocaleString());
-  set('cip-dc-req', '−50%');
-  set('cip-dc-abs', req50.toLocaleString());
-  set('cip-dc-rate', rate.toLocaleString());
+  var val = function(id){ var v = parseFloat((document.getElementById(id) || {}).value); return v >= 0 ? v : null; };
+  var set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
+  var s12 = val('cip-dc-s12'), s3 = val('cip-dc-s3'), pct = val('cip-dc-pct');
+  var total = s12 === null && s3 === null ? null : (s12 || 0) + (s3 || 0);
+  var cut = total === null || pct === null ? null : total * Math.min(pct, 100) / 100;
+  var years = 2030 - new Date().getFullYear();
+  set('cip-dc-base', total === null ? '—' : Math.round(total).toLocaleString('en-GB'));
+  set('cip-dc-req', pct === null ? '—' : '−' + Math.min(pct, 100) + '%');
+  set('cip-dc-abs', cut === null ? '—' : Math.round(cut).toLocaleString('en-GB'));
+  set('cip-dc-rate', cut === null || years < 1 ? '—' : Math.round(cut / years).toLocaleString('en-GB'));
 };
 
 // ── Ask ReGenesis: one client for every call site ─────────────────────────
@@ -8026,12 +8034,12 @@ var _rgSageLast = 0;
    tool can ship a prompt without them. The assistant drafts and explains; it
    never introduces numbers or citations that are not in front of it. */
 var RG_AI_RULES = '\n\nRules you must follow: (1) Do not invent figures. Only use numbers that appear in the user\'s message or the context provided, and say where each comes from. (2) Cite a standard, paragraph or regulation only if it appears in the context provided; otherwise say "check the standard" rather than guessing a reference. (3) If you are unsure, say so plainly. (4) Your output is a draft for a person to review, not a final disclosure; do not describe it as compliant or assured.';
-var RG_AI_OK = 'rg_ai_ok_v1';
+var RG_AI_OK = 'rg_ai_ok_v2'; // v2: the wording now says form entries go with a draft
 /* Nothing typed into a tool leaves the browser except through this
    assistant, so the first use asks once, naming who receives the text. */
 function rgAiConsent() {
   try { if (localStorage.getItem(RG_AI_OK) === '1') return true; } catch (e) {}
-  var ok = window.confirm('Ask ReGenesis sends your question, and any document text you attach, through our server to an AI provider (Groq, running an open-weights Llama model) to generate an answer. Nothing else you have entered is sent. Answers can be wrong: check every source before relying on them.\n\nContinue?');
+  var ok = window.confirm('Ask ReGenesis sends text through our server to an AI provider (Groq, running an open-weights Llama model):\n\n• your question and any document text you attach;\n• when you ask for a draft, the entries it is written from, such as your organisation\'s name, figures and ratings.\n\nAnswers can be wrong: check every source before relying on them.\n\nContinue?');
   if (ok) { try { localStorage.setItem(RG_AI_OK, '1'); } catch (e) {} }
   return ok;
 }
@@ -8072,7 +8080,7 @@ window.rgSageRequest = rgSageRequest; window.rgSageText = rgSageText;
 
 // ── Ask ReGenesis ─────────────────────────────────────────────────────────
 function cipCallSage(prompt, onOk, onErr) {
-  if (typeof rgLogQuery === 'function') rgLogQuery('climate', prompt);
+  if (typeof rgLogQuery === 'function') rgLogQuery('climate', '[draft request]');
   rgSageRequest({
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -8114,6 +8122,12 @@ function cipRunSage(type, org, sec, outKey) {
   var sc = _SC_DATA[_CIP_SC] ? _SC_DATA[_CIP_SC].label : 'IEA NZE 2050';
   var pFn = _PROMPTS[type];
   var prompt = pFn ? pFn(org, sec, sc) : 'Climate analysis for ' + org + ' (' + sec + ')';
+  if (/^geo-/.test(type)) {
+    var own = _CIP_ASSETS.filter(function(a){ return !a.sample; }).map(function(a){ return '• ' + a.name + ' (' + a.type + ') at ' + a.lat.toFixed(2) + ', ' + a.lng.toFixed(2); }).join('\n');
+    prompt += '\n\nAssets the reader has plotted:\n' + (own || '(none yet)');
+  }
+  if (outKey !== 'cs' && outKey !== 'cs2') prompt += '\n\nYou have only what is written above. Give general guidance for the sector. Do not say the organisation has any committee, policy, target, commitment, figure or result: write [to be completed: what is needed].';
+  else prompt += '\n\nThis company is fictional, for a worked example. Say so in the first line.';
   var out  = document.getElementById('cipo-' + outKey);
   var info = document.getElementById('cipinfo-' + outKey);
   if (!out) return;
@@ -13667,7 +13681,7 @@ window.issb_backToForm = function() {
      '**5. Regulatory Deadlines** — Based on the apparent market/sector, list the next mandatory reporting deadlines the company faces.\n\n' +
      'Be specific, professional, and reference exact framework paragraphs where possible.';
 
-   if (typeof rgLogQuery === 'function') rgLogQuery('gap_analysis', 'Report upload: ' + filename);
+   if (typeof rgLogQuery === 'function') rgLogQuery('gap_analysis', '[report upload]');
    rgSageRequest({
      method:'POST', headers:{'Content-Type':'application/json'},
      body: JSON.stringify({
@@ -14222,7 +14236,7 @@ window.issb_backToForm = function() {
  if(!wrapper||!textEl) return;
  wrapper.style.display='block';
  textEl.innerHTML='<em style="color:var(--ink-2)">Ask ReGenesis is analysing…</em>';
- if (typeof rgLogQuery === 'function') rgLogQuery('report_draft', prompt);
+ if (typeof rgLogQuery === 'function') rgLogQuery('report_draft', '[draft request: ' + textId + ']');
  // Route knowledge-base retrieval by which tool's panel is asking
  var kbTool = /^(am|bk|s3)-/.test(wrapperId) ? 'dd'
    : /^(issb|gri|sr|assb|cdp)/.test(wrapperId) ? 'issb'

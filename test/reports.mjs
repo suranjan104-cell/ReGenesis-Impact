@@ -8,7 +8,7 @@
    empty fields with a board committee, climate-linked pay, scenario analysis
    and limited assurance, and left out much of what had been typed. So: an
    empty form yields only gaps, and every field filled in reaches the draft. */
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { serve } from './lib/serve.mjs';
@@ -159,6 +159,21 @@ const FIRST = { ifrs2: 'c-name', gri: 'gri-org-name', assb: 'assb-gov-body', cdp
       crore: d.getElementById('csa-result').textContent.includes(' Cr')
     };
 
+    // Climate dashboards: examples say so, calculators start empty.
+    w.location.hash = '#climate'; await sleep(200);
+    const ids = ['cips-targets', 'cips-physical', 'cips-tnfd', 'ciprp-case', 'cips-cases', 'cips-transition'];
+    out.unlabelled = ids.filter(id => !d.getElementById(id).querySelector('.cip-example'));
+    w.cipDcCalc();
+    out.dcEmpty = ['cip-dc-base', 'cip-dc-abs', 'cip-dc-rate'].every(id => d.getElementById(id).textContent === '\u2014');
+    d.getElementById('cip-dc-s12').value = '1000'; d.getElementById('cip-dc-pct').value = '40'; w.cipDcCalc();
+    out.dcMath = d.getElementById('cip-dc-abs').textContent === '400';
+    out.preticked = d.querySelectorAll('#cips-transition input[type=checkbox]:checked').length;
+    out.boxWidth = (w.cipNav('transition'), await sleep(100), d.getElementById('tp-m1').getBoundingClientRect().width);
+    let outline = '';
+    w.cipCallSage = (p) => { outline = p; };
+    w.cipGenerateTCFD();
+    out.outline = outline.includes('to be completed') && outline.includes('paragraphs 5-7') && !outline.includes('executive remuneration');
+
     // Tick boxes and multi-selects come back after a reload.
     for (const id of ['g-mandate', 'assb-sc-scenarios']) d.getElementById(id).dispatchEvent(new w.Event('input', { bubbles: true }));
     await sleep(900);
@@ -214,6 +229,13 @@ try {
   check(r.inventory?.lines && r.inventory.ruled && !r.inventory.invites.length, 'the inventory draft is built from the calculation lines and invites nothing else');
   check(r.csaEmpty && r.csa && !r.csa.invented && r.csa.gaps >= 4, 'scenario screen needs real inputs and leaves governance for the company to write');
   check(r.csa?.carbon && !r.csa.crore, 'scenario carbon cost is tonnes x price, in €mn');
+  check(r.unlabelled?.length === 0, `made-up dashboards are labelled as examples${r.unlabelled?.length ? ': missing on ' + r.unlabelled.join(', ') : ''}`);
+  check(r.dcEmpty && r.dcMath, 'reduction calculator shows nothing until given figures, then does the sum');
+  check(r.preticked === 0 && r.boxWidth > 0 && r.boxWidth < 30, `transition milestones start unticked at checkbox size (${r.preticked} ticked, ${Math.round(r.boxWidth)}px)`);
+  check(r.outline, 'climate disclosure outline is asked for gaps, not invented governance');
+  const src = readFileSync(`${ROOT}/index.html`, 'utf8');
+  check(!/rgLogQuery\('(report_draft|climate)', prompt\)/.test(src), 'entries sent for a draft are not written to the analytics log');
+  check(!src.includes('Nothing else you have entered is sent'), 'the consent wording says form entries go with a draft');
   check(r.restored?.cards === 16, `tick boxes survive a reload (${r.restored?.cards} of 16)`);
   check(r.restored?.scenarios === 2, `multi-select choices survive a reload (${r.restored?.scenarios} of 2)`);
   check(r.errs.length === 0, `no script errors${r.errs.length ? ': ' + r.errs.join(' | ') : ''}`);
