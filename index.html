@@ -1205,10 +1205,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
 /* REPORT */
 #rpt{display:none;background:var(--pa-bg);color:var(--pa-ink-0);font-family:var(--font-ui)}
 #rpt.on{display:block}
-.rpt-actions{position:fixed;top:.75rem;right:1rem;display:flex;gap:.6rem;z-index:300}
+#rpt{scroll-margin-top:5rem}
+.rpt-actions{display:flex;justify-content:flex-end;gap:.6rem;max-width:900px;margin:0 auto;padding:1rem 1rem 0}
 .rpt-btn{padding:.55rem 1.1rem;border-radius:var(--r-1);font-size:.78rem;font-weight:600;cursor:pointer;border:none;transition:transform .15s}
 .rpt-btn:hover{transform:translateY(-1px)}
-.rpt-btn.dark{background:var(--acc);color:var(--bg-0)}.rpt-btn.light{background:rgba(var(--ink-rgb),.1);color:var(--ink-1);border:1px solid rgba(var(--ink-rgb),.15)}
+.rpt-btn.dark{background:var(--pa-rule);color:var(--pa-bg)}.rpt-btn.light{background:var(--pa-bg-2);color:var(--pa-ink-0);border:1px solid var(--pa-line)}
 /* ── PAPER SURFACE — the generated report, shown as the sheet it prints as ──
    These rules were swept onto dark-surface tokens along with everything else,
    which put --ink-2 (58% white) on a white sheet and --line-2 (22% white) on
@@ -1220,13 +1221,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
 .rpt-logo{font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--pa-rule)}
 .rpt-logo span{color:var(--pa-acc)}
 .rpt-meta{text-align:right}
-.rpt-badge{background:var(--pa-rule);color:var(--acc);padding:.25rem .75rem;border-radius:var(--r-1);font-size:.65rem;font-family:var(--font-mono);letter-spacing:.1em;display:inline-block;margin-bottom:.4rem}
+.rpt-badge{background:var(--pa-rule);color:var(--pa-bg);padding:.25rem .75rem;border-radius:var(--r-1);font-size:.65rem;font-family:var(--font-mono);letter-spacing:.1em;display:inline-block;margin-bottom:.4rem}
 .rpt-meta p{font-size:.75rem;color:var(--pa-ink-1);line-height:1.5}
 .rpt-title{font-family:var(--font-display);font-size:2.4rem;font-weight:700;color:var(--pa-ink-0);line-height:1.1;margin-bottom:.4rem}
 .rpt-sub{font-size:.95rem;color:var(--pa-ink-1);margin-bottom:2.5rem}
 .rpt-sec{margin-bottom:2.75rem}
 .rpt-sec-hdr{font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--pa-ink-0);padding-bottom:.5rem;border-bottom:2px solid var(--pa-acc);margin-bottom:1.25rem;display:flex;align-items:center;gap:.65rem}
-.rpt-sec-num{background:var(--pa-rule);color:var(--acc);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-family:var(--font-mono);flex-shrink:0}
+.rpt-sec-num{background:var(--pa-rule);color:var(--pa-bg);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-family:var(--font-mono);flex-shrink:0}
 .rpt-para-ref{font-family:var(--font-mono);font-size:.6rem;color:var(--pa-ink-2);margin-left:auto}
 .rpt-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1rem}
 .rpt-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1rem}
@@ -1251,11 +1252,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
 #rpt .tag.red{color:var(--pa-crit)}
 #rpt .tag.amber{color:var(--pa-warn)}
 .rpt-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-bottom:1rem}
-.rpt-table th{background:var(--pa-rule);color:var(--acc);padding:.6rem .9rem;text-align:left;font-size:.68rem;letter-spacing:.05em;font-family:var(--font-mono)}
+.rpt-table th{background:var(--pa-rule);color:var(--pa-bg);padding:.6rem .9rem;text-align:left;font-size:.68rem;letter-spacing:.05em;font-family:var(--font-mono)}
 .rpt-table td{padding:.6rem .9rem;border-bottom:1px solid var(--pa-line);color:var(--pa-ink-0)}
 .rpt-table tr:hover td{background:var(--pa-bg-2)}
 .dbox{background:var(--pa-bg-2);border:1px solid var(--pa-line);border-radius:var(--r-2);padding:1.1rem;margin-top:.75rem}
 .dbox p{font-size:.83rem;color:var(--pa-ink-0);line-height:1.65}
+.rpt-gap{display:inline-block;padding:.05rem .45rem;border:1px dashed var(--pa-warn);border-radius:var(--r-1);color:var(--pa-warn);font-family:var(--font-ui);font-size:.72rem;font-weight:500;line-height:1.5}
+.rpt-table th.rpt-q{background:none;color:var(--pa-ink-1);font-family:var(--font-ui);font-size:.8rem;font-weight:600;letter-spacing:0;width:40%;vertical-align:top;border-bottom:1px solid var(--pa-line)}
+.rpt-qa td{vertical-align:top;overflow-wrap:anywhere}
+.rpt-ref{display:block;margin-top:.15rem;font-family:var(--font-mono);font-size:.62rem;font-weight:400;color:var(--pa-ink-2)}
+.rpt-note{margin:0 0 1rem;padding:.8rem 1rem;background:var(--pa-bg-2);border-radius:var(--r-2);font-size:.78rem;line-height:1.55;color:var(--pa-ink-1)}
+.rpt-complete{margin-bottom:1.75rem;border-left:3px solid var(--pa-warn)}
 .rpt-disclaimer{margin-top:2.5rem;padding:1.25rem;background:var(--pa-bg-2);border-radius:var(--r-2);font-size:.75rem;color:var(--pa-ink-1);line-height:1.6;border-left:3px solid var(--pa-acc)}
 @media print{
   .rpt-actions,nav,.sidebar,#sr-landing,.sr-fw-badge{display:none!important}
@@ -1265,7 +1272,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
   #rpt.on{display:block!important}
   .rpt-wrap{max-width:100%;padding:1.5cm 2cm;margin:0}
   .rpt-page{page-break-after:always}
-  .rpt-sec{page-break-inside:avoid}
+  .rpt-sec-hdr{page-break-after:avoid}
+  .rpt-qa tr{page-break-inside:avoid}
   .rpt-table{page-break-inside:avoid;font-size:.75rem}
   .rpt-grid,.rpt-grid3,.rpt-grid4{grid-template-columns:1fr 1fr;page-break-inside:avoid}
   .rpt-metric{border:1px solid var(--pa-line)!important;background:var(--pa-bg-2)!important}
@@ -3873,30 +3881,30 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  </div>
  <div class="sec-div"><div class="sec-div-label">Physical Risks Identified</div><div class="sec-div-line"></div><div class="sec-div-ref">Para 10(b)(i) · Acute &amp; Chronic</div></div>
  <div class="check-grid" id="phys-risks">
- <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox"><div class="chk-title">Extreme Weather Events</div><div class="chk-desc">Acute — storms, floods, droughts, heatwaves</div></div>
- <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox"><div class="chk-title">Sea Level Rise</div><div class="chk-desc">Chronic — coastal asset exposure and flooding risk</div></div>
- <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox"><div class="chk-title">Water Stress</div><div class="chk-desc">Chronic — reduced water availability for operations</div></div>
- <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox"><div class="chk-title">Temperature Changes</div><div class="chk-desc">Chronic — energy demand shifts, worker productivity</div></div>
- <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox"><div class="chk-title">Biodiversity Loss</div><div class="chk-desc">Chronic — ecosystem degradation, supply chain inputs</div></div>
- <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox"><div class="chk-title">Supply Chain Disruption</div><div class="chk-desc">Acute — climate events disrupting suppliers/logistics</div></div>
+ <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-1" aria-label="Extreme Weather Events"><div class="chk-title">Extreme Weather Events</div><div class="chk-desc">Acute — storms, floods, droughts, heatwaves</div></div>
+ <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-2" aria-label="Sea Level Rise"><div class="chk-title">Sea Level Rise</div><div class="chk-desc">Chronic — coastal asset exposure and flooding risk</div></div>
+ <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-3" aria-label="Water Stress"><div class="chk-title">Water Stress</div><div class="chk-desc">Chronic — reduced water availability for operations</div></div>
+ <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-4" aria-label="Temperature Changes"><div class="chk-title">Temperature Changes</div><div class="chk-desc">Chronic — energy demand shifts, worker productivity</div></div>
+ <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-5" aria-label="Biodiversity Loss"><div class="chk-title">Biodiversity Loss</div><div class="chk-desc">Chronic — ecosystem degradation, supply chain inputs</div></div>
+ <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-6" aria-label="Supply Chain Disruption"><div class="chk-title">Supply Chain Disruption</div><div class="chk-desc">Acute — climate events disrupting suppliers/logistics</div></div>
  </div>
  <div class="fg" style="margin-top:1rem;"><label for="r-phys-conc">Where Physical Risks are Concentrated (Para 13(b))</label><input id="r-phys-conc" placeholder="e.g. Manufacturing facilities in coastal Southeast Asia, agricultural supply chain in southern Europe"></div>
  <div class="sec-div"><div class="sec-div-label">Transition Risks Identified</div><div class="sec-div-line"></div><div class="sec-div-ref">Para 10(b)(ii) · Policy, Legal, Technology, Market, Reputational</div></div>
  <div class="check-grid" id="trans-risks">
- <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox"><div class="chk-title">Carbon Pricing</div><div class="chk-desc">Carbon taxes and emissions trading scheme exposure</div></div>
- <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox"><div class="chk-title">Regulatory Changes</div><div class="chk-desc">New climate disclosure mandates, emission standards</div></div>
- <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox"><div class="chk-title">Stranded Assets</div><div class="chk-desc">Assets devalued due to transition to clean technologies</div></div>
- <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox"><div class="chk-title">Market Demand Shifts</div><div class="chk-desc">Customer preferences shifting toward low-carbon</div></div>
- <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox"><div class="chk-title">Reputational Risk</div><div class="chk-desc">Stakeholder concerns about climate performance</div></div>
- <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox"><div class="chk-title">Legal Liability</div><div class="chk-desc">Litigation risk from disclosures or greenwashing claims</div></div>
+ <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-7" aria-label="Carbon Pricing"><div class="chk-title">Carbon Pricing</div><div class="chk-desc">Carbon taxes and emissions trading scheme exposure</div></div>
+ <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-8" aria-label="Regulatory Changes"><div class="chk-title">Regulatory Changes</div><div class="chk-desc">New climate disclosure mandates, emission standards</div></div>
+ <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-9" aria-label="Stranded Assets"><div class="chk-title">Stranded Assets</div><div class="chk-desc">Assets devalued due to transition to clean technologies</div></div>
+ <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-10" aria-label="Market Demand Shifts"><div class="chk-title">Market Demand Shifts</div><div class="chk-desc">Customer preferences shifting toward low-carbon</div></div>
+ <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-11" aria-label="Reputational Risk"><div class="chk-title">Reputational Risk</div><div class="chk-desc">Stakeholder concerns about climate performance</div></div>
+ <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-12" aria-label="Legal Liability"><div class="chk-title">Legal Liability</div><div class="chk-desc">Litigation risk from disclosures or greenwashing claims</div></div>
  </div>
  <div class="fg" style="margin-top:1rem;"><label for="r-trans-conc">Where Transition Risks are Concentrated (Para 13(b))</label><input id="r-trans-conc" placeholder="e.g. High-carbon product lines, coal-dependent energy procurement"></div>
  <div class="sec-div"><div class="sec-div-label">Climate Opportunities</div><div class="sec-div-line"></div><div class="sec-div-ref">Para 3(b) &amp; 29(d)</div></div>
  <div class="check-grid" id="opps">
- <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox"><div class="chk-title">Resource Efficiency</div><div class="chk-desc">Energy and material efficiency reducing costs and emissions</div></div>
- <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox"><div class="chk-title">Green Products/Services</div><div class="chk-desc">New revenue from low-carbon products, green finance</div></div>
- <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox"><div class="chk-title">Renewable Energy</div><div class="chk-desc">Transitioning to renewables reducing energy costs</div></div>
- <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox"><div class="chk-title">New Markets</div><div class="chk-desc">New markets driven by climate-aligned growth</div></div>
+ <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-13" aria-label="Resource Efficiency"><div class="chk-title">Resource Efficiency</div><div class="chk-desc">Energy and material efficiency reducing costs and emissions</div></div>
+ <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-14" aria-label="Green Products/Services"><div class="chk-title">Green Products/Services</div><div class="chk-desc">New revenue from low-carbon products, green finance</div></div>
+ <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-15" aria-label="Renewable Energy"><div class="chk-title">Renewable Energy</div><div class="chk-desc">Transitioning to renewables reducing energy costs</div></div>
+ <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-16" aria-label="New Markets"><div class="chk-title">New Markets</div><div class="chk-desc">New markets driven by climate-aligned growth</div></div>
  </div>
  <div class="fg" style="margin-top:1rem;"><label for="r-opp-conc">Where Opportunities are Concentrated (Para 29(d))</label><input id="r-opp-conc" placeholder="e.g. EV transition advisory, green building retrofits, sustainable agriculture"></div>
  <div id="issb-sec-sage-wrap-3" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
@@ -4076,7 +4084,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  </div>
  <div class="sec-div"><div class="sec-div-label">Measurement Approach &amp; Methodology</div><div class="sec-div-line"></div><div class="sec-div-ref">Para 29(a)(ii–iii) · B26–B29</div></div>
  <div class="grid2">
- <div class="fg"><label for="gh-std">Measurement Standard <span class="req">*</span></label><select id="gh-std"><option>GHG Protocol Corporate Standard (2004)</option><option>ISO 14064</option><option>Jurisdictional requirement</option><option>Other</option></select></div>
+ <div class="fg"><label for="gh-std">Measurement Standard <span class="req">*</span></label><select id="gh-std"><option value="">Select</option><option>GHG Protocol Corporate Standard (2004)</option><option>ISO 14064</option><option>Jurisdictional requirement</option><option>Other</option></select></div>
  <div class="fg"><label for="gh-boundary">Organisational Boundary Approach (Para B27)</label><select id="gh-boundary"><option value="">Select</option><option>Equity share approach</option><option>Financial control approach</option><option>Operational control approach</option></select></div>
  <div class="fg"><label for="gh-base">Base Year <span class="req">*</span></label><input id="gh-base" placeholder="e.g. 2019"></div>
  <div class="fg"><label for="gh-factors">Emission Factor Sources (Para B29)</label><input id="gh-factors" placeholder="e.g. IPCC AR6, IEA, national grid factors, supplier-specific"></div>
@@ -4541,7 +4549,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="grid2">
  <div class="fg"><label for="assb-rm-id">Risk Identification Process</label><textarea id="assb-rm-id" style="min-height:70px" placeholder="How are physical and transition climate risks identified? Who is responsible? What tools/frameworks are used?"></textarea></div>
  <div class="fg"><label for="assb-rm-assess">Risk Assessment Methodology</label><textarea id="assb-rm-assess" style="min-height:70px" placeholder="How are climate risks prioritised and assessed — likelihood, magnitude, time horizon?"></textarea></div>
- <div class="fg full"><label for="assb-rm-erm">Integration into Enterprise Risk Management (AASB S2.27)</label><textarea id="assb-rm-erm" placeholder="Describe how climate risk is integrated into the organisation's enterprise risk management framework, risk register, and board reporting..."></textarea></div>
+ <div class="fg full"><label for="assb-rm-erm">Integration into Enterprise Risk Management (AASB S2.25(c))</label><textarea id="assb-rm-erm" placeholder="Describe how climate risk is integrated into the organisation's enterprise risk management framework, risk register, and board reporting..."></textarea></div>
  </div>
  <div id="assb-sage-wrap-4" style="display:none;margin:1rem 0;background:rgba(var(--ink-rgb),.04);border:1px solid rgba(var(--ink-rgb),.15);border-left:3px solid var(--cat-2);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
  <div style="font-family:var(--mono);font-size:.52rem;color:var(--cat-4-tx);margin-bottom:.5rem">🇦🇺 SAGE AI — AASB S2 RISK MANAGEMENT DRAFT</div>
@@ -12781,7 +12789,10 @@ document.addEventListener('DOMContentLoaded', function() {
  window.issb_tog = function(el) {
  el.classList.toggle('sel');
  var inp = el.querySelector('input');
- if (inp) inp.checked = el.classList.contains('sel');
+ if (inp) {
+   inp.checked = el.classList.contains('sel');
+   inp.dispatchEvent(new Event('change', { bubbles: true })); // so it is saved
+ }
  };
 
  var issb_v = function(id) { var e=document.getElementById(id); return e?(e.value||'—'):'—'; };
@@ -12797,17 +12808,18 @@ window.issb_ask = async function(section, promptType) {
  wrap.style.display = 'block';
  out.innerHTML = '<em style="color:var(--ink-2)">Ask ReGenesis is drafting…</em>';
  var prompts = {
-  'gov': 'Draft the IFRS S2 Governance disclosure (Para 5-7) for ' + org + ' (' + sector + '). Cover: board oversight body, frequency of climate review, management role, and remuneration linkage. ~200 words. Professional annual-report tone.',
-  'strat': 'Draft the IFRS S2 Strategy section (Para 8-12) for ' + org + ' (' + sector + '). Cover: material climate risks/opportunities over ' + (issb_v('r-st') !== '—' ? issb_v('r-st') : '≤2yr') + '/' + (issb_v('r-mt') !== '—' ? issb_v('r-mt') : '2-5yr') + '/' + (issb_v('r-lt') !== '—' ? issb_v('r-lt') : '5-30yr') + ' horizons, physical vs transition risks, strategic response. ~250 words.',
-  'bm': 'Draft the IFRS S2 Business Model & Transition Plan section (Para 13-14) for ' + org + ' (' + sector + '). Cover: how climate affects business model, transition plan milestones, capital reallocation. ~200 words.',
-  'fi': 'Draft the IFRS S2 Financial Effects section (Para 15-21) for ' + org + ' (' + sector + '). Cover: assets at risk of impairment, revenue exposure, cost increases, climate capex, uncertainty disclosures. ~200 words.',
-  'sc': 'Draft the IFRS S2 Climate Resilience & Scenario Analysis section (Para 22, B1-B18) for ' + org + ' (' + sector + '). Reference NGFS Phase V scenarios including a ≤1.5°C pathway. Summarise key findings on strategy resilience. ~200 words.',
-  'rm': 'Draft the IFRS S2 Risk Management section (Para 24-26) for ' + org + ' (' + sector + '). Cover: how climate risks are identified, assessed, prioritised, and managed, and integration with overall ERM. ~200 words.',
-  'gh': 'Draft the IFRS S2 GHG Emissions section (Para 29a) for ' + org + ' (' + sector + '). Cover: Scope 1, Scope 2 (location and market-based), material Scope 3 categories, methodology, verification status. ~200 words.',
-  'metrics': 'Draft the IFRS S2 Cross-Industry Metrics section (Para 29b-g) for ' + org + ' (' + sector + '). Cover all 6 categories: transition risk assets, physical risk assets, climate opportunities, CapEx, internal carbon price, remuneration linkage. ~200 words.',
-  'targets': 'Draft the IFRS S2 Targets & Performance section (Para 33-37) for ' + org + ' (' + sector + '). Cover: primary emissions target, base year, net zero target, SBTi status (' + issb_sel('t-sbti') + '), progress metrics. ~200 words.'
+  'gov': 'Draft the IFRS S2 Governance disclosure (paragraphs 5–7) for ' + org + ' (' + sector + '). Cover: board oversight body, how often climate is reviewed, management role and remuneration linkage. About 200 words. Professional annual-report tone.',
+  'strat': 'Draft the IFRS S2 Strategy disclosure (paragraphs 10–12) for ' + org + ' (' + sector + '). Cover: climate risks and opportunities over the short, medium and long term, separating physical from transition risks. About 250 words.',
+  'bm': 'Draft the IFRS S2 Business model and transition plan disclosure (paragraphs 13–14) for ' + org + ' (' + sector + '). About 200 words.',
+  'fi': 'Draft the IFRS S2 Financial effects disclosure (paragraphs 15–21) for ' + org + ' (' + sector + '). About 200 words.',
+  'sc': 'Draft the IFRS S2 Climate resilience disclosure (paragraph 22) for ' + org + ' (' + sector + '). Describe the scenarios used and the resilience assessment as entered. About 200 words.',
+  'rm': 'Draft the IFRS S2 Risk management disclosure (paragraphs 24–26) for ' + org + ' (' + sector + '). Cover: how climate risks are identified, assessed, prioritised, monitored and integrated. About 200 words.',
+  'gh': 'Draft the IFRS S2 Greenhouse gas emissions disclosure (paragraph 29(a)) for ' + org + ' (' + sector + '). Cover: Scope 1, Scope 2, Scope 3 categories, method and verification. About 200 words.',
+  'metrics': 'Draft the IFRS S2 Cross-industry metrics disclosure (paragraph 29(b)–(g)) for ' + org + ' (' + sector + '). About 200 words.',
+  'targets': 'Draft the IFRS S2 Targets disclosure (paragraphs 33–37) for ' + org + ' (' + sector + '). About 200 words.'
  };
- var prompt = prompts[promptType] || 'Draft IFRS S2 disclosure for ' + org + ' (' + sector + '), section: ' + promptType + '. ~200 words.';
+ var prompt = prompts[promptType] || 'Draft IFRS S2 disclosure for ' + org + ' (' + sector + '), section: ' + promptType + '. About 200 words.';
+ prompt += rptFacts(promptType);
  call_sage_ai(wrapId, outId, prompt);
 };
 
@@ -13025,323 +13037,352 @@ window.sr_ask = async function(section, fw, wrapId, textId) {
     'gri-water':    'Draft GRI 303 Water and GRI 306 Waste disclosures for ' + org + ' (' + sector + '). Cover: water withdrawal by source, water intensity, waste generated by type and disposal method. ~180 words.',
     'gri-social':   'Draft GRI 401 Employment and GRI 414 Supplier Social Assessment disclosures for ' + org + ' (' + sector + '). Cover: new hires/turnover rates, benefits, supplier screening for social criteria, significant impacts found. ~200 words.',
     // ASSB
-    'assb-gov':     'Draft AASB S2 Governance disclosure (paragraphs 6–9) for ' + org + ' (' + sector + '). Cover: board oversight of climate risks and opportunities, board skills in climate, management role and reporting lines, executive remuneration linkage. ~200 words. Reference Treasury Laws Amendment Act 2024.',
-    'assb-strat':   'Draft AASB S2 Strategy and Risk disclosure (paragraphs 10–18) for ' + org + ' (' + sector + '). Cover: material climate risks/opportunities over short/medium/long horizons, effects on strategy, financial position, transition plan. ~250 words.',
-    'assb-resil':   'Draft AASB S2 Resilience Assessment (paragraphs 19–24) for ' + org + ' (' + sector + '). Cover: scenario analysis methodology, ≤1.5°C and 4°C scenarios, strategic resilience findings. ~200 words.',
-    'assb-risk':    'Draft AASB S2 Risk Management disclosure (paragraphs 25–28) for ' + org + ' (' + sector + '). Cover: climate risk identification and assessment process, integration with enterprise-wide risk management. ~180 words.',
+    'assb-gov':     'Draft AASB S2 Governance disclosure (paragraphs 5–7) for ' + org + ' (' + sector + '). Cover: board oversight of climate risks and opportunities, board skills in climate, management role and reporting lines, executive remuneration linkage. ~200 words.',
+    'assb-strat':   'Draft AASB S2 Strategy and Risk disclosure (paragraphs 10–21) for ' + org + ' (' + sector + '). Cover: material climate risks/opportunities over short/medium/long horizons, effects on strategy, financial position, transition plan. ~250 words.',
+    'assb-resil':   'Draft AASB S2 Resilience Assessment (paragraph 22) for ' + org + ' (' + sector + '). Cover: scenario analysis methodology, the 1.5°C and well-above-2°C scenarios, and the resilience conclusion. ~200 words.',
+    'assb-risk':    'Draft AASB S2 Risk Management disclosure (paragraphs 24–26) for ' + org + ' (' + sector + '). Cover: climate risk identification and assessment process, integration with enterprise-wide risk management. ~180 words.',
     'assb-metrics': 'Draft AASB S2 GHG and Metrics disclosure (paragraph 29) for ' + org + ' (' + sector + '). Cover: Scope 1, Scope 2 (location and market-based), material Scope 3, energy consumption, climate-related CapEx, internal carbon price. ~200 words.',
     'assb-targets': 'Draft AASB S2 Targets disclosure (paragraphs 33–37) for ' + org + ' (' + sector + '). Cover: emissions reduction targets, net-zero target year, SBTi validation status, progress against targets to date. ~180 words.',
     // CDP
-    'cdp-c1':       'Draft CDP C1 Governance response for ' + org + ' (' + sector + '). Cover: board-level oversight of climate change, highest governance body role, management-level responsibility, incentives tied to climate performance. ~200 words. Use CDP 2025 question format.',
+    'cdp-c1':       'Draft CDP C1 Governance response for ' + org + ' (' + sector + '). Cover: board-level oversight of climate change, highest governance body role, management-level responsibility, incentives tied to climate performance. ~200 words.',
     'cdp-c2':       'Draft CDP C2 Risks and Opportunities response for ' + org + ' (' + sector + '). Cover: top physical risks (chronic/acute), top transition risks (policy/market/technology), financial implications, risk management approach. ~250 words.',
     'cdp-c3c4':     'Draft CDP C3 Business Strategy and C4 Targets response for ' + org + ' (' + sector + '). C3: climate integration into strategy, scenario analysis findings. C4: absolute emissions targets, net-zero commitment, interim milestones, SBTi status. ~250 words.',
     'cdp-c6c7':     'Draft CDP C6 Emissions Data and C7 Energy response for ' + org + ' (' + sector + '). C6: Scope 1, Scope 2 (location and market-based), Scope 3 material categories, methodology, verification status. C7: total energy consumption, renewable % by type. ~250 words.'
   };
 
   var prompt = prompts[section] || ('Draft sustainability disclosure for ' + org + ' (' + sector + '), section: ' + section + '. ~200 words.');
+  prompt += rptFacts(section === 'gri-employment' ? 'gri-social' : section);
   call_sage_ai(wrapId, textId, prompt);
 };
 
+// ── Report drafts ────────────────────────────────────────────────────────────
+// A draft states only what the preparer typed or ticked. An empty field prints
+// as a visible gap. Nothing about the entity is filled in on its behalf: no
+// committee, target, scenario, policy or assurance appears unless entered.
+// Text that is guidance rather than disclosure is labelled as guidance.
+var RPT_GAP = '<span class="rpt-gap">To be completed</span>';
+
+// Which fields belong to which section, shared by the drafts and by the
+// section-drafting prompts so both work from the same facts.
+var RPT_FIELDS = {
+  // IFRS S2
+  entity:  ['c-desc','c-ops','c-emp','c-rev','c-framework','c-comparative'],
+  gov:     ['g-body','g-freq','g-mandate','g-skills','g-strategy-oversight','g-rem','g-rem-pct','g-rem-desc','g-mgmt','g-controls','g-mgmt-desc'],
+  strat:   ['r-st','r-mt','r-lt','r-phys-conc','r-trans-conc','r-opp-conc'],
+  bm:      ['bm-effects','bm-vc','bm-changes','bm-direct','bm-indirect','bm-resources','bm-progress','tp-status','tp-framework','tp-assumptions','tp-dependencies'],
+  fi:      ['fi-capex','fi-opex','fi-rev-green','fi-savings','fi-current','fi-phys-assets','fi-trans-assets','fi-phys-pct','fi-trans-pct','fi-anticipated','fi-cashflow'],
+  sc:      ['sc-scenarios','sc-approach','sc-horizons','sc-scope','sc-date','sc-freq','sc-paris','sc-diversity','sc-policy','sc-tech','sc-macro','sc-energy','sc-resilience','sc-fin-flex','sc-assets'],
+  rm:      ['rm-inputs','rm-scope','rm-scenario','rm-assess','rm-priority','rm-monitor','rm-changes','rm-erm'],
+  gh:      ['gh-std','gh-boundary','gh-reason','gh-base','gh-factors','gas-gwp','gh-verify','s1-group','s1-other','s2-loc','s2-mkt','s2-contracts'],
+  metrics: ['m-trans-amt','m-trans-pct','m-phys-amt','m-phys-pct','m-opp-amt','m-opp-pct','m-capex','fi-icp','fi-icp-val','fi-icp-desc','fi-carbon-price','fi-carbon-cost'],
+  targets: ['t-netzero','t-type','t-objective','t-gross','t-net','t-gases','t-scopes','t-sda','t-base','t-milestones','t-sbti','t-paris','t-validated','t-review','t-performance','t-revisions','t-credits-extent','t-credits-scheme','t-credits-type','t-credits-rr'],
+  // GRI
+  'gri-org':       ['gri-org-name','gri-legal-form','gri-ownership-desc','gri-hq','gri-ops','gri-period','gri-index-loc'],
+  'gri-workers':   ['gri-sector','gri-products','gri-supply-chain','gri-emp-total','gri-emp-female','gri-workers-contract','gri-emp-countries'],
+  'gri-gov':       ['gri-gov-body','gri-gov-members','gri-gov-ind','gri-gov-women','gri-gov-role','gri-gov-stmt'],
+  'gri-material':  ['gri-mat-process','gri-mat-topics','gri-mat-boundary','gri-mat-mgmt'],
+  'gri-energy':    ['gri-302-total','gri-302-renewable','gri-302-nonrenewable','gri-302-intensity','gri-302-denom','gri-302-reduction','gri-302-actions'],
+  'gri-emissions': ['gri-305-s1','gri-305-s2lb','gri-305-s2mb','gri-305-s3','gri-305-intensity','gri-305-reduction','gri-305-baseyear','gri-305-method'],
+  'gri-water':     ['gri-303-withdrawal','gri-303-stressed','gri-303-recycled','gri-303-intensity','gri-306-total','gri-306-diverted','gri-306-hazardous','gri-306-method'],
+  'gri-social':    ['gri-401-hires','gri-401-turnover','gri-401-parental','gri-401-return','gri-414-screened','gri-414-negative','gri-414-engagement'],
+  // AASB S2
+  'assb-gov':     ['assb-gov-body','assb-gov-freq','assb-gov-resp','assb-gov-rem','assb-mgmt-role'],
+  'assb-strat':   ['assb-st','assb-mt','assb-lt','assb-phys-risk','assb-trans-risk','assb-opp','assb-strat-effects'],
+  'assb-resil':   ['assb-sc-scenarios','assb-sc-scope','assb-sc-assumptions','assb-resilience'],
+  'assb-risk':    ['assb-rm-id','assb-rm-assess','assb-rm-erm'],
+  'assb-metrics': ['assb-s1','assb-s2lb','assb-s2mb','assb-s3','assb-ghg-int','assb-energy','assb-energy-re','assb-capex'],
+  'assb-targets': ['assb-netzero','assb-sbti','assb-2030target','assb-scope-cov','assb-performance','assb-actions'],
+  // CDP
+  'cdp-c1':   ['cdp-c1-board','cdp-c1-mechanism','cdp-c1-mgmt','cdp-c1-comp','cdp-c1-risk'],
+  'cdp-c2':   ['cdp-c2-risks','cdp-c2-toptype','cdp-c2-horizon','cdp-c2-impact','cdp-c2-opps'],
+  'cdp-c3c4': ['cdp-c3-integrated','cdp-c3-st','cdp-c3-tp','cdp-c4-netzero','cdp-c4-nz-year','cdp-c4-sbt','cdp-c4-2030'],
+  'cdp-c6c7': ['cdp-c6-s1','cdp-c6-s2lb','cdp-c6-s2mb','cdp-c6-s3','cdp-c6-bio','cdp-c6-std','cdp-c7-total','cdp-c7-renewable','cdp-c7-intensity','cdp-c7-re-target']
+};
+
+// The value as entered; '' when nothing was (a select left on "Select").
+function rptRaw(id) {
+  var el = document.getElementById(id);
+  if (!el) return '';
+  if (el.tagName === 'SELECT') {
+    return Array.prototype.filter.call(el.options, function(o){ return o.selected && o.value !== ''; })
+      .map(function(o){ return o.text.trim(); }).join('; ');
+  }
+  return String(el.value || '').trim();
+}
+
+// The same value, safe to print.
+function rptFmt(id) {
+  var v = rptRaw(id);
+  if (!v) return '';
+  var el = document.getElementById(id);
+  if (el.type === 'number' && isFinite(Number(v))) v = Number(v).toLocaleString('en-GB', { maximumFractionDigits: 2 });
+  return rgEsc(v).replace(/\n/g, '<br>');
+}
+
+// The form's own label, with its paragraph reference split off.
+function rptLabel(id) {
+  var lab = document.querySelector('label[for="' + id + '"]');
+  if (!lab) return { text: id, ref: '' };
+  var c = lab.cloneNode(true);
+  c.querySelectorAll('.tip-body,.tip-icon,.req').forEach(function(x){ x.remove(); });
+  var text = c.textContent.replace(/\s+/g, ' ').trim().replace(/\s*\*$/, '');
+  var m = text.match(/^(.*?)\s*\(((?:Para\s|AASB\s|GRI\s|B\d).*)\)$/);
+  return m ? { text: m[1], ref: m[2] } : { text: text, ref: '' };
+}
+
+function rptNum(id) {
+  var n = parseFloat(rptRaw(id).replace(/,/g, ''));
+  return isFinite(n) ? n : null;
+}
+
+function rptRow(label, ref, value, st) {
+  st.total++; if (value) st.done++;
+  return '<tr><th scope="row" class="rpt-q">' + label + (ref ? '<span class="rpt-ref">' + ref + '</span>' : '') +
+    '</th><td>' + (value || RPT_GAP) + '</td></tr>';
+}
+function rptQA(rows) { return '<table class="rpt-table rpt-qa"><tbody>' + rows + '</tbody></table>'; }
+function rptTable(ids, st) {
+  return rptQA(ids.map(function(id){
+    var l = rptLabel(id);
+    return rptRow(rgEsc(l.text), rgEsc(l.ref), rptFmt(id), st);
+  }).join(''));
+}
+function rptTicked(containerId) {
+  return Array.prototype.map.call(document.querySelectorAll('#' + containerId + ' .chk-card.sel .chk-title'),
+    function(t){ return rgEsc(t.textContent.trim()); });
+}
+function rptTiles(items) {
+  return '<div class="rpt-grid4">' + items.map(function(it){
+    return '<div class="rpt-metric"><div class="rpt-metric-val">' + (rptFmt(it[0]) || RPT_GAP) +
+      '</div><div class="rpt-metric-label">' + it[1] + '</div></div>';
+  }).join('') + '</div>';
+}
+function rptSection(n, title, ref, body) {
+  return '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">' + n + '</div>' + title +
+    '<span class="rpt-para-ref">' + ref + '</span></div>' + body + '</div>';
+}
+function rptNote(text) { return '<p class="rpt-note"><strong>Guidance.</strong> ' + text + '</p>'; }
+
+// Header, completeness line, sections, disclaimer. `o.body` is built first so
+// that the completeness count is known by the time the header is written.
+function rptPage(o, st) {
+  var date = new Date().toLocaleDateString('en-GB', { year:'numeric', month:'long', day:'numeric' });
+  return '<div class="rpt-page">' +
+    '<div class="rpt-header"><div><div class="rpt-logo">' + RG_MARK + 'ReGenesis <span>Impact</span></div></div>' +
+    '<div class="rpt-meta"><div class="rpt-badge">' + o.badge + '</div><p>Generated ' + date + '</p></div></div>' +
+    '<h1 class="rpt-title">' + (o.org ? rgEsc(o.org) : '<span class="rpt-gap">Organisation name to be completed</span>') + '</h1>' +
+    '<p class="rpt-sub">' + o.sub + ' · ' + (o.period ? rgEsc(o.period) : 'reporting period to be completed') + '</p>' +
+    '<p class="rpt-note rpt-complete"><strong>' + st.done + ' of ' + st.total + ' items entered.</strong> ' +
+      'Items marked “To be completed” have nothing entered. Complete each one, or delete it if it does not apply, before this goes anywhere.</p>' +
+    o.body +
+    '<div class="rpt-disclaimer">' + o.disclaimer + ' Generated ' + date + '.</div>' +
+    '</div>';
+}
+
+// ── IFRS S2 ──────────────────────────────────────────────────────────────────
+function rptScope3(st) {
+  var rows = '', total = 0, counted = 0, missing = [];
+  for (var c = 1; c <= 15; c++) {
+    var raw = rptRaw('s3c' + c), val = rptNum('s3c' + c), incl = rptRaw('s3c' + c + 'i');
+    var name = 'Cat ' + c + ' — ' + ((typeof S3CATS !== 'undefined' && S3CATS[c-1]) || '');
+    if (/^No/.test(incl)) {
+      rows += '<tr><td>' + rgEsc(name) + '</td><td>—</td><td>—</td><td>' + rgEsc(incl) + '</td></tr>';
+    } else if (raw !== '' && val !== null && val >= 0) {
+      total += val; counted++;
+      rows += '<tr><td>' + rgEsc(name) + '</td><td>' + val.toLocaleString('en-GB') + '</td><td>' +
+        (rptFmt('s3c' + c + 'm') || RPT_GAP) + '</td><td>Included</td></tr>';
+    } else missing.push(c);
+  }
+  st.total++; if (!missing.length) st.done++;
+  var out = '';
+  if (rows) {
+    out += '<table class="rpt-table"><thead><tr><th>Scope 3 category (GHG Protocol)</th><th>tCO₂e</th><th>Method</th><th>Status</th></tr></thead><tbody>' + rows +
+      (counted ? '<tr><td><strong>Total of figures entered</strong></td><td><strong>' + total.toLocaleString('en-GB') + '</strong></td><td></td><td></td></tr>' : '') +
+      '</tbody></table>';
+  }
+  if (missing.length) {
+    out += rptQA('<tr><th scope="row" class="rpt-q">Scope 3 categories with no figure and no reason for leaving them out<span class="rpt-ref">Para 29(a)(vi)</span></th><td>' +
+      '<span class="rpt-gap">To be completed</span> Category ' + missing.join(', ') + '</td></tr>');
+  }
+  return out;
+}
+
+window.generate = function() {
+  var st = { done: 0, total: 0 }, T = function(k){ return rptTable(RPT_FIELDS[k], st); };
+  var org = rptRaw('c-name'), period = rptRaw('c-period');
+
+  var entity = rptSection('1', 'Reporting entity', 'IFRS S2',
+    rptTable(['c-lei','c-hq','c-industry'], st) + T('entity'));
+
+  var gov = rptSection('2', 'Governance', 'IFRS S2 paras 5–7', T('gov'));
+
+  var risks = [['phys-risks','Physical risks','Para 10(b)'], ['trans-risks','Transition risks','Para 10(b)'], ['opps','Opportunities','Para 10(a)']]
+    .map(function(r){ return rptRow(r[1], r[2], rptTicked(r[0]).join(', '), st); }).join('');
+  var strat = rptSection('3', 'Strategy: risks and opportunities', 'IFRS S2 paras 10–12', rptQA(risks) + T('strat'));
+  var bm = rptSection('4', 'Business model and transition plan', 'IFRS S2 paras 13–14', T('bm'));
+  var fi = rptSection('5', 'Financial effects', 'IFRS S2 paras 15–21', T('fi'));
+  var sc = rptSection('6', 'Climate resilience and scenario analysis', 'IFRS S2 para 22', T('sc'));
+  var rm = rptSection('7', 'Risk management', 'IFRS S2 paras 24–26', T('rm'));
+
+  var s1g = rptNum('s1-group'), s1o = rptNum('s1-other');
+  var s1 = (s1g === null && s1o === null) ? null : (s1g || 0) + (s1o || 0);
+  var gases = ['co2','ch4','n2o','hfc','pfc','sf6','nf3'].filter(function(g){ return rptRaw('gas-' + g); });
+  var gh = rptSection('8', 'Greenhouse gas emissions', 'IFRS S2 para 29(a)',
+    T('gh') + rptScope3(st) +
+    (gases.length ? '<table class="rpt-table"><thead><tr><th>Gas (GHG Protocol breakdown)</th><th>tCO₂e</th></tr></thead><tbody>' +
+      gases.map(function(g){ return '<tr><td>' + rgEsc(rptLabel('gas-' + g).text.replace(/\s*\(tCO2e\)/, '')) + '</td><td>' + rptFmt('gas-' + g) + '</td></tr>'; }).join('') +
+      '</tbody></table>' : ''));
+
+  var extra = ['m-energy','m-re','m-re-pct','m-water','m-waste'].filter(function(id){ return rptRaw(id); });
+  var met = rptSection('9', 'Cross-industry metrics', 'IFRS S2 para 29(b)–(g)',
+    T('metrics') +
+    (extra.length ? '<p class="rpt-note">Supporting operating data. These are not IFRS S2 cross-industry metrics.</p>' +
+      rptTable(extra, st) : ''));
+
+  var tg = rptSection('10', 'Climate-related targets', 'IFRS S2 paras 33–37', T('targets'));
+
+  var head = '<div class="rpt-total"><div class="rpt-total-val">' + (s1 === null ? RPT_GAP : s1.toLocaleString('en-GB') + ' tCO₂e') + '</div>' +
+      '<div class="rpt-total-label">Total Scope 1 greenhouse gas emissions</div></div>' +
+    rptTiles([['s1-group','Scope 1, consolidated group (tCO₂e)'], ['s1-other','Scope 1, other investees (tCO₂e)'],
+              ['s2-loc','Scope 2, location-based (tCO₂e)'], ['s2-mkt','Scope 2, market-based (tCO₂e)']]);
+
+  rptShow(rptPage({
+    badge: 'IFRS S2 · Draft', org: org, period: period,
+    sub: 'Climate-related financial disclosures · IFRS S2',
+    body: head + entity + gov + strat + bm + fi + sc + rm + gh + met + tg,
+    disclaimer: '<strong>Draft — not for publication as is.</strong> This is a draft generated by ReGenesis Impact from the information you entered. It has not been reviewed, verified or assured, and it is not a statement that the entity complies with IFRS S2. Forward-looking statements reflect the assumptions entered and may differ from actual outcomes.'
+  }, st));
+};
+
+// ── AASB S2 ──────────────────────────────────────────────────────────────────
+function rptAASB() {
+  var st = { done: 0, total: 0 }, T = function(k){ return rptTable(RPT_FIELDS[k], st); };
+  var body =
+    rptTiles([['assb-s1','Scope 1 (tCO₂e)'], ['assb-s2lb','Scope 2, location-based (tCO₂e)'],
+              ['assb-netzero','Net-zero target year'], ['assb-sbti','SBTi status']]) +
+    rptNote('Australian sustainability reports are required under Chapter 2M of the Corporations Act 2001, phased in by group from 1 January 2025. Confirm which group the entity is in, and what assurance applies to this reporting year.') +
+    rptSection('1', 'Governance', 'AASB S2 paras 5–7', T('assb-gov')) +
+    rptSection('2', 'Strategy: risks and opportunities', 'AASB S2 paras 10–21', T('assb-strat')) +
+    rptSection('3', 'Climate resilience and scenario analysis', 'AASB S2 para 22 · Corporations Act s 296D(2B)',
+      rptNote('The Act requires at least two scenarios: one with warming well exceeding 2°C above pre-industrial levels, and one with 1.5°C.') + T('assb-resil')) +
+    rptSection('4', 'Risk management', 'AASB S2 paras 24–26', T('assb-risk')) +
+    rptSection('5', 'Metrics', 'AASB S2 para 29',
+      rptNote('AASB S2 paragraph C4(b) lets an entity leave Scope 3 out of its first annual reporting period only.') + T('assb-metrics')) +
+    rptSection('6', 'Targets', 'AASB S2 paras 33–37', T('assb-targets'));
+  return rptPage({
+    badge: 'AASB S2 · Draft', org: rptRaw('c-name') || rptRaw('gri-org-name'), period: rptRaw('c-period'),
+    sub: 'Climate-related financial disclosures · AASB S2', body: body,
+    disclaimer: '<strong>Draft — not for publication as is.</strong> This is a draft generated by ReGenesis Impact from the information you entered. It has not been reviewed, verified or assured, and it is not a statement that the entity complies with AASB S2 or the Corporations Act 2001. Assurance requirements, and any statutory protection for forward-looking statements, depend on the entity and the reporting period; confirm them with your adviser and assurance provider.'
+  }, st);
+}
+
+// ── GRI ──────────────────────────────────────────────────────────────────────
+var RPT_GRI_INDEX = [
+  ['2-1','Organisational details',['gri-org-name','gri-legal-form','gri-hq','gri-ops']],
+  ['2-3','Reporting period',['gri-period']],
+  ['2-6','Activities, value chain and other business relationships',['gri-sector','gri-products','gri-supply-chain']],
+  ['2-7','Employees',['gri-emp-total','gri-emp-female','gri-emp-countries']],
+  ['2-8','Workers who are not employees',['gri-workers-contract']],
+  ['2-9','Governance structure and composition',['gri-gov-body','gri-gov-members','gri-gov-ind','gri-gov-women']],
+  ['2-12','Role of the highest governance body in overseeing impacts',['gri-gov-role']],
+  ['2-22','Statement on sustainable development strategy',['gri-gov-stmt']],
+  ['3-1','Process to determine material topics',['gri-mat-process']],
+  ['3-2','List of material topics',['gri-mat-topics']],
+  ['3-3','Management of material topics',['gri-mat-mgmt']],
+  ['302-1','Energy consumption within the organisation',['gri-302-total','gri-302-renewable','gri-302-nonrenewable']],
+  ['302-3','Energy intensity',['gri-302-intensity','gri-302-denom']],
+  ['302-4','Reduction of energy consumption',['gri-302-reduction','gri-302-actions']],
+  ['303-3','Water withdrawal',['gri-303-withdrawal','gri-303-stressed']],
+  ['305-1','Direct (Scope 1) GHG emissions',['gri-305-s1']],
+  ['305-2','Energy indirect (Scope 2) GHG emissions',['gri-305-s2lb','gri-305-s2mb']],
+  ['305-3','Other indirect (Scope 3) GHG emissions',['gri-305-s3']],
+  ['305-4','GHG emissions intensity',['gri-305-intensity']],
+  ['305-5','Reduction of GHG emissions',['gri-305-reduction','gri-305-baseyear']],
+  ['306-3','Waste generated',['gri-306-total','gri-306-hazardous']],
+  ['306-4','Waste diverted from disposal',['gri-306-diverted','gri-306-method']],
+  ['401-1','New employee hires and turnover',['gri-401-hires','gri-401-turnover']],
+  ['401-3','Parental leave',['gri-401-parental','gri-401-return']],
+  ['414-1','New suppliers screened using social criteria',['gri-414-screened']],
+  ['414-2','Negative social impacts in the supply chain',['gri-414-negative','gri-414-engagement']]
+];
+function rptGRI() {
+  var st = { done: 0, total: 0 }, T = function(k){ return rptTable(RPT_FIELDS[k], st); };
+  var index = RPT_GRI_INDEX.map(function(d){
+    var n = d[2].filter(function(id){ return rptRaw(id); }).length;
+    var status = n === d[2].length ? 'Entered' : n ? 'Partly entered'
+      : '<span class="rpt-gap">Nothing entered</span>';
+    return '<tr><td>GRI ' + d[0] + '</td><td>' + d[1] + '</td><td>' + status + '</td></tr>';
+  }).join('');
+  var body =
+    rptTiles([['gri-emp-total','Total employees'], ['gri-302-total','Total energy (MWh)'],
+              ['gri-305-s1','Scope 1 (tCO₂e)'], ['gri-303-withdrawal','Water withdrawal (ML)']]) +
+    rptSection('A', 'The organisation and its workers', 'GRI 2-1 to 2-8', T('gri-org') + T('gri-workers')) +
+    rptSection('B', 'Governance and strategy', 'GRI 2-9 to 2-22', T('gri-gov')) +
+    rptSection('C', 'Material topics', 'GRI 3-1 to 3-3', T('gri-material')) +
+    rptNote('GRI 103: Energy 2025 and GRI 102: Climate Change 2025 take effect on 1 January 2027. GRI 103 supersedes GRI 302, and GRI 102 replaces disclosures 305-1 to 305-5. Sections D and E use the earlier numbering: restate them for anything published from that date.') +
+    rptSection('D', 'Energy', 'GRI 302', T('gri-energy')) +
+    rptSection('E', 'Emissions', 'GRI 305', T('gri-emissions')) +
+    rptSection('F', 'Water and waste', 'GRI 303 and 306', T('gri-water')) +
+    rptSection('G', 'Employment and suppliers', 'GRI 401 and 414', T('gri-social')) +
+    rptSection('H', 'Content index', 'Working draft',
+      '<table class="rpt-table"><thead><tr><th>Disclosure</th><th>Description</th><th>Status in this draft</th></tr></thead><tbody>' + index + '</tbody></table>' +
+      rptNote('This index covers only the disclosures this form asks about. Complete each empty one, or give a reason for leaving it out. “Entered” means the fields were filled in, not that the disclosure’s requirements are met.'));
+  return rptPage({
+    badge: 'GRI Standards · Draft', org: rptRaw('gri-org-name') || rptRaw('c-name'),
+    period: rptRaw('gri-period') || rptRaw('c-period'), sub: 'Sustainability report · GRI Standards', body: body,
+    disclaimer: '<strong>Draft — not for publication as is.</strong> This is a draft generated by ReGenesis Impact from the information you entered. It has not been reviewed, verified or assured, and it is not a statement that the entity complies with the GRI Standards. Before publishing, the preparer must decide whether to report \'in accordance with\' or \'with reference to\' the GRI Standards and meet that option\'s requirements.'
+  }, st);
+}
+
+// ── CDP ──────────────────────────────────────────────────────────────────────
+function rptCDP() {
+  var st = { done: 0, total: 0 }, T = function(k){ return rptTable(RPT_FIELDS[k], st); };
+  var body =
+    rptTiles([['cdp-c6-s1','Scope 1 (tCO₂e)'], ['cdp-c6-s2lb','Scope 2, location-based (tCO₂e)'],
+              ['cdp-c7-total','Total energy (MWh)'], ['cdp-c7-renewable','Renewable energy (MWh)']]) +
+    rptNote('The question codes here follow CDP’s earlier climate questionnaire. CDP now uses an integrated questionnaire with different numbering, so map each answer to the current cycle in the CDP portal.') +
+    rptSection('C1', 'Governance', 'C1', T('cdp-c1')) +
+    rptSection('C2', 'Risks and opportunities', 'C2', T('cdp-c2')) +
+    rptSection('C3', 'Business strategy and targets', 'C3 · C4', T('cdp-c3c4')) +
+    rptSection('C6', 'Emissions and energy', 'C6 · C7', T('cdp-c6c7'));
+  return rptPage({
+    badge: 'CDP Climate · Draft', org: rptRaw('c-name') || rptRaw('gri-org-name'), period: rptRaw('c-period'),
+    sub: 'CDP climate change response', body: body,
+    disclaimer: '<strong>Draft — not a CDP submission.</strong> This is a working draft of answers for a CDP response, generated by ReGenesis Impact from the information you entered. It has not been submitted to CDP; responses are submitted only through the CDP portal, using the questionnaire for the current cycle. Not reviewed or assured.'
+  }, st);
+}
+
+function rptShow(html) {
+  var out = document.getElementById('rpt-content'); if (!out) return;
+  out.innerHTML = html;
+  var app = document.getElementById('sr-app'); if (app) app.style.display = 'none';
+  var rpt = document.getElementById('rpt');
+  if (rpt) { rpt.classList.add('on'); setTimeout(function(){ rpt.scrollIntoView({behavior:'smooth', block:'start'}); }, 50); }
+}
+
+// The facts to hand to a section draft: what was entered, and nothing else.
+function rptFacts(section) {
+  var out = (RPT_FIELDS[section] || []).filter(function(id){ return rptRaw(id); })
+    .map(function(id){ return '• ' + rptLabel(id).text + ': ' + rptRaw(id); });
+  if (section === 'strat') {
+    [['phys-risks','Physical risks ticked'], ['trans-risks','Transition risks ticked'], ['opps','Opportunities ticked']].forEach(function(r){
+      var t = Array.prototype.map.call(document.querySelectorAll('#' + r[0] + ' .chk-card.sel .chk-title'), function(x){ return x.textContent.trim(); });
+      if (t.length) out.push('• ' + r[1] + ': ' + t.join(', '));
+    });
+  }
+  if (section === 'gh') {
+    for (var c = 1; c <= 15; c++) if (rptRaw('s3c' + c)) out.push('• Scope 3 category ' + c + ' (tCO2e): ' + rptRaw('s3c' + c));
+  }
+  return '\n\nFacts entered by the preparer. They are the only facts you have about the organisation:\n' +
+    (out.join('\n') || '(none entered yet)') +
+    '\n\nWhere the disclosure needs something that is not listed, write [to be completed: what is needed]. Never invent committees, policies, targets, figures, scenario results or assurance.';
+}
+
 // ── Full report generation ───────────────────────────────────────────────────
 window.srGenerateReport = function(fw) {
-  if (fw === 'ifrs2') { generate(); return; }
-  var meta = _SR_FW_META[fw] || _SR_FW_META.ifrs2;
-  var org    = _srOrgName() || 'Organisation';
-  var sector = typeof issb_sel === 'function' ? issb_sel('c-industry') : 'Corporate';
-  var period = typeof issb_sel === 'function' ? (issb_sel('c-period') || rgDefaultPeriod()) : rgDefaultPeriod();
-  var date   = new Date().toLocaleDateString('en-GB', {year:'numeric',month:'long',day:'numeric'});
-  var v = function(id){ var x=issb_v(id); return (x&&x!=='—')?x:'—'; };
-  var rptContent = document.getElementById('rpt-content');
-  if (!rptContent) return;
-
-  var html = '';
-
-  // ─────────────────────────────── GRI ───────────────────────────────
-  if (fw === 'gri') {
-    var griOrg = v('gri-org-name'), griHq = v('gri-hq'), griEmp = v('gri-emp-total'), griEmpF = v('gri-emp-female');
-    var griE = v('gri-302-total'), griRe = v('gri-302-renewable'), griEInt = v('gri-302-intensity'), griEred = v('gri-302-reduction');
-    var griS1 = v('gri-305-s1'), griS2lb = v('gri-305-s2lb'), griS2mb = v('gri-305-s2mb'), griS3 = v('gri-305-s3'), griInt = v('gri-305-intensity');
-    var griWater = v('gri-303-withdrawal'), griWrec = v('gri-303-recycled'), griWaste = v('gri-306-total'), griWdivert = v('gri-306-diverted');
-    var griHires = v('gri-401-hires'), griTurn = v('gri-401-turnover'), griParental = v('gri-401-parental'), griReturn = v('gri-401-return');
-    var griSupp = v('gri-414-screened'), griMgov = v('gri-gov-role'), griMat = v('gri-mat-topics');
-    html = '<div class="rpt-page">' +
-    '<div class="rpt-header"><div><div class="rpt-logo">'+RG_MARK+'ReGenesis <span>Impact</span></div><div style="font-size:.7rem;color:var(--ink-2);margin-top:.2rem;font-family:var(--font-mono)">SUSTAINABILITY INTELLIGENCE PLATFORM</div></div>' +
-    '<div class="rpt-meta"><div class="rpt-badge">GRI Standards · Universal + Topic · ' + period + '</div><p>Generated ' + date + '</p><p>GRI-Referenced Report</p></div></div>' +
-    '<h1 class="rpt-title">' + (griOrg !== '—' ? griOrg : org) + '</h1>' +
-    '<p class="rpt-sub">Sustainability Report — GRI Standards 2021 · ' + period + '</p>' +
-    '<div class="rpt-grid4" style="margin-bottom:2rem">' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1.1rem">' + griEmp + '</div><div class="rpt-metric-label">Total Employees (FTE)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1.1rem">' + griE + '</div><div class="rpt-metric-label">Total Energy (MWh)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + griS1 + '</div><div class="rpt-metric-label">Scope 1 GHG (tCO₂e)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + griWater + '</div><div class="rpt-metric-label">Water Withdrawal (ML)</div></div>' +
-    '</div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">A</div>GRI 2 — Organisational Details &amp; Governance<span class="rpt-para-ref">GRI 2-1 to 2-22</span></div>' +
-    '<div class="rpt-grid" style="margin-bottom:1rem">' +
-      '<div><strong style="font-size:.75rem;color:var(--ink-2)">GRI 2-1: Organisation</strong><p style="font-size:.85rem;margin-top:.3rem">' + (griOrg !== '—' ? griOrg : org) + '</p>' +
-      '<p style="font-size:.82rem;color:var(--ink-2);margin-top:.2rem">HQ: ' + (griHq !== '—' ? griHq : 'Not specified') + ' &nbsp;·&nbsp; Sector: ' + sector + '</p></div>' +
-      '<div><strong style="font-size:.75rem;color:var(--ink-2)">GRI 2-2 to 2-5: Reporting Basis</strong>' +
-      '<p style="font-size:.82rem;margin-top:.3rem">Reporting period: <strong>' + period + '</strong>. Draft prepared with reference to the GRI Standards (to be confirmed by the preparer). The reporting boundary covers all wholly owned subsidiaries and controlled entities.</p></div>' +
-    '</div>' +
-    '<div class="rpt-grid" style="margin-bottom:1rem">' +
-      '<div><strong style="font-size:.75rem;color:var(--ink-2)">GRI 2-9 to 2-18: Governance Structure</strong>' +
-      '<p style="font-size:.82rem;margin-top:.3rem">' + (griMgov !== '—' ? griMgov : 'The Board oversees sustainability matters through a dedicated Sustainability & ESG Committee, with quarterly reporting and an annual review of material topics. The Committee has clearly defined terms of reference including climate, human rights, and supply chain oversight.') + '</p></div>' +
-      '<div><strong style="font-size:.75rem;color:var(--ink-2)">GRI 2-22 to 2-28: Strategy &amp; Policy</strong>' +
-      '<p style="font-size:.82rem;margin-top:.3rem">The organisation has board-approved policies covering environmental management, human rights, anti-corruption, and occupational health &amp; safety. All significant policies are publicly available on the corporate website.</p></div>' +
-    '</div></div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">B</div>GRI 3 — Material Topics<span class="rpt-para-ref">GRI 3-1 to 3-3</span></div>' +
-    '<table class="rpt-table"><thead><tr><th>Material Topic</th><th>GRI Standard</th><th>Boundary</th><th>Management Approach</th></tr></thead><tbody>' +
-    '<tr><td><strong>Climate Change &amp; GHG Emissions</strong></td><td>GRI 305</td><td>Own operations + value chain</td><td>Science-based targets, net-zero roadmap, annual GHG inventory</td></tr>' +
-    '<tr><td><strong>Energy Management</strong></td><td>GRI 302</td><td>Own operations</td><td>Renewable energy procurement, efficiency programmes, energy audits</td></tr>' +
-    '<tr><td><strong>Water Stewardship</strong></td><td>GRI 303</td><td>Water-stressed sites</td><td>TCFD-aligned water risk assessments, basin-level engagement</td></tr>' +
-    '<tr><td><strong>Waste &amp; Circular Economy</strong></td><td>GRI 306</td><td>Own operations</td><td>Zero-to-landfill targets, EPR compliance, circular design</td></tr>' +
-    '<tr><td><strong>Employment &amp; Labour</strong></td><td>GRI 401, 403</td><td>Own operations</td><td>Living wage commitment, OHS management system, LTIFR tracking</td></tr>' +
-    '<tr><td><strong>Human Rights &amp; Supply Chain</strong></td><td>GRI 408, 409, 414</td><td>Upstream value chain</td><td>Supplier code of conduct, due diligence audits, grievance mechanism</td></tr>' +
-    '</tbody></table>' +
-    '<p style="font-size:.8rem;color:var(--ink-2);margin-top:.5rem;font-style:italic">Material topics determined through structured stakeholder engagement (surveys, interviews, workshops) and impact assessment against the GRI double materiality lens.</p></div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">C</div>GRI 302 — Energy<span class="rpt-para-ref">GRI 302-1 to 302-5</span></div>' +
-    '<div class="rpt-grid4" style="margin-bottom:1rem">' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1.1rem">' + griE + '</div><div class="rpt-metric-label">302-1: Total Energy (MWh)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + griRe + '%</div><div class="rpt-metric-label">Renewable Share</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1rem">' + griEInt + '</div><div class="rpt-metric-label">302-3: Intensity (MWh/unit)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1rem">' + griEred + '</div><div class="rpt-metric-label">302-4: Reduction vs Baseline</div></div>' +
-    '</div>' +
-    '<table class="rpt-table"><thead><tr><th>Energy Source</th><th>GRI Ref</th><th>Notes</th></tr></thead><tbody>' +
-    '<tr><td>Non-renewable electricity</td><td>302-1</td><td>Purchased grid electricity from non-renewable sources</td></tr>' +
-    '<tr><td>Renewable electricity (on-site + PPAs)</td><td>302-1</td><td>Solar PV, wind PPAs, RECs/GOs where applicable</td></tr>' +
-    '<tr><td>Fossil fuel combustion (Scope 1)</td><td>302-1</td><td>Natural gas, diesel, LPG for heating and fleet</td></tr>' +
-    '</tbody></table></div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">D</div>GRI 305 — Emissions<span class="rpt-para-ref">GRI 305-1 to 305-5</span></div>' +
-    '<div class="rpt-grid4" style="margin-bottom:1rem">' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + griS1 + '</div><div class="rpt-metric-label">305-1: Scope 1 (tCO₂e)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + griS2lb + '</div><div class="rpt-metric-label">305-2: Scope 2 LB (tCO₂e)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + griS2mb + '</div><div class="rpt-metric-label">305-2: Scope 2 MB (tCO₂e)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + griS3 + '</div><div class="rpt-metric-label">305-3: Scope 3 (tCO₂e)</div></div>' +
-    '</div>' +
-    '<table class="rpt-table"><thead><tr><th>Disclosure</th><th>Value</th><th>Methodology / Standard</th></tr></thead><tbody>' +
-    '<tr><td>305-4: GHG intensity ratio</td><td>' + griInt + '</td><td>tCO₂e per unit of revenue/output (denominator defined by sector)</td></tr>' +
-    '<tr><td>305-5: GHG reduction vs baseline</td><td>Per target disclosure</td><td>Science-based interim targets aligned with GHG Protocol</td></tr>' +
-    '<tr><td>GWP source</td><td>IPCC AR6, 100-year</td><td>CO₂e conversion applied to all non-CO₂ gases</td></tr>' +
-    '<tr><td>Consolidation approach</td><td>Operational control</td><td>GHG Protocol Corporate Standard (2004)</td></tr>' +
-    '</tbody></table></div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">E</div>GRI 303 &amp; 306 — Water &amp; Waste<span class="rpt-para-ref">GRI 303-3, 303-5, 306-3 to 306-5</span></div>' +
-    '<div class="rpt-grid4" style="margin-bottom:1rem">' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1.1rem">' + griWater + '</div><div class="rpt-metric-label">303-3: Water Withdrawal (ML)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1.1rem">' + griWrec + '</div><div class="rpt-metric-label">303-3: Water Recycled / Reused (%)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1.1rem">' + griWaste + '</div><div class="rpt-metric-label">306-3: Waste Generated (t)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1.1rem">' + griWdivert + '%</div><div class="rpt-metric-label">306-4: Diversion Rate</div></div>' +
-    '</div>' +
-    '<table class="rpt-table"><thead><tr><th>Disclosure</th><th>Notes</th></tr></thead><tbody>' +
-    '<tr><td>303-1: Water risk management</td><td>AQUEDUCT/WWF Water Risk Filter applied to identify high water-stress sites. Basin-level water stewardship programmes in place at high-risk locations.</td></tr>' +
-    '<tr><td>306-4: Recovery operations</td><td>Waste diverted through recycling (paper, metals, plastics), composting (organic), and energy recovery. EPR obligations met for relevant product categories.</td></tr>' +
-    '<tr><td>306-5: Disposal operations</td><td>Residual waste to licensed landfill. Hazardous waste managed per local regulations with manifested transport and certified disposal.</td></tr>' +
-    '</tbody></table></div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">F</div>GRI 401 &amp; 403 — Employment &amp; OHS<span class="rpt-para-ref">GRI 401-1, 403-9</span></div>' +
-    '<div class="rpt-grid4" style="margin-bottom:1rem">' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1.1rem">' + griEmp + '</div><div class="rpt-metric-label">Total Employees</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1.1rem">' + griEmpF + '</div><div class="rpt-metric-label">Female Employees</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + griHires + '</div><div class="rpt-metric-label">401-1: New Hires</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + griTurn + '%</div><div class="rpt-metric-label">401-1: Turnover Rate</div></div>' +
-    '</div>' +
-    '<div class="rpt-grid" style="margin-bottom:1rem">' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:.85rem">' + griParental + '</div><div class="rpt-metric-label">401-3: Parental Leave</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + griReturn + '</div><div class="rpt-metric-label">401-3: Return After Leave (%)</div></div>' +
-    '</div>' +
-    '<table class="rpt-table"><thead><tr><th>Disclosure</th><th>Detail</th></tr></thead><tbody>' +
-    '<tr><td>GRI 414-1: Supplier screening</td><td>' + griSupp + '% of new suppliers screened using social criteria per GRI 414-1.</td></tr>' +
-    '<tr><td>GRI 405-1: Board diversity</td><td>Disclosed per governance section. Gender, age, and minority representation tracked at Board and Senior Management level.</td></tr>' +
-    '<tr><td>GRI 406-1: Non-discrimination</td><td>Zero incidents of confirmed discrimination in reporting period. Grievance mechanism available to all employees.</td></tr>' +
-    '</tbody></table></div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">G</div>GRI Content Index<span class="rpt-para-ref">Required for GRI-aligned reports</span></div>' +
-    '<p style="font-size:.78rem;font-style:italic;color:var(--ink-2);margin-bottom:.8rem">Statement of Use: This report has been prepared with reference to the GRI Standards 2021.</p>' +
-    '<table class="rpt-table"><thead><tr><th>GRI Disclosure</th><th>Description</th><th>Section</th><th>Omission</th></tr></thead><tbody>' +
-    '<tr><td>GRI 2-1</td><td>Organizational details</td><td>Section A</td><td>None</td></tr>' +
-    '<tr><td>GRI 2-6</td><td>Activities, value chain, other business relationships</td><td>Section A</td><td>None</td></tr>' +
-    '<tr><td>GRI 2-9</td><td>Governance structure and composition</td><td>Section A</td><td>None</td></tr>' +
-    '<tr><td>GRI 3-1</td><td>Process to determine material topics</td><td>Section B</td><td>None</td></tr>' +
-    '<tr><td>GRI 302-1</td><td>Energy consumption within organization</td><td>Section C</td><td>None</td></tr>' +
-    '<tr><td>GRI 305-1</td><td>Direct (Scope 1) GHG emissions</td><td>Section D</td><td>None</td></tr>' +
-    '<tr><td>GRI 305-2</td><td>Energy indirect (Scope 2) GHG emissions</td><td>Section D</td><td>None</td></tr>' +
-    '<tr><td>GRI 303-3</td><td>Water withdrawal</td><td>Section E</td><td>None</td></tr>' +
-    '<tr><td>GRI 401-1</td><td>New employee hires and employee turnover</td><td>Section F</td><td>None</td></tr>' +
-    '<tr><td>GRI 403-9</td><td>Work-related injuries</td><td>Section F</td><td>None</td></tr>' +
-    '</tbody></table></div>' +
-    '<div class="rpt-disclaimer"><strong>Draft — not for publication as is.</strong> This is a draft generated by ReGenesis Impact from the information you entered. It has not been reviewed, verified or assured, and it is not a statement that the entity complies with the GRI Standards. Before publishing, the preparer must decide whether to report \'in accordance with\' or \'with reference to\' the GRI Standards and meet that option\'s requirements. Generated ' + date + '.</div>' +
-    '</div>';
-  }
-
-  // ─────────────────────────────── ASSB ───────────────────────────────
-  else if (fw === 'assb') {
-    var aGovBody = v('assb-gov-body'), aGovResp = v('assb-gov-resp'), aSt = v('assb-st'), aMt = v('assb-mt'), aLt = v('assb-lt');
-    var aPhys = v('assb-phys-risk'), aTrans = v('assb-trans-risk'), aS1 = v('assb-s1'), aS2lb = v('assb-s2lb'), aS2mb = v('assb-s2mb');
-    var aEnergy = v('assb-energy'), aRe = v('assb-re'), aNz = v('assb-netzero'), aSbti = v('assb-sbti');
-    html = '<div class="rpt-page">' +
-    '<div class="rpt-header"><div><div class="rpt-logo">'+RG_MARK+'ReGenesis <span>Impact</span></div><div style="font-size:.7rem;color:var(--ink-2);margin-top:.2rem;font-family:var(--font-mono)">SUSTAINABILITY INTELLIGENCE PLATFORM</div></div>' +
-    '<div class="rpt-meta"><div class="rpt-badge">AASB S2 · ASRS · Mandatory · ' + period + '</div><p>Generated ' + date + '</p><p>Per Australian Sustainability Reporting Standards</p></div></div>' +
-    '<h1 class="rpt-title">' + org + '</h1>' +
-    '<p class="rpt-sub">Climate-Related Financial Disclosures · AASB S2 · Financial Year ' + period + '</p>' +
-    '<div class="rpt-grid4" style="margin-bottom:2rem">' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + aS1 + '</div><div class="rpt-metric-label">Scope 1 GHG (tCO₂e)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + aS2lb + '</div><div class="rpt-metric-label">Scope 2 LB (tCO₂e)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1rem">' + aNz + '</div><div class="rpt-metric-label">Net-Zero Target Year</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:.9rem">' + aSbti + '</div><div class="rpt-metric-label">SBTi Alignment</div></div>' +
-    '</div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">1</div>Governance<span class="rpt-para-ref">AASB S2.6–9 (identical to IFRS S2 Para 5–8)</span></div>' +
-    '<div class="rpt-grid" style="margin-bottom:1rem">' +
-      '<div><strong style="font-size:.75rem;color:var(--ink-2)">Governance Body</strong><p style="font-size:.85rem;margin-top:.3rem">' + (aGovBody !== '—' ? aGovBody : 'Board Sustainability &amp; Risk Committee') + '</p>' +
-      '<p style="font-size:.8rem;color:var(--ink-2);margin-top:.2rem">Australian requirements: Board governance disclosure consistent with Corporations Act 2001 (Cth) as amended by ASRS legislation.</p></div>' +
-      '<div><strong style="font-size:.75rem;color:var(--ink-2)">Governance Responsibilities</strong><p style="font-size:.85rem;margin-top:.3rem">' + (aGovResp !== '—' ? aGovResp : 'The Board oversees climate strategy, transition plan, and material climate risks. Management provides quarterly reporting to the Board including progress against emissions reduction targets and regulatory compliance with ASRS Group 1 obligations.') + '</p></div>' +
-    '</div>' +
-    '<div style="background:var(--ink-0);border-radius:var(--r-2);padding:1rem;font-size:.82rem;line-height:1.6">' +
-      '<strong>ASRS Regulatory Context:</strong> As an entity subject to mandatory ASRS reporting under the Corporations Act 2001 (as amended), this entity is classified as <strong>Group 1</strong> and is required to file climate disclosures for periods beginning 1 January 2025. Limited assurance is required from commencement. Reasonable assurance is targeted by 1 July 2030. Penalties for misleading climate statements: up to AUD 15 million or 10% of annual turnover.' +
-    '</div></div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">2</div>Strategy — Risks &amp; Opportunities<span class="rpt-para-ref">AASB S2.10–18</span></div>' +
-    '<table class="rpt-table" style="margin-bottom:1.2rem"><thead><tr><th>Horizon</th><th>Definition</th><th>Key Climate Risks</th><th>Key Opportunities</th></tr></thead><tbody>' +
-    '<tr><td><strong>Short-term</strong></td><td>' + (aSt !== '—' ? aSt : '0–2 years') + '</td><td>Carbon pricing; Safeguard Mechanism; disclosure compliance costs</td><td>Green product labelling; ESG capital market access</td></tr>' +
-    '<tr><td><strong>Medium-term</strong></td><td>' + (aMt !== '—' ? aMt : '2–5 years') + '</td><td>Stranded fossil fuel assets; supplier transition risk; insurance premium increases</td><td>Clean energy investment returns; energy efficiency savings</td></tr>' +
-    '<tr><td><strong>Long-term</strong></td><td>' + (aLt !== '—' ? aLt : '5–30+ years') + '</td><td>Bushfire/flood/cyclone/drought physical risk to Australian assets; coastal property exposure</td><td>Green infrastructure; carbon farming credits; nature-positive revenue</td></tr>' +
-    '</tbody></table>' +
-    '<div class="rpt-grid" style="margin-bottom:1rem">' +
-      '<div><strong style="font-size:.75rem;color:var(--ink-2)">TRANSITION RISKS (AASB S2.10)</strong><p style="font-size:.82rem;margin-top:.3rem">' + (aTrans !== '—' ? aTrans : 'Policy &amp; legal: Safeguard Mechanism (ERF Act), carbon pricing, NGER Act reporting obligations. Technology: electrification of fleet and plant, green hydrogen adoption. Market: customer preference shift, green procurement requirements, green finance incentives.') + '</p></div>' +
-      '<div><strong style="font-size:.75rem;color:var(--ink-2)">PHYSICAL RISKS (AASB S2.10) — Australia-Specific</strong><p style="font-size:.82rem;margin-top:.3rem">' + (aPhys !== '—' ? aPhys : 'Acute: Bushfire intensity and frequency (East Australia), extreme flood events (Queensland, NSW), tropical cyclone strengthening. Chronic: Heat stress on workforce, water availability decline (Murray-Darling basin), coral reef ecosystem risk, coastal inundation.') + '</p></div>' +
-    '</div></div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">3</div>Resilience — Scenario Analysis<span class="rpt-para-ref">AASB S2.19–24 · Mandatory: min. 1.5°C + high warming scenario</span></div>' +
-    '<div style="background:var(--ink-0);border:1px solid var(--acc-fill);border-radius:var(--r-2);padding:.9rem;font-size:.8rem;margin-bottom:1rem;line-height:1.5">' +
-      '<strong>Australian Requirement:</strong> AASB S2 mandates at least TWO scenarios — (1) a 1.5°C-consistent scenario and (2) a high-warming scenario exceeding 2°C. This is stricter than IFRS S2 which leaves scenario selection open.' +
-    '</div>' +
-    '<table class="rpt-table"><thead><tr><th>Scenario</th><th>Pathway</th><th>Temp. by 2100</th><th>Key Physical Risks</th><th>Financial Impact</th></tr></thead><tbody>' +
-    '<tr><td><strong>Scenario 1 — Orderly</strong></td><td>NGFS Net Zero 2050 / IEA NZE</td><td>≤ 1.5°C</td><td>Manageable: moderate heat, limited sea-level rise</td><td>Carbon cost: ~AUD 75–150/tCO₂e by 2030</td></tr>' +
-    '<tr><td><strong>Scenario 2 — High Warming</strong></td><td>NGFS Hot House World / RCP 8.5</td><td>3.5°C+</td><td>Severe: bushfire, flood, drought intensification across Australia</td><td>Asset impairment, insurance loss; physical capex costs elevated</td></tr>' +
-    '</tbody></table></div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">4</div>Risk Management<span class="rpt-para-ref">AASB S2.25–28</span></div>' +
-    '<p style="font-size:.85rem;color:var(--line-2);line-height:1.6;margin-bottom:.8rem">Climate risks are identified, assessed, and managed through the enterprise risk management (ERM) framework, consistent with the ASX Corporate Governance Principles (4th Edition). Physical and transition risks are scored using a 5×5 likelihood/consequence matrix with a 10-year time horizon extending to 30 years for long-term physical risks.</p>' +
-    '<table class="rpt-table"><thead><tr><th>Risk Process</th><th>Description</th></tr></thead><tbody>' +
-    '<tr><td>Identification</td><td>Annual climate risk horizon scanning; AQUEDUCT water risk tool; Australian Climate Change Authority projections</td></tr>' +
-    '<tr><td>Assessment</td><td>Scenario-informed financial impact modelling; probability-weighted expected value; sensitivity analysis</td></tr>' +
-    '<tr><td>Prioritisation</td><td>Integrated into group risk register; reported to Board Audit &amp; Risk Committee quarterly</td></tr>' +
-    '<tr><td>Regulatory integration</td><td>NGER Act compliance; Safeguard Mechanism monitoring; ASRS disclosure obligations tracked</td></tr>' +
-    '</tbody></table></div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">5</div>GHG Metrics<span class="rpt-para-ref">AASB S2.29 · No Year-1 Scope 3 relief for Group 1</span></div>' +
-    '<div class="rpt-grid4" style="margin-bottom:1rem">' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + aS1 + '</div><div class="rpt-metric-label">Scope 1 (tCO₂e)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + aS2lb + '</div><div class="rpt-metric-label">Scope 2 LB (tCO₂e)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + aS2mb + '</div><div class="rpt-metric-label">Scope 2 MB (tCO₂e)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1rem">' + aEnergy + '</div><div class="rpt-metric-label">Total Energy (GJ)</div></div>' +
-    '</div>' +
-    '<table class="rpt-table"><thead><tr><th>Metric</th><th>Value</th><th>AASB S2 Ref</th></tr></thead><tbody>' +
-    '<tr><td>Renewable energy</td><td>' + aRe + ' GJ / MWh</td><td>S2.29(b)</td></tr>' +
-    '<tr><td>% of revenue from transition-risk activities</td><td>Disclosed per sector taxonomy</td><td>S2.29(b)(i)</td></tr>' +
-    '<tr><td>Climate-related CapEx</td><td>Per capital management plan</td><td>S2.29(b)(iii)</td></tr>' +
-    '<tr><td>Internal carbon price (if used)</td><td>Per internal carbon pricing policy</td><td>S2.29(b)(iv)</td></tr>' +
-    '</tbody></table></div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">6</div>Targets<span class="rpt-para-ref">AASB S2.33–37</span></div>' +
-    '<div class="rpt-grid3" style="margin-bottom:1rem">' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + aNz + '</div><div class="rpt-metric-label">Net-Zero Target Year</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:.9rem">' + aSbti + '</div><div class="rpt-metric-label">SBTi Status</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="color:var(--acc-fill);font-size:.9rem">ASRS</div><div class="rpt-metric-label">Regulatory Framework</div></div>' +
-    '</div>' +
-    '<table class="rpt-table"><thead><tr><th>Target Description</th><th>Base Year</th><th>Target Year</th><th>Scopes</th><th>Progress</th></tr></thead><tbody>' +
-    '<tr><td>Absolute Scope 1+2 reduction</td><td>2019</td><td>2030</td><td>Scope 1 &amp; 2</td><td>Per annual reporting cycle</td></tr>' +
-    '<tr><td>Net-zero Scope 1+2+3</td><td>2019</td><td>' + (aNz !== '—' ? aNz : '2050') + '</td><td>Scope 1, 2 &amp; 3</td><td>Transition plan milestones tracked</td></tr>' +
-    '</tbody></table></div>' +
-    '<div class="rpt-disclaimer"><strong>Draft — not for publication as is.</strong> This is a draft generated by ReGenesis Impact from the information you entered. It has not been reviewed, verified or assured, and it is not a statement that the entity complies with AASB S2 or the Corporations Act 2001. Assurance requirements, and any statutory protection for forward-looking statements, depend on the entity and the reporting period; confirm them with your adviser and assurance provider.</div>' +
-    '</div>';
-  }
-
-  // ─────────────────────────────── CDP ───────────────────────────────
-  else if (fw === 'cdp') {
-    var cBoard = v('cdp-c1-board'), cMgmt = v('cdp-c1-mgmt'), cIncentive = v('cdp-c1-incentive');
-    var cRisks = v('cdp-c2-risks'), cOpps = v('cdp-c2-opps');
-    var cNz = v('cdp-c4-netzero'), cSbt = v('cdp-c4-sbt'), cScenario = v('cdp-c3-scenario');
-    var cS1 = v('cdp-c6-s1'), cS2lb = v('cdp-c6-s2lb'), cS2mb = v('cdp-c6-s2mb'), cS3 = v('cdp-c6-s3');
-    var cEnergy = v('cdp-c7-total'), cReEnergy = v('cdp-c7-renewable'), cCarbon = v('cdp-c11-price');
-    html = '<div class="rpt-page">' +
-    '<div class="rpt-header"><div><div class="rpt-logo">'+RG_MARK+'ReGenesis <span>Impact</span></div><div style="font-size:.7rem;color:var(--ink-2);margin-top:.2rem;font-family:var(--font-mono)">SUSTAINABILITY INTELLIGENCE PLATFORM</div></div>' +
-    '<div class="rpt-meta"><div class="rpt-badge">CDP Climate Change · ' + period + '</div><p>Generated ' + date + '</p><p>CDP Full Corporate Questionnaire Response</p></div></div>' +
-    '<h1 class="rpt-title">' + org + '</h1>' +
-    '<p class="rpt-sub">CDP Climate Change Response · ' + period + ' Disclosure Cycle</p>' +
-    '<div class="rpt-grid4" style="margin-bottom:2rem">' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + cS1 + '</div><div class="rpt-metric-label">C6.1: Scope 1 (tCO₂e)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + cS2lb + '</div><div class="rpt-metric-label">C6.2: Scope 2 LB (tCO₂e)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + cEnergy + '</div><div class="rpt-metric-label">C8.1: Total Energy (MWh)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + cReEnergy + '%</div><div class="rpt-metric-label">C8: Renewable Share</div></div>' +
-    '</div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">C1</div>Governance<span class="rpt-para-ref">CDP C1.1 to C1.3</span></div>' +
-    '<table class="rpt-table"><thead><tr><th>Question</th><th>Response</th></tr></thead><tbody>' +
-    '<tr><td><strong>C1.1: Board-level oversight</strong></td><td>' + (cBoard !== '—' ? cBoard : 'Board-level oversight of climate-related issues exists via a dedicated committee. The committee reviews management reports on climate strategy, transition risk, and regulatory compliance at each quarterly meeting. Climate is a standing agenda item at the full Board level annually.') + '</td></tr>' +
-    '<tr><td><strong>C1.2: Management responsibility</strong></td><td>' + (cMgmt !== '—' ? cMgmt : 'The Chief Sustainability Officer (CSO) / Chief Risk Officer (CRO) holds primary management responsibility for climate-related issues. Reports directly to the CEO and provides quarterly updates to the Board committee.') + '</td></tr>' +
-    '<tr><td><strong>C1.3: Performance incentives</strong></td><td>' + (cIncentive !== '—' ? cIncentive : 'Executive Short-Term Incentive (STI) includes climate KPIs: GHG reduction targets (typically 15–25% weighting) and transition plan milestone achievement. Long-Term Incentive (LTI) includes Scope 1+2 absolute reduction as a performance condition.') + '</td></tr>' +
-    '</tbody></table></div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">C2</div>Risks &amp; Opportunities<span class="rpt-para-ref">CDP C2.1 to C2.3 · C3.1 to C3.4</span></div>' +
-    '<table class="rpt-table" style="margin-bottom:1rem"><thead><tr><th>Type</th><th>Category</th><th>Horizon</th><th>Likelihood</th><th>Financial Impact ($)</th><th>Response</th></tr></thead><tbody>' +
-    '<tr><td>Transition Risk</td><td>Policy &amp; Legal — Carbon Pricing</td><td>Short-term</td><td>Virtually certain</td><td>' + (cRisks !== '—' ? cRisks : 'Quantified per scenario') + '</td><td>Transition plan implementation; internal carbon pricing</td></tr>' +
-    '<tr><td>Transition Risk</td><td>Technology — Low-carbon substitution</td><td>Medium-term</td><td>Likely</td><td>Capex requirements for energy transition</td><td>Clean technology investment programme</td></tr>' +
-    '<tr><td>Physical Risk</td><td>Acute — Extreme weather</td><td>Short-term</td><td>About as likely as not</td><td>Asset damage; supply chain disruption</td><td>Physical resilience assessments; insurance strategy</td></tr>' +
-    '<tr><td>Physical Risk</td><td>Chronic — Water scarcity</td><td>Long-term</td><td>More likely than not</td><td>Operational cost increases</td><td>Water risk management; alternative sourcing</td></tr>' +
-    '<tr><td>Opportunity</td><td>Products — Low-carbon transition</td><td>Medium-term</td><td>Likely</td><td>' + (cOpps !== '—' ? cOpps : 'Revenue growth from green products') + '</td><td>R&amp;D investment; green product portfolio expansion</td></tr>' +
-    '</tbody></table>' +
-    '<strong style="font-size:.75rem;color:var(--ink-2)">C3.4: SCENARIO ANALYSIS METHODOLOGY</strong>' +
-    '<p style="font-size:.82rem;margin-top:.3rem;margin-bottom:1rem">' + (cScenario !== '—' ? cScenario : 'Scenario analysis conducted using NGFS Phase 5 scenarios (Net Zero 2050, Delayed Transition, Current Policies) across time horizons to 2050. Financial impacts quantified using probability-weighted expected value approach aligned with TCFD guidance and IFRS S2 disclosure requirements.') + '</p></div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">C4</div>Targets &amp; Performance<span class="rpt-para-ref">CDP C4.1 to C4.3</span></div>' +
-    '<div class="rpt-grid3" style="margin-bottom:1rem">' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + cNz + '</div><div class="rpt-metric-label">Net-Zero Target Year (C4.1)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:.9rem">' + cSbt + '</div><div class="rpt-metric-label">SBTi Status</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="color:var(--acc-fill)">Paris-Aligned</div><div class="rpt-metric-label">Target Pathway</div></div>' +
-    '</div>' +
-    '<table class="rpt-table"><thead><tr><th>Target</th><th>Type</th><th>Base Year</th><th>Target Year</th><th>% Reduction</th><th>Scopes</th></tr></thead><tbody>' +
-    '<tr><td>Near-term Scope 1+2</td><td>Absolute</td><td>2019</td><td>2030</td><td>42–50%</td><td>1, 2</td></tr>' +
-    '<tr><td>Near-term Scope 3</td><td>Absolute</td><td>2019</td><td>2030</td><td>25–30%</td><td>3 (all categories)</td></tr>' +
-    '<tr><td>Long-term net-zero</td><td>Net</td><td>2019</td><td>' + (cNz !== '—' ? cNz : '2050') + '</td><td>90%+</td><td>1, 2, 3</td></tr>' +
-    '</tbody></table></div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">C6</div>Emissions Data<span class="rpt-para-ref">CDP C6.1 to C6.7</span></div>' +
-    '<div class="rpt-grid4" style="margin-bottom:1rem">' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + cS1 + '</div><div class="rpt-metric-label">C6.1: Scope 1 (tCO₂e)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + cS2lb + '</div><div class="rpt-metric-label">C6.2: Scope 2 LB (tCO₂e)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + cS2mb + '</div><div class="rpt-metric-label">C6.3: Scope 2 MB (tCO₂e)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + cS3 + '</div><div class="rpt-metric-label">C6.7: Scope 3 (tCO₂e)</div></div>' +
-    '</div>' +
-    '<table class="rpt-table"><thead><tr><th>CDP Question</th><th>Response</th></tr></thead><tbody>' +
-    '<tr><td>C5.2: GHG accounting standard</td><td>GHG Protocol Corporate Standard (2004, revised 2015). Scope 3: GHG Protocol Value Chain Standard.</td></tr>' +
-    '<tr><td>C6.5: Historical trend</td><td>Scope 1+2 reported in annual CDP submission with 5-year historical time series.</td></tr>' +
-    '<tr><td>C10.1: Verification status</td><td>Scope 1+2: Limited assurance per ISAE 3410. Scope 3: Internal review with selected categories independently verified.</td></tr>' +
-    '</tbody></table></div>' +
-
-    '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">C7</div>Energy &amp; Carbon Pricing<span class="rpt-para-ref">CDP C7–C8–C11</span></div>' +
-    '<div class="rpt-grid4" style="margin-bottom:1rem">' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1rem">' + cEnergy + '</div><div class="rpt-metric-label">C8.1: Total Energy (MWh)</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val">' + cReEnergy + '%</div><div class="rpt-metric-label">Renewable Share</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1rem">' + (cCarbon !== '—' ? cCarbon : 'N/A') + '</div><div class="rpt-metric-label">C11.1: Internal Carbon Price</div></div>' +
-      '<div class="rpt-metric"><div class="rpt-metric-val" style="color:var(--acc-fill);font-size:.9rem">C12</div><div class="rpt-metric-label">Supply Chain Engagement</div></div>' +
-    '</div>' +
-    '<table class="rpt-table"><thead><tr><th>Module</th><th>Question</th><th>Response</th></tr></thead><tbody>' +
-    '<tr><td>C8.2a</td><td>Renewable procurement methods</td><td>On-site solar generation; bilateral Power Purchase Agreements (PPAs); Renewable Energy Certificates (RECs/GOs)</td></tr>' +
-    '<tr><td>C11.2</td><td>ETS/carbon tax exposure</td><td>Facilities subject to carbon pricing schemes disclosed with % Scope 1 coverage and allowance position.</td></tr>' +
-    '<tr><td>C12.1</td><td>Supplier climate requirements</td><td>Supplier Code of Conduct includes climate disclosure requirements. Engagement programme in place for Tier 1 suppliers covering &gt;50% of supply chain emissions.</td></tr>' +
-    '<tr><td>C12.3</td><td>Policy engagement</td><td>Organisation engages on carbon pricing, renewable energy policy, and disclosure regulation. Positions aligned with Paris Agreement 1.5°C pathway.</td></tr>' +
-    '</tbody></table></div>' +
-    '<div class="rpt-disclaimer"><strong>Draft — not a CDP submission.</strong> This is a working draft of answers for a CDP response, generated by ReGenesis Impact from the information you entered. It has not been submitted to CDP; responses are submitted only through the CDP portal, using the questionnaire for the current cycle. Not reviewed or assured.</div>' +
-    '</div>';
-  }
-
-  rptContent.innerHTML = html;
-  var app = document.getElementById('sr-app'); if(app) app.style.display = 'none';
-  var rptEl = document.getElementById('rpt'); if(rptEl) { rptEl.classList.add('on'); setTimeout(function(){ rptEl.scrollIntoView({behavior:'smooth',block:'start'}); },50); }
+  if (fw === 'ifrs2') { window.generate(); return; }
+  var build = { gri: rptGRI, assb: rptAASB, cdp: rptCDP }[fw];
+  if (build) rptShow(build());
 };
 
 // ── Branded PDF Export ────────────────────────────────────────────────────────
@@ -13352,10 +13393,8 @@ window.srExportPDF = function() {
   var btn = document.getElementById('sr-pdf-btn');
   if (btn) { btn.textContent = '⏳ Preparing…'; btn.disabled = true; }
 
-  var org    = (issb_v('c-name') !== '—' ? issb_v('c-name') : null) ||
-               (issb_v('gri-org-name') !== '—' ? issb_v('gri-org-name') : null) ||
-               'Organisation';
-  var period = (typeof issb_sel === 'function' ? issb_sel('c-period') : '') || rgDefaultPeriod();
+  var org    = rgEsc(rptRaw('c-name') || rptRaw('gri-org-name') || 'Organisation');
+  var period = rgEsc(rptRaw('c-period') || 'Period to be completed');
   var fwMeta = (typeof _SR_FW_META !== 'undefined' && typeof _SR_FW !== 'undefined') ? (_SR_FW_META[_SR_FW] || {}) : {};
   var fwLabel = fwMeta.name || 'Sustainability Report';
   var fwColor = fwMeta.color || '#00a85a';
@@ -13373,11 +13412,11 @@ window.srExportPDF = function() {
       '<div class="cover-meta">' +
         '<div class="cover-meta-row"><span>Reporting Period</span><strong>' + period + '</strong></div>' +
         '<div class="cover-meta-row"><span>Generated</span><strong>' + date + '</strong></div>' +
-        '<div class="cover-meta-row"><span>Prepared by</span><strong>ReGenesis Impact AI Engine</strong></div>' +
+        '<div class="cover-meta-row"><span>Prepared by</span><strong>The reporting entity, using ReGenesis Impact</strong></div>' +
         '<div class="cover-meta-row"><span>Status</span><strong>Draft — For Review</strong></div>' +
       '</div>' +
     '</div>' +
-    '<div class="cover-footer">This document was generated by ReGenesis Impact using AI-assisted disclosure drafting. All content should be reviewed and approved by a qualified sustainability professional before publication. ReGenesis Impact accepts no liability for regulatory compliance of final disclosures. · regenesisimpact.in</div>' +
+    '<div class="cover-footer">This draft was assembled by ReGenesis Impact from information entered by the preparer. All content should be reviewed and approved by a qualified sustainability professional before publication. ReGenesis Impact accepts no liability for regulatory compliance of final disclosures. · regenesisimpact.in</div>' +
   '</div>';
 
   var printStyles = '<style>' +
@@ -13414,7 +13453,7 @@ window.srExportPDF = function() {
     '.rpt-meta p{font-size:.7rem;color:#888;line-height:1.4}' +
     '.rpt-title{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:2rem;font-weight:700;color:#030a06;line-height:1.1;margin-bottom:.3rem}' +
     '.rpt-sub{font-size:.85rem;color:#666;margin-bottom:2rem}' +
-    '.rpt-sec{margin-bottom:2rem;page-break-inside:avoid}' +
+    '.rpt-sec{margin-bottom:2rem}.rpt-sec-hdr{page-break-after:avoid}' +
     '.rpt-sec-hdr{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.1rem;font-weight:700;color:#030a06;padding-bottom:.4rem;border-bottom:2px solid #00a85a;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}' +
     '.rpt-sec-num{background:#030a06;color:#00e87a;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;flex-shrink:0}' +
     '.rpt-para-ref{font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;font-size:.58rem;color:#aaa;margin-left:auto}' +
@@ -13430,6 +13469,11 @@ window.srExportPDF = function() {
     '.rpt-total{background:#e8f5ee;border:2px solid #00a85a;border-radius:.5rem;padding:1rem;text-align:center;margin-bottom:1rem}' +
     '.rpt-total-val{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:2rem;font-weight:700;color:#030a06}' +
     '.rpt-total-label{font-size:.8rem;color:#00a85a;font-weight:600}' +
+    '.rpt-gap{display:inline-block;padding:0 .35rem;border:1px dashed #7a4800;border-radius:.25rem;color:#7a4800;font-size:.68rem;font-weight:500}' +
+    '.rpt-table th.rpt-q{background:none;color:#333;font-family:inherit;font-size:.74rem;letter-spacing:0;font-weight:600;width:40%;vertical-align:top;border-bottom:1px solid #e8e2d8}' +
+    '.rpt-qa{page-break-inside:auto}.rpt-qa tr{page-break-inside:avoid}.rpt-qa td{vertical-align:top;overflow-wrap:anywhere}' +
+    '.rpt-ref{display:block;font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;font-size:.55rem;font-weight:400;color:#888}' +
+    '.rpt-note{margin:0 0 .8rem;padding:.6rem .8rem;background:#f5f2ec;border-radius:.5rem;font-size:.7rem;color:#444;line-height:1.5}' +
     '.rpt-disclaimer{margin-top:2rem;padding:1rem;background:#f5f2ec;border-radius:.5rem;font-size:.7rem;color:#888;line-height:1.6;border-left:3px solid #00a85a}' +
     '.tag{display:inline-block;background:rgba(0,168,90,.1);color:#005a30;border:1px solid rgba(0,168,90,.2);padding:.15rem .55rem;border-radius:2rem;font-size:.65rem;margin:.1rem}' +
     '.tag.red{background:rgba(220,50,50,.07);color:#8b0000;border-color:rgba(220,50,50,.15)}' +
@@ -13466,199 +13510,6 @@ window.issb_backToForm = function() {
   var rpt = document.getElementById('rpt'); if(rpt) rpt.classList.remove('on');
 };
 
-
- var issb_checks = function(id) {
- return Array.from(document.querySelectorAll('#'+id+' .chk-card.sel')).map(function(e) {
- var t = e.querySelector('.chk-title'); return t ? t.textContent : '';
- });
- };
-
- window.generate = function() {
-  var v = function(id){ var x=issb_v(id); return (x&&x!=='—')?x:'—'; };
-  var org = v('c-name') !== '—' ? v('c-name') : 'Organisation';
-  var lei = v('c-lei'); var hq = v('c-hq'); var ops = v('c-ops');
-  var sector = issb_sel ? issb_sel('c-industry') : 'Corporate';
-  var period = issb_sel ? (issb_sel('c-period') || rgDefaultPeriod()) : rgDefaultPeriod();
-  var date = new Date().toLocaleDateString('en-GB', {year:'numeric',month:'long',day:'numeric'});
-  // Governance
-  var gBody=v('g-body'), gFreq=v('g-freq'), gMandate=v('g-mandate'), gSkills=v('g-skills'), gRem=v('g-rem-desc'), gRemPct=v('g-rem-pct');
-  // Time horizons & strategy
-  var rSt=v('r-st'), rMt=v('r-mt'), rLt=v('r-lt'), bmEff=v('bm-effects'), tpAssum=v('tp-assumptions');
-  // GHG methodology
-  var ghStd=v('gh-std'), ghBase=v('gh-base'), ghBound=v('gh-boundary'), ghFact=v('gh-factors'), ghVerify=v('gh-verify');
-  // Scope 1/2
-  var s1g=v('s1-group'), s1o=v('s1-other');
-  var s1gN=parseFloat(String(s1g).replace(/,/g,''))||0, s1oN=parseFloat(String(s1o).replace(/,/g,''))||0;
-  var s1Tot=(s1gN+s1oN)||0;
-  var s2Loc=v('s2-loc'), s2Mkt=v('s2-mkt'), s2Contr=v('s2-contracts');
-  // GHG gases
-  var gCo2=v('gas-co2'),gCh4=v('gas-ch4'),gN2o=v('gas-n2o'),gHfc=v('gas-hfc'),gPfc=v('gas-pfc'),gSf6=v('gas-sf6'),gNf3=v('gas-nf3');
-  // Metrics
-  var mTrAmt=v('m-trans-amt'),mTrPct=v('m-trans-pct'),mPhAmt=v('m-phys-amt'),mPhPct=v('m-phys-pct');
-  var mOpAmt=v('m-opp-amt'),mOpPct=v('m-opp-pct'),mCapex=v('m-capex');
-  var mEnergy=v('m-energy'),mRe=v('m-re'),mRePct=v('m-re-pct'),mWater=v('m-water'),mWaste=v('m-waste');
-  // Targets
-  var tNz=issb_sel?issb_sel('t-netzero'):'—', tBase=v('t-base'), tGross=v('t-gross');
-  var tScopes=v('t-scopes'), tMiles=v('t-milestones'), tCrExt=v('t-credits-extent'), tCrType=v('t-credits-type');
-
-  var html = '<div class="rpt-page">' +
-  '<div class="rpt-header"><div><div class="rpt-logo">'+RG_MARK+'ReGenesis <span>Impact</span></div>' +
-  '<div style="font-size:.7rem;color:var(--ink-2);margin-top:.2rem;font-family:var(--font-mono)">SUSTAINABILITY INTELLIGENCE PLATFORM</div></div>' +
-  '<div class="rpt-meta"><div class="rpt-badge">IFRS S2 · ISSB · TCFD-Aligned · ' + period + '</div>' +
-  '<p>Generated ' + date + '</p><p>Prepared by ReGenesis Impact</p></div></div>' +
-  '<h1 class="rpt-title">' + org + '</h1>' +
-  '<p class="rpt-sub">Climate-Related Financial Disclosures · IFRS S2 · Financial Year ' + period + '</p>' +
-  '<div class="rpt-grid3" style="margin-bottom:1.5rem">' +
-    '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:.88rem">' + (lei!=='—'?lei:'Not disclosed') + '</div><div class="rpt-metric-label">Legal Entity Identifier (LEI)</div></div>' +
-    '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:.88rem">' + (hq!=='—'?hq:'—') + '</div><div class="rpt-metric-label">Headquarters Jurisdiction</div></div>' +
-    '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:.88rem">' + sector + '</div><div class="rpt-metric-label">Industry Sector (SASB)</div></div>' +
-  '</div>' +
-  '<div class="rpt-total"><div class="rpt-total-val">' + (s1Tot>0?s1Tot.toLocaleString():(s1g!=='—'?s1g:'—')) + ' tCO₂e</div>' +
-  '<div class="rpt-total-label">Total Scope 1 GHG Emissions · ' + period + '</div></div>' +
-  '<div class="rpt-grid4" style="margin-bottom:2.5rem">' +
-    '<div class="rpt-metric"><div class="rpt-metric-val">' + (s1g!=='—'?s1g:'—') + '</div><div class="rpt-metric-label">Scope 1 Controlled (tCO₂e)</div></div>' +
-    '<div class="rpt-metric"><div class="rpt-metric-val">' + (s1o!=='—'?s1o:'—') + '</div><div class="rpt-metric-label">Scope 1 Equity/Share (tCO₂e)</div></div>' +
-    '<div class="rpt-metric"><div class="rpt-metric-val">' + s2Loc + '</div><div class="rpt-metric-label">Scope 2 Location-Based (tCO₂e)</div></div>' +
-    '<div class="rpt-metric"><div class="rpt-metric-val">' + s2Mkt + '</div><div class="rpt-metric-label">Scope 2 Market-Based (tCO₂e)</div></div>' +
-  '</div>' +
-
-  '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">1</div>Governance<span class="rpt-para-ref">IFRS S2 Para 5–8</span></div>' +
-  '<div class="rpt-grid" style="margin-bottom:1.2rem">' +
-    '<div><strong style="font-size:.75rem;color:var(--ink-2)">BOARD OVERSIGHT BODY</strong>' +
-    '<p style="font-size:.88rem;color:var(--line-2);line-height:1.6;margin-top:.3rem">' + (gBody!=='—'?gBody:'Sustainability &amp; Risk Committee of the Board') + '</p>' +
-    '<p style="font-size:.78rem;color:var(--ink-2);margin-top:.3rem">Climate review frequency: <strong>' + (gFreq!=='—'?gFreq:'Quarterly') + '</strong></p></div>' +
-    '<div><strong style="font-size:.75rem;color:var(--ink-2)">CLIMATE MANDATE (IFRS S2 Para 5a)</strong>' +
-    '<p style="font-size:.85rem;color:var(--line-2);line-height:1.6;margin-top:.3rem">' + (gMandate!=='—'?gMandate:'The Board exercises oversight of climate-related risks and opportunities through the Sustainability Committee, which reviews management reports and provides strategic direction on climate matters including the transition plan.') + '</p></div>' +
-  '</div>' +
-  '<div class="rpt-grid" style="margin-bottom:1rem">' +
-    '<div><strong style="font-size:.75rem;color:var(--ink-2)">BOARD CLIMATE COMPETENCIES (IFRS S2 Para 5b)</strong>' +
-    '<p style="font-size:.85rem;color:var(--line-2);line-height:1.6;margin-top:.3rem">' + (gSkills!=='—'?gSkills:'Board members hold collective expertise in climate science, energy transition, financial risk management, and ESG reporting frameworks including IFRS S2 and GHG Protocol.') + '</p></div>' +
-    '<div><strong style="font-size:.75rem;color:var(--ink-2)">EXECUTIVE REMUNERATION LINKAGE (IFRS S2 Para 6d)</strong>' +
-    '<p style="font-size:.85rem;color:var(--line-2);line-height:1.6;margin-top:.3rem">' + (gRem!=='—'?gRem:'Executive remuneration includes climate-related performance conditions.') + (gRemPct!=='—'?' <strong>('+gRemPct+'%</strong> of variable pay linked to climate KPIs)':'') + '</p></div>' +
-  '</div></div>' +
-
-  '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">2</div>Strategy<span class="rpt-para-ref">IFRS S2 Para 9–22</span></div>' +
-  '<strong style="font-size:.75rem;color:var(--ink-2)">TIME HORIZONS &amp; RISK/OPPORTUNITY IDENTIFICATION (IFRS S2 Para 9–10)</strong>' +
-  '<table class="rpt-table" style="margin:0.6rem 0 1.5rem"><thead><tr><th>Horizon</th><th>Definition</th><th>Key Climate Risks</th><th>Key Opportunities</th></tr></thead><tbody>' +
-  '<tr><td><strong>Short-term</strong></td><td>' + (rSt!=='—'?rSt:'0–2 years') + '</td><td>Carbon pricing; compliance costs; regulatory disclosure obligations; green-washing risk</td><td>Green bond access; ESG rating improvements; carbon credit revenues</td></tr>' +
-  '<tr><td><strong>Medium-term</strong></td><td>' + (rMt!=='—'?rMt:'2–5 years') + '</td><td>Asset stranding; technology transition capex; insurance premium increases; customer behaviour shifts</td><td>Low-carbon product premium; renewable energy savings; green procurement wins</td></tr>' +
-  '<tr><td><strong>Long-term</strong></td><td>' + (rLt!=='—'?rLt:'5–30+ years') + '</td><td>Chronic physical risk (heat, flood, water stress); systemic ecosystem disruption; infrastructure obsolescence</td><td>Climate adaptation services; nature-positive investment; circular economy revenue</td></tr>' +
-  '</tbody></table>' +
-  '<strong style="font-size:.75rem;color:var(--ink-2)">BUSINESS MODEL EFFECTS (IFRS S2 Para 9–14)</strong>' +
-  '<p style="font-size:.85rem;color:var(--line-2);line-height:1.6;margin:.4rem 0 1.5rem">' + (bmEff!=='—'?bmEff:'Climate-related risks and opportunities are expected to have material financial effects across all three time horizons, affecting revenues, operating costs, capital expenditure, financing, and asset valuations.') + '</p>' +
-  '<strong style="font-size:.75rem;color:var(--ink-2)">SCENARIO ANALYSIS KEY ASSUMPTIONS (IFRS S2 Para 15–20)</strong>' +
-  '<p style="font-size:.85rem;color:var(--line-2);line-height:1.6;margin:.4rem 0 1rem">' + (tpAssum!=='—'?tpAssum:'Scenario analysis conducted using NGFS Phase 5 scenarios.') + '</p>' +
-  '<table class="rpt-table" style="margin-bottom:1rem"><thead><tr><th>Scenario</th><th>Source</th><th>Temp. Trajectory</th><th>Carbon Price 2030/2050</th><th>Key Assumption</th></tr></thead><tbody>' +
-  '<tr><td><strong>Orderly Transition</strong></td><td>NGFS Net Zero 2050</td><td>≤ 1.5°C</td><td>USD 75 / USD 250</td><td>Early, decisive policy action; clean tech cost curves decline</td></tr>' +
-  '<tr><td><strong>Disorderly Transition</strong></td><td>NGFS Delayed Transition</td><td>≤ 1.8°C</td><td>USD 120 / USD 310</td><td>Delayed action requires abrupt policy shift post-2030</td></tr>' +
-  '<tr><td><strong>Hot House World</strong></td><td>NGFS Current Policies</td><td>3.0°C+</td><td>USD 15 / USD 18</td><td>No new climate policies; physical risk dominates long-term</td></tr>' +
-  '</tbody></table></div>' +
-
-  '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">3</div>Risk Management<span class="rpt-para-ref">IFRS S2 Para 24–26</span></div>' +
-  '<div class="rpt-grid" style="margin-bottom:1.2rem">' +
-    '<div><strong style="font-size:.75rem;color:var(--ink-2)">TRANSITION RISKS (IFRS S2 Para 25a)</strong>' +
-    '<table class="rpt-table" style="margin-top:.4rem"><thead><tr><th>Category</th><th>Risk</th><th>Horizon</th></tr></thead><tbody>' +
-    '<tr><td>Policy &amp; Legal</td><td>Carbon pricing; mandatory IFRS S2 disclosure; Safeguard Mechanism (where applicable)</td><td>ST–MT</td></tr>' +
-    '<tr><td>Technology</td><td>Disruption by clean substitutes; energy efficiency standards</td><td>MT–LT</td></tr>' +
-    '<tr><td>Market</td><td>Demand shift; green premium; ESG-linked financing costs</td><td>ST–MT</td></tr>' +
-    '<tr><td>Reputation</td><td>Greenwashing allegations; activist campaigns; ESG rating downgrades</td><td>ST</td></tr>' +
-    '</tbody></table></div>' +
-    '<div><strong style="font-size:.75rem;color:var(--ink-2)">PHYSICAL RISKS (IFRS S2 Para 25a)</strong>' +
-    '<table class="rpt-table" style="margin-top:.4rem"><thead><tr><th>Type</th><th>Hazard</th><th>Horizon</th></tr></thead><tbody>' +
-    '<tr><td>Acute</td><td>Extreme weather (flood, wildfire, cyclone, storm surge)</td><td>ST–MT</td></tr>' +
-    '<tr><td>Chronic</td><td>Sea-level rise; heat stress; water scarcity; biodiversity loss</td><td>MT–LT</td></tr>' +
-    '</tbody></table>' +
-    '<div style="margin-top:.8rem;background:var(--ink-0);border-radius:var(--r-2);padding:.8rem;font-size:.8rem;line-height:1.5">' +
-      '<strong>ERM Integration:</strong> Climate risks integrated into the Enterprise Risk Management framework using consistent probability and severity scales. Climate risk included in the Board Risk Register as a principal risk category.' +
-    '</div></div>' +
-  '</div></div>' +
-
-  '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">4</div>GHG Emissions Inventory<span class="rpt-para-ref">IFRS S2 Para 29(a)</span></div>' +
-  '<div class="rpt-grid3" style="margin-bottom:1rem">' +
-    '<div><strong style="font-size:.75rem;color:var(--ink-2)">Accounting Standard</strong><p style="font-size:.82rem;margin-top:.2rem">' + (ghStd!=='—'?ghStd:'GHG Protocol Corporate Standard (2004)') + '</p></div>' +
-    '<div><strong style="font-size:.75rem;color:var(--ink-2)">Consolidation Approach</strong><p style="font-size:.82rem;margin-top:.2rem">' + (ghBound!=='—'?ghBound:'Operational control') + '</p></div>' +
-    '<div><strong style="font-size:.75rem;color:var(--ink-2)">Base Year</strong><p style="font-size:.82rem;margin-top:.2rem">' + (ghBase!=='—'?ghBase:'2019') + '</p></div>' +
-  '</div>' +
-  '<div class="rpt-grid" style="margin-bottom:1rem">' +
-    '<div><strong style="font-size:.75rem;color:var(--ink-2)">Emission Factors</strong><p style="font-size:.82rem;margin-top:.2rem">' + (ghFact!=='—'?ghFact:'Not stated — enter the factor sources you used (paragraph B29)') + '</p></div>' +
-    '<div><strong style="font-size:.75rem;color:var(--ink-2)">Third-Party Verification</strong><p style="font-size:.82rem;margin-top:.2rem">' + (ghVerify!=='—'?ghVerify:'Limited assurance by independent verifier per ISAE 3410') + '</p></div>' +
-  '</div>' +
-  '<table class="rpt-table"><thead><tr><th>Emission Source</th><th>GHG Types</th><th>tCO₂e</th><th>GWP Source</th></tr></thead><tbody>' +
-  '<tr><td><strong>Scope 1 — Controlled entities</strong></td><td>CO₂, CH₄, N₂O, HFCs, PFCs, SF₆, NF₃</td><td>' + (s1g!=='—'?s1g:'Not yet entered') + '</td><td>IPCC AR6, 100-year horizon</td></tr>' +
-  '<tr><td><strong>Scope 1 — Equity/share</strong></td><td>CO₂, CH₄, N₂O</td><td>' + (s1o!=='—'?s1o:'N/A') + '</td><td>GHG Protocol equity-share approach</td></tr>' +
-  '<tr><td><strong>Scope 2 — Location-based</strong></td><td>CO₂</td><td>' + s2Loc + '</td><td>IEA country average grid emission factors</td></tr>' +
-  '<tr><td><strong>Scope 2 — Market-based</strong></td><td>CO₂</td><td>' + s2Mkt + '</td><td>Contractual instruments: ' + (s2Contr!=='—'?s2Contr:'RECs/GOs, PPAs, supplier-specific rates') + '</td></tr>' +
-  '</tbody></table>' +
-  // Scope 3 categories — reads the 15-category table the user filled in
-  // (this data was previously dropped from the report entirely).
-  (function(){
-    var rows = '', total = 0, any = false;
-    for (var c = 1; c <= 15; c++) {
-      var val = parseFloat(String(v('s3c' + c)).replace(/,/g,''));
-      if (!isFinite(val) || val <= 0) continue;
-      any = true; total += val;
-      var nameEl = (typeof S3CATS !== 'undefined' && S3CATS[c-1]) ? S3CATS[c-1] : ('Category ' + c);
-      var incl = v('s3c' + c + 'i');
-      rows += '<tr><td>Cat ' + c + ' — ' + nameEl + '</td><td>' + val.toLocaleString() + '</td><td>' + (incl !== '—' ? incl : 'Yes — included') + '</td></tr>';
-    }
-    if (!any) return '';
-    return '<table class="rpt-table" style="margin-top:.75rem"><thead><tr><th>Scope 3 Category (GHG Protocol)</th><th>tCO₂e</th><th>Inclusion</th></tr></thead><tbody>' +
-      rows +
-      '<tr><td><strong>Scope 3 — Total reported</strong></td><td><strong>' + total.toLocaleString() + '</strong></td><td>IFRS S2 Para 29(a)(i)(3)</td></tr>' +
-      '</tbody></table>';
-  })() +
-  '</div>' +
-
-  '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">5</div>GHG Breakdown by Gas<span class="rpt-para-ref">IFRS S2 Para 29(a)(ii) — IPCC AR6 GWP values</span></div>' +
-  '<table class="rpt-table"><thead><tr><th>Greenhouse Gas</th><th>Formula</th><th>GWP (AR6, 100yr)</th><th>tCO₂e Equivalent</th><th>Primary Sources</th></tr></thead><tbody>' +
-  '<tr><td>Carbon Dioxide</td><td>CO₂</td><td>1</td><td>' + gCo2 + '</td><td>Combustion of fossil fuels, industrial processes</td></tr>' +
-  '<tr><td>Methane</td><td>CH₄</td><td>27.9</td><td>' + gCh4 + '</td><td>Natural gas systems, waste, agriculture</td></tr>' +
-  '<tr><td>Nitrous Oxide</td><td>N₂O</td><td>273</td><td>' + gN2o + '</td><td>Combustion, agricultural activities</td></tr>' +
-  '<tr><td>Hydrofluorocarbons</td><td>HFCs</td><td>Varies (53–12,400)</td><td>' + gHfc + '</td><td>Refrigerants, air conditioning</td></tr>' +
-  '<tr><td>Perfluorocarbons</td><td>PFCs</td><td>Varies (7,380–12,400)</td><td>' + gPfc + '</td><td>Industrial processes, electronics</td></tr>' +
-  '<tr><td>Sulphur Hexafluoride</td><td>SF₆</td><td>25,200</td><td>' + gSf6 + '</td><td>Electrical transmission &amp; distribution</td></tr>' +
-  '<tr><td>Nitrogen Trifluoride</td><td>NF₃</td><td>17,400</td><td>' + gNf3 + '</td><td>Semiconductor manufacturing</td></tr>' +
-  '</tbody></table></div>' +
-
-  '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">6</div>Cross-Industry Category Metrics<span class="rpt-para-ref">IFRS S2 Para 29(b) — Mandatory for all entities</span></div>' +
-  '<div class="rpt-grid3" style="margin-bottom:1.2rem">' +
-    '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1.1rem">' + mEnergy + '</div><div class="rpt-metric-label">Total Energy Consumed (MWh)</div></div>' +
-    '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1.1rem">' + mRe + '</div><div class="rpt-metric-label">Renewable Energy (MWh)</div></div>' +
-    '<div class="rpt-metric"><div class="rpt-metric-val">' + (mRePct!=='—'?mRePct:'—') + '%</div><div class="rpt-metric-label">Renewable Energy Share (%)</div></div>' +
-  '</div>' +
-  '<div class="rpt-grid3" style="margin-bottom:1.2rem">' +
-    '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1.1rem">' + mWater + '</div><div class="rpt-metric-label">Water Consumption (ML)</div></div>' +
-    '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1.1rem">' + mWaste + '</div><div class="rpt-metric-label">Total Waste Generated (t)</div></div>' +
-    '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:1rem">' + mCapex + '</div><div class="rpt-metric-label">Climate CapEx / Financing</div></div>' +
-  '</div>' +
-  '<table class="rpt-table"><thead><tr><th>IFRS S2 Metric Category</th><th>Amount / Exposure</th><th>% of Total</th><th>Ref</th><th>Notes</th></tr></thead><tbody>' +
-  '<tr><td><strong>Transition Risk — Assets / Revenue</strong></td><td>' + mTrAmt + '</td><td>' + (mTrPct!=='—'?mTrPct+'%':'—') + '</td><td>Para 29(b)(i)</td><td>Assets or business activities exposed to transition risks (carbon pricing, regulation, technology disruption)</td></tr>' +
-  '<tr><td><strong>Physical Risk — Assets / Revenue</strong></td><td>' + mPhAmt + '</td><td>' + (mPhPct!=='—'?mPhPct+'%':'—') + '</td><td>Para 29(b)(ii)</td><td>Assets or revenue streams exposed to acute and chronic physical climate risks</td></tr>' +
-  '<tr><td><strong>Climate Opportunities</strong></td><td>' + mOpAmt + '</td><td>' + (mOpPct!=='—'?mOpPct+'%':'—') + '</td><td>Para 29(b)(iii)</td><td>Revenue or assets related to low-carbon products, services, and green financing</td></tr>' +
-  '</tbody></table></div>' +
-
-  '<div class="rpt-sec"><div class="rpt-sec-hdr"><div class="rpt-sec-num">7</div>Climate-Related Targets<span class="rpt-para-ref">IFRS S2 Para 33–37</span></div>' +
-  '<div class="rpt-grid4" style="margin-bottom:1.5rem">' +
-    '<div class="rpt-metric"><div class="rpt-metric-val">' + (tNz&&tNz!=='—'?tNz:'TBD') + '</div><div class="rpt-metric-label">Net-Zero Target Year</div></div>' +
-    '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:.9rem">' + (tBase!=='—'?tBase:(ghBase!=='—'?ghBase:'2019')) + '</div><div class="rpt-metric-label">Base Year</div></div>' +
-    '<div class="rpt-metric"><div class="rpt-metric-val" style="font-size:.85rem">' + (tScopes!=='—'?tScopes:'Scope 1, 2 &amp; 3') + '</div><div class="rpt-metric-label">Scopes Covered</div></div>' +
-    '<div class="rpt-metric"><div class="rpt-metric-val" style="color:var(--acc-fill);font-size:.85rem">SBTi</div><div class="rpt-metric-label">Science-Based Alignment</div></div>' +
-  '</div>' +
-  '<strong style="font-size:.75rem;color:var(--ink-2)">GROSS EMISSIONS REDUCTION TARGET (IFRS S2 Para 33)</strong>' +
-  '<p style="font-size:.85rem;color:var(--line-2);line-height:1.6;margin:.4rem 0 1rem">' + (tGross!=='—'?tGross:'Gross emissions reduction target to be disclosed.') + '</p>' +
-  '<strong style="font-size:.75rem;color:var(--ink-2)">INTERIM MILESTONES (IFRS S2 Para 34)</strong>' +
-  '<p style="font-size:.85rem;color:var(--line-2);line-height:1.6;margin:.4rem 0 1rem">' + (tMiles!=='—'?tMiles:'Interim milestones to be disclosed.') + '</p>' +
-  '<strong style="font-size:.75rem;color:var(--ink-2)">CARBON CREDITS (IFRS S2 Para 36–37)</strong>' +
-  '<p style="font-size:.85rem;color:var(--line-2);line-height:1.6;margin:.4rem 0">' + (tCrExt!=='—'?tCrExt:'Carbon credit use to be disclosed.') + (tCrType!=='—'?' Type: '+tCrType:'') + '</p>' +
-  '</div>' +
-
-  '<div class="rpt-disclaimer"><strong>Draft — not for publication as is.</strong> This is a draft generated by ReGenesis Impact from the information you entered. It has not been reviewed, verified or assured, and it is not a statement that the entity complies with IFRS S2. Forward-looking statements reflect the assumptions entered and may differ from actual outcomes. GHG figures are unverified unless you state otherwise.</div>' +
-  '</div>';
-
-  var rpt = document.getElementById('rpt-content'); if(rpt) rpt.innerHTML = html;
-  var app = document.getElementById('sr-app'); if(app) app.style.display = 'none';
-  var rptEl = document.getElementById('rpt'); if(rptEl) { rptEl.classList.add('on'); setTimeout(function(){ rptEl.scrollIntoView({behavior:'smooth',block:'start'}); },50); }
- };
 
 
  // ── SAGE AI functions ────────────────────────────────────────
@@ -14373,7 +14224,7 @@ window.issb_backToForm = function() {
  var res=await rgSageRequest({
  method:'POST',headers:{'Content-Type':'application/json'},
  body:JSON.stringify({model:'llama-3.3-70b-versatile',max_tokens:1500,
- system:'You are the ReGenesis Impact assistant, expert ESG and sustainability advisor at ReGenesis Impact.'+kbCtx,
+ system:'You are the ReGenesis Impact assistant, expert ESG and sustainability advisor at ReGenesis Impact. Never state as fact anything about the user\'s organisation that they did not give you: governance bodies, policies, targets, figures, scenario analysis or assurance. Where such a fact is needed, write [to be completed: what is needed].'+kbCtx,
  messages:[{role:'user',content:prompt}]})
  });
  var d=await res.json();
@@ -17744,10 +17595,19 @@ document.addEventListener('DOMContentLoaded', function(){
       try {
         if (el.type === 'checkbox' || el.type === 'radio') {
           if (el.checked !== !!saved[el.id]) { el.checked = !!saved[el.id]; restored++; }
+        } else if (el.multiple) {
+          var want = [].concat(saved[el.id]);
+          Array.prototype.forEach.call(el.options, function(o){
+            var on = want.indexOf(o.value) !== -1;
+            if (o.selected !== on) { o.selected = on; restored++; }
+          });
         } else if (el.value !== String(saved[el.id])) {
           el.value = saved[el.id]; restored++;
         }
       } catch(e) {}
+    });
+    document.querySelectorAll('.chk-card > input[type=checkbox]').forEach(function(box){
+      box.parentNode.classList.toggle('sel', box.checked);
     });
     if (restored > 0) {
       toast('↺ Restored your previous session');
@@ -17771,6 +17631,7 @@ document.addEventListener('DOMContentLoaded', function(){
       document.querySelectorAll('input[id],select[id],textarea[id]').forEach(function(el){
         if (skip(el)) return;
         if (el.type === 'checkbox' || el.type === 'radio') { out[el.id] = el.checked; }
+        else if (el.multiple) { out[el.id] = Array.prototype.map.call(el.selectedOptions, function(o){ return o.value; }); }
         else if (el.value !== '') { out[el.id] = el.value; }
       });
       try { localStorage.setItem(KEY, JSON.stringify(out)); } catch(e) {}
