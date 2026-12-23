@@ -129,6 +129,36 @@ const FIRST = { ifrs2: 'c-name', gri: 'gri-org-name', assb: 'assb-gov-body', cdp
     const tags = [...d.querySelectorAll('#axs-dq-flags .tag')].map(e => e.textContent);
     out.dq = { n: tags.length, open: tags.filter(t => t === 'OPEN').length, pass: tags.filter(t => t === 'PASS').length };
 
+    // The inventory: labels match the maths, and the draft comes from the entries.
+    w.location.hash = '#ghg'; await sleep(300);
+    const opts = [...d.querySelectorAll('#g-refrig-type option')];
+    out.gwp = opts.filter(o => !o.textContent.includes('GWP: ' + w.ghgGwp(o.value))).map(o => o.textContent);
+    d.getElementById('g-diesel-vol').value = '1000';
+    let inventory = '';
+    w.call_sage_ai = (a, b, p) => { inventory = p; };
+    await w.ghg_generate();
+    out.inventory = {
+      lines: inventory.includes('tCO2e (data quality'),
+      ruled: inventory.includes('Do not invent targets'),
+      invites: ['net-zero commitment', 'year-on-year commentary', 'sector comparison, year', 'audit-ready', 'satisfies the applicable'].filter(t => inventory.includes(t))
+    };
+
+    // The scenario screen: no defaults for the company, no invented governance.
+    w.location.hash = '#climate'; await sleep(300);
+    w.cipRunCompanyScenario();
+    out.csaEmpty = !w._CSA_LAST;
+    d.getElementById('csa-revenue').value = '1000';
+    d.getElementById('csa-intensity').value = '100';
+    w.cipRunCompanyScenario();
+    const draft = d.getElementById('csa-tcfd-text').textContent;
+    out.csa = {
+      invented: /Climate Risk Committee|quarterly reporting cadence|Board of/.test(draft),
+      gaps: draft.split('[to be completed').length - 1,
+      // 100,000 t x 120 EUR x (2035-2025)/25 = 4.8 mn under Net Zero 2050
+      carbon: draft.includes('Carbon cost: €4.8 mn'),
+      crore: d.getElementById('csa-result').textContent.includes(' Cr')
+    };
+
     // Tick boxes and multi-selects come back after a reload.
     for (const id of ['g-mandate', 'assb-sc-scenarios']) d.getElementById(id).dispatchEvent(new w.Event('input', { bubbles: true }));
     await sleep(900);
@@ -144,7 +174,7 @@ const FIRST = { ifrs2: 'c-name', gri: 'gri-org-name', assb: 'assb-gov-body', cdp
 })();`;
 
 const srv = await serve(ROOT, { routes: {
-  '/__probe.html': ['text/html', `<!doctype html><body><iframe width="1280" height="900"></iframe><script>${probe}</script></body>`],
+  '/__probe.html': ['text/html', `<!doctype html><meta charset="utf-8"><body><iframe width="1280" height="900"></iframe><script>${probe}</script></body>`],
 } });
 let failed = 0;
 const check = (ok, msg) => { console.log(`${ok ? '  ✓' : '  ✗'} ${msg}`); if (!ok) failed++; };
@@ -180,6 +210,10 @@ try {
   check(r.tools?.claims.length === 0, `tools: no method or benchmark the code does not have${r.tools?.claims.length ? ': ' + r.tools.claims.join(', ') : ''}`);
   check(r.preset?.length === 0, `no claim is pre-selected for the reader${r.preset?.length ? ': ' + r.preset.join(', ') : ''}`);
   check(r.dq?.n === 7 && r.dq.open === 7 && r.dq.pass === 0, `an unanswered data check passes nothing (${r.dq?.open} of ${r.dq?.n} open)`);
+  check(r.gwp?.length === 0, `refrigerant labels show the GWP the calculator uses${r.gwp?.length ? ': ' + r.gwp.join(', ') : ''}`);
+  check(r.inventory?.lines && r.inventory.ruled && !r.inventory.invites.length, 'the inventory draft is built from the calculation lines and invites nothing else');
+  check(r.csaEmpty && r.csa && !r.csa.invented && r.csa.gaps >= 4, 'scenario screen needs real inputs and leaves governance for the company to write');
+  check(r.csa?.carbon && !r.csa.crore, 'scenario carbon cost is tonnes x price, in €mn');
   check(r.restored?.cards === 16, `tick boxes survive a reload (${r.restored?.cards} of 16)`);
   check(r.restored?.scenarios === 2, `multi-select choices survive a reload (${r.restored?.scenarios} of 2)`);
   check(r.errs.length === 0, `no script errors${r.errs.length ? ': ' + r.errs.join(' | ') : ''}`);

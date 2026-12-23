@@ -2526,8 +2526,8 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
   <div class="db-deadline" id="db-deadline-banner">
     <div class="db-dl-flag" id="db-dl-flag">🇦🇺</div>
     <div class="db-dl-body">
-      <div class="db-dl-title" id="db-dl-title">AASB S2 — Group 1 Mandatory Reporting</div>
-      <div class="db-dl-sub" id="db-dl-sub">Annual period from 1 Jan 2025 · APRA CPS 229 CVA applies to banks & insurers</div>
+      <div class="db-dl-title" id="db-dl-title">AASB S2 — current reporting year</div>
+      <div class="db-dl-sub" id="db-dl-sub">Days to 30 June, the most common Australian year-end. Check yours in the Workspace.</div>
     </div>
     <div class="db-dl-countdown" id="db-dl-countdown">–<span>days remaining</span></div>
   </div>
@@ -2545,7 +2545,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
     <div class="db-card" onclick="showPage('ghg')">
       <div class="db-card-ico">⚖️</div>
       <div class="db-card-name">GHG Inventory</div>
-      <div class="db-card-desc">Calculate Scope 1, 2 and all 15 Scope 3 categories. PCAF financed emissions for banks. AI-generated audit-ready report.</div>
+      <div class="db-card-desc">Scope 1, Scope 2, the main Scope 3 categories and PCAF financed emissions. Every figure shows its factor; a draft report is written from your entries.</div>
       <div class="db-card-tags"><span class="db-card-tag">GHG Protocol</span><span class="db-card-tag">PCAF</span><span class="db-card-tag">Scope 3</span></div>
       <button class="db-card-open">Open Tool →</button>
     </div>
@@ -4932,7 +4932,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="ghg-hdr">
  <div class="ghg-badge">SECTION 2 · SCOPE 1 · GHG PROTOCOL CHAPTER 5 · DIRECT EMISSIONS</div>
  <h2>Stationary Combustion <span class="s1-tag scope-tag">SCOPE 1</span></h2>
- <p>Emissions from fuel combustion in owned/controlled stationary sources — boilers, generators, DG sets. Emission factors sourced from IPCC AR6 and the published register.</p>
+ <p>Emissions from fuel combustion in owned/controlled stationary sources — boilers, generators, DG sets. Every factor's source and year is shown in the factor register and beside each result.</p>
  </div>
  <div class="ghg-card">
  <div class="ghg-card-title"><span></span> DIESEL / HSD (Diesel Generator Sets)</div>
@@ -5025,10 +5025,12 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="ghg-field">
  <label for="g-refrig-type">REFRIGERANT TYPE</label>
  <select id="g-refrig-type" onchange="ghg_live()">
- <option value="R22">R-22 (GWP: 1810)</option>
- <option value="R410A" selected>R-410A (GWP: 2088)</option>
- <option value="R32">R-32 (GWP: 675)</option>
- <option value="R134a">R-134a (GWP: 1430)</option>
+ <option value="R22">R-22 (GWP: 1960)</option>
+ <option value="R410A" selected>R-410A (GWP: 2256)</option>
+ <option value="R32">R-32 (GWP: 771)</option>
+ <option value="R134a">R-134a (GWP: 1530)</option>
+ <option value="R404A">R-404A (GWP: 4728)</option>
+ <option value="R407C">R-407C (GWP: 1908)</option>
  </select>
  </div>
  <div class="ghg-field">
@@ -5281,7 +5283,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  </div>
  <div class="ghg-field">
  <label for="g-pcaf2-src">DATA SOURCE / EVIDENCE</label>
- <input type="text" id="g-pcaf2-src" placeholder="e.g. Borrower disclosures, RBI data">
+ <input type="text" id="g-pcaf2-src" placeholder="e.g. Borrower disclosures, sector averages">
  </div>
  </div>
  </div>
@@ -6723,7 +6725,7 @@ canvas { display:block; max-width:100%; }
           </div>
         </div>
         <div class="cip-csa-grid3">
-          <div class="cip-form-group"><label for="csa-revenue" class="cip-label">Annual Revenue (€mn)</label><input class="cip-fi" id="csa-revenue" type="number" placeholder="e.g. 85000" placeholder="85000"></div>
+          <div class="cip-form-group"><label for="csa-revenue" class="cip-label">Annual Revenue (€mn)</label><input class="cip-fi" id="csa-revenue" type="number" placeholder="e.g. 850"></div>
           <div class="cip-form-group"><label for="csa-geo" class="cip-label">Primary Geography</label>
             <select class="cip-fi cip-select" id="csa-geo">
               <option>Singapore</option>
@@ -6739,7 +6741,7 @@ canvas { display:block; max-width:100%; }
               <option>Global</option>
             </select>
           </div>
-          <div class="cip-form-group"><label for="csa-intensity" class="cip-label">Carbon Intensity (tCO₂e / €mn revenue)</label><input class="cip-fi" id="csa-intensity" type="number" placeholder="e.g. 2.4" step="0.1" placeholder="2.4"></div>
+          <div class="cip-form-group"><label for="csa-intensity" class="cip-label">Carbon Intensity (tCO₂e / €mn revenue)</label><input class="cip-fi" id="csa-intensity" type="number" placeholder="e.g. 45" step="0.1"></div>
         </div>
 
         <div class="cip-st" style="margin-top:.25rem">Analysis Time Horizon</div>
@@ -6750,7 +6752,7 @@ canvas { display:block; max-width:100%; }
           <span class="cip-slider-val" id="csa-horizon-val">2035</span>
         </div>
 
-        <button class="cip-btn" onclick="cipRunCompanyScenario()" style="width:100%;margin-top:.25rem;padding:.7rem">▶ Run Company Scenario Analysis</button>
+        <button class="cip-btn" onclick="cipRunCompanyScenario()" style="width:100%;margin-top:.25rem;padding:.7rem">▶ Run scenario screening</button>
 
         <div id="csa-result" style="display:none">
           <div class="cip-csa-result">
@@ -6762,13 +6764,13 @@ canvas { display:block; max-width:100%; }
               <div class="cip-csa-impact-card"><div class="cip-csa-impact-val g" id="csa-opportunity">—</div><div class="cip-csa-impact-lbl">Green Opportunity<br>Pipeline (€mn)</div></div>
             </div>
 
-            <div class="cip-st" style="margin-top:.5rem">TCFD-Aligned Disclosure Text</div>
-            <div class="cip-csa-tcfd-label">Climate-Related Financial Disclosure (Draft)</div>
+            <div class="cip-st" style="margin-top:.5rem">Draft outline</div>
+            <div class="cip-csa-tcfd-label">Illustrative screening · complete the bracketed parts</div>
             <div class="cip-csa-tcfd" id="csa-tcfd-text">Running analysis…</div>
 
             <div style="display:flex;gap:.65rem;margin-top:.75rem;flex-wrap:wrap">
               <button class="cip-sage-btn" onclick="cipAskCompanyScenario()">Ask ReGenesis — Deepen Analysis</button>
-              <button class="cip-sage-btn" onclick="cipExportScenarioText()">⬇ Copy TCFD Text</button>
+              <button class="cip-sage-btn" onclick="cipExportScenarioText()">⬇ Copy draft</button>
             </div>
             <div class="cip-sage-out" id="cipo-csa" style="margin-top:.75rem;display:none"></div>
           </div>
@@ -7008,8 +7010,8 @@ canvas { display:block; max-width:100%; }
     <div class="cip-sec" id="cips-geo">
       <div class="cip-hdr">
         <div class="cip-h1">Geospatial Risk Intelligence</div>
-        <div class="cip-h1s">Interactive map · Plot assets · Climate hazard overlays · Leaflet + IPCC AR6</div>
-        <div class="cip-htags"><span class="cip-htag">Leaflet.js</span><span class="cip-htag">IPCC AR6</span><span class="cip-htag">Live Map</span></div>
+        <div class="cip-h1s">Plot assets against broad hazard zones, for a first look</div>
+        <div class="cip-htags"><span class="cip-htag">Indicative only</span></div>
       </div>
 
       <!-- Hazard Layer Toggles -->
@@ -7023,12 +7025,14 @@ canvas { display:block; max-width:100%; }
         <button class="cip-hz-btn cip-hz-clear"        onclick="cipHazardClearAll()">✕ Clear All</button>
       </div>
       <div class="cip-hz-legend" id="cip-hz-legend"></div>
+      <p style="font-size:.72rem;color:var(--ink-2);line-height:1.6;margin:.4rem 0 0">The zones are broad circles set by this tool, not IPCC data or site-level hazard modelling. Value at risk is a fixed share of the value you enter. Use a hazard data provider before making decisions.</p>
 
       <div class="cip-st" style="margin-top:.75rem">Add Asset to Map</div>
-      <div class="cip-geo-form" style="grid-template-columns:1fr 1fr 1fr 1fr auto">
+      <div class="cip-geo-form" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
         <div class="cip-form-group"><label for="cip-geo-name" class="cip-label">Asset Name</label><input class="cip-fi" id="cip-geo-name" placeholder="e.g. Rotterdam Terminal"></div>
-        <div class="cip-form-group"><label for="cip-geo-lat" class="cip-label">Latitude</label><input class="cip-fi" id="cip-geo-lat" placeholder="19.076" type="number" step="0.001"></div>
-        <div class="cip-form-group"><label for="cip-geo-lng" class="cip-label">Longitude</label><input class="cip-fi" id="cip-geo-lng" placeholder="72.877" type="number" step="0.001"></div>
+        <div class="cip-form-group"><label for="cip-geo-lat" class="cip-label">Latitude</label><input class="cip-fi" id="cip-geo-lat" placeholder="51.920" type="number" step="0.001"></div>
+        <div class="cip-form-group"><label for="cip-geo-lng" class="cip-label">Longitude</label><input class="cip-fi" id="cip-geo-lng" placeholder="4.480" type="number" step="0.001"></div>
+        <div class="cip-form-group"><label for="cip-geo-value" class="cip-label">Value (€mn, optional)</label><input class="cip-fi" id="cip-geo-value" type="number" min="0" placeholder="e.g. 40"></div>
         <div class="cip-form-group"><label for="cip-geo-type" class="cip-label">Asset Type</label>
           <select class="cip-fi cip-select" id="cip-geo-type">
             <option>Office</option><option>Manufacturing</option><option>Data Centre</option>
@@ -7120,7 +7124,7 @@ canvas { display:block; max-width:100%; }
 
         <div class="cip-st">Portfolio Exposure Matrix</div>
         <table class="cip-table" style="margin-bottom:1.25rem">
-          <thead><tr><th>Asset Class</th><th>AUM (Cr)</th><th>TCFD Rating</th><th>Climate Risk</th><th>Priority</th></tr></thead>
+          <thead><tr><th>Asset Class</th><th>AUM (€mn)</th><th>TCFD Rating</th><th>Climate Risk</th><th>Priority</th></tr></thead>
           <tbody>
             <tr><td>Infrastructure</td><td>€18,200</td><td><span class="cip-badge r">D / Critical</span></td><td>Very High</td><td><span class="cip-badge r">Immediate</span></td></tr>
             <tr><td>Private Equity</td><td>€15,600</td><td><span class="cip-badge a">C+ / High</span></td><td>High</td><td><span class="cip-badge a">6 months</span></td></tr>
@@ -7461,7 +7465,7 @@ canvas { display:block; max-width:100%; }
 
           <div class="cip-st">Portfolio Exposure Matrix</div>
           <table class="cip-table" style="margin-bottom:1.25rem">
-            <thead><tr><th>Asset Class</th><th>AUM (Cr)</th><th>TCFD Rating</th><th>Climate Risk</th><th>Priority</th></tr></thead>
+            <thead><tr><th>Asset Class</th><th>AUM (€mn)</th><th>TCFD Rating</th><th>Climate Risk</th><th>Priority</th></tr></thead>
             <tbody>
               <tr><td>Infrastructure</td><td>€18,200</td><td><span class="cip-badge r">D / Critical</span></td><td>Very High</td><td><span class="cip-badge r">Immediate</span></td></tr>
               <tr><td>Private Equity</td><td>€15,600</td><td><span class="cip-badge a">C+ / High</span></td><td>High</td><td><span class="cip-badge a">6 months</span></td></tr>
@@ -7531,8 +7535,8 @@ canvas { display:block; max-width:100%; }
             <div style="font-size:.78rem;color:var(--tx2)">Total Assets €45,000mn · Loan book €32,000mn · North Sea coastal focus</div>
           </div>
           <div class="cip-grid2">
-            <div class="cip-card"><div class="cip-card-t">📋 RBI Climate Risk Guidance</div><div class="cip-card-s">RBI's 2023 Draft Disclosure Framework requires banks to disclose financed emissions, physical risk exposure, and climate-adjusted credit risk by FY2025. Loan book screening underway.</div></div>
-            <div class="cip-card"><div class="cip-card-t">🏗 Stranded Loan Exposure</div><div class="cip-card-s">€4,800mn in SME manufacturing loans exposed to carbon price risk under 1.5°C scenario. PCAF Category 4 (business loans) — data collection initiated.</div></div>
+            <div class="cip-card"><div class="cip-card-t">📋 Supervisory expectations</div><div class="cip-card-s">The EBA Guidelines on the management of ESG risks apply from 11 January 2026 (small and non-complex institutions by 11 January 2027). Loan book screening underway.</div></div>
+            <div class="cip-card"><div class="cip-card-t">🏗 Stranded Loan Exposure</div><div class="cip-card-s">€4,800mn in SME manufacturing loans exposed to carbon price risk under 1.5°C scenario. PCAF business loans — data collection initiated.</div></div>
           </div>
           <div class="cip-sage">
             <div class="cip-sage-hdr">
@@ -7721,7 +7725,7 @@ window.cipSetOrg = function() {
 window.cipTpUpdate = function() {
   var aum = parseFloat(document.getElementById('tp-aum').value) || 0;
   var el = document.getElementById('ciptp-aum');
-  if (el && aum) el.textContent = '€' + aum.toLocaleString('en-IN') + ' Cr';
+  if (el && aum) el.textContent = '€' + aum.toLocaleString('en-GB') + ' mn';
 };
 
 window.cipCaseStudy = function(name, btn) {
@@ -7827,7 +7831,7 @@ function cipAutoNarrative(key, sc, force) {
   var mkt = localStorage.getItem('rg_market') || 'other';
   var mktCtx = {
     sg: 'Operating under MAS Environmental Risk Management guidelines and SGX mandatory IFRS S2 climate disclosures.',
-    au: 'Subject to mandatory AASB S2 climate disclosures (Group 1 from Jan 2025) and APRA CPS 229 Climate Vulnerability Assessment.',
+    au: 'Reporting under AASB S2, mandatory in phases (Group 1 from 1 January 2025, Group 2 from 1 July 2026, Group 3 from 1 July 2027). APRA-regulated entities also have CPG 229 guidance on climate risk.',
     eu: 'Reporting under ESRS with double materiality, plus EU Taxonomy Article 8 alignment KPIs.',
     other: 'Reporting under IFRS S2 / ISSB and TCFD recommendations.'
   }[mkt] || '';
@@ -8313,15 +8317,15 @@ function cipUpdateRiskTable() {
     var cy  = cipHazardScore('cyclone', a.lat, a.lng);
     var comp = (fl*0.25 + ht*0.20 + dr*0.15 + sl*0.20 + cy*0.20);
     var var_pct = Math.round(comp * 35);
-    var var_val = Math.round(a.valuation * comp * 0.35 / 100);
-    return '<tr><td>' + a.name + '</td><td style="font-size:.68rem;color:var(--tx3)">' + (a.type||'—') + '</td>' +
+    var var_val = Math.round(a.valuation * comp * 0.35); // value × the percentage beside it
+    return '<tr><td>' + rgEsc(a.name) + '</td><td style="font-size:.68rem;color:var(--tx3)">' + rgEsc(a.type||'—') + '</td>' +
       '<td>' + cipScoreLabel(fl) + '</td>' +
       '<td>' + cipScoreLabel(ht) + '</td>' +
       '<td>' + cipScoreLabel(dr) + '</td>' +
       '<td>' + cipScoreLabel(sl) + '</td>' +
       '<td>' + cipScoreLabel(cy) + '</td>' +
       '<td>' + cipScoreLabel(comp) + '</td>' +
-      '<td style="font-family:var(--mono);font-size:.7rem;color:var(--am)">' + var_pct + '% (~€' + (var_val||'—') + 'Cr)</td></tr>';
+      '<td style="font-family:var(--mono);font-size:.7rem;color:var(--am)">' + var_pct + '%' + (a.valuation ? ' (~€' + var_val + ' mn)' : '') + '</td></tr>';
   }).join('');
 }
 
@@ -8339,12 +8343,12 @@ function cipGeoInit() {
   }).addTo(_CIP_MAP);
   // Pre-load sample assets
   var samples = [
-    { name:'Hamburg Office',        lat:53.551, lng:9.993,   risk:'Low',    type:'Office',           valuation:850 },
-    { name:'Dublin Data Centre',    lat:53.350, lng:-6.260,  risk:'Medium', type:'Data Centre',      valuation:1200 },
-    { name:'Rotterdam Port Terminal',lat:51.920,lng:4.480,   risk:'High',   type:'Port / Logistics', valuation:3400 },
-    { name:'Brisbane Manufacturing',lat:-27.470,lng:153.030, risk:'Medium', type:'Manufacturing',    valuation:2100 }
+    { name:'Hamburg Office (sample)',        lat:53.551, lng:9.993,   risk:'Low',    type:'Office',           valuation:850 },
+    { name:'Dublin Data Centre (sample)',    lat:53.350, lng:-6.260,  risk:'Medium', type:'Data Centre',      valuation:1200 },
+    { name:'Rotterdam Port Terminal (sample)',lat:51.920,lng:4.480,   risk:'High',   type:'Port / Logistics', valuation:3400 },
+    { name:'Brisbane Manufacturing (sample)',lat:-27.470,lng:153.030, risk:'Medium', type:'Manufacturing',    valuation:2100 }
   ];
-  samples.forEach(function(a){ cipAddMarker(a.name, a.lat, a.lng, a.risk, a.type, a.valuation); });
+  samples.forEach(function(a){ cipAddMarker(a.name, a.lat, a.lng, a.risk, a.type, a.valuation); _CIP_ASSETS[_CIP_ASSETS.length - 1] && (_CIP_ASSETS[_CIP_ASSETS.length - 1].sample = true); });
   cipUpdateAssetList();
   cipUpdateRiskTable();
 }
@@ -8356,13 +8360,13 @@ function cipAddMarker(name, lat, lng, risk, type, valuation) {
   var fl  = cipHazardScore('flood',   lat, lng);
   var ht  = cipHazardScore('heat',    lat, lng);
   var popup = '<div style="font-family:sans-serif;font-size:12px;min-width:180px">' +
-    '<strong>' + name + '</strong><br>' +
-    '<span style="color:var(--ink-2)">' + (type||'Asset') + '</span><br>' +
+    '<strong>' + rgEsc(name) + '</strong><br>' +
+    '<span style="color:var(--ink-2)">' + rgEsc(type||'Asset') + '</span><br>' +
     '<hr style="border-color:var(--line-2);margin:4px 0">' +
     'Composite Risk: <strong style="color:' + color + '">' + risk + '</strong><br>' +
     'Flood Score: ' + (fl*100).toFixed(0) + '%<br>' +
     'Heat Score: ' + (ht*100).toFixed(0) + '%<br>' +
-    (valuation ? 'Valuation: €' + valuation + ' Cr' : '') + '</div>';
+    (valuation ? 'Value: €' + valuation + ' mn' : '') + '</div>';
   var marker = L.circleMarker([lat, lng], {
     radius:9, fillColor:color, color:'rgba(0,0,0,.4)', weight:2, fillOpacity:.9
   }).addTo(_CIP_MAP);
@@ -8376,10 +8380,15 @@ window.cipGeoAdd = function() {
   var lng  = parseFloat((document.getElementById('cip-geo-lng') || {}).value);
   var type = (document.getElementById('cip-geo-type') || {}).value || 'Office';
   if (!name || isNaN(lat) || isNaN(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) { rgToast('Enter an asset name and valid coordinates (lat −90..90, lng −180..180)', true); return; }
-  cipAddMarker(name, lat, lng, 'Medium', type, 500);
+  // The samples make way for the reader's first real asset.
+  for (var i = _CIP_ASSETS.length - 1; i >= 0; i--) if (_CIP_ASSETS[i].sample) cipRemoveAsset(i);
+  var value = parseFloat((document.getElementById('cip-geo-value') || {}).value);
+  var comp = [['flood',0.25],['heat',0.20],['drought',0.15],['slr',0.20],['cyclone',0.20]].reduce(function(t,h){ return t + cipHazardScore(h[0], lat, lng) * h[1]; }, 0);
+  var level = comp >= 0.7 ? 'Critical' : comp >= 0.45 ? 'High' : comp >= 0.25 ? 'Medium' : 'Low';
+  cipAddMarker(name, lat, lng, level, type, value > 0 ? value : 0);
   cipUpdateAssetList();
   cipUpdateRiskTable();
-  ['cip-geo-name','cip-geo-lat','cip-geo-lng'].forEach(function(id){
+  ['cip-geo-name','cip-geo-lat','cip-geo-lng','cip-geo-value'].forEach(function(id){
     var el = document.getElementById(id); if (el) el.value = '';
   });
 };
@@ -8424,8 +8433,9 @@ var _CSA_SC_PARAMS = {
 window.cipRunCompanyScenario = function() {
   var name     = (document.getElementById('csa-name')      || {}).value || 'Company';
   var sector   = (document.getElementById('csa-sector')    || {}).value || 'Manufacturing';
-  var revenue  = parseFloat((document.getElementById('csa-revenue')  || {}).value) || 85000;
-  var intensity= parseFloat((document.getElementById('csa-intensity')|| {}).value) || 2.4;
+  var revenue  = parseFloat((document.getElementById('csa-revenue')  || {}).value);
+  var intensity= parseFloat((document.getElementById('csa-intensity')|| {}).value);
+  if (!(revenue > 0) || !(intensity >= 0)) { rgToast('Enter annual revenue and carbon intensity first', true); return; }
   var horizon  = parseInt((document.getElementById('csa-horizon')    || {}).value) || 2035;
   var sc       = _CIP_SC || 'nze';
   var p        = _CSA_SC_PARAMS[sc] || _CSA_SC_PARAMS.nze;
@@ -8436,7 +8446,7 @@ window.cipRunCompanyScenario = function() {
 
   // Carbon cost exposure
   var totalEmissions = revenue * intensity;
-  var carbonCostRisk = totalEmissions * p.carbon_price_2035 * yfrac / 10000; // €mn
+  var carbonCostRisk = totalEmissions * p.carbon_price_2035 * yfrac / 1e6; // tonnes × €/t → €mn
 
   // Revenue at risk: transition + physical combined
   var transRisk = p.trisk * yfrac;
@@ -8458,44 +8468,51 @@ window.cipRunCompanyScenario = function() {
   var setEl2 = function(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; };
   var setClass = function(id, c) { var e = document.getElementById(id); if (e) { e.className = 'cip-csa-impact-val ' + c; } };
   setEl2('csa-rev-risk',  revAtRisk + '%');   setClass('csa-rev-risk', rClass);
-  setEl2('csa-capex',     '€' + capex.toLocaleString('en-IN') + ' Cr');
-  setEl2('csa-stranded',  '€' + stranded.toLocaleString('en-IN') + ' Cr');
-  setEl2('csa-opportunity','€' + opp.toLocaleString('en-IN') + ' Cr');
+  setEl2('csa-capex',     '€' + capex.toLocaleString('en-GB') + ' mn');
+  setEl2('csa-stranded',  '€' + stranded.toLocaleString('en-GB') + ' mn');
+  setEl2('csa-opportunity','€' + opp.toLocaleString('en-GB') + ' mn');
 
   // Title
   setEl2('csa-result-title', p.name + ' · ' + name + ' · ' + horizon);
 
-  // TCFD disclosure text
+  // A draft outline: the estimate, and a named gap for everything only the company knows.
+  var mn = function(v){ return '€' + (Math.round(v * 10) / 10).toLocaleString('en-GB') + ' mn'; };
   var tcfd = [
-    'CLIMATE-RELATED FINANCIAL DISCLOSURES — ' + name.toUpperCase(),
-    'Prepared under TCFD framework · IFRS S2 aligned · Scenario: ' + p.name,
+    'CLIMATE SCENARIO SCREENING — ' + name.toUpperCase(),
+    'Scenario: ' + p.name + ' · Horizon: 2025–' + horizon + ' · ' + sector,
+    'Illustrative estimate from fixed assumptions. Not a finished disclosure.',
     '─────────────────────────────────────────────────────',
     '',
     'GOVERNANCE',
-    'The Board of ' + name + ' maintains oversight of climate-related risks and opportunities',
-    'through a dedicated Climate Risk Committee with quarterly reporting cadence.',
+    '[to be completed: who oversees climate-related risks and opportunities, and how often]',
     '',
-    'STRATEGY — Scenario: ' + p.name + ' | Horizon: 2025–' + horizon,
-    'Under this scenario, ' + name + ' faces an estimated ' + revAtRisk + '% revenue at risk',
-    'by ' + horizon + ', primarily driven by ' + (p.trisk > p.prisk ? 'transition risks (carbon pricing, policy)' : 'physical risks (heat, flood, water stress)') + '.',
-    'Required transition capital expenditure is estimated at €' + capex.toLocaleString('en-IN') + ' Cr',
-    'to decarbonise operations in line with sector pathways.',
+    'STRATEGY',
+    'Screening estimate by ' + horizon + ':',
+    '  • Revenue at risk: ' + revAtRisk + '% of annual revenue',
+    '  • Transition capital expenditure: ' + mn(capex),
+    '  • Stranded asset exposure: ' + mn(stranded),
+    '  • Green revenue opportunity: ' + mn(opp),
+    '  • Carbon cost: ' + mn(carbonCostRisk) + ' at €' + p.carbon_price_2035 + '/tCO₂e',
+    'Larger driver in this scenario: ' + (p.trisk > p.prisk ? 'transition (carbon pricing, policy)' : 'physical (heat, flood, water stress)') + '.',
+    '[to be completed: the risks that apply to your sites and products, and their effect on the business model]',
     '',
     'RISK MANAGEMENT',
-    'Transition Risk: ' + (p.trisk * 100).toFixed(0) + '% scenario severity index',
-    '  • Carbon cost exposure: €' + Math.round(carbonCostRisk).toLocaleString('en-IN') + ' Cr at €' + p.carbon_price_2035 + '/tCO₂e implied price',
-    '  • Policy risk: ' + (sector.includes('Energy') || sector.includes('Manufacturing') ? 'HIGH — sector directly exposed to carbon regulation' : 'MEDIUM — indirect policy exposure'),
-    'Physical Risk: ' + (p.prisk * 100).toFixed(0) + '% scenario severity index',
-    '  • Assets at risk: see Geospatial Risk Intelligence module',
-    '  • Estimated stranded asset exposure: €' + stranded.toLocaleString('en-IN') + ' Cr',
+    '[to be completed: how climate risks are identified, assessed and monitored]',
     '',
-    'METRICS & TARGETS',
-    '  • Carbon intensity: ' + intensity + ' tCO₂e per €mn revenue',
-    '  • Total Scope 1+2+3 estimate: ' + Math.round(totalEmissions).toLocaleString('en-IN') + ' tCO₂e/yr',
-    '  • SBTi 1.5°C pathway reduction required by 2030: −42% vs. baseline',
-    '  • Green revenue opportunity pipeline by ' + horizon + ': €' + opp.toLocaleString('en-IN') + ' Cr',
+    'METRICS AND TARGETS',
+    '  • Carbon intensity entered: ' + intensity + ' tCO₂e per €mn revenue',
+    '  • Emissions implied: ' + Math.round(totalEmissions).toLocaleString('en-GB') + ' tCO₂e a year',
+    '[to be completed: targets, base year and progress]',
     '',
-    'Generated by ReGenesis Impact Platform · NGFS Phase V · IPCC AR6 · ' + new Date().toISOString().slice(0,10)
+    'HOW THE ESTIMATE IS MADE',
+    'f = (horizon − 2025) / 25. Carbon cost = emissions × price × f. Revenue at risk =',
+    'f × (12% × transition severity + 8% × physical severity) + carbon cost / revenue, capped at 65%.',
+    'Capital expenditure = revenue × transition severity × f × 8%. Stranded assets and',
+    'opportunity are fixed shares of revenue for each scenario. The severities, shares and',
+    'prices are this tool\'s own assumptions. This is not NGFS or IPCC model output, and not',
+    'on its own the scenario analysis IFRS S2 asks for.',
+    '',
+    'ReGenesis Impact · ' + new Date().toISOString().slice(0,10)
   ].join('\n');
 
   var tcfdEl = document.getElementById('csa-tcfd-text');
@@ -8510,16 +8527,18 @@ window.cipRunCompanyScenario = function() {
 
 window.cipExportScenarioText = function() {
   var el = document.getElementById('csa-tcfd-text'); if (!el) return;
-  try { navigator.clipboard.writeText(el.textContent).then(function(){ rgToast('TCFD disclosure copied to clipboard'); }); }
+  try { navigator.clipboard.writeText(el.textContent).then(function(){ rgToast('Draft copied to clipboard'); }); }
   catch(e) { rgToast('Select and copy the text manually', true); }
 };
 
 window.cipAskCompanyScenario = function() {
   var d = window._CSA_LAST;
   if (!d) { rgToast('Run the analysis first', true); return; }
-  var prompt = 'Company-specific climate scenario analysis for ' + d.name + ' (' + d.sector + '). Scenario: ' + d.scenario + '. Time horizon: ' + d.horizon + '. Revenue at risk: ' + d.revAtRisk + '%. Required capex: €' + d.capex + 'Cr. Stranded assets: €' + d.stranded + 'Cr. Green opportunity: €' + d.opp + 'Cr. Please provide: 1) Sector-specific transition pathway, 2) Top 3 strategic recommendations, 3) Investor disclosure language under IFRS S2, 4) Key KPIs to track.';
-  var outEl = document.getElementById('cipo-csa');
-  if (outEl) { outEl.style.display = 'block'; outEl.textContent = '⏳ Generating analysis…'; }
+  var prompt = 'A company has run a simple screening estimate. Company: ' + d.name + ' (' + d.sector + '). Scenario: ' + d.scenario + '. Horizon: ' + d.horizon +
+    '. Estimates: revenue at risk ' + d.revAtRisk + '%, transition capital expenditure EUR ' + d.capex + ' mn, stranded assets EUR ' + d.stranded + ' mn, green opportunity EUR ' + d.opp + ' mn. ' +
+    'These come from fixed multipliers, not a climate model: treat them as illustrative, not forecasts. ' +
+    'Give: 1) the transition and physical risks usual for this sector, 2) three actions to consider, 3) what IFRS S2 paragraph 22 (climate resilience) asks for that this screening does not provide, 4) indicators to track. ' +
+    'Do not invent facts about the company.';
   call_sage_ai('cipo-csa', 'cipo-csa', prompt);
 };
 
@@ -12568,23 +12587,24 @@ document.addEventListener('DOMContentLoaded', function() {
      other: 'IFRS S2 / ISSB, GHG Protocol Corporate Standard, TCFD recommendations'
    }[mkt] || 'IFRS S2, GHG Protocol';
 
-   var prompt = 'Generate a formal, audit-ready GHG Inventory Report for ' + org + ' (' + sector + '), reporting period: ' + period + '.\n\n' +
-     'Emissions Data:\n' +
-     '• Scope 1 (Direct):         ' + s1    + ' tCO₂e\n' +
-     '• Scope 2 (Location-based): ' + s2    + ' tCO₂e\n' +
-     '• Scope 3 (Value chain):    ' + s3    + ' tCO₂e\n' +
-     '• TOTAL:                    ' + total + ' tCO₂e\n' +
-     '• GHG Intensity:            ' + intens + '\n\n' +
-     'Applicable regulatory frameworks: ' + mktFramework + '\n\n' +
-     'Include these sections:\n' +
-     '1. **Executive Summary** — headline inventory, key trends, net-zero commitment\n' +
-     '2. **Methodology** — GHG Protocol Corporate Standard, IPCC AR6 GWP100, consolidation approach\n' +
-     '3. **Scope-by-Scope Breakdown** — sources, calculation approach, data quality\n' +
-     '4. **Regulatory Alignment** — how this inventory satisfies the applicable frameworks above, specific paragraph references\n' +
-     '5. **Intensity & Benchmarks** — intensity metric, sector comparison, year-on-year commentary\n' +
-     '6. **Data Quality & Verification** — assurance level, third-party verification status, audit trail\n' +
-     '7. **Next Steps** — top 3 emission reduction priorities\n\n' +
-     'Tone: Professional, board-ready. ~500 words. Bold section headers.';
+   var r = ghg_compute();
+   var given = function(label, id) {
+     var e = document.getElementById(id); if (!e || !String(e.value).trim()) return '';
+     return '• ' + label + ': ' + (e.tagName === 'SELECT' ? e.options[e.selectedIndex].text : e.value.trim()) + '\n';
+   };
+   var lines = r.lines.map(function(l) {
+     return '• ' + l[0] + ', ' + l[1] + ': ' + l[2] + ' = ' + l[3].toFixed(2) + ' tCO2e (data quality ' + l[6] + ' of 5, 1 is best)';
+   }).join('\n');
+   var prompt = 'Draft a GHG inventory report for ' + org + ', reporting period ' + period + '. Frameworks the reader works to: ' + mktFramework + '.\n\n' +
+     'Totals (tCO2e): Scope 1 ' + s1 + ', Scope 2 location-based ' + s2 + ', Scope 3 ' + s3 + ', total ' + total + '. Intensity: ' + intens + '.\n\n' +
+     'Calculation lines:\n' + (lines || '(no activity data entered)') + '\n\n' +
+     'Details entered:\n' +
+     given('Sector', 'g-sector') + given('Base year', 'g-baseyear') + given('Consolidation approach', 'g-consolidation') +
+     given('External verification', 'g-verification') + given('Scope 3 screening', 'g-scope3-screened') + given('Exclusions', 'g-exclusions') +
+     given('Recalculation policy', 'g-recalc-policy') + given('Downstream notes', 'g-downstream-notes') + '\n' +
+     'Sections: summary; boundary and method; results by scope; what is missing or weak in this inventory; next steps. About 500 words.\n\n' +
+     'Use only the information above. Where something is needed and not given, write [to be completed: what is needed]. ' +
+     'Do not invent targets, commitments, trends, sector comparisons or verification. Do not say the inventory satisfies, complies with or is assured against any framework.';
 
    call_sage_ai('ghg-ai-report', 'ghg-ai-report-text', prompt);
    var rpt = document.getElementById('ghg-ai-report');
@@ -14018,7 +14038,7 @@ window.issb_backToForm = function() {
      var origIdx=_s3Suppliers.indexOf(s);
      return '<div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:.6rem;padding:.55rem .5rem;background:var(--bg-sunk);border-radius:var(--r-2);margin-bottom:.4rem;font-size:.75rem;align-items:center">' +
        '<span style="color:var(--cream)">'+escS(s.name)+'</span><span style="color:var(--ink-2)">'+escS(s.sector)+'</span>' +
-       '<span style="color:var(--warn)">€'+s.spend.toLocaleString()+'Cr</span>' +
+       '<span style="color:var(--warn)">€'+s.spend.toLocaleString()+' mn</span>' +
        '<span style="color:'+(s.ghg>0?'var(--crit-tx)':'var(--ink-2)')+'">'+( s.ghg>0?s.ghg.toLocaleString()+' t':'Not reported')+'</span>' +
        '<select aria-label="Engagement status" onchange="s3SetStatus('+origIdx+',this.value)" style="background:var(--bg-sunk);border:1px solid rgba(var(--acc-rgb),.2);color:'+sc+';border-radius:var(--r-2);font-size:.68rem;padding:.15rem .3rem">'+
          ['Not contacted','Engaged','Committed'].map(function(st){ return '<option'+(s.status===st?' selected':'')+'>'+st+'</option>'; }).join('')+'</select>' +
@@ -14062,7 +14082,7 @@ window.issb_backToForm = function() {
    if(!wrap||!out) return;
    wrap.style.display='block';
    out.innerHTML='<em style="color:var(--ink-2)">Drafting engagement letter…</em>';
-   var prompt='Write a formal supply chain sustainability engagement letter from '+buyer+' to supplier '+supplier+' ('+sector+'). Request type: '+type+'. Annual spend: €'+spend+' Cr. Estimated GHG: '+ghg+' tCO₂e. Response deadline: '+deadline+'. CDP Supply Chain format. Include: why we are requesting, data/commitment needed, GHG Protocol Cat 1 reference, SBTi supplier expectations, next steps. Formal but collaborative tone. ~350 words.';
+   var prompt='Write a formal supply chain sustainability engagement letter from '+buyer+' to supplier '+supplier+' ('+sector+'). Request type: '+type+'. Annual spend: EUR '+spend+' mn. Estimated GHG: '+ghg+' tCO₂e. Response deadline: '+deadline+'. CDP Supply Chain format. Include: why we are requesting, data/commitment needed, GHG Protocol Cat 1 reference, SBTi supplier expectations, next steps. Formal but collaborative tone. ~350 words.';
    call_sage_ai('s3-engage-sage-wrap','s3-engage-sage-out',prompt);
  };
 
