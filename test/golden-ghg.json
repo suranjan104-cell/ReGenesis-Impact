@@ -107,13 +107,13 @@
     ],
     [
      "S3 Cat 15",
-     "PCAF corporate lending · WACI",
+     "Listed equity & corporate bonds · WACI",
      "$250mn × 150 t/$mn",
      37500
     ],
     [
      "S3 Cat 15",
-     "PCAF real estate / mortgages",
+     "Business loans & unlisted equity",
      "$120mn × 25 t/$mn",
      3000
     ]
@@ -215,19 +215,19 @@
     ],
     [
      "S3 Cat 15",
-     "PCAF corporate lending · WACI",
+     "Listed equity & corporate bonds · WACI",
      "$250mn × 175 t/$mn",
      43750
     ],
     [
      "S3 Cat 15",
-     "PCAF real estate / mortgages",
+     "Business loans & unlisted equity",
      "$120mn × 31 t/$mn",
      3720
     ],
     [
      "S3 Cat 15",
-     "PCAF project finance",
+     "Mortgages / project finance",
      "$60mn × 0.042 t/$mn",
      2.52
     ]
@@ -329,13 +329,13 @@
     ],
     [
      "S3 Cat 15",
-     "PCAF corporate lending · WACI",
+     "Listed equity & corporate bonds · WACI",
      "$250mn × 150 t/$mn",
      37500
     ],
     [
      "S3 Cat 15",
-     "PCAF real estate / mortgages",
+     "Business loans & unlisted equity",
      "$120mn × 25 t/$mn",
      3000
     ]
@@ -353,19 +353,19 @@
    "lines": [
     [
      "S3 Cat 15",
-     "PCAF corporate lending · WACI",
+     "Listed equity & corporate bonds · WACI",
      "$250mn × 150 t/$mn",
      37500
     ],
     [
      "S3 Cat 15",
-     "PCAF real estate / mortgages",
+     "Business loans & unlisted equity",
      "$120mn × 25 t/$mn",
      3000
     ],
     [
      "S3 Cat 15",
-     "PCAF project finance",
+     "Mortgages / project finance",
      "$60mn × 0.035 t/$mn",
      2.1
     ]
@@ -570,5 +570,5 @@
    ]
   }
  ],
- "csv": "Category,Subcategory,Activity,Amount,Unit,Emission Factor,EF Unit,tCO2e,Source,EF Reference\r\nOrg Details,Entity,Organisation Name,Organisation,,,,,,\r\nOrg Details,Entity,Reporting Period,—,,,,,,\r\nOrg Details,Entity,Base Year,—,,,,,,\r\nOrg Details,Entity,Sector,—,,,,,,\r\nOrg Details,Entity,Employees,320,FTE,,,,,\r\nScope 1,Stationary,Diesel,12000,litres,—,kgCO2e/litre,0,—,DEFRA 2024\r\nScope 1,Stationary,Natural Gas,4500,GJ,—,kgCO2e/GJ,0,—,DEFRA 2024\r\nScope 1,Stationary,LPG,800,kg,—,kgCO2e/kg,0,—,DEFRA 2024\r\nScope 1,Mobile,Petrol (Fleet),45000,litres,2.31,kgCO2e/litre,103.95,—,DEFRA 2024\r\nScope 1,Mobile,Diesel (Fleet),30000,litres,2.68,kgCO2e/litre,80.4,—,DEFRA 2024\r\nScope 1,Fugitive,Refrigerants,500,kg,R410A,GWP100,1128,—,IPCC AR6\r\nScope 2,Purchased Electricity (LB),2400,MWh,—,tCO2e/MWh,0,—,IEA 2024\r\nScope 2,Purchased Heat/Steam,900,GJ,—,tCO2e/GJ,0,—,DEFRA 2024\r\nScope 3,Cat 1 Purchased Goods,18,USD mn,—,tCO2e/USD mn,6300,,Spend-based EEIO\r\nScope 3,Cat 5 Waste,140,tonnes,0.467,tCO2e/tonne,65.38,—,DEFRA 2024\r\nScope 3,Cat 6 Air Travel,1250000,PKM,0.0001,tCO2e/PKM,125,—,DEFRA 2024 RFI\r\nScope 3,Cat 7 Commuting,22×—×employees,km×days,0.17,kgCO2e/km,287.23,,DEFRA 2024\r\nTotals,Scope 1,,—,tCO2e,,,,,\r\nTotals,Scope 2 (Location-based),,—,tCO2e,,,,,\r\nTotals,Scope 2 (Market-based),,—,tCO2e,,,,,\r\nTotals,Scope 3 (Selected),,—,tCO2e,,,,,\r\nTotals,TOTAL,,—,tCO2e,,,,,\r\nTotals,Intensity,,—,tCO2e/USD bn,,,,,"
+ "csv": "Category,Subcategory,Activity,Amount,Unit,Emission Factor,EF Unit,tCO2e,Source,EF Reference\r\nOrg Details,Entity,Organisation Name,Organisation,,,,,,\r\nOrg Details,Entity,Reporting Period,—,,,,,,\r\nOrg Details,Entity,Base Year,—,,,,,,\r\nOrg Details,Entity,Sector,—,,,,,,\r\nOrg Details,Entity,Employees,320,FTE,,,,,\r\nScope 1,Stationary,Diesel,12000,litres,—,kgCO2e/litre,0,—,DEFRA 2024\r\nScope 1,Stationary,Natural Gas,4500,GJ,—,kgCO2e/GJ,0,—,DEFRA 2024\r\nScope 1,Stationary,LPG,800,kg,—,kgCO2e/kg,0,—,DEFRA 2024\r\nScope 1,Mobile,Petrol (Fleet),45000,litres,2.31,kgCO2e/litre,103.95,—,DEFRA 2024\r\nScope 1,Mobile,Diesel (Fleet),30000,litres,2.68,kgCO2e/litre,80.4,—,DEFRA 2024\r\nScope 1,Fugitive,Refrigerants,500,kg,R410A,GWP100,1128,—,IPCC 2021\r\nScope 2,Purchased Electricity (LB),2400,MWh,—,tCO2e/MWh,0,—,Central Electricity Authority (India) 2024\r\nScope 2,Purchased Heat/Steam,900,GJ,—,tCO2e/GJ,0,—,DEFRA 2024\r\nScope 3,Cat 1 Purchased Goods,18,USD mn,—,tCO2e/USD mn,6300,,Unsourced placeholder\r\nScope 3,Cat 5 Waste,140,tonnes,0.467,tCO2e/tonne,65.38,—,DEFRA 2024\r\nScope 3,Cat 6 Air Travel,1250000,PKM,0.0001,tCO2e/PKM,125,—,DEFRA 2024\r\nScope 3,Cat 7 Commuting,22×—×employees,km×days,0.17,kgCO2e/km,287.23,,DEFRA 2024\r\nTotals,Scope 1,,—,tCO2e,,,,,\r\nTotals,Scope 2 (Location-based),,—,tCO2e,,,,,\r\nTotals,Scope 2 (Market-based),,—,tCO2e,,,,,\r\nTotals,Scope 3 (Selected),,—,tCO2e,,,,,\r\nTotals,TOTAL,,—,tCO2e,,,,,\r\nTotals,Intensity,,—,tCO2e/USD bn,,,,,"
 }

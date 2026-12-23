@@ -43,12 +43,23 @@ for (const f of reg.factors) {
   };
 }
 
+/* Who each factor is from, in a few words, for exports that cannot wait on
+   the factors.json fetch. */
+const src = {};
+for (const f of reg.factors) {
+  const p = f.source.publisher;
+  src[f.id] = p === 'Not established' ? 'Unsourced placeholder'
+    : p === 'ReGenesis Impact' ? 'ReGenesis Impact assumption'
+    : p + (f.vintage ? ' ' + f.vintage : '');
+}
+
 const body = [
   START,
   '  // Regenerate: node knowledge/sync-factors.mjs   ·   Verify: --check',
   `  // ${reg.count} factors · oldest vintage in use ${reg.oldestVintage ?? 'none dated'}`,
   '  var RG_FACTORS = ' + JSON.stringify(values, null, 2).split('\n').join('\n  ') + ';',
   '  var RG_FACTOR_META = ' + JSON.stringify(meta) + ';',
+  '  var RG_FACTOR_SRC = ' + JSON.stringify(src) + ';',
   '  // Fail loudly rather than compute emissions against a missing factor.',
   '  function EF(id) {',
   '    if (!(id in RG_FACTORS)) throw new Error("unknown emission factor: " + id);',
