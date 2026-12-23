@@ -46,6 +46,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);font-
     <a class="brand" href="./"><svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.2C24.8 8.4 27.2 19 16 28.8C4.8 19 7.2 8.4 16 3.2Z" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M16 28.8L16 11.5M16 22L22.6 16.6M16 22L9.4 16.6M16 15.5L21.4 10.4M16 15.5L10.6 10.4" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><circle cx="16" cy="22" r="1.9" style="fill:currentColor"/><circle cx="16" cy="15.5" r="1.9" style="fill:currentColor"/><circle cx="16" cy="8.9" r="3.3" style="fill:var(--eu, currentColor)"/></svg><span>ReGenesis Impact</span></a><span class="sep">/</span>
     <span class="go"><a class="btn ink" href="app/">What do I owe? →</a></span>
   </header>
+  <main id="main">
 <h1>Privacy notice</h1>
 <p class="lede">What ReGenesis Impact collects, why, where it goes, and the choices you have.</p>
 <p class="meta">Effective 23 December 2026 · Controller: ReGenesis Impact, <span class="ph">[registered entity name and address]</span> · Contact: <a href="mailto:info@regenesisimpact.in">info@regenesisimpact.in</a></p>
@@ -62,7 +63,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);font-
 <p>Tool inputs, drafts, your evidence ledger, Workspace answers, IMM portfolio data and simulator holdings are saved in your browser’s local storage (for example the keys <code>rg_autosave_v1</code>, <code>rg_ledger_v1</code>, <code>rg_entity_v1</code>, <code>rg-imm-platform-v1</code>, <code>rg_credits_v1</code>, <code>rg_sage_hist</code>). They are not transmitted to us. Anyone with access to your browser profile can see them; clearing your browser’s site data removes them.</p>
 
 <h2>What leaves your device, and why</h2>
-<div class="tbl"><table>
+<div class="tbl" tabindex="0" role="region" aria-label="What we collect"><table>
 <thead><tr><th>Data</th><th>When</th><th>Purpose and legal basis</th><th>Kept for</th></tr></thead>
 <tbody>
 <tr><td>Your Ask ReGenesis question, recent conversation and any document text you attach (up to a few thousand characters)</td><td>When you use Ask ReGenesis</td><td>To generate the answer (performance of the service you request). Sent through our Cloudflare worker to Groq, which runs an open-weights Llama model.</td><td>Not stored by us unless you allowed analytics (see next row); the provider’s own retention terms apply</td></tr>
@@ -93,6 +94,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);font-
 
 <h2>Changes</h2>
 <p>If we change how data is handled, we will update this page and its effective date.</p>
+  </main>
 <footer><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:info@regenesisimpact.in">info@regenesisimpact.in</a></footer>
 </div>
 </body>

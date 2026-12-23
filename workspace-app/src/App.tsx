@@ -142,7 +142,7 @@ export function App() {
         <span className="mast-sep" aria-hidden>/</span>
         <span className="mast-where">Workspace</span>
         <div className="mast-right">
-          <button type="button" className="btn ghost pal-btn" onClick={() => setPal(true)} aria-keyshortcuts="Control+K Meta+K">
+          <button type="button" className="btn ghost pal-btn" aria-label="Search" onClick={() => setPal(true)} aria-keyshortcuts="Control+K Meta+K">
             <Search size={14} /><span>Search</span><kbd>{navigator.platform.includes('Mac') ? '⌘' : 'Ctrl'} K</kbd>
           </button>
           <button type="button" className="btn icon" onClick={flipTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>

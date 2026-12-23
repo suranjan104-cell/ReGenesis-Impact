@@ -262,6 +262,7 @@ ${CHART_CSS}
     <a class="brand" href="../">${BRAND_MARK}<span>ReGenesis Impact</span></a><span class="sep">/</span><span class="where">Research</span>
     <span class="go"><a class="btn ink" href="../app/">What do I owe? →</a></span>
   </header>
+  <main id="main">
   ${isDraft ? `<div class="draft" role="note"><b>Draft.</b> ${pending.length} of ${order.length} sources have been checked only against a search excerpt of the publisher's page, not the full document. They are marked below. This page is not indexed until every figure is verified at its source.</div>` : ''}
   ${body}
   <section aria-labelledby="sources-h">
@@ -269,11 +270,15 @@ ${CHART_CSS}
     <p class="byline">${order.length} sources, numbered in the order they are first cited. Every figure on this page links to one.</p>
     ${sourcesHtml}
   </section>
-  <div class="foot"><p>Educational analysis, not investment or legal advice. Figures are as published by each source on the date given; verify against the source before relying on them.</p></div>
+  </main>
+  <footer class="foot"><p>Educational analysis, not investment or legal advice. Figures are as published by each source on the date given; verify against the source before relying on them.</p></footer>
 </div>
 </body>
 </html>
 `;
-writeFileSync(join(root, 'research', `${slug}.html`), html);
+// Wide tables scroll sideways, so keyboard users must be able to focus them.
+let tables = 0;
+const out = html.replace(/<div class="tbl">/g, () => `<div class="tbl" tabindex="0" role="region" aria-label="Data table ${++tables}">`);
+writeFileSync(join(root, 'research', `${slug}.html`), out);
 console.log(`✓ research/${slug}.html — ${data.figures.length} figures, ${order.length} sources cited`
   + (isDraft ? ` · DRAFT: ${pending.length} awaiting primary verification (noindex)` : ' · published'));

@@ -110,6 +110,7 @@ details p{margin:.6rem 0 0;color:var(--ink-2);font-size:.93rem}
     <a class="brand" href="../">${BRAND_MARK}<span>ReGenesis Impact</span></a><span class="sep">/</span><span class="where">Guides</span>
     <span class="go"><a class="btn ink" href="../app/">What do I owe? →</a></span>
   </header>
+  <main id="main">
   <div class="eyebrow">${esc(g.market)} · Guide · Updated ${today}</div>
   <h1>${esc(g.title)}</h1>
   <p class="intro">${esc(g.intro)}</p>
@@ -126,13 +127,14 @@ details p{margin:.6rem 0 0;color:var(--ink-2);font-size:.93rem}
   </nav>
   <p class="aside">No sign-up · runs in your browser · EU, Australian and Singapore frameworks built in</p>
 
-  <div class="foot">
+  </main>
+  <footer class="foot">
     <p>Educational guidance, not professional advice — verify against the cited primary sources.
     Facts above are drawn from the <a href="https://github.com/suranjan104-cell/ReGenesis-Impact/tree/main/knowledge">ReGenesis verified knowledge base</a>.</p>
     <p style="margin-top:.6rem">
       ${GUIDES.filter(x => x.slug !== g.slug).slice(0, 5).map(x => `<a href="${x.slug}.html">${esc(x.title.split('—')[0].trim())}</a>`).join('\n      ')}
     </p>
-  </div>
+  </footer>
 </div>
 </body>
 </html>

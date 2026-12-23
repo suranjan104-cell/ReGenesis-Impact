@@ -77,11 +77,11 @@ button:disabled{opacity:.3;cursor:default}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--line-strong)}
 .dot.on{background:var(--green)}
 .foot{margin-top:1.4rem;font-family:var(--f-mono);font-size:.6rem;letter-spacing:.1em;color:var(--ink3)}
-.foot a{color:var(--cyan);text-decoration:none}
+.foot a{color:var(--cyan);text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body>
-<div class="stage">
+<main class="stage">
   <div class="top">
     <div class="brand"><svg class="mark" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.2C24.8 8.4 27.2 19 16 28.8C4.8 19 7.2 8.4 16 3.2Z" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M16 28.8L16 11.5M16 22L22.6 16.6M16 22L9.4 16.6M16 15.5L21.4 10.4M16 15.5L10.6 10.4" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><circle cx="16" cy="22" r="1.9" style="fill:currentColor"/><circle cx="16" cy="15.5" r="1.9" style="fill:currentColor"/><circle cx="16" cy="8.9" r="3.3" style="fill:var(--eu, currentColor)"/></svg>ReGenesis <span>Impact</span></div>
     <div class="counter" id="counter">STEP 1 / 6</div>
@@ -98,7 +98,7 @@ button:disabled{opacity:.3;cursor:default}
     Real output from the live tool &middot; <a href="../#factors">the register</a> &middot;
     <a href="../#ghg">try it yourself</a>
   </div>
-</div>
+</main>
 <script>
 /* One source for both outputs. The GIF posted to LinkedIn is rendered from
    this same page with ?frame=N, so the animation cannot drift from what the

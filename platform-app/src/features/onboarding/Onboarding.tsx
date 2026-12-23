@@ -86,7 +86,7 @@ export default function Onboarding() {
   }
 
   return (
-    <div className="ob-wrap">
+    <main className="ob-wrap">
       <div className="ob-card">
         <div className="ob-brand">
           <div className="app-logo-mark" aria-hidden><BrandMark size={22} /></div>
@@ -96,7 +96,7 @@ export default function Onboarding() {
           </div>
         </div>
 
-        <div className="steps" aria-label={`Step ${step + 1} of 3`}>
+        <div className="steps" role="group" aria-label={`Step ${step + 1} of 3`}>
           {[0, 1, 2].map(i => <div key={i} className={`step-pill ${i <= step ? 'done' : ''}`} />)}
         </div>
 
@@ -226,6 +226,6 @@ export default function Onboarding() {
           </div>
         )}
       </div>
-    </div>
+    </main>
   )
 }

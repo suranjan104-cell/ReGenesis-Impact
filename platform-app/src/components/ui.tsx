@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, cloneElement, isValidElement, useId } from 'react'
 import type { ReactNode } from 'react'
 import { sdgByNumber } from '../catalog/sdgs'
 import type { QualityFlag } from '../domain/aggregate'
@@ -20,13 +20,18 @@ export function Field(props: {
   hint?: string
   children: ReactNode
 }) {
+  // Connect the label to the control it wraps, so it has an accessible name.
+  const auto = useId()
+  const control = isValidElement<{ id?: string }>(props.children) && typeof props.children.type === 'string'
+    ? props.children : null
+  const id = control ? control.props.id ?? auto : undefined
   return (
     <div className="field">
-      <label className="field-label">
+      <label className="field-label" htmlFor={id}>
         {props.label}
         {props.help && <Tip text={props.help} />}
       </label>
-      {props.children}
+      {control ? cloneElement(control, { id }) : props.children}
       {props.error && <div className="field-error" role="alert">{props.error}</div>}
       {!props.error && props.hint && <div className="field-hint">{props.hint}</div>}
     </div>
