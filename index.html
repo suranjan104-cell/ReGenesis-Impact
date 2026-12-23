@@ -2353,10 +2353,6 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
   <span class="nav-logo" onclick="showPage('home')"><svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.2C24.8 8.4 27.2 19 16 28.8C4.8 19 7.2 8.4 16 3.2Z" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M16 28.8L16 11.5M16 22L22.6 16.6M16 22L9.4 16.6M16 15.5L21.4 10.4M16 15.5L10.6 10.4" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><circle cx="16" cy="22" r="1.9" style="fill:currentColor"/><circle cx="16" cy="15.5" r="1.9" style="fill:currentColor"/><circle cx="16" cy="8.9" r="3.3" style="fill:var(--cat-1)"/></svg>ReGenesis<span> Impact</span></span>
   <ul class="nav-links" id="nl-home">
     <li><a href="app/" class="nav-workspace">Workspace</a></li>
-    <li><button onclick="navTo('features')">Platform</button></li>
-    <li><button onclick="navTo('analytics')">Analytics</button></li>
-    <li><button onclick="navTo('how-it-works')">How It Works</button></li>
-    <li><button onclick="navTo('faq')">FAQ</button></li>
     <li class="nav-dropdown-wrap">
       <button class="nav-dropdown-btn" onclick="toggleNavDropdown(event)" id="nb-tools-drop">Tools ▾</button>
       <ul class="nav-dropdown-menu" id="nav-tools-menu">
@@ -2373,6 +2369,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
         <li><button onclick="closeNavDropdown();window.location.href='platform/'" id="nb-imm">📊 IMM Platform</button></li>
       </ul>
     </li>
+    <li><a href="research/" class="nav-workspace">Research</a></li>
     <li class="nav-dropdown-wrap">
       <button class="nav-dropdown-btn" onclick="toggleNavDropdown(event)" id="nb-markets-drop">Markets ▾</button>
       <ul class="nav-dropdown-menu" id="nav-markets-menu">
@@ -2819,9 +2816,12 @@ body.rg-editorial #rg-scrollbar{background:linear-gradient(90deg,var(--emerald),
   padding:2rem 2.2rem;max-width:52rem;transition:border-color .2s,transform .2s,box-shadow .2s}
 .ed-research:hover{border-color:var(--emerald);transform:translateY(-2px);
   box-shadow:0 14px 40px -18px rgba(var(--ink-rgb),.35)}
+.ed-research-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+@media(max-width:760px){.ed-research-grid{grid-template-columns:1fr}}
+.ed-research-all{font-weight:600;color:var(--ink-0)}
 .ed-research-meta{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.16em;
   text-transform:uppercase;color:var(--ink3);margin-bottom:.7rem}
-.ed-research h3{font-family:var(--font-display);font-size:1.85rem;line-height:1.1;
+.ed-research h3{font-family:var(--font-display);font-size:1.45rem;line-height:1.1;
   letter-spacing:-.01em;margin-bottom:.7rem}
 .ed-research p{color:var(--ink2);font-size:.95rem;margin-bottom:1.1rem}
 .ed-research-go{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.1em;color:var(--emerald)}
@@ -3014,6 +3014,7 @@ body.rg-editorial #rg-scrollbar{background:linear-gradient(90deg,var(--emerald),
 .ed-footer .brand{font-family:var(--font-display);font-size:1.4rem;font-weight:700}
 .ed-footer .brand span{color:var(--emerald);font-style:italic}
 .ed-footer .ft-blurb{color:var(--ink2);font-size:.85rem;margin:.6rem 0 1rem;line-height:1.6}
+.ed-footer-bottom a{color:inherit}
 .ed-footer a.mail{color:var(--emerald);font-weight:600;text-decoration:none;font-size:.88rem}
 .ed-fcol h4{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:1rem}
 .ed-fcol a,.ed-fcol button{display:block;background:none;border:none;padding:0;text-align:left;cursor:pointer;
@@ -3055,7 +3056,7 @@ body.rg-editorial #rg-scrollbar{background:linear-gradient(90deg,var(--emerald),
       </div>
       <div class="ed-hero-right fade-up">
         <div class="ed-window" aria-hidden="true">
-          <div class="ed-window-bar"><i></i><i></i><i></i><span>SYS://ISSB-S2-REPORT</span></div>
+          <div class="ed-window-bar"><i></i><i></i><i></i><span>EXAMPLE · IFRS S2 REPORT</span></div>
           <div class="ed-window-body">
             <div class="ed-w-row"><span>Framework</span><b id="edw-fw">IFRS S2 / ISSB</b></div>
             <div class="ed-w-row"><span>Scope 1 + 2 + 3</span><b>✓ computed</b></div>
@@ -3065,7 +3066,7 @@ body.rg-editorial #rg-scrollbar{background:linear-gradient(90deg,var(--emerald),
             <div class="ed-w-foot" id="edw-kb">DRAFT READY · 9/10 SECTIONS · SOURCED KB</div>
           </div>
         </div>
-        <div class="ed-chip ed-chip-1"><b>4 min</b>TO FIRST DRAFT</div>
+        <div class="ed-chip ed-chip-1"><b>Every factor</b>SHOWN WITH ITS SOURCE</div>
         <div class="ed-chip ed-chip-2"><b>0 sign-ups</b>TO TRY EVERYTHING</div>
       </div>
     </div>
@@ -3444,10 +3445,10 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
       <div class="ed-stats">
         <!-- Sourced entries is read from kb.json at runtime rather than typed
              here; it sat at 64 for weeks after the corpus passed seventy. -->
-        <div class="ed-stat"><b class="count-up" id="ed-stat-tools" data-target="9">0</b><span>Instruments</span></div>
+        <div class="ed-stat"><b class="count-up" id="ed-stat-tools" data-target="9">9</b><span>Instruments</span></div>
         <div class="ed-stat"><b class="count-up" id="ed-stat-kb" data-target="0">0</b><span>Sourced entries</span></div>
-        <div class="ed-stat"><b class="count-up" id="ed-stat-guides" data-target="11">0</b><span>Deep guides</span></div>
-        <div class="ed-stat"><b class="count-up" data-target="3">0</b><span>Markets native</span></div>
+        <div class="ed-stat"><b class="count-up" id="ed-stat-guides" data-target="11">11</b><span>Deep guides</span></div>
+        <div class="ed-stat"><b class="count-up" data-target="3">3</b><span>Markets native</span></div>
       </div>
       <a class="src-link" href="https://github.com/suranjan104-cell/ReGenesis-Impact/tree/main/knowledge" rel="noopener" target="_blank">Inspect the knowledge base →</a>
     </div>
@@ -3482,14 +3483,14 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
       <div class="ed-price fade-up">
         <span class="tier">Explorer</span>
         <div class="amt">Free <small>forever</small></div>
-        <ul><li>All seven instruments</li><li>Ask ReGenesis with sourced answers</li><li>On-device autosave</li><li>Watermarked exports</li></ul>
+        <ul><li>All nine instruments</li><li>Ask ReGenesis with sourced answers</li><li>On-device autosave</li><li>PDF and CSV exports</li></ul>
         <button class="ed-btn ed-btn-ghost" onclick="showPage('issb')">Start now</button>
       </div>
       <div class="ed-price ink fade-up">
         <span class="ed-badge">EARLY ACCESS</span>
         <span class="tier">Professional</span>
         <div class="amt">€180 <small>/ month · A$450 · S$400</small></div>
-        <ul><li>Cloud workspaces &amp; sync</li><li>Unwatermarked branded exports</li><li>Year-on-year comparisons</li><li>Priority AI + support</li></ul>
+        <ul><li>Cloud workspaces &amp; sync</li><li>Exports with your branding</li><li>Year-on-year comparisons</li><li>Priority AI + support</li></ul>
         <button class="ed-btn ed-btn-bio" style="background:linear-gradient(135deg,var(--acc),var(--acc));color:var(--acc-ink)" onclick="openLeadModal('pricing_pro')">Join early access →</button>
       </div>
       <div class="ed-price fade-up">
@@ -3511,15 +3512,33 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
       <p style="color:var(--ink2);margin-top:.8rem;max-width:38rem">Sourced to named primary
       documents, with the working shown. Free to read, no form.</p>
     </div>
-    <a class="ed-research" href="/research/financed-emissions.html">
-      <div class="ed-research-meta">AUGUST 2026 · 24 PAGES · 9 EXHIBITS</div>
-      <h3>The denominator problem</h3>
-      <p>A bank's financed emissions can fall by a third without a single borrower cutting
-      a tonne. Scope 3 Category 15 — how it is calculated, the five places the calculation
-      breaks, and why no emission factor database lifts a portfolio above data quality
-      score 3.</p>
-      <span class="ed-research-go">Read the briefing →</span>
-    </a>
+    <div class="ed-research-grid">
+      <a class="ed-research" href="research/private-markets-climate-ai.html">
+        <div class="ed-research-meta">PRIVATE MARKETS · DRAFT</div>
+        <h3>The data gap, and what AI can and can’t fix</h3>
+        <p>Up to 90% of private-fund emissions data is estimated. How AI fills the missing numbers, and how far off they can be.</p>
+        <span class="ed-research-go">Read it →</span>
+      </a>
+      <a class="ed-research" href="research/financed-emissions.html">
+        <div class="ed-research-meta">FINANCED EMISSIONS · 24 PAGES</div>
+        <h3>The denominator problem</h3>
+        <p>A bank’s financed emissions can fall by a third without a single borrower cutting a tonne. Where the calculation breaks.</p>
+        <span class="ed-research-go">Read it →</span>
+      </a>
+      <a class="ed-research" href="research/the-denominator-problem.pdf">
+        <div class="ed-research-meta">SCENARIO ANALYSIS · PDF</div>
+        <h3>From ledger to forecast</h3>
+        <p>What climate scenario analysis needs that reporting never collected, under IFRS S2 and AASB S2.</p>
+        <span class="ed-research-go">Read it →</span>
+      </a>
+      <a class="ed-research" href="research/emission-factor-register.html">
+        <div class="ed-research-meta">METHOD NOTE</div>
+        <h3>We audited our own emission factors</h3>
+        <p>We built the register our assurance tool asks you for, ran our code against it and published what it found.</p>
+        <span class="ed-research-go">Read it →</span>
+      </a>
+    </div>
+    <p style="margin-top:1.4rem"><a class="ed-research-all" href="research/">All research →</a></p>
   </div>
 </section>
 
@@ -3531,7 +3550,7 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
       <h2>Fair questions, straight answers.</h2>
     </div>
     <div class="ed-faq">
-      <details><summary>Is it really free?</summary><p>Yes — every instrument works without an account or card. Paid tiers add cloud sync, unwatermarked exports and year-on-year features; the free tier is not a trial.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes — every instrument works without an account or card. Paid tiers, now in early access, add cloud sync, your branding on exports and year-on-year features; the free tier is not a trial.</p></details>
       <details><summary>Where does my data live?</summary><p>Tool inputs autosave to your browser's local storage on your device; they are not sent to our servers. If you ask Ask ReGenesis a question, the question and any document text you attach are sent to our AI provider to generate the answer, and the question is logged only if you have allowed analytics. Details are in the <a href="privacy.html">privacy notice</a>.</p></details>
       <details><summary>Can I trust the AI's numbers?</summary><p>Ask ReGenesis answers are grounded in a public knowledge base where every entry carries a source URL and review date — you can inspect the exact corpus on GitHub. AI drafts still deserve professional review before filing.</p></details>
       <details><summary>Which frameworks are covered?</summary><p>ESRS and the CSRD (scoping, double materiality, disclosure requirements), EU Taxonomy Article 8, IFRS S1/S2 (ISSB), AASB S2, GRI, CDP, TCFD, the GHG Protocol Corporate Standard (all scopes, conformance-checked), ISO 14064-1 category reporting, PCAF financed emissions, NGFS scenarios, SBTi target math and ISSA 5000 assurance readiness.</p></details>
@@ -3545,7 +3564,7 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
 <section class="ed-section" id="waitlist">
   <div class="ed-wrap">
     <div class="ed-cta-band">
-      <h2>Your first draft is <em>four minutes</em> away.</h2>
+      <h2>Your first draft <em>starts here.</em></h2>
       <p>No demo call. No sign-up wall. Open an instrument and see your own numbers move.</p>
       <div class="ed-cta-row" style="justify-content:center">
         <button class="ed-btn ed-btn-bio" onclick="showPage('issb')">Start a report free →</button>
@@ -3594,6 +3613,9 @@ table.an-alt-t td.n{text-align:right;font-family:var(--font-mono);font-variant-n
         <button onclick="showPage('trial')">Book a Trial</button>
         <button onclick="openLeadModal('footer')">Early Access</button>
         <a href="https://www.linkedin.com/company/regenesisimpact" rel="noopener" target="_blank">LinkedIn</a>
+        <a href="research/">Research</a>
+        <a href="#" onclick="navTo('how-it-works');return false">How it works</a>
+        <a href="#" onclick="navTo('faq');return false">Questions</a>
         <a href="https://github.com/suranjan104-cell/ReGenesis-Impact/tree/main/knowledge" rel="noopener" target="_blank">Knowledge Base</a>
       </div>
     </div>
@@ -17501,11 +17523,12 @@ document.addEventListener('DOMContentLoaded', function(){
 // ===== FADE-UP SCROLL ANIMATIONS =====
 (function(){
   var style = document.createElement('style');
-  style.textContent = '.fade-up{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}.fade-up.visible{opacity:1;transform:translateY(0)}';
+  style.textContent = '.fade-up{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}.fade-up.visible{opacity:1;transform:translateY(0)}'
+    + '@media print,(prefers-reduced-motion:reduce){.fade-up{opacity:1!important;transform:none!important;transition:none!important}}';
   document.head.appendChild(style);
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
-  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  }, {threshold:0.01, rootMargin:'0px 0px -40px 0px'});
   function observe(){ document.querySelectorAll('.fade-up').forEach(function(el){ io.observe(el); }); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', observe); else observe();
 })();
@@ -18074,6 +18097,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <style>
 .rg-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:9000;max-width:640px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;justify-content:space-between;padding:.85rem 1rem;background:var(--bg-1);color:var(--ink-0);border:1px solid var(--line-2);border-radius:var(--r-3);box-shadow:0 8px 28px rgba(var(--ink-rgb),.18);font-family:var(--font-ui);font-size:.85rem;line-height:1.45}
 .rg-consent[hidden]{display:none}
+@media(max-width:560px){.rg-consent{left:8px;right:8px;bottom:8px;padding:.6rem .75rem;gap:.5rem;font-size:.76rem}.rg-consent p{flex-basis:100%}.rg-consent-btns button{min-height:36px}}
 .rg-consent p{margin:0;flex:1 1 280px}
 .rg-consent a{color:var(--ink-0);text-decoration:underline}
 .rg-consent-btns{display:flex;gap:.5rem}
