@@ -2104,9 +2104,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink-0)!important;
 /* Sage: a labelled ink button rather than an empty disc with a pulsing dot. */
 .sage-fab{width:auto!important;height:40px!important;padding:0 16px;border-radius:var(--r-pill)!important;
   background:var(--acc-fill)!important;color:var(--acc-ink)!important;border:0!important;
-  font:600 .8rem/1 var(--font-ui);box-shadow:var(--lift-2)!important;display:inline-flex;align-items:center;gap:8px}
+  font:600 .8rem/1 var(--font-ui);box-shadow:none!important;display:inline-flex;align-items:center;gap:4px}
 .sage-fab:hover{transform:none!important;filter:brightness(1.2)}
-.sage-fab::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--sky)}
+.sage-fab::before{content:'';width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--sky)}
 .sage-fab-tip,.sage-fab-dot{display:none!important}
 @media(max-width:700px){.rg-editorial .sage-fab span{display:none}}
 
@@ -6436,7 +6436,7 @@ canvas { display:block; max-width:100%; }
           <span class="cip-slider-val" id="csa-horizon-val">2035</span>
         </div>
 
-        <button class="cip-btn" onclick="cipRunCompanyScenario()" style="width:100%;margin-top:.25rem;padding:.7rem">▶ Run scenario screening</button>
+        <button class="cip-btn" onclick="cipRunCompanyScenario()" style="width:100%;margin-top:.25rem;padding:.7rem">Run scenario screening</button>
 
         <div id="csa-result" style="display:none">
           <div class="cip-csa-result">
@@ -14229,7 +14229,7 @@ window.bk_gen_ai_report = function() {
   <canvas class="tm-pic" data-pic="tiers" aria-hidden="true"></canvas>
 </div></header>
 <div class="lg-wrap">
-  <p class="lg-priv">Stored in this browser only. Never sent anywhere.</p>
+  <p class="lg-priv">Stored in this browser. It is sent nowhere unless you turn on the option below.</p>
   <div id="lg-entries"></div>
   <div class="lg-share">
     <label class="lg-share-row">
@@ -14238,7 +14238,7 @@ window.bk_gen_ai_report = function() {
       regulation; given the ledger it answers about <em>your</em> inventory.</span>
     </label>
     <div class="lg-share-note">
-      This is the only place anything you enter leaves this browser. Scope totals, data
+      With this on, each question you ask carries a summary of the ledger. Scope totals, data
       quality tiers and weak lines are sent &mdash; no activity data, no evidence references,
       and the entity name is withheld.
       <a href="#" onclick="rgLedgerShowPayload();return false">See exactly what would be sent</a>
@@ -14265,10 +14265,10 @@ window.bk_gen_ai_report = function() {
   </section>
 
   <div class="lg-actions">
-    <button class="lg-btn lg-btn-primary" onclick="rgLedgerPack()">&rarr; Build evidence pack</button>
-    <button class="lg-btn" onclick="rgEvidenceCSV()">&darr; Figure lineage (CSV)</button>
-    <button class="lg-btn" onclick="rgEvidenceJSON()">&darr; Evidence pack (JSON)</button>
-    <button class="lg-btn" onclick="rgLedgerExport()">&darr; Export ledger (JSON)</button>
+    <button class="lg-btn lg-btn-primary" onclick="rgLedgerPack()">Build evidence pack</button>
+    <button class="lg-btn" onclick="rgEvidenceCSV()">Figure lineage (CSV)</button>
+    <button class="lg-btn" onclick="rgEvidenceJSON()">Evidence pack (JSON)</button>
+    <button class="lg-btn" onclick="rgLedgerExport()">Export ledger (JSON)</button>
     <button class="lg-btn" onclick="if(confirm('Clear the evidence ledger? This cannot be undone.')) rgLedger.clear()">Clear ledger</button>
   </div>
   <p class="lg-sign-note">The evidence pack is organised around what ISSA 5000 engagements typically ask for —
@@ -15584,7 +15584,7 @@ function crCardHTML(p) {
     '</div>' +
     '<div style="font-size:.75rem;color:var(--ink-2);line-height:1.55;margin-bottom:.75rem">' + p.desc + '</div>' +
     '<div class="cr-price-row"><div><div class="' + priceClass + '">€' + p.price.toLocaleString() + '<sub>' + unitLabel + '</sub></div><div class="cr-avail">' + availLabel + '</div></div>' +
-    '<button class="' + btnClass + '" onclick="crBuy(\'' + p.id + '\')">Buy Credits</button></div>' +
+    '<button class="' + btnClass + '" onclick="crBuy(\'' + p.id + '\')">Practise buying</button></div>' +
     '</div>';
 }
 

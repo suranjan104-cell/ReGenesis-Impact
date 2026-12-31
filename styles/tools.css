@@ -355,7 +355,7 @@ body:has(#rg-rail[style*="block"]:not(.collapsed)) .sage-widget{bottom:72px}
   .lm-market-tile,.lm-check-item{grid-template-columns:26px minmax(0,1fr)}.lm-market-sub,.lm-check-tag{grid-column:2;text-align:left;margin-top:3px}
   #rg-cmdk{padding-top:72px}#rg-cmdk .rg-cmdk-hint{display:none}#rg-cmdk .rg-cmdk-input,#rg-cmdk .rg-cmdk-item{padding-left:20px;padding-right:20px}}
 
-.cip-leap{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px 28px;margin-bottom:1.25rem}.cip-leap *{color:var(--ink-0)}.cip-leap .cip-card{border:0!important;border-top:1.5px solid var(--ink-0)!important;background:none!important;padding:12px 0 0!important}
+.cip-leap{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:20px 28px;margin-bottom:1.25rem}.cip-leap *{color:var(--ink-0)}.cip-leap .cip-card{border:0!important;border-top:1.5px solid var(--ink-0)!important;background:none!important;padding:12px 0 0!important}
 .cip-kval.a{color:var(--ink-0)!important}.cr-pf-card,.cr-stat{text-align:left!important}
 #es-alert b{color:var(--ink-0)}#ciptp-status{color:var(--ink-0)!important}
 .cip-risk-fill.a,.cip-risk-fill.g{background:var(--dot)!important}.cip-risk-fill.r{background:var(--heat)!important}.cip-risk-val.a,.cip-risk-val.g{color:var(--ink-0)!important}
@@ -391,3 +391,8 @@ body:has(#rg-rail[style*="block"]:not(.collapsed)) .sage-widget{bottom:72px}
 }
 
 .tag{background:none!important;border:0!important;padding:0!important;margin:0 14px 0 0;color:var(--ink-0)!important;font-size:.875rem;font-weight:600}.tag.red,.tag.amber,.axs-flag.risk .tag{color:var(--crit-tx)!important}
+
+/* chips are words: bold, and red only when the thing is missing or high */
+.cip-badge{background:none!important;border:0!important;padding:0!important;font-weight:600;color:var(--ink-0)!important}.cip-badge.r{color:var(--crit-tx)!important}
+.lg-actions .lg-btn:not(.lg-btn-primary){background:none!important;color:var(--ink-0)!important;border:1.5px solid var(--ink-0)!important}
+.lg-sign-note{margin-top:16px!important}.cip-leap .cip-card>div:last-child{background:none!important;padding-left:0!important}
