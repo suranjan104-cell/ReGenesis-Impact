@@ -184,7 +184,10 @@ const RESEARCH = [
   { path: 'app/', priority: '0.95' },
   { path: 'guides/', priority: '0.9' },
   { path: 'research/', priority: '0.9' },
-  { path: 'research/financed-emissions.html', priority: '0.9' },
+  // The two briefings still marked draft are noindex, so they are not listed.
+  { path: 'research/australia-climate-methodology-benchmark.html', priority: '0.9' },
+  { path: 'research/the-denominator-problem.html', priority: '0.9' },
+  { path: 'research/from-ledger-to-forecast.html', priority: '0.9' },
   { path: 'research/emission-factor-register.html', priority: '0.9' },
   { path: 'demo/how-it-works.html', priority: '0.8' },
   // Legal pages: indexable so the privacy notice and terms are findable.

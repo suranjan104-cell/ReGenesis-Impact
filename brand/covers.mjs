@@ -20,6 +20,9 @@ const ART = {
   // The same loan against a company worth half as much again: 60 of 120, then 60 of 180.
   denominator: { w: 640, h: 400, alt: 'The same sixty solid dots are half of one cluster and a third of a larger one.', draw() {
     const a = sun(156, 200, 120, 19.6), b = sun(459, 200, 180, 19.6); return ring([...a.slice(60), ...b.slice(60)], 7.6, 2) + dots([...a.slice(0, 60), ...b.slice(0, 60)], 7.6); } },
+  // Thirty listed companies in year one: two published Scope 3 statements, twenty-eight took the relief.
+  'year-one': { w: 640, h: 400, alt: 'Thirty dots, one for each company. Two are solid and twenty-eight are hollow.', draw() {
+    const p = Array.from({ length: 30 }, (_, i) => [128 + (i % 6) * 76.8, 46.4 + ((i / 6) | 0) * 76.8]); return ring(p.slice(2), 29, 4) + dots(p.slice(0, 2), 29); } },
   // Ruled lines on the left, a spread of futures on the right.
   'ledger-forecast': { w: 640, h: 400, alt: 'Level rows of dots that fan apart from left to right.', draw() {
     const by = {}; let hot = [];

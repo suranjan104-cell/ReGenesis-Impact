@@ -1,0 +1,1015 @@
+{
+ "meta": {
+  "title": "Same standard, different maths",
+  "description": "How 30 ASX-listed companies built the numbers in their first mandatory climate reports: standards, boundaries, emission factors, scenarios and time horizons, explained from the ground up with eight case studies.",
+  "dek": "How 30 ASX-listed companies built the numbers in their first mandatory climate reports, explained from the ground up, with eight case studies of the hardest methods.",
+  "published": "2026-12-31",
+  "reviewed": "2026-12-31",
+  "status": "published",
+  "stats": [
+   [
+    "4 of 29",
+    "state all five basics: standard, boundary, warming potentials, factor source, factor edition"
+   ],
+   [
+    "4 of 29",
+    "print the emission factors behind their main sources"
+   ],
+   [
+    "19 of 29",
+    "do not say which warming potentials they used"
+   ],
+   [
+    "3 to 25",
+    "years: where “long term” begins, depending on the company"
+   ]
+  ],
+  "meta": "30 companies, 8 case studies, 22 drawings."
+ },
+ "captions": {
+  "p-formula": [
+   "Activity data times an emission factor gives emissions",
+   "Our illustration, using the 2025–26 New South Wales grid factor."
+  ],
+  "p-scopes": [
+   "Where the three scopes sit along a company’s value chain",
+   "GHG Protocol categories."
+  ],
+  "p-boundary": [
+   "The same mine gives 400,000 t, 1,000,000 t or nothing",
+   "Our illustration: one mine emitting 1,000,000 t a year. The answer depends on the rule and who runs it."
+  ],
+  "p-gwp": [
+   "Three weights for the same tonne of methane",
+   ""
+  ],
+  "p-scope2": [
+   "The same electricity, two accepted answers",
+   "A real example of the two methods side by side."
+  ],
+  "p-ladder": [
+   "Four methods for purchased goods and services, from rough to specific",
+   "The methods are the GHG Protocol’s."
+  ],
+  "p-scenarios": [
+   "Warming by 2100 under five IPCC pathways",
+   "The large dot is the best estimate and the small dots are the very likely range (IPCC AR6). Values as quoted in TPG Telecom’s 2025 climate notes."
+  ],
+  "method-recipe": [
+   "How much of the method is printed",
+   "Number of companies (of 29, excluding Rio Tinto) whose statutory report gives each detail needed to follow the Scope 1 and 2 calculation. Activity data, the other half of the sum, is not counted."
+  ],
+  "method-scenarios": [
+   "Scenario, risk and target choices",
+   "Number of companies (of 30) making each choice."
+  ],
+  "method-horizons": [
+   "When “long term” begins",
+   "Where a company gives target years instead of ranges (for example 2030, 2040, 2050), we used the long-term year."
+  ],
+  "c-santos-rules": [
+   "Which rulebook produced how much of the Scope 1 and 2 total",
+   "The GHG Protocol share is our subtraction."
+  ],
+  "c-santos-s3": [
+   "Santos Scope 3 by category",
+   ""
+  ],
+  "c-yancoal-gas": [
+   "From a volume of methane to tonnes of CO2-e",
+   "Underground mines, under the NGER direct-measurement method (our illustrative volume)."
+  ],
+  "c-yancoal-year": [
+   "How a calendar year was assembled",
+   "Filed data, collected data and estimates, with a change of grid factor on 1 July."
+  ],
+  "c-karoon": [
+   "Two boundaries and two leak-estimation methods, one total",
+   "Scope 1 and 2 for 2025."
+  ],
+  "c-karoon-s3": [
+   "Karoon Scope 3 by category",
+   "Use of the oil sold is about 95% of it."
+  ],
+  "c-tpg": [
+   "TPG Telecom Scope 3 for 2025",
+   ""
+  ],
+  "c-amp": [
+   "From state energy statistics to one portfolio figure",
+   ""
+  ],
+  "c-woodside": [
+   "One value to report with, another to decide with",
+   "Woodside. 84 is the IPCC AR5 20-year value for methane."
+  ],
+  "c-nickel": [
+   "Stated uncertainty for five of the sources in the inventory",
+   ""
+  ],
+  "c-resolute": [
+   "Hazards Resolute screens at its sites, and the data behind each",
+   ""
+  ]
+ },
+ "sector": {
+  "heads": [
+   "Choice",
+   "Mining and metals",
+   "Oil, gas and fuels",
+   "Financial",
+   "Tech, media, telecom, health",
+   "Industrial, retail, property, infrastructure"
+  ],
+  "rows": [
+   [
+    "Uses NGER methods",
+    "7/10",
+    "5/5",
+    "1/5",
+    "0/5",
+    "4/5"
+   ],
+   [
+    "Operational control only",
+    "7/10",
+    "2/5",
+    "3/5",
+    "5/5",
+    "5/5"
+   ],
+   [
+    "Factor edition dated",
+    "5/9",
+    "1/5",
+    "2/5",
+    "4/5",
+    "3/5"
+   ],
+   [
+    "Warming-potential report named",
+    "3/9",
+    "2/5",
+    "0/5",
+    "1/5",
+    "1/5"
+   ],
+   [
+    "Market-based Scope 2 too",
+    "2/10",
+    "3/5",
+    "3/5",
+    "3/5",
+    "2/5"
+   ],
+   [
+    "Long term starts 10+ years out",
+    "8/10",
+    "3/5",
+    "3/5",
+    "2/5",
+    "4/5"
+   ],
+   [
+    "Hazard or climate data named",
+    "7/10",
+    "2/5",
+    "0/5",
+    "2/5",
+    "1/5"
+   ],
+   [
+    "Internal carbon price (incl. partial)",
+    "4/10",
+    "4/5",
+    "2/5",
+    "0/5",
+    "0/5"
+   ],
+   [
+    "Scope 1 and 2 target",
+    "4/10",
+    "5/5",
+    "1/5",
+    "1/5",
+    "4/5"
+   ]
+  ]
+ },
+ "companies": [
+  {
+   "code": "29M",
+   "company": "29Metals",
+   "sector": "Mining and metals",
+   "standard": "GHG Protocol + NGER",
+   "boundary": "operational control",
+   "gwp": "AR5",
+   "edition_status": "dated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location only",
+   "low_case": "1.5C",
+   "scenario_sources": "IPCC, IEA, NGFS",
+   "long_term_starts_after_years": 6,
+   "horizon_page": 188,
+   "hazard_data_source": "State of the Climate (BoM, CSIRO), p188",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "no",
+   "sbti_validated": "no",
+   "doc": "03084035",
+   "pages": [
+    {
+     "doc": "03084035",
+     "p": "p193-195"
+    }
+   ]
+  },
+  {
+   "code": "ALD",
+   "company": "Ampol",
+   "sector": "Oil, gas and fuels",
+   "standard": "GHG Protocol + NGER",
+   "boundary": "operational control",
+   "gwp": "not stated",
+   "edition_status": "dated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location and market",
+   "low_case": "1.5C",
+   "scenario_sources": "IPCC, IEA, NGFS, IAM",
+   "long_term_starts_after_years": 5,
+   "horizon_page": 53,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "yes",
+   "scope12_target": "yes",
+   "sbti_validated": "no",
+   "doc": "03063116",
+   "pages": [
+    {
+     "doc": "03063116",
+     "p": "p63-65"
+    }
+   ]
+  },
+  {
+   "code": "AMP",
+   "company": "AMP",
+   "sector": "Financial services",
+   "standard": "GHG Protocol",
+   "boundary": "operational control",
+   "gwp": "not stated",
+   "edition_status": "not stated",
+   "factor_source_named": "no",
+   "factor_values_printed": "no",
+   "scope2": "location and market",
+   "low_case": "1.5C",
+   "scenario_sources": "NGFS, IPCC, IEA",
+   "long_term_starts_after_years": 15,
+   "horizon_page": 81,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "yes",
+   "scope12_target": "no",
+   "sbti_validated": "no",
+   "doc": "03059435",
+   "pages": [
+    {
+     "doc": "03059435",
+     "p": "p76,p90"
+    }
+   ]
+  },
+  {
+   "code": "APE",
+   "company": "Eagers Automotive",
+   "sector": "Industrial, retail, property, infrastructure",
+   "standard": "GHG Protocol + NGER",
+   "boundary": "operational control",
+   "gwp": "not stated",
+   "edition_status": "partly",
+   "factor_source_named": "yes",
+   "factor_values_printed": "yes",
+   "scope2": "location only",
+   "low_case": "1.5C",
+   "scenario_sources": "IPCC, IEA",
+   "long_term_starts_after_years": 15,
+   "horizon_page": 138,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "no",
+   "sbti_validated": "no",
+   "doc": "03085899",
+   "pages": [
+    {
+     "doc": "03085899",
+     "p": "p137,p144"
+    }
+   ]
+  },
+  {
+   "code": "CAA",
+   "company": "Capral",
+   "sector": "Industrial, retail, property, infrastructure",
+   "standard": "GHG Protocol + NGER",
+   "boundary": "operational control",
+   "gwp": "not stated",
+   "edition_status": "dated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location only",
+   "low_case": "about 1.8C proxy",
+   "scenario_sources": "IPCC",
+   "long_term_starts_after_years": 10,
+   "horizon_page": 105,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "yes",
+   "sbti_validated": "no",
+   "doc": "03078822",
+   "pages": [
+    {
+     "doc": "03078822",
+     "p": "p119-120"
+    }
+   ]
+  },
+  {
+   "code": "DBI",
+   "company": "Dalrymple Bay Infrastructure",
+   "sector": "Industrial, retail, property, infrastructure",
+   "standard": "GHG Protocol",
+   "boundary": "operational control",
+   "gwp": "not stated",
+   "edition_status": "dated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location only",
+   "low_case": "1.5C",
+   "scenario_sources": "IPCC, Wood Mackenzie",
+   "long_term_starts_after_years": 10,
+   "horizon_page": 116,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "yes",
+   "sbti_validated": "no",
+   "doc": "03077508",
+   "pages": [
+    {
+     "doc": "03077508",
+     "p": "p142-143"
+    }
+   ]
+  },
+  {
+   "code": "DDR",
+   "company": "Dicker Data",
+   "sector": "Tech, media, telecom, health",
+   "standard": "GHG Protocol",
+   "boundary": "operational control",
+   "gwp": "AR6",
+   "edition_status": "dated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "yes",
+   "scope2": "location only",
+   "low_case": "1.5C",
+   "scenario_sources": "NGFS",
+   "long_term_starts_after_years": 10,
+   "horizon_page": 17,
+   "hazard_data_source": "NGFS Climate Impact Explorer, p27",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "no",
+   "sbti_validated": "no",
+   "doc": "03065490",
+   "pages": [
+    {
+     "doc": "03065490",
+     "p": "p28-29"
+    }
+   ]
+  },
+  {
+   "code": "GRR",
+   "company": "Grange Resources",
+   "sector": "Mining and metals",
+   "standard": "GHG Protocol + NGER",
+   "boundary": "operational control",
+   "gwp": "AR5",
+   "edition_status": "dated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location only",
+   "low_case": "1.5C",
+   "scenario_sources": "NGFS",
+   "long_term_starts_after_years": 20,
+   "horizon_page": 26,
+   "hazard_data_source": "WRI Aqueduct, 03066004 p11",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "yes",
+   "sbti_validated": "no",
+   "doc": "03066004",
+   "pages": [
+    {
+     "doc": "03066004",
+     "p": "p38-39"
+    }
+   ]
+  },
+  {
+   "code": "ILU",
+   "company": "Iluka Resources",
+   "sector": "Mining and metals",
+   "standard": "GHG Protocol + NGER",
+   "boundary": "operational control",
+   "gwp": "not stated",
+   "edition_status": "partly",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location only",
+   "low_case": "1.5C",
+   "scenario_sources": "NGFS, IPCC",
+   "long_term_starts_after_years": 15,
+   "horizon_page": 76,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "yes",
+   "scope12_target": "no",
+   "sbti_validated": "no",
+   "doc": "03061353",
+   "pages": [
+    {
+     "doc": "03061353",
+     "p": "p90-91"
+    }
+   ]
+  },
+  {
+   "code": "IRE",
+   "company": "Iress",
+   "sector": "Tech, media, telecom, health",
+   "standard": "GHG Protocol",
+   "boundary": "operational control",
+   "gwp": "not stated",
+   "edition_status": "dated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location and market",
+   "low_case": "1.5C",
+   "scenario_sources": "IPCC, NGFS",
+   "long_term_starts_after_years": 3,
+   "horizon_page": 127,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "no",
+   "sbti_validated": "no",
+   "doc": "03064386",
+   "pages": [
+    {
+     "doc": "03064386",
+     "p": "p134-140"
+    }
+   ]
+  },
+  {
+   "code": "KAR",
+   "company": "Karoon Energy",
+   "sector": "Oil, gas and fuels",
+   "standard": "GHG Protocol + NGER",
+   "boundary": "operational control + equity share",
+   "gwp": "values only",
+   "edition_status": "not stated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location and market",
+   "low_case": "1.5C",
+   "scenario_sources": "IEA WEO 2025, IPCC",
+   "long_term_starts_after_years": 10,
+   "horizon_page": 41,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "yes",
+   "sbti_validated": "no",
+   "doc": "03065579",
+   "pages": [
+    {
+     "doc": "03065579",
+     "p": "p59-61"
+    }
+   ]
+  },
+  {
+   "code": "LFS",
+   "company": "Latitude Group",
+   "sector": "Financial services",
+   "standard": "GHG Protocol",
+   "boundary": "financial control",
+   "gwp": "not stated",
+   "edition_status": "dated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location only",
+   "low_case": "1.5C",
+   "scenario_sources": "NGFS",
+   "long_term_starts_after_years": 6,
+   "horizon_page": 116,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "no",
+   "sbti_validated": "no",
+   "doc": "03074678",
+   "pages": [
+    {
+     "doc": "03074678",
+     "p": "p113,p119-121"
+    }
+   ]
+  },
+  {
+   "code": "MAF",
+   "company": "MA Financial",
+   "sector": "Financial services",
+   "standard": "GHG Protocol",
+   "boundary": "financial control",
+   "gwp": "not stated",
+   "edition_status": "not stated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location and market",
+   "low_case": "1.5C",
+   "scenario_sources": "NGFS",
+   "long_term_starts_after_years": 15,
+   "horizon_page": 40,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "no",
+   "sbti_validated": "no",
+   "doc": "03062095",
+   "pages": [
+    {
+     "doc": "03062095",
+     "p": "p46"
+    }
+   ]
+  },
+  {
+   "code": "NIC",
+   "company": "Nickel Industries",
+   "sector": "Mining and metals",
+   "standard": "GHG Protocol + NGER",
+   "boundary": "equity share",
+   "gwp": "not stated",
+   "edition_status": "dated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location only",
+   "low_case": "1.5C",
+   "scenario_sources": "NGFS, IPCC",
+   "long_term_starts_after_years": 15,
+   "horizon_page": 11,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "yes",
+   "sbti_validated": "no",
+   "doc": "03070487",
+   "pages": [
+    {
+     "doc": "03063383",
+     "p": "p62-63"
+    },
+    {
+     "doc": "03070487",
+     "p": "p28"
+    }
+   ]
+  },
+  {
+   "code": "OML",
+   "company": "oOh!media",
+   "sector": "Tech, media, telecom, health",
+   "standard": "GHG Protocol",
+   "boundary": "operational control",
+   "gwp": "not stated",
+   "edition_status": "not stated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location and market",
+   "low_case": "1.5C",
+   "scenario_sources": "NGFS, IPCC, AEMO",
+   "long_term_starts_after_years": 25,
+   "horizon_page": 14,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "no",
+   "sbti_validated": "no",
+   "doc": "03060431",
+   "pages": [
+    {
+     "doc": "03060431",
+     "p": "p20-21"
+    }
+   ]
+  },
+  {
+   "code": "PPM",
+   "company": "Pepper Money",
+   "sector": "Financial services",
+   "standard": "GHG Protocol",
+   "boundary": "operational control",
+   "gwp": "not stated",
+   "edition_status": "dated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location only",
+   "low_case": "1.5C",
+   "scenario_sources": "NGFS (NiGEM), IPCC AR5",
+   "long_term_starts_after_years": 5,
+   "horizon_page": 104,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "no",
+   "sbti_validated": "no",
+   "doc": "03062026",
+   "pages": [
+    {
+     "doc": "03062026",
+     "p": "p119-120"
+    }
+   ]
+  },
+  {
+   "code": "QBE",
+   "company": "QBE",
+   "sector": "Financial services",
+   "standard": "GHG Protocol + NGER",
+   "boundary": "operational control",
+   "gwp": "not stated",
+   "edition_status": "not stated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location and market",
+   "low_case": "1.5C",
+   "scenario_sources": "IPCC, NGFS",
+   "long_term_starts_after_years": 10,
+   "horizon_page": 30,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "yes",
+   "scope12_target": "yes",
+   "sbti_validated": "no",
+   "doc": "03062481",
+   "pages": [
+    {
+     "doc": "03062481",
+     "p": "p50-52"
+    }
+   ]
+  },
+  {
+   "code": "RIO",
+   "company": "Rio Tinto",
+   "sector": "Mining and metals",
+   "standard": "GHG Protocol + NGER",
+   "boundary": "equity share",
+   "gwp": "not assessed",
+   "edition_status": "not assessed",
+   "factor_source_named": "yes",
+   "factor_values_printed": "not assessed",
+   "scope2": "location and market",
+   "low_case": "1.5C",
+   "scenario_sources": "Proprietary, IPCC",
+   "long_term_starts_after_years": 10,
+   "horizon_page": 75,
+   "hazard_data_source": "WRI Aqueduct p50; CMIP5 and CMIP6 p70",
+   "internal_carbon_price": "yes",
+   "scope12_target": "yes",
+   "sbti_validated": "no",
+   "doc": "03062392",
+   "pages": [
+    {
+     "doc": "03062392",
+     "p": "p83-86"
+    }
+   ]
+  },
+  {
+   "code": "RSG",
+   "company": "Resolute Mining",
+   "sector": "Mining and metals",
+   "standard": "GHG Protocol",
+   "boundary": "operational control",
+   "gwp": "not stated",
+   "edition_status": "not stated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location and market",
+   "low_case": "1.5C",
+   "scenario_sources": "IPCC, NGFS, IEA",
+   "long_term_starts_after_years": 15,
+   "horizon_page": 30,
+   "hazard_data_source": "Fathom-Global 2.0, WRI Aqueduct, IBTrACS, p23",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "no",
+   "sbti_validated": "no",
+   "doc": "03075177",
+   "pages": [
+    {
+     "doc": "03075177",
+     "p": "p33-34"
+    }
+   ]
+  },
+  {
+   "code": "SCG",
+   "company": "Scentre Group",
+   "sector": "Industrial, retail, property, infrastructure",
+   "standard": "GHG Protocol + NGER",
+   "boundary": "operational control",
+   "gwp": "AR6",
+   "edition_status": "dated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location and market",
+   "low_case": "1.5C",
+   "scenario_sources": "IPCC",
+   "long_term_starts_after_years": 6,
+   "horizon_page": 102,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "yes",
+   "sbti_validated": "no",
+   "doc": "03063843",
+   "pages": [
+    {
+     "doc": "03063843",
+     "p": "p112,p116-117"
+    }
+   ]
+  },
+  {
+   "code": "SMR",
+   "company": "Stanmore",
+   "sector": "Mining and metals",
+   "standard": "GHG Protocol + NGER",
+   "boundary": "operational control",
+   "gwp": "AR5",
+   "edition_status": "not stated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location only",
+   "low_case": "about 1.8C proxy",
+   "scenario_sources": "IPCC AR6, IEA",
+   "long_term_starts_after_years": 5,
+   "horizon_page": 52,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "yes",
+   "scope12_target": "yes",
+   "sbti_validated": "no",
+   "doc": "03084283",
+   "pages": [
+    {
+     "doc": "03084283",
+     "p": "p71"
+    }
+   ]
+  },
+  {
+   "code": "STO",
+   "company": "Santos",
+   "sector": "Oil, gas and fuels",
+   "standard": "GHG Protocol + NGER",
+   "boundary": "equity share",
+   "gwp": "AR5 and AR6",
+   "edition_status": "not stated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location only",
+   "low_case": "1.5C",
+   "scenario_sources": "IEA, S&P Global, IPCC",
+   "long_term_starts_after_years": 5,
+   "horizon_page": 73,
+   "hazard_data_source": "Bureau of Meteorology cyclone forecasts p96; WRI Aqueduct p283",
+   "internal_carbon_price": "yes",
+   "scope12_target": "yes",
+   "sbti_validated": "no",
+   "doc": "03061561",
+   "pages": [
+    {
+     "doc": "03061561",
+     "p": "p68-70"
+    }
+   ]
+  },
+  {
+   "code": "SYR",
+   "company": "Syrah Resources",
+   "sector": "Mining and metals",
+   "standard": "GHG Protocol",
+   "boundary": "operational control",
+   "gwp": "not stated",
+   "edition_status": "dated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location only",
+   "low_case": "about 1.8C proxy",
+   "scenario_sources": "IPCC AR6",
+   "long_term_starts_after_years": 10,
+   "horizon_page": 7,
+   "hazard_data_source": "CMIP5 and CMIP6, p8",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "no",
+   "sbti_validated": "no",
+   "doc": "03076260",
+   "pages": [
+    {
+     "doc": "03076260",
+     "p": "p26-27"
+    }
+   ]
+  },
+  {
+   "code": "TLX",
+   "company": "Telix",
+   "sector": "Tech, media, telecom, health",
+   "standard": "GHG Protocol",
+   "boundary": "operational control",
+   "gwp": "not stated",
+   "edition_status": "dated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location only",
+   "low_case": "1.5C",
+   "scenario_sources": "IPCC AR6",
+   "long_term_starts_after_years": 5,
+   "horizon_page": 24,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "no",
+   "sbti_validated": "no",
+   "doc": "03062607",
+   "pages": [
+    {
+     "doc": "03062607",
+     "p": "p36,p38-39"
+    }
+   ]
+  },
+  {
+   "code": "TPG",
+   "company": "TPG Telecom",
+   "sector": "Tech, media, telecom, health",
+   "standard": "GHG Protocol",
+   "boundary": "operational control",
+   "gwp": "not stated",
+   "edition_status": "dated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location and market",
+   "low_case": "1.5C",
+   "scenario_sources": "IPCC, NGFS, AEMO",
+   "long_term_starts_after_years": 5,
+   "horizon_page": 29,
+   "hazard_data_source": "NASA Earth Exchange downscaled projections (CMIP6), 2025 climate notes",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "yes",
+   "sbti_validated": "yes",
+   "doc": "03066069",
+   "pages": [
+    {
+     "doc": "03066069",
+     "p": "p28-35"
+    }
+   ]
+  },
+  {
+   "code": "VEA",
+   "company": "Viva Energy",
+   "sector": "Oil, gas and fuels",
+   "standard": "GHG Protocol + NGER",
+   "boundary": "operational control",
+   "gwp": "not stated",
+   "edition_status": "not stated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "one only",
+   "scope2": "location and market",
+   "low_case": "1.5C",
+   "scenario_sources": "IEA, AEMO, IPCC",
+   "long_term_starts_after_years": 25,
+   "horizon_page": 33,
+   "hazard_data_source": "none named",
+   "internal_carbon_price": "yes",
+   "scope12_target": "yes",
+   "sbti_validated": "no",
+   "doc": "03063915",
+   "pages": [
+    {
+     "doc": "03063915",
+     "p": "p44-45,p194"
+    }
+   ]
+  },
+  {
+   "code": "VNT",
+   "company": "Ventia",
+   "sector": "Industrial, retail, property, infrastructure",
+   "standard": "GHG Protocol + NGER",
+   "boundary": "operational control",
+   "gwp": "not stated",
+   "edition_status": "partly",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location and market",
+   "low_case": "1.5C",
+   "scenario_sources": "IPCC, NGFS, IEA, DCCEEW, Oxford Economics",
+   "long_term_starts_after_years": 10,
+   "horizon_page": 179,
+   "hazard_data_source": "National Climate Risk Assessment, p179",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "yes",
+   "sbti_validated": "yes",
+   "doc": "03061990",
+   "pages": [
+    {
+     "doc": "03061990",
+     "p": "p195-197"
+    }
+   ]
+  },
+  {
+   "code": "WAF",
+   "company": "West African Resources",
+   "sector": "Mining and metals",
+   "standard": "GHG Protocol",
+   "boundary": "operational control",
+   "gwp": "values only",
+   "edition_status": "not stated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "yes",
+   "scope2": "location only",
+   "low_case": "about 1.8C proxy",
+   "scenario_sources": "IPCC (via external consultant)",
+   "long_term_starts_after_years": 25,
+   "horizon_page": 45,
+   "hazard_data_source": "CMIP6, p46",
+   "internal_carbon_price": "no or not disclosed",
+   "scope12_target": "no",
+   "sbti_validated": "no",
+   "doc": "03072810",
+   "pages": [
+    {
+     "doc": "03072810",
+     "p": "p47-48"
+    }
+   ]
+  },
+  {
+   "code": "WDS",
+   "company": "Woodside",
+   "sector": "Oil, gas and fuels",
+   "standard": "GHG Protocol + NGER",
+   "boundary": "equity share",
+   "gwp": "AR5",
+   "edition_status": "not stated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "no",
+   "scope2": "location only",
+   "low_case": "1.5C",
+   "scenario_sources": "IEA, S&P Global (also Wood Mackenzie, Rystad referenced)",
+   "long_term_starts_after_years": 12,
+   "horizon_page": 74,
+   "hazard_data_source": "WRI Aqueduct p64; National Climate Risk Assessment p74",
+   "internal_carbon_price": "yes",
+   "scope12_target": "yes",
+   "sbti_validated": "no",
+   "doc": "03063879",
+   "pages": [
+    {
+     "doc": "03063879",
+     "p": "p88-90"
+    }
+   ]
+  },
+  {
+   "code": "YAL",
+   "company": "Yancoal",
+   "sector": "Mining and metals",
+   "standard": "NGER",
+   "boundary": "equity share",
+   "gwp": "values only",
+   "edition_status": "dated",
+   "factor_source_named": "yes",
+   "factor_values_printed": "yes",
+   "scope2": "location only",
+   "low_case": "1.5C",
+   "scenario_sources": "Third-party economic model, IPCC RCPs",
+   "long_term_starts_after_years": 25,
+   "horizon_page": 161,
+   "hazard_data_source": "National Climate Risk Assessment p174; WRI Aqueduct 03085792 p35",
+   "internal_carbon_price": "partial",
+   "scope12_target": "no",
+   "sbti_validated": "no",
+   "doc": "03085791",
+   "pages": [
+    {
+     "doc": "03085791",
+     "p": "p184-187"
+    }
+   ]
+  }
+ ]
+}

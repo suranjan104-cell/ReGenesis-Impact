@@ -10,7 +10,7 @@
   --paper: #FFFFFF; --surface: #F5F8FA; --raised: #FFFFFF; --sunk: #ECF1F5;
   --ink: #0B0F14; --ink-2: #41454B; --ink-3: #575C63;
   --line: #DCE3E9; --line-strong: #B4BFC9; --invert-ink: #FFFFFF;
-  --sky: #A9D5F7; --sky-line: #86B9E0; --dot: #0B0F14; --heat: #EE3F0C; --heat-tx: #9E2A0A;
+  --sky: #A9D5F7; --sky-line: #86B9E0; --mid: #3F87BD; --dot: #0B0F14; --heat: #EE3F0C; --heat-tx: #9E2A0A;
   --foot: #0B0F14; --foot-ink: #EAF1F7; --foot-ink-2: #A5AFB9; --foot-line: #2A323B;
   --eu: #2a78d6; --au: #C98500; --sg: #1baf7a; --neutral: #5D6873;
   --good: #0B0F14; --warn: #B92F08; --warn-fill: #EE3F0C; --crit: #B92F08;
@@ -29,7 +29,7 @@
     --paper: #111820; --surface: #18212B; --raised: #18212B; --sunk: #0B1016;
     --ink: #EAF1F7; --ink-2: #B9C2CB; --ink-3: #9AA5B0;
     --line: #26313C; --line-strong: #3D4A57; --invert-ink: #0B1016;
-    --sky: #10263B; --sky-line: #2B4A67; --dot: #C4E2FA; --heat: #FF6A3D; --heat-tx: #FF9470;
+    --sky: #10263B; --sky-line: #2B4A67; --mid: #5E9FCE; --dot: #C4E2FA; --heat: #FF6A3D; --heat-tx: #FF9470;
     --foot: #04070A; --foot-ink: #EAF1F7; --foot-ink-2: #9AA5B0; --foot-line: #222B34;
     --eu: #3987e5; --au: #C98500; --sg: #199e70; --neutral: #8E99A4;
     --good: #EAF1F7; --warn: #FF8A66; --warn-fill: #FF6A3D; --crit: #FF8A66;
@@ -42,7 +42,7 @@
   --paper: #111820; --surface: #18212B; --raised: #18212B; --sunk: #0B1016;
   --ink: #EAF1F7; --ink-2: #B9C2CB; --ink-3: #9AA5B0;
   --line: #26313C; --line-strong: #3D4A57; --invert-ink: #0B1016;
-  --sky: #10263B; --sky-line: #2B4A67; --dot: #C4E2FA; --heat: #FF6A3D; --heat-tx: #FF9470;
+  --sky: #10263B; --sky-line: #2B4A67; --mid: #5E9FCE; --dot: #C4E2FA; --heat: #FF6A3D; --heat-tx: #FF9470;
   --foot: #04070A; --foot-ink: #EAF1F7; --foot-ink-2: #9AA5B0; --foot-line: #222B34;
   --eu: #3987e5; --au: #C98500; --sg: #199e70; --neutral: #8E99A4;
   --good: #EAF1F7; --warn: #FF8A66; --warn-fill: #FF6A3D; --crit: #FF8A66;

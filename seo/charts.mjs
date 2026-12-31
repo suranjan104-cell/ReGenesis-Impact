@@ -1,125 +1,73 @@
-/* Chart primitives for the static research pages. HTML and CSS rather than
-   SVG: an SVG scaled to a 390px phone shrinks its text with it, where HTML
-   bars keep text at reading size and wrap. Every chart ships its numbers as
-   a table too, direct labels on the marks, a legend when there is more than
-   one series, and a native hover title on each mark. Colours are the site's
-   tokens, so charts follow the theme; text is always ink, never the series
-   colour. */
+/* Charts for the data-driven briefings, in the same dots as every other
+   figure (seo/briefing/kit.mjs). Each chart says what one dot is worth, sits
+   on one scale, labels its values in ink, and ships the numbers as a table.
+   A percentage is fifty dots of two points each; a count is one dot each; an
+   amount uses the "per" and "dot" the data file gives it. */
+import { esc, field, key, figure, svg, dots } from './briefing/kit.mjs';
+export { esc };
 
-export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/* Series tones by the colour name the data file uses. Order of strength: ink,
+   the deeper sky, then a ring, so a series never depends on hue alone. */
+const TONE = { 'var(--eu)': 'k', 'var(--neutral)': 'm', 'var(--au)': 'o', 'var(--sg)': 'mo' };
+const tone = c => TONE[c] || 'k';
 
-/** Horizontal bars. rows: [{ label, value, display, color?, cite }] */
-export function bars({ id, title, caption, unit = '', rows, max, cite, legend }) {
-  const top = max ?? Math.max(...rows.map(r => r.value));
-  const body = rows.map(r => {
-    const pct = Math.max(0.5, (r.value / top) * 100);
-    return `<div class="bar-row">
-      <span class="bar-label">${esc(r.label)}</span>
-      <span class="bar-track"><span class="bar-fill" style="width:${pct.toFixed(2)}%;background:${r.color || 'var(--series)'}" title="${esc(r.label)}: ${esc(r.display ?? r.value)}${esc(unit)}"></span></span>
-      <span class="bar-val">${esc(r.display ?? r.value)}${esc(unit)}${r.cite || ''}</span>
-    </div>`;
-  }).join('');
-  return figure({ id, title, caption, cite, body: legendOf(legend) + body, table: table(['', title], rows.map(r => [r.label, `${r.display ?? r.value}${unit}`])) });
+/** One row's dots. Out of a fixed total the rest is drawn too; otherwise columns fill top to bottom. */
+function row(v, kind, S, text) {
+  if (S.of) { const k = v / S.per, rest = Math.floor(S.of - k + 1e-6), whole = Math.floor(k + 1e-9), part = k - whole;
+    return field([[kind, whole], ...(part > .12 ? [[kind, part]] : part > 0 ? [[S.rest, 1]] : []), [S.rest, rest]].filter(g => g[1] > 0), S.of > 30 ? { high: 2, label: text } : { cols: S.of, label: text }); }
+  const n = v / S.per, high = Math.min(S.high, Math.max(1, Math.ceil(n - .12)));
+  return field([[kind, n]], { high, w: S.cols * 10, label: text });
+}
+function scale({ max, per, high = 1 }, values) {
+  if (max === 100) return { of: 50, per: 2, rest: 'q' };
+  if (max && Number.isInteger(max) && max > 1) return { of: max, per: 1, rest: 'o' };
+  if (!per) throw new Error('chart needs "per": what one dot is worth');
+  return { per, high, cols: Math.max(...values.map(v => Math.ceil(v / per / high))) };
+}
+const line = (label, art, shown, cite = '') => `<div class="dbar"><span class="dl">${label}${cite}</span><span class="dv">${art}</span><b>${shown}</b></div>`;
+const wrap = (o, body, items, table) => figure(o.id, esc(o.title), body + (items.length ? key(items) : ''), o.caption ? esc(o.caption) : '', 'data') .replace(/<\/figure>$/, `${table}</figure>`).replace(`id="fig-${o.id}"`, `id="${o.id}"`);
+const unitOf = (o, S) => o.dot || (o.max === 100 ? 'One dot is 2%' : o.max ? 'One dot is one company' : '');
+
+/** rows: [{ label, value, display, color?, cite }] */
+export function bars(o) {
+  const { rows, legend, max } = o, table = tableOf(['', o.title], rows.map(r => [r.label, r.display]));
+  if (max === 1) return wrap(o, `<div class="dbars">${rows.map(r => { const at = Math.round(r.value * 50), xs = [...Array(51).keys()];   // a place on a line from 0 to 1
+    return line(esc(r.label), svg(510, 14, dots(xs.filter(x => x !== at).map(x => [x * 10 + 5, 7]), 1.4, 'q') + dots([[at * 10 + 5, 7]], 6.6, 'k'), `${r.label}: ${r.display}`), esc(r.display), r.cite); }).join('')}</div>`, [['k', 'Where the two providers land, from 0 on the left to 1 on the right']], table);
+  const S = scale(o, rows.map(r => r.value)), u = unitOf(o, S);
+  const items = legend ? legend.map((l, i) => [tone(l.color), esc(l.label) + (i ? '' : '')]) : [['k', u]];
+  if (legend && u) items.push(['q', u]);
+  if (!legend && o.max > 1 && o.max !== 100) items.push(['o', 'The rest of the group']);
+  return wrap(o, `<div class="dbars">${rows.map(r => line(esc(r.label), row(r.value, tone(r.color), S, `${r.label}: ${r.display}`), esc(r.display), r.cite)).join('')}</div>`, items, table);
 }
 
-/** Grouped bars: one label, several series. series: [{ key, label, color }];
-    rows: [{ label, cite, values: { key: { value, display } } }] on one scale. */
-export function grouped({ id, title, caption, series, rows, max, cite }) {
-  const top = max ?? Math.max(...rows.flatMap(r => Object.values(r.values).map(v => v.value)));
-  const body = legendOf(series) + rows.map(r => `<div class="group">
-      <span class="bar-label group-label">${esc(r.label)}${r.cite || ''}</span>
-      ${series.filter(s => r.values[s.key]).map(s => {
-        const v = r.values[s.key], pct = Math.max(0.5, (v.value / top) * 100);
-        return `<div class="bar-row sub">
-        <span class="bar-label sub-label">${esc(s.label)}</span>
-        <span class="bar-track"><span class="bar-fill" style="width:${pct.toFixed(2)}%;background:${s.color}" title="${esc(r.label)} — ${esc(s.label)}: ${esc(v.display)}"></span></span>
-        <span class="bar-val">${esc(v.display)}</span>
-      </div>`; }).join('')}
-    </div>`).join('');
-  const trows = rows.map(r => [r.label, ...series.map(s => r.values[s.key]?.display ?? '—')]);
-  return figure({ id, title, caption, cite, body, table: table(['', ...series.map(s => s.label)], trows) });
+/** series: [{ key, label, color }]; rows: [{ label, cite, values: { key: { value, display } } }]
+    With nest: [part, whole], one row per label: the part solid, the rest of the whole hollow. */
+export function grouped(o) {
+  const { series, rows, nest } = o, table = tableOf(['', ...series.map(s => s.label)], rows.map(r => [r.label, ...series.map(s => r.values[s.key]?.display ?? 'Not given')]));
+  const S = scale(o, rows.flatMap(r => Object.values(r.values).map(v => v.value))), u = unitOf(o, S);
+  if (nest) { const [p, w] = nest, by = Object.fromEntries(series.map(s => [s.key, s]));
+    return wrap(o, `<div class="dbars">${rows.map(r => { const a = r.values[p], b = r.values[w], n = Math.round(a.value / S.per), all = b ? Math.round(b.value / S.per) : n;
+      return line(esc(r.label), field([['k', n], ['o', all - n]], { high: S.high, w: S.cols * 10, label: `${r.label}: ${a.display}${b ? ' of ' + b.display : ''}` }), `${esc(a.display)}${b ? `<small>of ${esc(b.display)}</small>` : ''}`, r.cite); }).join('')}</div>`,
+    [['k', esc(by[p].label)], ['o', esc(o.restLabel)], ['q', u]], table); }
+  return wrap(o, `<div class="dbars grp">${rows.map(r => `<p class="gl">${esc(r.label)}${r.cite || ''}</p>` + series.filter(s => r.values[s.key]).map(s => { const v = r.values[s.key];
+    return line(esc(s.label), row(v.value, tone(s.color), S, `${r.label}, ${s.label}: ${v.display}`), esc(v.display)); }).join('')).join('')}</div>`, [...series.map(s => [tone(s.color), esc(s.label)]), ['q', u]], table);
 }
 
-function legendOf(list) {
-  return list && list.length ? `<ul class="legend">${list.map(s =>
-    `<li><i style="background:${s.color}"></i>${esc(s.label)}</li>`).join('')}</ul>` : '';
+/** One whole split into parts. segments: [{ key, label, color }]; rows: [{ label, parts, shown, cite }] */
+export function stacked(o) {
+  const { segments, rows } = o, kinds = ['k', 'm', 'o', 'mo', 'q'], r = rows[0], table = tableOf(['', ...segments.map(s => s.label)], rows.map(x => [x.label, ...segments.map(s => x.shown[s.key] ?? '')]));
+  if (rows.length !== 1) throw new Error('stacked draws one whole');
+  if (o.of) { const n = s => Math.round(r.parts[s.key] / 100 * o.of);   // countable parts: a row each
+    if (segments.reduce((t, s) => t + n(s), 0) !== o.of) throw new Error(`${o.id}: parts do not add to ${o.of}`);
+    return wrap(o, `<div class="dbars">${segments.map(s => line(esc(s.label), field([[s.tone || 'k', n(s)], ['q', o.of - n(s)]], { cols: o.of, label: `${s.label}: ${r.shown[s.key]}` }), String(n(s)))).join('')}</div>`, [['k', o.dot]], table); }
+  return wrap(o, `<div class="whole">${field(segments.map((s, i) => [kinds[i], r.parts[s.key]]), { high: 4, label: segments.map(s => `${s.label}: ${r.shown[s.key]}`).join('; ') })}</div><div class="wl">${segments.map((s, i) => `<div>${svg(10, 10, kindDot(kinds[i]))}<b>${r.shown[s.key]}</b><span>${esc(s.label)}</span></div>`).join('')}</div>${r.cite ? `<p class="gl">${esc(r.label)}${r.cite}</p>` : ''}`, [['q', o.dot || 'One dot is 1%']], table);
 }
+const kindDot = k => field([[k, 1]], { cols: 1, p: 10, r: 4.4 }).replace(/^<svg[^>]*>|<\/svg>$/g, '');
 
-/** 100% stacked bars. segments: [{ key, label, color }]; rows: [{ label, parts: {key: value}, cite }] */
-export function stacked({ id, title, caption, segments, rows, cite, unit = '%' }) {
-  const body = rows.map(r => {
-    const total = segments.reduce((n, s) => n + (r.parts[s.key] || 0), 0);
-    const cells = segments.filter(s => r.parts[s.key]).map(s => {
-      const v = r.parts[s.key], pct = (v / total) * 100;
-      return `<span class="seg" style="width:${pct.toFixed(2)}%;background:${s.color}" title="${esc(r.label)} — ${esc(s.label)}: ${v}${unit}"></span>`;
-    }).join('');
-    /* Values sit under the bar in ink, not inside it: white text on an
-       orange or aqua segment fails contrast, and a thin segment has no room. */
-    const vals = segments.filter(s => r.parts[s.key] != null).map(s =>
-      `<span><i style="background:${s.color}"></i>${esc(s.label)} <b>${r.parts[s.key]}${unit}</b></span>`).join('');
-    return `<div class="stack-row"><span class="bar-label">${esc(r.label)}${r.cite || ''}</span><span class="stack-cell"><span class="stack">${cells}</span><span class="stack-vals">${vals}</span></span></div>`;
-  }).join('');
-  const trows = rows.map(r => [r.label, ...segments.map(s => r.parts[s.key] == null ? '—' : `${r.parts[s.key]}${unit}`)]);
-  return figure({ id, title, caption, cite, body, table: table(['', ...segments.map(s => s.label)], trows) });
-}
+/** Headline figures. */
+export const tiles = list => `<div class="tiles">${list.map(t => `<div class="tile"><b>${esc(t.value)}</b><span>${esc(t.label)}${t.cite || ''}</span></div>`).join('')}</div>`;
 
-/** Headline figures. tiles: [{ value, label, cite }] */
-export function tiles(list) {
-  return `<div class="tiles">${list.map(t =>
-    `<div class="tile"><b>${esc(t.value)}</b><span>${esc(t.label)}${t.cite || ''}</span></div>`).join('')}</div>`;
-}
-
-function table(head, rows) {
-  return `<details class="as-table"><summary>Show as a table</summary><table>
+const tableOf = (head, rows) => `<details class="as-table"><summary>Show as a table</summary><table>
     <thead><tr>${head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody>
   </table></details>`;
-}
-
-function figure({ id, title, caption, cite, body, table }) {
-  return `<figure class="chart" id="${esc(id)}" aria-labelledby="${esc(id)}-t">
-    <figcaption><b id="${esc(id)}-t">${esc(title)}</b>${caption ? `<span>${esc(caption)}</span>` : ''}</figcaption>
-    <div class="chart-body">${body}</div>
-    ${cite ? `<p class="chart-src">Source: ${cite}</p>` : ''}
-    ${table}
-  </figure>`;
-}
-
-export const CHART_CSS = `
-.chart{margin:2.8rem 0;padding:16px 0 0;border-top:1.5px solid var(--ink)}
-.chart figcaption{display:flex;flex-direction:column;gap:4px;margin-bottom:16px}
-.chart figcaption b{font:700 1.6rem/1.08 var(--f-display)}
-.chart figcaption span{font-size:.85rem;color:var(--ink-2)}
-.bar-row,.stack-row{display:grid;grid-template-columns:minmax(120px,34%) 1fr auto;gap:12px;align-items:center;padding:6px 0}
-.stack-row{grid-template-columns:minmax(120px,34%) 1fr;align-items:start}
-.bar-label{font-size:.9375rem;color:var(--ink);line-height:1.3}
-.bar-track{height:14px;background:var(--sunk);border-radius:0 4px 4px 0;overflow:hidden}
-.bar-fill{display:block;height:100%;border-radius:0 4px 4px 0}
-.bar-val{font-weight:600;font-size:.9375rem;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stack{display:flex;gap:2px;height:22px;border-radius:0 4px 4px 0;overflow:hidden}
-.seg{display:flex;align-items:center;justify-content:center;min-width:2px}
-.stack-cell{display:flex;flex-direction:column;gap:6px;min-width:0}
-.stack-vals{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--ink-2)}
-.stack-vals span{display:inline-flex;align-items:center;gap:5px}
-.stack-vals i{display:inline-block;width:9px;height:9px;border-radius:50%}
-.stack-vals b{font-weight:600;color:var(--ink)}
-.group{padding:8px 0;border-bottom:1px solid var(--line)}
-.group:last-child{border-bottom:0}
-.group-label{display:block;font-weight:600;margin-bottom:2px}
-.bar-row.sub{padding:3px 0}
-.sub-label{color:var(--ink-2);font-size:.875rem}
-.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;padding:0;font-size:.875rem;color:var(--ink-2)}
-.legend li{display:inline-flex;align-items:center;gap:6px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%}
-.chart-src{margin:12px 0 0;font-size:.84rem;color:var(--ink-3)}
-.as-table{margin-top:10px;font-size:.82rem}
-.as-table summary{cursor:pointer;color:var(--ink-2)}
-.as-table table{width:100%;border-collapse:collapse;margin-top:8px}
-.as-table th,.as-table td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
-.as-table td{font-variant-numeric:tabular-nums}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:28px 32px;margin:0 0 3rem}
-.tile{border-top:1.5px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:6px}
-.tile b{font:700 clamp(2.4rem,4vw,3.4rem)/.92 var(--f-display)}
-.tile span{font-size:.9375rem;color:var(--ink-2);line-height:1.4}
-@media(max-width:560px){.bar-row{grid-template-columns:1fr auto}.bar-row .bar-track{grid-column:1/-1;order:3}.stack-row{grid-template-columns:1fr}}
-`;

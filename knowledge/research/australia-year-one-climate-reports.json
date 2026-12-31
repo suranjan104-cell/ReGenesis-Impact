@@ -31,7 +31,8 @@
     "Has mandatory Scope 3 reporting been scrapped?",
     "Not as at 19 December 2026. The Coalition’s Scrapping Scope 3 Bill was introduced on 14 October 2026 and was before the Senate; no vote or passage was found. Treasury’s consultation treats removing Scope 3 as out of scope and says FY2026–27 reporting is unaffected."
    ]
-  ]
+  ],
+  "cover": "year-one"
  },
  "sources": [
   {
@@ -1549,7 +1550,7 @@
    "id": "c-s3",
    "type": "bars",
    "title": "Most of the cohort deferred Scope 3, and few had it assured",
-   "caption": "Number of companies, of 30 ASX-listed Group 1 reporters with a 31 December 2025 year end (reports lodged January–May 2026). Full bar = 30. Rows overlap: seven companies used the relief and still printed Scope 3. Scope 3 assurance status is unclear for four more.",
+   "caption": "Number of companies, of 30 ASX-listed Group 1 reporters with a 31 December 2025 year end (reports lodged January–May 2026). Rows overlap: seven companies used the relief and still printed Scope 3. Scope 3 assurance status is unclear for four more.",
    "max": 30,
    "rows": [
     {
@@ -1582,7 +1583,7 @@
    "id": "c-voluntary",
    "type": "bars",
    "title": "About a third of early reporters disclosed some Scope 3",
-   "caption": "Share of each sample disclosing at least some Scope 3. Full bar = 100%. Not like for like: samples differ in size, listing and timing, and definitions differ. Ours counts any Scope 3 figure published (11 of 30), including Rio Tinto’s and Santos’s statutory totals and two published only outside the report; KPMG counts at least one category reported voluntarily. ACSI’s figure predates the mandate. EY’s review of 12 insurers is not shown: it reports relief use (12 of 12), not a disclosure rate.",
+   "caption": "Share of each sample disclosing at least some Scope 3. Not like for like: samples differ in size, listing and timing, and definitions differ. Ours counts any Scope 3 figure published (11 of 30), including Rio Tinto’s and Santos’s statutory totals and two published only outside the report; KPMG counts at least one category reported voluntarily. ACSI’s figure predates the mandate. EY’s review of 12 insurers is not shown: it reports relief use (12 of 12), not a disclosure rate.",
    "max": 100,
    "legend": [
     {
@@ -1630,7 +1631,8 @@
      "fig": "acsi-vol",
      "color": "var(--neutral)"
     }
-   ]
+   ],
+   "dot": "One dot is 2% of the sample"
   },
   {
    "id": "c-multiple",
@@ -1662,7 +1664,10 @@
      "label": "TPG Telecom",
      "fig": "mult-tpg"
     }
-   ]
+   ],
+   "per": 1,
+   "high": 3,
+   "dot": "One dot is the company’s own Scope 1 and 2 total"
   },
   {
    "id": "c-assurers",
@@ -1707,7 +1712,9 @@
       "oth": "as-other"
      }
     }
-   ]
+   ],
+   "of": 30,
+   "dot": "One dot is one audit engagement"
   },
   {
    "id": "c-fees",
@@ -1759,13 +1766,16 @@
      "fig": "fee-maf",
      "color": "var(--eu)"
     }
-   ]
+   ],
+   "per": 5,
+   "high": 2,
+   "dot": "One dot is $5,000"
   },
   {
    "id": "c-fin",
    "type": "grouped",
    "title": "Few reports put numbers on anticipated financial effects",
-   "caption": "Share of each sample. Full bar = 100%. Each study uses its own measure, so compare within a study, not across: we count only forward (anticipated) effects stated in $, $ bands or %; ASIC covers current and anticipated effects; KPMG counts reports quantifying at least one risk, and all risks; PwC’s “two-thirds” is as published (bar drawn at 66.7%). Deloitte’s “over half” is not shown. Samples and dates differ, and EY’s source is undated.",
+   "caption": "Share of each sample. Each study uses its own measure, so compare within a study, not across: we count only forward (anticipated) effects stated in $, $ bands or %; ASIC covers current and anticipated effects; KPMG counts reports quantifying at least one risk, and all risks; PwC’s “two-thirds” is as published (bar drawn at 66.7%). Deloitte’s “over half” is not shown. Samples and dates differ, and EY’s source is undated.",
    "max": 100,
    "series": [
     {
@@ -1824,7 +1834,8 @@
       "o": "ey-qual"
      }
     }
-   ]
+   ],
+   "dot": "One dot is 2% of the sample"
   }
  ]
 }

@@ -13,6 +13,9 @@ const GONE = {
   '/guides/blue-carbon-credits-india.html': '/guides/carbon-credits-buyers-guide.html',
   '/guides/brsr-core-assurance-india': '/guides/sustainability-assurance-issa-5000.html',
   '/guides/blue-carbon-credits-india': '/guides/carbon-credits-buyers-guide.html',
+  // The short summary became the full briefing. LinkedIn posts still link here.
+  '/research/financed-emissions.html': '/research/the-denominator-problem.html',
+  '/research/financed-emissions': '/research/the-denominator-problem.html',
 };
 
 /* Responses the Worker builds itself get the same headers as `_headers`. */

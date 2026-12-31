@@ -39,6 +39,7 @@ await expect('/app', 301, '/app/');
 await expect('/research', 301, '/research/');
 await expect('/guides/scope-3-emissions-guide', 301, '/guides/scope-3-emissions-guide.html');
 await expect('/guides/brsr-core-assurance-india.html', 301, '/guides/sustainability-assurance-issa-5000.html');
+await expect('/research/financed-emissions.html', 301, '/research/the-denominator-problem.html');
 await expect('/nope', 404);
 await expect('/nope/', 404);
 await expect('/guides/nope.html', 404);

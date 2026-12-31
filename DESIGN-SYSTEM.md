@@ -40,6 +40,7 @@ the dots it is made of.
 | Exported documents | `scripts/paper.js`, for all eight and the on-screen report. Literal colours, because a printed page never sees our tokens |
 | `/app/` | `workspace-app/src/styles/tokens.css` |
 | Guides, ESRS landing, research, demo | `styles/site.css`; the guides through `seo/build-guides.mjs` |
+| Research briefings, page and PDF | `styles/briefing.css` on top of `site.css`, `seo/briefing/`, see below |
 | `/platform/` | `platform-app/src/styles/tokens.css`, rebuilt |
 | Covers and share image | `brand/covers.mjs`, `og-image.png` |
 
@@ -49,6 +50,30 @@ the dots it is made of.
   `test/static-pages.mjs` fails if a static page makes any third-party request.
 - **The homepage figure is a real inventory.** `test/home-figure.mjs` fails if
   the numbers on it stop matching the calculator.
+
+## Research briefings
+
+One body, two outputs. The words and figures are written once, and the A4 PDF
+is the web page laid out again, so the two cannot disagree.
+
+| Step | File |
+|---|---|
+| The words | `seo/research/<slug>.html`, with `{{fig:NAME}}`, `{{art:KEY}}` and `{{cite:a,b}}` where a drawing or a source goes |
+| The sources and the title block | `knowledge/research/<slug>.json` |
+| The drawings | `seo/briefing/kit.mjs` for the dots, then `methodology-figures.mjs` and `board-figures.mjs`. The two data-heavy briefings draw theirs with `seo/charts.mjs` |
+| The page | `node seo/build-briefing.mjs [slug]` or `node seo/build-research.mjs <slug>` |
+| The PDF | `node seo/build-briefing-pdf.mjs <slug>`, after the page. It stops if anything does not fit |
+| The covers and cards | `brand/covers.mjs`, written into the index and the home page by `seo/build-chrome.mjs` |
+
+- **A dot has five tones:** solid, mid blue (`--mid`), ring, heat and faint. Solid
+  is a yes, a ring is partly or the rest, heat is missing, faint is not
+  assessed. Every figure prints its own key.
+- **Sources are numbered in the order they are cited.** A source that is never
+  cited, or a citation with no source, stops the build.
+- **A briefing is a draft until every figure has been checked at its source.**
+  A draft carries a banner and `noindex`, and `test/seo.mjs` keeps it out of
+  the sitemap. A change to a published fact gets a dated corrections section.
+- **`test/seo.mjs` checks that a card opens the briefing it names.**
 
 Gates: `test/design-system.mjs`, `test/pages.mjs`, `test/workspace.mjs`,
 `test/static-pages.mjs`, `test/home-figure.mjs`, `test/reports.mjs`.

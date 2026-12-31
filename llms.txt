@@ -78,7 +78,13 @@ follow that are worth knowing before quoting it:
 
 ## Research
 
-- [The denominator problem](https://regenesisimpact.in/research/financed-emissions.html):
+- [Same standard, different maths](https://regenesisimpact.in/research/australia-climate-methodology-benchmark.html):
+  how 30 ASX-listed companies built the numbers in their first AASB S2
+  reports, with eight worked case studies.
+- [From ledger to forecast](https://regenesisimpact.in/research/from-ledger-to-forecast.html):
+  what climate scenario analysis requires that emissions reporting never
+  collected.
+- [The denominator problem](https://regenesisimpact.in/research/the-denominator-problem.html):
   why a bank's financed emissions can fall by a third without a borrower cutting
   a tonne.
 - [We audited our own emission factors](https://regenesisimpact.in/research/emission-factor-register.html):

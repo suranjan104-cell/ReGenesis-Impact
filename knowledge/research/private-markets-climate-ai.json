@@ -27,7 +27,8 @@
         "Which rule forces private companies to measure emissions?",
         "California's SB 253. US companies, public or private, with more than US$1bn revenue that do business in California must file Scope 1 and 2 emissions, with the first reports due 10 November 2026."
       ]
-    ]
+    ],
+    "cover": "data-gap"
   },
   "sources": [
     {
@@ -1172,7 +1173,10 @@
           "fig": "infra-2030",
           "color": "var(--neutral)"
         }
-      ]
+      ],
+      "per": 1,
+      "high": 2,
+      "dot": "One dot is US$1 trillion"
     },
     {
       "id": "c-edci",
@@ -1192,13 +1196,16 @@
           "label": "2026 · 500+ members",
           "fig": "edci-aum-2026"
         }
-      ]
+      ],
+      "per": 1,
+      "high": 2,
+      "dot": "One dot is US$1 trillion"
     },
     {
       "id": "c-plans",
       "type": "bars",
       "title": "Few PE-owned companies have a climate plan",
-      "caption": "Share of companies in the EDCI dataset, 2023 data. Full bar = 100%.",
+      "caption": "Share of companies in the EDCI dataset, 2023 data.",
       "max": 100,
       "rows": [
         {
@@ -1219,7 +1226,7 @@
       "id": "c-pri",
       "type": "grouped",
       "title": "Investors report more climate metrics each year, but not most of them",
-      "caption": "Share of PRI signatories reporting each metric. Full bar = 100%. The earlier year is 2024, except physical risk (2023).",
+      "caption": "Share of PRI signatories reporting each metric. The earlier year is 2024, except physical risk (2023).",
       "max": 100,
       "series": [
         {
@@ -1295,7 +1302,15 @@
             "i": "sr-ins"
           }
         }
-      ]
+      ],
+      "per": 5,
+      "high": 2,
+      "dot": "One dot is US$5 billion",
+      "nest": [
+        "i",
+        "e"
+      ],
+      "restLabel": "Not insured"
     },
     {
       "id": "c-ml",
@@ -1315,7 +1330,10 @@
           "label": "Scope 3, as one total",
           "fig": "ml-s3-agg"
         }
-      ]
+      ],
+      "per": 1,
+      "high": 1,
+      "dot": "One dot is a 1% improvement"
     },
     {
       "id": "c-agree",
@@ -1377,7 +1395,8 @@
             "w": "berg-weight"
           }
         }
-      ]
+      ],
+      "dot": "One dot is 1% of the disagreement"
     }
   ]
 }
