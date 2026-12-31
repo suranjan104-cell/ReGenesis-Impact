@@ -49,8 +49,10 @@ const EXPECT = (() => {
     if (Array.isArray(s.drs)) named += s.drs.length; else counted += s.dr_count;
   }
   const cats = new Set(DATA.factors.factors.map(f => f.category));
+  const grades = { high: 0, medium: 0, low: 0, none: 0 };
+  for (const f of DATA.factors.factors) grades[f.source.publisher === 'Not established' ? 'none' : f.confidence]++;
   return {
-    drTotal: named + counted, drStandards: standards,
+    drTotal: named + counted, drStandards: standards, drNamed: named, drCounted: counted, grades,
     factors: DATA.factors.factors.length,
     unsourced: DATA.factors.factors.filter(f => f.source.publisher === 'Not established').length,
     fxCategories: cats.size,
@@ -119,13 +121,22 @@ const probe = `<script>
       Array.prototype.forEach.call(q('#an-kpis .an-kpi'), function(t){
         kpis[t.querySelector('.k').textContent] = Number(t.querySelector('b').textContent);
       });
-      // Stacked bars must fill their track exactly.
-      var badBars = [];
-      Array.prototype.forEach.call(q('.an-bar'), function(b){
-        var s = 0;
-        Array.prototype.forEach.call(b.children, function(i){ s += parseFloat(i.style.width) || 0; });
-        if (Math.abs(s - 100) > 0.5) badBars.push(s.toFixed(2));
+      // Every chart is drawn in countable dots, so count them: a row's dots
+      // must equal the number printed beside it, and each fill must add up
+      // to what the data file holds.
+      var badRows = [], n = function(s){ return q(s).length; };
+      Array.prototype.forEach.call(q('#an-dr .an-row, #an-fx .an-row'), function(r){
+        var dots = r.querySelectorAll('.an-units i').length, said = Number(r.querySelector('.vl').textContent);
+        if (dots !== said) badRows.push(r.querySelector('.lb').textContent + ' draws ' + dots + ' and says ' + said);
       });
+      Array.prototype.forEach.call(q('#an-kpis .an-kpi'), function(t){
+        var dots = t.querySelectorAll('.an-units i').length, said = Number(t.querySelector('b').textContent);
+        if (dots !== said) badRows.push(t.querySelector('.k').textContent + ' draws ' + dots + ' and says ' + said);
+      });
+      var fills = {
+        drNamed: n('#an-dr .an-row i:not([class])'), drCounted: n('#an-dr .an-row i.an-u-ring'),
+        high: n('#an-fx .an-row i:not([class])'), medium: n('#an-fx .an-row i.an-u-half'),
+        low: n('#an-fx .an-row i.an-u-ring'), none: n('#an-fx .an-row i.an-u-heat') };
       window.anToggle('an-dr-alt', null); window.anToggle('an-fx-alt', null);
       window.anToggle('an-phase-alt', null);
       /* Contrast audit. The redesign flipped the homepage to a dark ground by
@@ -222,7 +233,7 @@ const probe = `<script>
         contrast: contrast.slice(0, 12),
         legends: (txt('an-dr-legend').length > 0) && (txt('an-fx-legend').length > 0),
         footMentionsConfidence: txt('an-foot').indexOf('medium') >= 0,
-        badBars: badBars,
+        badRows: badRows, fills: fills,
         // Slugs must not reach the reader.
         rawSlug: /scope\\d_/.test(txt('an-fx')),
         homeIndia: /India|BRSR|SEBI/.test(home),
@@ -277,7 +288,10 @@ for (const c of out.contrast || []) fail.push(`text fails contrast — ${c}`);
 if (out.phaseTicks < 2) fail.push(`phasing axis has ${out.phaseTicks} year ticks`);
 if (!out.legends) fail.push('a chart is missing its legend — colour would be carrying identity alone');
 if (!out.footMentionsConfidence) fail.push('the analytics footnote no longer states the confidence grade');
-if (out.badBars.length) fail.push(`${out.badBars.length} stacked bar(s) do not sum to 100%: ${out.badBars.join(', ')}`);
+for (const r of out.badRows) fail.push(`a chart miscounts: ${r}`);
+eq(out.fills.drNamed, EXPECT.drNamed, 'solid dots for named requirements');
+eq(out.fills.drCounted, EXPECT.drCounted, 'open dots for counted requirements');
+for (const g of ['high', 'medium', 'low', 'none']) eq(out.fills[g], EXPECT.grades[g], `dots for ${g === 'none' ? 'unsourced' : g + ' confidence'} factors`);
 if (out.rawSlug) fail.push('raw category slugs (scope3_cat15) are reaching the reader');
 if (out.homeIndia) fail.push('the homepage still markets India');
 
@@ -325,7 +339,8 @@ const byMarket = Object.fromEntries((out.alerts || []).map(a => [a.market, a.tex
 for (const [mkt, cohort] of Object.entries(EXPECT.alerts)) {
   const text = byMarket[mkt];
   if (!text) { fail.push(`the ${mkt} alert is missing or empty`); continue; }
-  if (!text.includes(cohort))
+  // The strip runs "STI constituents — Scope 3" together as one phrase.
+  if (!text.includes(cohort.replace(' — ', ' ')))
     fail.push(`the ${mkt} alert says "${text}" — the register's live cohort is ${cohort}`);
 }
 if (!(byMarket.eu || '').includes(String(DATA.scope.thresholds.eu_company.employees_over)))
@@ -337,14 +352,15 @@ for (const a of out.alerts || [])
    body matches its own pattern and always "finds" a name. */
 /* The "Deep guides" stat is typed into the page, so it drifts the moment a
    guide is added or removed — it said 13 while eleven were published. */
-/* The instrument count is claimed in three places — the section heading, the
-   hero trust line and a counter — and was wrong in all three before the bento
-   grid made nine cells visible where a list had hidden them. */
+/* The tool count is claimed in three places — the section heading, a sentence
+   further down and the free plan — and was once wrong in all of them. */
 {
-  const cells = (html.match(/class="ed-row"/g) || []).length;
+  const cells = (html.match(/class="tl-row"/g) || []).length;
+  const word = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][cells] || String(cells);
   const counter = (html.match(/id="ed-stat-tools"[^>]*data-target="(\d+)"/) || [])[1];
-  if (Number(counter) !== cells) fail.push(`instrument counter says ${counter}, ${cells} cells exist`);
-  if (!html.includes(`${cells} INSTRUMENTS`)) fail.push(`hero trust line does not say ${cells} INSTRUMENTS`);
+  if (Number(counter) !== cells) fail.push(`the tool counter says ${counter}, ${cells} tools are listed`);
+  if (!html.includes(`${word[0].toUpperCase() + word.slice(1)} tools, one`)) fail.push(`the tools heading does not say ${word} tools`);
+  if (!html.includes(`All ${word} tools`)) fail.push(`the free plan does not say all ${word} tools`);
 }
 
 {
