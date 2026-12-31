@@ -137,13 +137,13 @@ export function App() {
       <header className="mast">
         <a className="brand" href="../" aria-label="ReGenesis Impact — site home">
           <BrandMark />
-          <span>ReGenesis</span>
+          <span>ReGenesis Impact</span>
         </a>
         <span className="mast-sep" aria-hidden>/</span>
         <span className="mast-where">Workspace</span>
         <div className="mast-right">
-          <button type="button" className="btn ghost pal-btn" onClick={() => setPal(true)} aria-keyshortcuts="Control+K Meta+K">
-            <Search size={14} /><span>Search</span><kbd>{navigator.platform.includes('Mac') ? '⌘' : 'Ctrl'} K</kbd>
+          <button type="button" className="btn pal-btn" aria-label={`Search ${navigator.platform.includes('Mac') ? '⌘' : 'Ctrl'} K`} onClick={() => setPal(true)} aria-keyshortcuts="Control+K Meta+K">
+            <Search size={14} /><span>Search</span>{' '}<kbd>{navigator.platform.includes('Mac') ? '⌘' : 'Ctrl'} K</kbd>
           </button>
           <button type="button" className="btn icon" onClick={flipTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
             {theme === 'dark' ? <Sun /> : <Moon />}
@@ -153,10 +153,10 @@ export function App() {
 
       <section className="answer" aria-live="polite">
         {!any || !a ? (<>
-          <p className="eyebrow">Climate reporting · European Union · Australia · Singapore</p>
-          <h1>What do you owe, to whom, <em>and by when?</em></h1>
-          <p className="lede">Describe the entity once. Every regime we track decides itself from sourced registers,
-            lays its dates out on one axis, and shows which evidence you already hold.</p>
+          <h1>What do you owe, to whom, and by when?</h1>
+          <p className="lede">Describe the company once. Each rulebook decides itself from sourced registers, puts its dates
+            on one timeline, and shows which evidence you already hold.</p>
+          <p className="examples-say">Start from a worked example, or fill in your own below.</p>
           <div className="examples" role="group" aria-label="Worked examples">
             {EXAMPLES.map(x => (
               <button key={x.id} type="button" className="example" onClick={() => setEntity(structuredClone(x.entity))}>
@@ -165,11 +165,11 @@ export function App() {
             ))}
           </div>
         </>) : (<>
-          <p className="eyebrow">{entity.name || 'Untitled entity'} · as of {today}</p>
-          <h1>
+          <h1 className="answer-short">
             {WORD[a.summary.applies] ?? a.summary.applies} regime{a.summary.applies === 1 ? '' : 's'} appl{a.summary.applies === 1 ? 'ies' : 'y'}.
-            {a.next && <><br /><em>Next: {a.next.label.charAt(0).toLowerCase() + a.next.label.slice(1)}, {fmtWhen(a.next)}.</em></>}
-          </h1>
+            </h1>
+          {a.next && <p className="answer-next">Next: {a.next.label.charAt(0).toLowerCase() + a.next.label.slice(1)}, <b>{fmtWhen(a.next)}</b>.</p>}
+          <p className="answer-who">{entity.name || 'Untitled entity'}, as of {today}</p>
           <div className="answer-chips">
             {a.regimes.map(r => (
               <button key={r.code} type="button" className={`answer-chip region-${r.code === 'csrd' ? 'eu' : r.code === 'sg' ? 'sg' : 'au'}`}
@@ -190,9 +190,9 @@ export function App() {
             <p>Saved in this browser only.</p>
             {notice && <p className="notice" role="alert">{notice}</p>}
             <div className="actions">
-              <button type="button" className="btn ghost" onClick={() => download('entity.json', JSON.stringify(entity, null, 2), 'application/json')}><Download size={14} />Export</button>
-              <button type="button" className="btn ghost" onClick={() => fileIn.current?.click()}><Upload size={14} />Import</button>
-              <button type="button" className="btn ghost" onClick={() => setEntity(structuredClone(EMPTY))}><Cross size={14} />Clear</button>
+              <button type="button" className="btn" onClick={() => download('entity.json', JSON.stringify(entity, null, 2), 'application/json')}><Download size={14} />Export</button>
+              <button type="button" className="btn" onClick={() => fileIn.current?.click()}><Upload size={14} />Import</button>
+              <button type="button" className="btn" onClick={() => setEntity(structuredClone(EMPTY))}><Cross size={14} />Clear</button>
             </div>
           </div>
         </aside>

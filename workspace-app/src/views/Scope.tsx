@@ -19,8 +19,7 @@ export function Scope({ entity: e, set }: Props) {
   return (
     <form className="scope" onSubmit={ev => ev.preventDefault()} aria-labelledby="scope-h">
       <div className="panel-head">
-        <span className="eyebrow">01 · Scope</span>
-        <h2 id="scope-h">The entity</h2>
+        <h2 id="scope-h">Your company</h2>
       </div>
 
       <div className="field">

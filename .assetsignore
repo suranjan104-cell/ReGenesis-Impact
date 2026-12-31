@@ -22,3 +22,17 @@ workspace-app
 # carousel build source — the PDF itself is served
 carousel/build.mjs
 carousel/esrs.html
+
+# development files, not part of the site
+test
+deck
+deploy.sh
+package.json
+package-lock.json
+brand/*.mjs
+knowledge/*.mjs
+knowledge/entries
+carousel/linkedin-post.txt
+node_modules
+reports
+research_notes

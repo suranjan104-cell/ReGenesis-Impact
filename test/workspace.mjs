@@ -173,6 +173,7 @@ const PROBE = `(function(){
   function measure(){
     var r = {
       h1: (document.querySelector('.answer h1') || {}).textContent || '',
+      next: (document.querySelector('.answer-next') || {}).textContent || '',
       verdicts: Array.prototype.map.call(document.querySelectorAll('.verdict'), function(c){
         return { id: c.id, chip: (c.querySelector('.chip') || {}).textContent }; }),
       marks: document.querySelectorAll('.tl-mark').length,
@@ -278,7 +279,7 @@ for (const s of SC) {
   if (!r.h1.startsWith(count)) fail.push(`${tag}: headline "${r.h1}" should open "${count}"`);
   if (a.next) {
     const nx = `Next: ${lc(a.next.label)}, ${when(a.next)}.`;
-    if (!r.h1.includes(nx)) fail.push(`${tag}: headline should name the next obligation — "${nx}"`);
+    if (r.next !== nx) fail.push(`${tag}: under the headline, the next obligation reads "${r.next}", expected "${nx}"`);
   }
   const CHIP = { yes: 'Applies', no: 'Not in scope', boundary: 'On the line', unknown: 'Needs input' };
   if (r.verdicts.length !== a.regimes.length) fail.push(`${tag}: ${r.verdicts.length} verdict cards, engine has ${a.regimes.length}`);

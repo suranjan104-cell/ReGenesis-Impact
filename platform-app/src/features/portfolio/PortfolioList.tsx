@@ -103,7 +103,7 @@ export default function PortfolioList() {
           <p className="page-sub">Every investment you track, with live impact scores and data health.</p>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
-          <button className="btn btn-ghost btn-sm" onClick={exportCsv} disabled={!rows.length}>⬇ CSV</button>
+          <button className="btn btn-ghost btn-sm" onClick={exportCsv} disabled={!rows.length}>CSV</button>
           <button className="btn btn-primary" onClick={() => setShowForm(true)}>+ Add investment</button>
         </div>
       </div>
@@ -126,11 +126,11 @@ export default function PortfolioList() {
       )}
 
       {data.companies.length === 0 ? (
-        <EmptyState icon="▤" title="No investments yet"
+        <EmptyState title="No investments yet"
           sub="Add your first portfolio company — name, capital, and sector is all you need to start."
           action={<button className="btn btn-primary" onClick={() => setShowForm(true)}>+ Add your first investment</button>} />
       ) : rows.length === 0 ? (
-        <EmptyState icon="◌" title="No matches"
+        <EmptyState title="No matches"
           sub="No companies match your current search and filters." />
       ) : (
         <div className="card" style={{ padding: '0.4rem 0' }}>
@@ -157,12 +157,12 @@ export default function PortfolioList() {
                         <div style={{ fontWeight: 600 }}>{c.name}
                           {c.status !== 'active' && <span className="tag dim" style={{ marginLeft: 8 }}>{c.status === 'exited' ? 'Exited' : 'Written off'}</span>}
                         </div>
-                        <div style={{ fontSize: '0.68rem', color: 'var(--text-faint)' }}>{c.geography} · {c.instrument}</div>
+                        <div style={{ fontSize: '0.875rem', color: 'var(--text-faint)' }}>{c.geography} · {c.instrument}</div>
                       </td>
                       <td>{c.sector}</td>
                       <td><div style={{ display: 'flex', gap: 3 }}>{c.sdgs.slice(0, 4).map(n => <SdgChip key={n} n={n} size={20} />)}{c.sdgs.length > 4 && <span className="tag dim">+{c.sdgs.length - 4}</span>}</div></td>
                       <td className="num">{fmtUsd(c.deployedUsd)}</td>
-                      <td><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><QualityDot flag={health.flag} /><span style={{ fontSize: '0.7rem', color: 'var(--text-faint)' }}>{health.n} metrics</span></span></td>
+                      <td><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><QualityDot flag={health.flag} /><span style={{ fontSize: '0.875rem', color: 'var(--text-faint)' }}>{health.n} metrics</span></span></td>
                       <td className="num">
                         {score == null
                           ? <span style={{ color: 'var(--text-faint)' }}>—</span>

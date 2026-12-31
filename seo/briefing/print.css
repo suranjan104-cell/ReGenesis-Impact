@@ -1,0 +1,82 @@
+/* A4. The page's own styles do the drawing; this file only sets the sheet. */
+@page { size: A4; margin: 0; }
+html { font-size: 11.9px; background: #fff; }
+body { width: 210mm; margin: 0; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+main { width: 210mm; }
+.top, .ft, .mast, .related, .as-table, .web, .row, .toc, nav.next { display: none !important; }
+.pg { position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page; background: #fff; }
+.pg:last-child { break-after: auto; }
+.pgb.bf { --pad: 16mm; --lc: 43mm; --lg: 7mm; position: absolute; inset: 15mm 0 18mm; padding-top: 0; padding-bottom: 0; display: block; }
+.pgf { position: absolute; left: 16mm; right: 16mm; bottom: 8.5mm; display: flex; justify-content: space-between; font-size: 7.6pt; color: #41454B; }
+.pgf b { font-weight: 600; color: #0B0F14; }
+.pgb > *:first-child { margin-top: 0 !important; }
+.pgb > .part:first-child, .pgb > .case:first-child { margin-top: -15mm !important; }
+.bf > * { max-width: none; }
+.bf p, .bf li { orphans: 3; widows: 3; }
+.bf a { text-decoration-thickness: .5px; text-underline-offset: 2px; }
+.bf > h2 { font-size: 29pt; margin-top: 15mm; margin-bottom: 6mm; }
+.bf > h3 { font-size: 14.5pt; line-height: 1.05; margin: 0 0 3mm; }
+.bf > h3:not(.solo) { float: left; clear: left; width: var(--lc); margin: 0 0 3mm calc(-1 * (var(--lc) + var(--lg))); }
+.bf > h3.solo { margin-bottom: 4mm; }
+.bf > h3:not(.solo) + *, .bf > h3 + h4 { margin-top: 0; }
+.bf > .gap { clear: left; height: 8mm; }
+.bf > h4 { font-size: 1.06rem; margin: 1.5rem 0 .45rem; }
+.bf p { margin-bottom: .85rem; } .bf li { margin-bottom: .36rem; }
+
+.part { padding-top: 24mm; padding-bottom: 9mm; margin-bottom: 9mm; grid-template-columns: minmax(0, 1fr) 46mm; }
+.part h2 { font-size: 43pt; } .part p { font-size: 1.15rem; margin-top: 5mm; }
+.case { padding-top: 20mm; padding-bottom: 7mm; margin-bottom: 8mm; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 12mm; }
+.case h3 { font-size: 30pt; } .case .tag { font-size: 1rem; margin-bottom: 3mm; } .case .hard p { font-size: 1rem; }
+.fg { margin-top: 6mm; margin-bottom: 7mm; padding-top: 3.4mm; break-inside: avoid; }
+.case + .fg, .part + .fg { border-top: 0; padding-top: 0; margin-top: 0; }
+.fgt { font-size: 14.5pt; margin-bottom: 4mm !important; }
+.fg figcaption, .dkey { font-size: .95rem; } .dkey { margin-top: 3mm !important; } .fg figcaption { margin-top: 2mm; max-width: 150mm; }
+.fg .cv2 { font-size: 17pt; margin: 3mm 0 1mm; } .fg .ch { font-size: 12.5pt; } .fg .cs2, .fg ul, .fg .cs3, .chain span, .eqn span { font-size: .97rem; }
+.c3.tight b, .pair b { font-size: 17pt; } .eqn b, .eqo { font-size: 21pt; } .eq4 .eqn b, .eq4 .eqo { font-size: 18pt; }
+.c3.sq .dz { max-width: 38mm; } .c4 .dz { max-width: 32mm; } .c5 .dz { max-width: 25mm; } .c4 .dz, .c5 .dz { margin-bottom: 3mm; }
+#fig-scopes .dz { max-width: 38mm; }
+.dbars { gap: 2.6mm; } .dbar, .rng > div { grid-template-columns: 43mm minmax(0, 1fr) 22mm; column-gap: 7mm; } .tally .dbar { grid-template-columns: 50mm minmax(0, 1fr) 9mm; column-gap: 5mm; } .tally .dbar > b { font-size: 14pt; } .data .dbar { grid-template-columns: 52mm minmax(0, 1fr) 24mm; column-gap: 5mm; } .data .dbars { gap: 2.2mm; } .grp .gl { margin-top: 1.6mm !important; } .whole { max-width: 150mm; } .wl b { font-size: 17pt; } .wl { gap: 6mm; }
+.dl { font-size: .98rem; } .rng b { font-size: 12.5pt; }
+.hzc span { max-width: 9mm; font-size: .72rem; } .hzc { gap: 1mm; } .hz b { font-size: 15pt; }
+.yr > div { grid-template-columns: 20mm minmax(0, 1fr) 42mm; column-gap: 5mm; } .yr { gap: 2.4mm; }
+.co30 { gap: 4mm 3mm; } .co1 .dz { max-width: 12.5mm; } .co1 span { font-size: .92rem; } .dielegend { margin-top: 5mm; }
+.bf .chain { margin-bottom: 5mm; }
+.split2 { gap: 4mm; } .wd { gap: 4mm; } .wd > .dz { max-width: 150mm; }
+.bf .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6mm; margin: 0 0 11mm; margin-left: calc(-1 * (var(--lc) + var(--lg))); } .bf .tiles.six { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 7mm; } .tile b { font-size: 25pt; } .grow { max-width: 128mm; gap: 12mm; } .sq2 .dz { max-width: 74mm; } .un .dz { max-width: 52mm; } .words .eqn b { font-size: 19pt; } .bf .src { max-width: none; } .pl > div { grid-template-columns: 40mm minmax(0, 1fr) 62mm; column-gap: 5mm; } .tile span { font-size: .95rem; }
+.notes { margin-top: 5mm; margin-bottom: 3mm; grid-template-columns: 1fr 1fr; break-inside: avoid; } .notes > div { padding: 5mm 6mm; } .notes strong, .notes b { font-size: 13.5pt; }
+.notes > div + div { padding-left: 0; }
+.bf .tbl { overflow: visible; } .bf > .tbl { margin-top: 4mm; margin-bottom: 6mm; }
+.bf .tbl table { font-size: .97rem; line-height: 1.38; } .bf .tbl td, .bf .tbl th { padding: 1.55mm 5mm 1.55mm 0; }
+.bf .co-t table { font-size: .87rem !important; } .bf .co-t td, .bf .co-t th { padding: 1.02mm 3mm 1.02mm 0; }
+.sec-t td .dz { width: 14mm; margin-bottom: .8mm; } .bf .tbl .sec-t td, .bf .tbl .sec-t th { font-size: .9rem; padding-right: 3mm; }
+.gloss { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4.5mm 7mm; } .gloss dt { font-size: 11.5pt; } .gloss dd { font-size: .94rem; line-height: 1.42; margin-top: 1mm; } .gloss div { padding-top: 2mm; }
+.srcs { columns: 4; column-gap: 6mm; font-size: .95rem; } .bf .src { font-size: .88rem; }
+.bf > .sources { font-size: .84rem; line-height: 1.42; columns: 2; column-gap: 8mm; } .sources li { margin-bottom: 1.7mm !important; } .src-note, .pending-tag { font-size: .8rem; }
+.bf .takeaways ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; } .bf > .plain, .bf > .print-note { padding: 4.6mm 6mm; margin: 5mm 0; } .plain b { font-size: 13pt; }
+.steps li::before { font-size: 24pt; top: 2.6mm; } .steps li { padding: 3.4mm 0 3.6mm 13mm !important; }
+.evidence b, .tile b { line-height: .95; } .bf > .evidence { gap: 5mm 7mm; margin: 5mm 0; } .evidence b { font-size: 22pt; }
+.chart { break-inside: avoid; }
+.faq { break-inside: avoid; } .faq summary { padding: 3mm 0 1.4mm; font-size: 1.08rem; list-style: none; } .faq p { margin-bottom: 3mm; }
+
+/* a chapter that spills a little is set closer: spacing first, then size */
+.t .part, .t.pgb > .part { padding-top: 18mm; padding-bottom: 7mm; margin-bottom: 7mm; } .t.pgb > .case { padding-top: 16mm; padding-bottom: 6mm; margin-bottom: 6mm; }
+.t .fg { margin-top: 4mm; margin-bottom: 4.6mm; } .t.pgb > .gap { height: 5mm; } .t .notes { margin-top: 3.4mm; } .t .notes > div { padding: 3.8mm 5mm; } .t.pgb > .notes > div + div { padding-left: 0; }
+.t .bf p, .t.bf p { margin-bottom: .7rem; } .t.bf li { margin-bottom: .26rem; } .t.pgb > .tbl { margin-top: 3mm; margin-bottom: 4mm; } .t.pgb > h2 { margin-top: 10mm; margin-bottom: 5mm; }
+.t2 { --z: .97; } .t3 { --z: .94; } .t2, .t3 { zoom: var(--z); } .t2.pgb.bf, .t3.pgb.bf { --pad: calc(16mm / var(--z)); inset: calc(15mm / var(--z)) 0 calc(18mm / var(--z)); } .t2.pgb > :is(.part, .case):first-child, .t3.pgb > :is(.part, .case):first-child { margin-top: calc(-15mm / var(--z)) !important; }
+
+/* cover, contents, back */
+.cov { background: #A9D5F7; }
+.cov .in2 { position: absolute; inset: 15mm 16mm 13mm; display: flex; flex-direction: column; }
+.cov-t { display: flex; justify-content: space-between; align-items: center; } .cov-t .brand { font-size: 17pt; margin: 0; } .cov-t .brand svg { width: 7mm; height: 7mm; } .cov-t span + span, .cov-t > span:last-child { font-size: 9.6pt; }
+.cov h1 { font-size: 68pt; line-height: .89; letter-spacing: -.012em; margin: 13mm 0 6mm; max-width: 176mm; }
+.cov.long h1 { font-size: 50pt; line-height: .92; }
+.cov .cd1 { font-size: 13pt; line-height: 1.42; max-width: 135mm; margin: 0; }
+.cov .art2 { margin-top: auto; padding-top: 8mm; } .cov .art2 svg { display: block; width: 100%; height: auto; max-height: 140mm; } .cov .dz { --ground: #A9D5F7; }
+.cov .cf { display: flex; justify-content: space-between; font-size: 9.2pt; margin: 7mm 0 0; } .cov .ck { font-size: 10.4pt; line-height: 1.4; margin: 6mm 0 0; max-width: 140mm; } .bf .draft { margin: 0 0 8mm; padding: 3.4mm 0; font-size: .95rem; } .cov .dkey { margin: 6mm 0 0 !important; color: #0B0F14; font-size: 9.2pt; }
+.con { --lc: 0mm; } .con .in2 { position: absolute; inset: 15mm 16mm 18mm; } .con h2 { font-size: 43pt; margin: 6mm 0 9mm; }
+.con ol { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid #0B0F14; } .con ol > li { display: grid; grid-template-columns: 12mm 66mm 1fr; gap: 5mm; padding: 2.7mm 0 3mm; border-bottom: 1px solid #B4BFC9; }
+.con a { text-decoration: none; } .con ol > li > b, .con ol > li > a { font: 700 14.5pt/1.05 var(--f-display); }
+.con ul { list-style: none; margin: .4mm 0 0; padding: 0; columns: 1; } .con ul a { font: 400 9.3pt/1.4 var(--f-ui); } .con ul li { display: flex; justify-content: space-between; gap: 4mm; font-size: 9pt; line-height: 1.42; margin-bottom: .5mm; } .con ul li b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.con.lots ol > li { padding: 2mm 0 2.2mm; }
+.bak { background: #0B0F14; color: #EAF1F7; } .bak .in2 { position: absolute; inset: 15mm 16mm 13mm; display: flex; flex-direction: column; justify-content: space-between; }
+.bak .brand, .bak a { color: #EAF1F7; } .bak h2 { font-size: 68pt; line-height: .89; color: #EAF1F7; margin: 0 0 9mm; max-width: 9ch; } .bak p { font-size: 11.5pt; line-height: 1.5; max-width: 125mm; margin: 0 0 3.5mm; } .bak .sm { font-size: 9pt; color: #A5AFB9; margin: 0; max-width: 150mm; }

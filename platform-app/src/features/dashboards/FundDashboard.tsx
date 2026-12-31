@@ -1,10 +1,11 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useData } from '../../data/useData'
-import { EmptyState, SdgChip, Tip } from '../../components/ui'
+import { EmptyState, Tip } from '../../components/ui'
+import { PortfolioDots } from '../../components/dots'
 import { useToast } from '../../components/toast'
 import { downloadCsv, scoreColor } from '../../components/exporters'
-import { ChartExportButton, DonutChart, HBarChart, TrendLine } from '../../components/charts'
+import { ChartExportButton, HBarChart, TrendLine } from '../../components/charts'
 import {
   aggregateMetricTotal, capitalBySdg, capitalWeightedScore, companyScore,
   dataGaps, fmtNum, fmtUsd, fundKpis, metricTrend,
@@ -37,10 +38,8 @@ export default function FundDashboard() {
   const sdgCapital = useMemo(() => {
     const entries = [...capitalBySdg(data.companies).entries()].sort((a, b) => b[1] - a[1])
     return entries.map(([n, v]) => ({
-      label: `SDG ${n}`,
-      value: v,
-      color: sdgByNumber.get(n)?.color ?? '#888',
       n,
+      value: v,
     }))
   }, [data.companies])
 
@@ -80,10 +79,10 @@ export default function FundDashboard() {
           <h1 className="page-title">Dashboard</h1>
           <p className="page-sub">Your fund's impact at a glance.</p>
         </div>
-        <EmptyState icon="◳" title="Your dashboard is waiting for data"
+        <EmptyState title="Your dashboard is waiting for data"
           sub="Add your first portfolio company, assign a couple of metrics, and this page lights up with KPIs, SDG breakdowns and trends."
           action={
-            <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               <Link to="/portfolio" className="btn btn-primary">+ Add first company</Link>
               <button className="btn btn-ghost" onClick={() => {
                 if (wipesProfile && !confirmClear) { setConfirmClear(true); return }
@@ -95,8 +94,8 @@ export default function FundDashboard() {
         {confirmClear && (
           <div className="modal-scrim" onClick={e => { if (e.target === e.currentTarget) setConfirmClear(false) }}>
             <div className="modal" role="alertdialog" aria-modal="true" aria-label="Confirm demo data">
-              <div className="modal-title">Load demo data?</div>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-dim)' }}>
+              <div className="modal-title">Load the example fund?</div>
+              <p style={{ fontSize: '0.9375rem', color: 'var(--text-dim)' }}>
                 This replaces your fund profile "{data.fund?.name}" with a fictional demo fund.
                 You can clear the demo and re-enter your details later.
               </p>
@@ -118,7 +117,7 @@ export default function FundDashboard() {
     <>
       {data.isDemo && (
         <div className="demo-banner" role="status">
-          <span>◉ You're exploring <strong>demo data</strong> — a fictional fund with 8 companies and 2 years of history.</span>
+          <span>This is <strong>demo data</strong>: a made-up fund with 8 companies and 2 years of history.</span>
           <button className="btn btn-subtle btn-sm" onClick={() => setConfirmClear(true)}>
             Clear demo &amp; start fresh
           </button>
@@ -129,7 +128,7 @@ export default function FundDashboard() {
         <div className="modal-scrim" onClick={e => { if (e.target === e.currentTarget) setConfirmClear(false) }}>
           <div className="modal" role="alertdialog" aria-modal="true" aria-label="Confirm clear demo">
             <div className="modal-title">Clear the demo dataset?</div>
-            <p style={{ fontSize: '0.82rem', color: 'var(--text-dim)' }}>
+            <p style={{ fontSize: '0.9375rem', color: 'var(--text-dim)' }}>
               This removes the fictional fund, companies and data so you can set up your own. Any edits you made to
               the demo (including report narratives) are deleted too.
             </p>
@@ -144,10 +143,12 @@ export default function FundDashboard() {
       <div className="page-head page-head-row">
         <div>
           <h1 className="page-title">{data.fund?.name ?? 'Dashboard'}</h1>
-          <p className="page-sub">Fund-level impact overview · updates live as data comes in.</p>
+          <p className="page-sub">Where the money went, and what there is to show for it.</p>
         </div>
-        <Link to="/reports" className="btn btn-ghost no-print">▣ Generate report</Link>
+        <Link to="/reports" className="btn btn-ghost no-print">Build a report</Link>
       </div>
+
+      <PortfolioDots companies={data.companies} coverage={id => scores.get(id)?.coverage ?? 0} />
 
       <div className="kpi-grid">
         <div className="kpi">
@@ -175,7 +176,7 @@ export default function FundDashboard() {
       {topMetrics.length > 0 && (
         <div className="card">
           <div className="card-title">
-            Aggregate impact KPIs
+            Totals across the portfolio
             <Tip text="Latest reported value for each metric, summed across every company that reports it." />
             <span className="spacer" />
             <button className="btn btn-subtle btn-sm no-print" onClick={() => {
@@ -183,55 +184,45 @@ export default function FundDashboard() {
                 ['Metric', 'IRIS+', 'Unit', 'Total (latest)', 'Companies reporting'],
                 ...topMetrics.map(t => [t.metric!.name, t.metric!.irisRef ?? '', t.metric!.unit, t.total, t.companies]),
               ])
-              showToast('KPIs exported')
-            }}>⬇ CSV</button>
+              showToast('Totals exported')
+            }}>CSV</button>
           </div>
           <div className="kpi-grid" style={{ marginBottom: 0 }}>
             {topMetrics.map(t => (
-              <div className="kpi" key={t.metric!.id} style={{ background: 'rgba(var(--accent-rgb),.03)' }}>
-                <div className="kpi-value" style={{ fontSize: '1.15rem' }}>{fmtNum(t.total)}<span style={{ fontSize: '0.6rem', color: 'var(--text-faint)' }}> {t.metric!.unit}</span></div>
-                <div className="kpi-label">{t.metric!.name} · {t.companies} cos</div>
+              <div className="kpi" key={t.metric!.id}>
+                <div className="kpi-value sm">{fmtNum(t.total)}<span> {t.metric!.unit}</span></div>
+                <div className="kpi-label">{t.metric!.name}, {t.companies} {t.companies === 1 ? 'company' : 'companies'}</div>
               </div>
             ))}
           </div>
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))', gap: '1rem', marginTop: '1rem' }}>
-        <div className="card" style={{ margin: 0 }}>
+      <div className="split">
+        <div className="card">
           <div className="card-title">
-            SDG contribution — capital deployed
+            Capital by SDG
             <Tip text="Each company's deployed capital counts toward every SDG it is tagged with, so totals can exceed fund size." />
             <span className="spacer" />
             <ChartExportButton svgRef={donutRef} name="sdg_contribution" />
           </div>
           {sdgCapital.length === 0 ? (
-            <EmptyState icon="◌" title="No SDG tags yet" sub="Tag companies with SDGs on their profile pages to see this chart." />
+            <EmptyState title="No SDG tags yet" sub="Tag companies with SDGs on their profile pages to see this chart." />
           ) : (
-            <>
-              <DonutChart svgRef={donutRef}
-                slices={sdgCapital.map(s => ({ label: s.label, value: s.value, color: s.color }))}
-                centerLabel={`${sdgCapital.length} SDGs`} />
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center', marginTop: 10 }}>
-                {sdgCapital.slice(0, 8).map(s => (
-                  <span key={s.n} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.66rem', color: 'var(--text-dim)' }}>
-                    <SdgChip n={s.n} size={18} /> {fmtUsd(s.value)}
-                  </span>
-                ))}
-              </div>
-            </>
+            <HBarChart svgRef={donutRef} format={fmtUsd}
+              rows={sdgCapital.map(s => ({ label: `${s.n}. ${sdgByNumber.get(s.n)?.name ?? ''}`, value: s.value }))} />
           )}
         </div>
 
-        <div className="card" style={{ margin: 0 }}>
+        <div className="card">
           <div className="card-title">
-            Performance vs targets
+            Progress towards targets
             <Tip text="Each company's impact score: progress toward metric targets, weighted by data quality. Click a row to drill in." />
             <span className="spacer" />
             <ChartExportButton svgRef={barsRef} name="company_scores" />
           </div>
           {[...scores.values()].every(s => s.score == null) ? (
-            <EmptyState icon="◧" title="No scores yet"
+            <EmptyState title="No scores yet"
               sub="Set targets on metric assignments and enter data — scores appear as soon as one metric has both." />
           ) : (
             <HBarChart svgRef={barsRef} format={n => String(Math.round(n))}
@@ -239,38 +230,38 @@ export default function FundDashboard() {
                 .map(c => ({ c, s: scores.get(c.id)?.score }))
                 .filter(x => x.s != null)
                 .sort((a, b) => (b.s ?? 0) - (a.s ?? 0))
-                .map(x => ({ label: x.c.name, value: x.s ?? 0, color: scoreColor(x.s ?? null) }))} />
+                .map(x => ({ label: x.c.name, value: x.s ?? 0, color: scoreColor(x.s ?? null, true) }))} />
           )}
         </div>
       </div>
 
       <div className="card">
         <div className="card-title">
-          Data gaps — latest reporting period
+          Missing for the latest period
           <Tip text="Active-company metric assignments with no value for their most recent complete period. Click one to enter it." />
         </div>
         {gaps.length === 0 ? (
-          <p style={{ fontSize: '0.8rem', color: 'var(--ok, var(--accent))', margin: 0 }}>
-            ✓ All caught up — every tracked metric has data for its latest period.
+          <p>
+            Nothing is missing. Every tracked metric has data for its latest period.
           </p>
         ) : (
           <>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div>
               {gaps.slice(0, 6).map(g => (
                 <Link key={g.assignment.id}
                   to={`/data?company=${encodeURIComponent(g.assignment.companyId)}&period=${encodeURIComponent(g.period)}`}
-                  className="nav-link" style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
+                  className="gap-row">
                   <span>
                     <strong>{g.company?.name ?? 'Unknown company'}</strong>
                     <span style={{ color: 'var(--text-dim)' }}> · {g.metric?.name ?? g.assignment.metricId}</span>
                   </span>
-                  <span style={{ color: 'var(--warn)', whiteSpace: 'nowrap' }}>{formatPeriod(g.period)} missing →</span>
+                  <span className="miss">{formatPeriod(g.period)}</span>
                 </Link>
               ))}
             </div>
             {gaps.length > 6 && (
-              <p style={{ fontSize: '0.72rem', color: 'var(--text-dim)', margin: '8px 0 0' }}>
-                +{gaps.length - 6} more — open <Link to="/data">Data Collection</Link> to work through them.
+              <p style={{ fontSize: '0.875rem', color: 'var(--text-dim)', margin: '8px 0 0' }}>
+                {gaps.length - 6} more in <Link to="/data">Data collection</Link>.
               </p>
             )}
           </>
@@ -280,7 +271,7 @@ export default function FundDashboard() {
       {trendMetric && trend.length > 1 && (
         <div className="card">
           <div className="card-title">
-            Trend — {trendMetric.name}
+            {trendMetric.name}, over time
             <Tip text="Sum across all companies reporting this metric, per period." />
             <span className="spacer" />
             <ChartExportButton svgRef={trendRef} name="impact_trend" />

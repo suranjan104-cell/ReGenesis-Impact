@@ -15,90 +15,86 @@
 <meta property="og:image" content="https://regenesisimpact.in/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem('rg_ws_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
-<meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
+<!-- head -->
+<meta name="theme-color" content="#A9D5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10263B" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../fonts/special-gothic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/geist.css">
 <link rel="stylesheet" href="../styles/site.css">
+<!-- /head -->
 <style>
-:root{
-  /* Aliases onto styles/site.css — the workspace's tokens. The accent is ink;
-     status keeps its colours. */
-  --bg:var(--paper); --panel:var(--surface);
-  --ink2:var(--ink-2); --ink3:var(--ink-3);
-  --green:var(--ink); --cyan:var(--ink-2); --amber:var(--warn); --red:var(--crit);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);
-  line-height:1.6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem 1rem}
-.stage{width:100%;max-width:860px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.6rem}
-.brand{font-family:var(--f-ui);font-weight:700;font-size:.95rem;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:8px}
-.brand span{color:var(--green)}
-.counter{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.16em;color:var(--ink3)}
-h1{font-family:var(--f-ui);font-size:clamp(1.5rem,4vw,2.15rem);line-height:1.14;margin-bottom:.5rem}
-h1 em{font-style:normal;color:var(--ink-3)}
-.sub{font-size:.92rem;color:var(--ink2);margin-bottom:1.5rem;min-height:2.9em}
-.panel{background:var(--panel);border:1px solid var(--line);padding:1.5rem 1.6rem;min-height:310px;
-  position:relative;overflow:hidden}
-.panel::before{content:'';position:absolute;top:-1px;left:-1px;width:14px;height:14px;
-  border-top:2px solid var(--green);border-left:2px solid var(--green)}
-.big{font-family:var(--f-ui);font-size:clamp(2.4rem,7vw,3.6rem);line-height:1;color:var(--green)}
-.biglab{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink3);margin-top:.5rem}
-.row{display:flex;gap:.7rem;align-items:baseline;padding:.55rem 0;border-top:1px solid var(--line);
-  font-size:.84rem}
-.row:first-of-type{border-top:none}
-.k{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--ink3);flex:none;width:118px}
-.v{color:var(--ink);flex:1}
-.v.mono{font-family:var(--f-mono);font-size:.78rem}
-.warn{color:var(--amber)}.bad{color:var(--red)}.good{color:var(--green)}
-.calc{font-family:var(--f-mono);font-size:.9rem;color:var(--ink);padding:.9rem 1rem;
-  background:var(--sunk);border-left:2px solid var(--green);margin-bottom:1rem;line-height:1.7}
-.chip{display:inline-block;font-family:var(--f-mono);font-size:.56rem;letter-spacing:.08em;
-  text-transform:uppercase;padding:.15rem .45rem;border:1px solid;margin-left:.4rem}
-.chip.b{color:var(--red);border-color:var(--red)}
-.chip.a{color:var(--amber);border-color:var(--amber)}
-.bar{height:9px;background:var(--sunk);margin:.5rem 0 .2rem;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--amber)}
-.note{margin-top:1rem;padding:.75rem .9rem;border-left:2px solid var(--amber);
-  background:var(--surface);font-size:.78rem;line-height:1.6;color:var(--amber)}
-.note.g{border-color:var(--green);background:var(--surface);color:var(--ink2)}
-.note.g b{color:var(--green)}
-.nav{display:flex;gap:.5rem;align-items:center;margin-top:1.4rem;flex-wrap:wrap}
-button{font-family:var(--f-mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;
-  padding:.6rem 1.2rem;background:transparent;border:1px solid var(--line-strong);color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--green);color:var(--green)}
-button.p{background:var(--ink);color:var(--invert-ink);border-color:var(--ink);font-weight:500}
-button.p:hover{filter:brightness(1.2)}
-button:disabled{opacity:.3;cursor:default}
-.dots{display:flex;gap:.35rem;margin-left:auto}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--line-strong)}
-.dot.on{background:var(--green)}
-.foot{margin-top:1.4rem;font-family:var(--f-mono);font-size:.6rem;letter-spacing:.1em;color:var(--ink3)}
-.foot a{color:var(--cyan);text-decoration:none}
+body{background:var(--sky);min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;display:flex;align-items:center}
+.stage{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:center;padding-block:40px 64px}
+.stage h1{font-size:clamp(3rem,5vw,5rem)}
+.sub{font-size:clamp(1.0625rem,1.4vw,1.25rem);line-height:1.5;margin:20px 0 0;max-width:34em;min-height:4.5em}
+.counter{margin:0 0 14px;font-size:.9375rem}
+.panel{background:var(--paper);padding:clamp(22px,2.6vw,36px);min-height:400px;display:flex;flex-direction:column;justify-content:center}
+.big{font:700 clamp(6rem,12vw,11rem)/.86 var(--f-display);letter-spacing:-.01em}
+.biglab{margin-top:18px;color:var(--ink-2)}
+.row{display:flex;gap:18px;align-items:baseline;margin:0;padding:13px 0;border-top:1px solid var(--line-strong);flex-wrap:nowrap}
+.row:first-child{border-top:0}
+.k{flex:none;width:104px;font-size:.9375rem;color:var(--ink-3)}
+.v{flex:1}
+.v .mono,.v.mono{font:inherit;font-variant-numeric:tabular-nums}
+.v>.mono{display:block;color:var(--ink-2);font-size:.9375rem}
+.bad,.warn{color:inherit}
+.bad::before,.v>.warn::before{content:'';display:inline-block;width:.62em;height:.62em;border-radius:50%;background:var(--heat);margin-right:.5em}
+.calc{font:700 clamp(1.5rem,2.4vw,2.2rem)/1.15 var(--f-display);margin-bottom:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;margin-left:12px;font-size:.875rem;font-weight:600;color:var(--heat-tx);white-space:nowrap}
+.chip::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--heat)}
+.bar{display:flex;gap:6px;margin:4px 0 14px}
+.bar b{width:16px;height:16px;border-radius:50%;border:2px solid var(--dot)}
+.bar b.on{background:var(--dot)}
+.note{border:0;margin:20px 0 0;padding:16px 0 0;border-top:1.5px solid var(--ink);color:var(--ink-2);font-size:1rem;max-width:none}
+.nav{display:flex;gap:12px;align-items:center;margin-top:32px;flex-wrap:wrap}
+.nav button{cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default;pointer-events:none}
+.dots{display:flex;gap:7px;margin-left:8px}
+.dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--dot)}
+.dot.on{background:var(--dot)}
+.foot{margin-top:28px;font-size:.9375rem;color:var(--ink-2)}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr);padding-block:20px 56px}.sub{min-height:0}.panel{min-height:330px}.k{width:84px}}
 </style>
 </head>
 <body>
-<div class="stage">
-  <div class="top">
-    <div class="brand"><svg class="mark" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.2C24.8 8.4 27.2 19 16 28.8C4.8 19 7.2 8.4 16 3.2Z" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M16 28.8L16 11.5M16 22L22.6 16.6M16 22L9.4 16.6M16 15.5L21.4 10.4M16 15.5L10.6 10.4" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><circle cx="16" cy="22" r="1.9" style="fill:currentColor"/><circle cx="16" cy="15.5" r="1.9" style="fill:currentColor"/><circle cx="16" cy="8.9" r="3.3" style="fill:var(--eu, currentColor)"/></svg>ReGenesis <span>Impact</span></div>
-    <div class="counter" id="counter">STEP 1 / 6</div>
+<!-- top:tools -->
+<header class="top"><div class="in">
+  <a class="brand" href="../"><svg class="mark" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.2C24.8 8.4 27.2 19 16 28.8C4.8 19 7.2 8.4 16 3.2Z" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M16 28.8L16 11.5M16 22L22.6 16.6M16 22L9.4 16.6M16 15.5L21.4 10.4M16 15.5L10.6 10.4" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><circle cx="16" cy="22" r="1.9" style="fill:currentColor"/><circle cx="16" cy="15.5" r="1.9" style="fill:currentColor"/><circle cx="16" cy="8.9" r="3.3" style="fill:var(--eu, currentColor)"/></svg><span>ReGenesis Impact</span></a>
+  <nav aria-label="Main"><a href="../#features" aria-current="page">Tools</a><a href="../guides/">Guides</a><a href="../research/">Research</a></nav>
+  <a class="btn" href="../app/">See what applies</a>
+</div></header>
+<!-- /top -->
+<main id="main">
+<div class="in stage">
+  <div>
+    <p class="counter" id="counter">Step 1 of 6</p>
+    <h1 id="title">A number, like any other tool gives you</h1>
+    <p class="sub" id="sub">Financed emissions for a lending book. Every carbon tool on the market can produce this figure. None of them can tell you what it rests on.</p>
+    <div class="nav">
+      <button class="btn line" id="prev" onclick="go(step-1)">Back</button>
+      <button class="btn" id="next" onclick="go(step+1)">Show me</button>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+    <p class="foot">Real output from the live tool. See <a href="../#factors">the register</a> or <a href="../#ghg">try it yourself</a>.</p>
   </div>
-  <h1 id="title">A number, like any other tool gives you</h1>
-  <p class="sub" id="sub">Financed emissions for a lending book. Every carbon tool on the market can produce this figure. None of them can tell you what it rests on.</p>
-  <div class="panel" id="panel"></div>
-  <div class="nav">
-    <button id="prev" onclick="go(step-1)">&larr; Back</button>
-    <button class="p" id="next" onclick="go(step+1)">Show me &rarr;</button>
-    <div class="dots" id="dots"></div>
-  </div>
-  <div class="foot">
-    Real output from the live tool &middot; <a href="../#factors">the register</a> &middot;
-    <a href="../#ghg">try it yourself</a>
-  </div>
+  <div class="panel" id="panel" aria-live="polite"></div>
 </div>
+</main>
+<!-- foot -->
+<footer class="ft"><div class="in">
+  <div class="ft-grid">
+    <div class="ft-id"><div class="ft-name">ReGenesis Impact</div>
+      <p>Free, browser-based climate disclosure tools for the European Union, Australia and Singapore.</p>
+      <a href="mailto:info@regenesisimpact.in">info@regenesisimpact.in</a></div>
+    <nav class="ft-col" aria-label="Tools"><h2>Tools</h2><a href="../app/">Workspace</a><a href="../#issb">Sustainability Reports</a><a href="../#ghg">GHG Inventory</a><a href="../#esrs">ESRS and CSRD</a><a href="../#climate">Climate Intelligence</a><a href="../#assurance">Assurance Studio</a></nav>
+    <nav class="ft-col" aria-label="Read"><h2>Read</h2><a href="../guides/">Guides</a><a href="../research/">Research</a><a href="../#factors">Factor register</a><a href="../esrs/">The European stack</a></nav>
+    <nav class="ft-col" aria-label="Company"><h2>Company</h2><a href="../">Home</a><a href="../#trial">Book a session</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav>
+  </div>
+  <p class="ft-base">Educational guidance, not professional advice. Check it against the cited primary sources.</p>
+</div></footer>
+<!-- /foot -->
 <script>
 /* One source for both outputs. The GIF posted to LinkedIn is rendered from
    this same page with ?frame=N, so the animation cannot drift from what the
@@ -118,21 +114,21 @@ var STEPS = [
       '<div class="row"><div class="k">Applied</div><div class="v mono">150 tCO&#8322;e / USD mn</div></div>' +
       '<div class="row"><div class="k">Source</div><div class="v bad">Not established</div></div>' +
       '<div class="row"><div class="k">Vintage</div><div class="v mono">&mdash;</div></div>' +
-      '<div class="row"><div class="k">Confidence</div><div class="v warn">Low</div></div>' +
+      '<div class="row"><div class="k">Confidence</div><div class="v">Low</div></div>' +
       '<div class="note">We could not source this figure. Rather than quietly ship a number that looks authoritative, the register says so &mdash; here, and in every document it reaches.</div>' },
   { t:'So the line is scored, and told why',
     s:'Every emission line gets a data quality tier, derived from evidence the system already holds. Nothing extra is asked of you.',
-    h:'<div class="row"><div class="k">Tier</div><div class="v warn">4 of 5<span class="chip a">Weak</span></div></div>' +
+    h:'<div class="row"><div class="k">Tier</div><div class="v">4 of 5<span class="chip a">Weak</span></div></div>' +
       '<div class="row"><div class="k">Because</div><div class="v">The factor is low confidence and its provenance is not established</div></div>' +
-      '<div class="bar"><i style="width:80%"></i></div>' +
+      '<div class="bar" role="img" aria-label="Tier 4 of 5, where 5 is weakest"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b></div>' +
       '<div class="row"><div class="k">Inventory</div><div class="v">4.1 of 5, emissions-weighted across every line</div></div>' +
       '<div class="note">A line takes the worst tier among the factors behind it &mdash; the reading an assurance provider would take.</div>' },
   { t:'The ledger ranks it against everything else',
     s:'Not by how bad the tier is. By how much of your inventory is sitting on it.',
-    h:'<div class="row"><div class="k">1</div><div class="v">PCAF corporate lending &middot; WACI <span class="v mono warn">37,500 t &middot; 72% &middot; DQ 4</span></div></div>' +
-      '<div class="row"><div class="k">2</div><div class="v">Use of sold products <span class="v mono warn">6,444 t &middot; 12% &middot; DQ 5</span></div></div>' +
-      '<div class="row"><div class="k">3</div><div class="v">Purchased goods &amp; services <span class="v mono warn">6,300 t &middot; 12% &middot; DQ 4</span></div></div>' +
-      '<div class="row"><div class="k">4</div><div class="v">Waste to landfill <span class="v mono">65 t &middot; 0.1% &middot; DQ 4</span></div></div>' +
+    h:'<div class="row"><div class="k">1</div><div class="v">PCAF corporate lending &middot; WACI <span class="mono">37,500 t &middot; 72% &middot; DQ 4</span></div></div>' +
+      '<div class="row"><div class="k">2</div><div class="v">Use of sold products <span class="mono">6,444 t &middot; 12% &middot; DQ 5</span></div></div>' +
+      '<div class="row"><div class="k">3</div><div class="v">Purchased goods &amp; services <span class="mono">6,300 t &middot; 12% &middot; DQ 4</span></div></div>' +
+      '<div class="row"><div class="k">4</div><div class="v">Waste to landfill <span class="mono">65 t &middot; 0.1% &middot; DQ 4</span></div></div>' +
       '<div class="note">Waste is also tier 4. It is a rounding error. Sorting by severity would have put it beside the number carrying the whole report.</div>' },
   { t:'And the pack tells your auditor first',
     s:'One document, assembled from the register and the ledger. It computes its own limitations rather than presenting only strengths.',
@@ -149,11 +145,11 @@ function go(n){
   document.getElementById('title').innerHTML = s.t;
   document.getElementById('sub').innerHTML = s.s;
   document.getElementById('panel').innerHTML = s.h;
-  document.getElementById('counter').textContent = 'STEP ' + (step+1) + ' / ' + STEPS.length;
+  document.getElementById('counter').textContent = 'Step ' + (step+1) + ' of ' + STEPS.length;
   document.getElementById('prev').disabled = step === 0;
   var nx = document.getElementById('next');
   nx.disabled = step === STEPS.length-1;
-  nx.textContent = step === STEPS.length-1 ? 'That is the whole idea' : (step === 0 ? 'Show me →' : 'Next →');
+  nx.textContent = step === STEPS.length-1 ? 'That is the whole idea' : (step === 0 ? 'Show me' : 'Next');
   document.getElementById('dots').innerHTML = STEPS.map(function(_,i){
     return '<div class="dot' + (i<=step?' on':'') + '"></div>'; }).join('');
 }

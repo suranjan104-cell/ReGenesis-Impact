@@ -31,9 +31,9 @@ export default function CompanyDetail() {
 
   if (!company || !score) {
     return (
-      <EmptyState icon="◌" title="Company not found"
+      <EmptyState title="Company not found"
         sub="This investment may have been removed."
-        action={<Link className="btn btn-ghost" to="/portfolio">← Back to portfolio</Link>} />
+        action={<Link className="btn btn-ghost" to="/portfolio">Back to portfolio</Link>} />
     )
   }
 
@@ -69,7 +69,7 @@ export default function CompanyDetail() {
   return (
     <>
       <div className="page-head">
-        <Link to="/portfolio" style={{ fontSize: '0.72rem', color: 'var(--text-faint)' }}>← Portfolio</Link>
+        <Link to="/portfolio" style={{ fontSize: '0.875rem', color: 'var(--text-faint)' }}>Portfolio</Link>
         <div className="page-head-row" style={{ marginTop: 6 }}>
           <div>
             <h1 className="page-title">{company.name}</h1>
@@ -79,7 +79,7 @@ export default function CompanyDetail() {
             </p>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button className="btn btn-ghost btn-sm" onClick={exportScorecard} disabled={!score.rows.length}>⬇ CSV</button>
+            <button className="btn btn-ghost btn-sm" onClick={exportScorecard} disabled={!score.rows.length}>CSV</button>
             <button className="btn btn-subtle btn-sm" onClick={() => setEditing(true)}>Edit</button>
             <button className="btn btn-danger btn-sm" onClick={() => setConfirmDelete(true)}>Remove</button>
           </div>
@@ -110,7 +110,7 @@ export default function CompanyDetail() {
       {company.impactThesis && (
         <div className="card">
           <div className="card-title">Impact thesis</div>
-          <p style={{ fontSize: '0.86rem', color: 'var(--text-dim)', lineHeight: 1.6 }}>{company.impactThesis}</p>
+          <p style={{ fontSize: '0.9375rem', color: 'var(--text-dim)', lineHeight: 1.6 }}>{company.impactThesis}</p>
         </div>
       )}
 
@@ -122,7 +122,7 @@ export default function CompanyDetail() {
         </div>
 
         {score.rows.length === 0 ? (
-          <EmptyState icon="◎" title="No metrics assigned yet"
+          <EmptyState title="No metrics assigned yet"
             sub="Pick impact metrics from the IRIS+ catalog and set targets — that's what powers dashboards and reports."
             action={<button className="btn btn-primary" onClick={() => setAssigning(true)}>+ Assign first metric</button>} />
         ) : (
@@ -132,24 +132,24 @@ export default function CompanyDetail() {
               const latest = r.latest
               const pct = r.progress == null ? null : Math.round(Math.min(r.progress, 1) * 100)
               return (
-                <div key={r.assignment.id} style={{ border: '1px solid var(--border)', borderRadius: 'var(--radius)', padding: '0.9rem 1rem' }}>
+                <div key={r.assignment.id} style={{ borderBottom: '1px solid var(--line)', padding: '1.1rem 0 1.4rem' }}>
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, flexWrap: 'wrap' }}>
                     <div style={{ flex: 1, minWidth: 220 }}>
-                      <div style={{ fontWeight: 600, fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <div style={{ fontWeight: 600, fontSize: '0.9375rem', display: 'flex', alignItems: 'center', gap: 8 }}>
                         <QualityDot flag={qualityFlag(latest)} />
                         {r.metric?.name ?? 'Unknown metric'}
                       </div>
-                      <div style={{ fontSize: '0.66rem', color: 'var(--text-faint)', fontFamily: 'var(--font-mono)', marginTop: 2 }}>
+                      <div style={{ fontSize: '0.875rem', color: 'var(--text-faint)', marginTop: 2 }}>
                         {r.metric?.irisRef ? `IRIS+ ${r.metric.irisRef}` : 'Custom'} · {r.metric?.unit} · {r.assignment.frequency}
                         {' · '}{r.assignment.abcClass === 'A' ? 'Avoid harm' : r.assignment.abcClass === 'B' ? 'Benefit stakeholders' : 'Contribute to solutions'}
                       </div>
                     </div>
                     <div style={{ textAlign: 'right' }}>
-                      <div className="num" style={{ fontFamily: 'var(--font-mono)', fontSize: '1.05rem', color: 'var(--phosphor)' }}>
+                      <div className="num" style={{ fontSize: '1.05rem', color: 'var(--ink)' }}>
                         {latest ? fmtNum(latest.value) : '—'}
-                        <span style={{ fontSize: '0.62rem', color: 'var(--text-faint)' }}> {r.metric?.unit}</span>
+                        <span style={{ fontSize: '0.875rem', color: 'var(--text-faint)' }}> {r.metric?.unit}</span>
                       </div>
-                      <div style={{ fontSize: '0.62rem', color: 'var(--text-faint)' }}>
+                      <div style={{ fontSize: '0.875rem', color: 'var(--text-faint)' }}>
                         {latest ? formatPeriod(latest.period) : 'no data'}
                         {r.assignment.target != null && ` · target ${fmtNum(r.assignment.target)}`}
                       </div>
@@ -161,7 +161,7 @@ export default function CompanyDetail() {
                   {pct != null && (
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 10 }}>
                       <div style={{ flex: 1 }}><ProgressBar pct={pct} /></div>
-                      <span className="num" style={{ fontSize: '0.7rem', color: 'var(--text-dim)', whiteSpace: 'nowrap' }}>{pct}% of target</span>
+                      <span className="num" style={{ fontSize: '0.875rem', color: 'var(--text-dim)', whiteSpace: 'nowrap' }}>{pct}% of target</span>
                     </div>
                   )}
 
@@ -201,7 +201,7 @@ export default function CompanyDetail() {
           <div className="modal-scrim" onClick={e => { if (e.target === e.currentTarget) setConfirmUnassign(null) }}>
             <div className="modal" role="alertdialog" aria-modal="true" aria-label="Confirm metric removal">
               <div className="modal-title">Remove {m?.name ?? 'this metric'}?</div>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-dim)' }}>
+              <p style={{ fontSize: '0.9375rem', color: 'var(--text-dim)' }}>
                 {nPoints > 0
                   ? `This deletes the assignment and its ${nPoints} reported data point${nPoints === 1 ? '' : 's'}. This cannot be undone.`
                   : 'No data has been reported against this metric yet, so nothing else is lost.'}
@@ -227,7 +227,7 @@ export default function CompanyDetail() {
         <div className="modal-scrim" onClick={e => { if (e.target === e.currentTarget) setConfirmDelete(false) }}>
           <div className="modal" role="alertdialog" aria-modal="true" aria-label="Confirm removal">
             <div className="modal-title">Remove {company.name}?</div>
-            <p style={{ fontSize: '0.82rem', color: 'var(--text-dim)' }}>
+            <p style={{ fontSize: '0.9375rem', color: 'var(--text-dim)' }}>
               This deletes the company, its {myAssignments.length} metric assignment{myAssignments.length === 1 ? '' : 's'} and all reported data. This cannot be undone.
             </p>
             <div className="modal-actions">

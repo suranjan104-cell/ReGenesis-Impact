@@ -137,7 +137,7 @@ export const GUIDES = [
     slug: 'carbon-credits-buyers-guide',
     title: 'Carbon Credits Buyer’s Guide — Quality, Prices and Claims',
     description: 'How to buy credits that survive scrutiny: additionality, permanence, registries, price benchmarks and credible net-zero claims.',
-    tool: 'credits', toolHash: 'credits', toolLabel: 'Browse verified credits',
+    tool: 'credits', toolHash: 'credits', toolLabel: 'Open the credit simulator',
     market: 'Global',
     kbIds: ['credits-001', 'credits-010', 'credits-004'],
     intro: 'The voluntary carbon market rewards buyers who understand quality and punishes those who don’t — regulators have pursued greenwashing claims built on weak offsets. This guide covers the quality tests, realistic price ranges and how credits fit a credible net-zero strategy.',

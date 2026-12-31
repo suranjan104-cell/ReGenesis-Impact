@@ -1,5 +1,12 @@
 # What the best-designed sites actually do, and what we changed
 
+**December 2026 update.** The site was redesigned after a second round of
+research into recent award winners. They have one thing in common: each is
+built on a single interactive idea that explains the product, not on a layout
+trend. Ours is the figure that opens (see `DESIGN-SYSTEM.md`). The bento grid
+recommended below is no longer used. The rest is kept as the record of the
+first round.
+
 Two schemes were built and rejected before this one: an indigo aurora and a
 jade aurora. The useful conclusion from that is not "try a third hue" — it is
 that the *direction* was wrong, and the benchmark says why.

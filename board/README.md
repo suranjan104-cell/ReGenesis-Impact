@@ -1,3 +1,10 @@
+> **Superseded, 31 December 2026.** Both briefings are now web pages in the
+> site's design, and their PDFs are printed from those pages. The words live in
+> `seo/research/`, the sources in `knowledge/research/`, and
+> `seo/build-briefing.mjs` builds them. Two of the slide versions' facts were
+> corrected in the move, so do not share the PDFs in this folder. `fonts/` is
+> still used by `carousel/`. The rest is kept as history.
+
 # The denominator problem — financed emissions briefing
 
 A 24-page, 4:5 briefing PDF on Scope 3 Category 15 financed emissions for

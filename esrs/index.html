@@ -33,106 +33,34 @@
 <script type="application/ld+json" id="cases-faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"The Omnibus scope test is an AND. Missing either limb puts you out — worked example","acceptedAnswer":{"@type":"Answer","text":"The Omnibus scope test is an AND. Missing either limb puts you out. Below the thresholds — 1,200 staff clears the employee test, but €380mn does not clear €450mn, and both are required. The most common scoping error we see. An entity over the staff limb often assumes it is caught and starts a programme it does not yet owe. It may still be asked for the data by an in-scope customer or lender, which is a different conversation."}},{"@type":"Question","name":"A non-EU parent is tested on EU-generated turnover alone, not on group size — worked example","acceptedAnswer":{"@type":"Answer","text":"A non-EU parent is tested on EU-generated turnover alone, not on group size. In scope — €620mn of EU-generated turnover clears the €450mn non-EU group threshold. Headcount and global turnover are not the test. Group size is irrelevant here. A large non-EU group with modest EU trade can be out; a mid-sized one with a strong European book can be in."}},{"@type":"Question","name":"Minimum safeguards are an entity-level gate. Failing them zeroes alignment across all three KPIs, whatever the screening criteria say — worked example","acceptedAnswer":{"@type":"Answer","text":"Minimum safeguards are an entity-level gate. Failing them zeroes alignment across all three KPIs, whatever the screening criteria say. 0% aligned on every KPI despite 75% of turnover sitting in activities that contribute and do no harm — because minimum safeguards are unmet. Turn safeguards on in the tool and the turnover KPI moves to 75%. That single switch is the difference between a green report and a zero, which is why it is an entity-level assessment done once rather than an afterthought."}},{"@type":"Question","name":"The 10% materiality floor is applied to each KPI independently, so the same activity can be excluded from one and assessed in another — worked example","acceptedAnswer":{"@type":"Answer","text":"The 10% materiality floor is applied to each KPI independently, so the same activity can be excluded from one and assessed in another. Turnover reads 0% aligned — the fleet is 4.3% of turnover and falls under the 10% floor, so it is never assessed there. The same renovation is 37% of CapEx and is fully assessed in that KPI, where it drives alignment. This is why CapEx alignment usually runs ahead of turnover alignment in a transitioning business: the spend to become aligned counts before the revenue does."}},{"@type":"Question","name":"The OpEx KPI can be omitted where it is not material to the business model — you disclose the total and why, not a computed ratio — worked example","acceptedAnswer":{"@type":"Answer","text":"The OpEx KPI can be omitted where it is not material to the business model — you disclose the total and why, not a computed ratio. OpEx reported as exempt with its total stated; turnover and CapEx computed normally. Qualifying OpEx is a narrow definition — research, renovation, short leases, maintenance — not total operating cost. For a services business it is often immaterial, and Delegated Regulation (EU) 2026/73 lets you say so."}},{"@type":"Question","name":"An IFRS S2 reporter arriving at CSRD carries the climate inventory across, but not the materiality assessment — worked example","acceptedAnswer":{"@type":"Answer","text":"An IFRS S2 reporter arriving at CSRD carries the climate inventory across, but not the materiality assessment. In scope, with E1-6 reading its evidence straight from the GHG inventory already built for IFRS S2 — but E3 water and E5 circularity are new, because impact materiality reaches them and financial materiality did not. A data centre is the clearest case: water for cooling and equipment circularity are rarely financially material and are frequently impact-material. That asymmetry is the whole reason double materiality exists."}}]}</script>
 
 <script>try{var t=localStorage.getItem('rg_ws_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
-<meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
+<!-- head -->
+<meta name="theme-color" content="#A9D5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10263B" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../fonts/special-gothic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/geist.css">
 <link rel="stylesheet" href="../styles/site.css">
-<style>
-:root{
-  /* Aliases onto styles/site.css — the workspace's tokens. */
-  --bg:var(--paper); --bg2:var(--surface);
-  --ink2:var(--ink-2); --ink3:var(--ink-3);
-  --accent:var(--ink); --glass:var(--surface); --glass-line:var(--line);
-  --a1:var(--neutral); --a2:var(--neutral); --a3:var(--neutral);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);
-  line-height:1.65;position:relative;isolation:isolate;overflow-x:hidden}
-.wrap{max-width:920px;margin:0 auto;padding:2.5rem 1.35rem 5rem}
-a{color:var(--accent)}
-.home{display:inline-flex;gap:.5rem;align-items:center;font-size:.82rem;text-decoration:none;
-  margin-bottom:2.4rem;border:1px solid var(--line);border-radius:var(--r-2);padding:.42rem 1rem;color:var(--ink2)}
-.home:hover{border-color:var(--accent);color:var(--accent)}
-.eyebrow{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--accent);display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
-.eyebrow::before{content:'';width:26px;height:1px;background:var(--accent)}
-h1{font-family:var(--f-ui);font-weight:900;font-size:clamp(2.1rem,6vw,3.3rem);
-  line-height:1.04;letter-spacing:-.02em;margin-bottom:1.1rem}
-h1 em{font-style:normal;color:var(--ink-3)}
-.lede{font-size:1.14rem;color:var(--ink2);margin-bottom:1.6rem;max-width:44rem}
-.cta-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.2rem}
-.cta{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem;
-  border-radius:var(--r-3);padding:.85rem 1.5rem;text-decoration:none}
-.cta.primary{background:var(--ink);color:var(--invert-ink)}
-.cta.primary:hover{filter:brightness(1.2)}
-.cta.ghost{border:1px solid var(--line);color:var(--ink)}
-.cta.ghost:hover{border-color:var(--accent);color:var(--accent)}
-.trust{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--ink3);padding-top:1rem;border-top:1px solid var(--line);margin-bottom:3rem}
-h2{font-family:var(--f-ui);font-weight:700;font-size:1.75rem;line-height:1.15;
-  margin:3rem 0 1rem;letter-spacing:-.01em}
-h3{font-family:var(--f-ui);font-size:1.02rem;font-weight:700;margin-bottom:.35rem}
-p{color:var(--ink2);margin-bottom:1rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin:1.5rem 0}
-.card{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--r-3);padding:1.3rem 1.4rem;
-  backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%)}
-.card .n{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:.5rem}
-.card p{font-size:.88rem;color:var(--ink3);margin:0;line-height:1.6}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;
-  background:var(--glass-line);border:1px solid var(--glass-line);border-radius:var(--r-3);overflow:hidden;margin:1.6rem 0 2rem}
-.kpi{background:var(--bg2);padding:1.1rem 1.15rem}
-.kpi b{display:block;font-family:var(--f-ui);font-size:2rem;line-height:1;color:var(--ink)}
-.kpi span{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--ink3);display:block;margin-top:.45rem}
-details{border-top:1px solid var(--line);padding:.9rem 0}
-details summary{cursor:pointer;font-weight:600;font-size:.98rem;list-style:none;display:flex;
-  justify-content:space-between;gap:1rem;align-items:center}
-details summary::-webkit-details-marker{display:none}
-details summary::after{content:'+';color:var(--accent);font-family:var(--f-mono)}
-details[open] summary::after{content:'−'}
-details p{margin:.7rem 0 0;font-size:.92rem}
-.case{border:1px solid var(--glass-line);background:var(--glass);border-radius:var(--r-3);
-  padding:1.3rem 1.4rem;margin-bottom:1rem}
-.case h3{font-family:var(--f-ui);font-size:1.2rem;font-weight:700;margin-bottom:.2rem}
-.case-sector{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--ink3);margin-bottom:.8rem}
-.case p{font-size:.88rem;margin-bottom:.5rem}
-.case p:last-child{margin-bottom:0;color:var(--ink3)}
-.case-teach strong{color:var(--accent)}
-.case-trap strong{color:var(--warn)}
-.case-res strong{color:var(--ink)}
-.note{border-left:3px solid var(--accent);padding:1rem 0 1rem 1.3rem;margin:2.4rem 0 0;
-  font-size:.92rem;color:var(--ink2)}
-.note strong{color:var(--ink)}
-footer{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--line);
-  font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;color:var(--ink3)}
-footer a{color:var(--ink3)}
-</style>
+<!-- /head -->
 </head>
 <body>
+<!-- top:tools -->
+<header class="top"><div class="in">
+  <a class="brand" href="../"><svg class="mark" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.2C24.8 8.4 27.2 19 16 28.8C4.8 19 7.2 8.4 16 3.2Z" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M16 28.8L16 11.5M16 22L22.6 16.6M16 22L9.4 16.6M16 15.5L21.4 10.4M16 15.5L10.6 10.4" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><circle cx="16" cy="22" r="1.9" style="fill:currentColor"/><circle cx="16" cy="15.5" r="1.9" style="fill:currentColor"/><circle cx="16" cy="8.9" r="3.3" style="fill:var(--eu, currentColor)"/></svg><span>ReGenesis Impact</span></a>
+  <nav aria-label="Main"><a href="../#features" aria-current="page">Tools</a><a href="../guides/">Guides</a><a href="../research/">Research</a></nav>
+  <a class="btn" href="../app/">See what applies</a>
+</div></header>
+<!-- /top -->
+<main id="main">
+<div class="mast"><div class="in has-art">
+  <div class="mast-say"><h1>ESRS and CSRD, end to end and free</h1>
+    <p>CSRD scoping against the post-Omnibus thresholds, double materiality across all twelve standards, 65 disclosure
+      requirements tracked, and the EU Taxonomy Article 8 turnover, CapEx and OpEx KPIs. What you type stays in your
+      browser unless you ask the assistant for a draft.</p>
+    <div class="row"><a class="btn" href="../#esrs">Open the ESRS tool</a>
+      <a class="btn line" href="../guides/esrs-csrd-reporting-guide.html">Read the guide</a></div></div>
+  <!-- art:esrs --><svg class="art" viewBox="0 0 500 500" aria-hidden="true"><path class="cd" stroke-width="18.8" d="M250 130h0M230 150h0m20 0h0m20 0h0M210 170h0m20 0h0m20 0h0m20 0h0m20 0h0M190 190h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M190 210h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M190 230h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M190 250h0m20 0h0m20 0h0m40 0h0m20 0h0m20 0h0M190 270h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M190 290h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M190 310h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M210 330h0m20 0h0m20 0h0m20 0h0m20 0h0M230 350h0m20 0h0m20 0h0M250 370h0"/><path class="cd" stroke-width="2.3" d="M10 10h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M10 30h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M10 50h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M10 70h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M10 90h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M10 110h0m20 0h0m20 0h0m20 0h0m20 0h0m160 0h0m160 0h0m20 0h0m20 0h0m20 0h0m20 0h0M10 130h0m20 0h0m20 0h0m400 0h0m20 0h0m20 0h0M10 150h0m20 0h0m440 0h0m20 0h0M10 170h0m20 0h0m440 0h0m20 0h0M10 190h0m480 0h0M10 210h0m480 0h0M10 230h0m480 0h0M10 250h0m480 0h0M10 270h0m480 0h0M10 290h0m480 0h0M10 310h0m480 0h0M10 330h0m20 0h0m440 0h0m20 0h0M10 350h0m20 0h0m440 0h0m20 0h0M10 370h0m20 0h0m20 0h0m400 0h0m20 0h0m20 0h0M10 390h0m20 0h0m20 0h0m20 0h0m20 0h0m160 0h0m160 0h0m20 0h0m20 0h0m20 0h0m20 0h0M10 410h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M10 430h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M10 450h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M10 470h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M10 490h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0"/><path class="cd" stroke-width="11.8" d="M110 110h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m40 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M70 130h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m40 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M50 150h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m80 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M50 170h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m120 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M30 190h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m160 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M30 210h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m160 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M30 230h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m160 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M30 250h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m160 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M30 270h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m160 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M30 290h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m160 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M30 310h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m160 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M50 330h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m120 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M50 350h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m80 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M70 370h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m40 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0M110 390h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m40 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0m20 0h0"/><path class="cd ch" stroke-width="18.8" d="M250 250h0"/></svg><!-- /art -->
+</div></div>
 <div class="wrap">
-  <header class="site-top">
-    <a class="brand" href="../"><svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.2C24.8 8.4 27.2 19 16 28.8C4.8 19 7.2 8.4 16 3.2Z" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M16 28.8L16 11.5M16 22L22.6 16.6M16 22L9.4 16.6M16 15.5L21.4 10.4M16 15.5L10.6 10.4" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><circle cx="16" cy="22" r="1.9" style="fill:currentColor"/><circle cx="16" cy="15.5" r="1.9" style="fill:currentColor"/><circle cx="16" cy="8.9" r="3.3" style="fill:var(--eu, currentColor)"/></svg><span>ReGenesis Impact</span></a><span class="sep">/</span><span class="where">ESRS &amp; CSRD</span>
-    <span class="go"><a class="btn ink" href="../app/">What do I owe? →</a></span>
-  </header>
-
-  <div class="eyebrow">ESRS &middot; CSRD &middot; EU Taxonomy</div>
-  <h1>The European stack,<br><em>end to end and free</em></h1>
-  <p class="lede">
-    CSRD scoping against the post-Omnibus thresholds, double materiality across all twelve
-    standards, 65 disclosure requirements tracked, and the EU Taxonomy Article 8 turnover,
-    CapEx and OpEx alignment KPIs. It runs in your browser, there is no sign-up, and nothing
-    is uploaded &mdash; so you can use it on live figures before a vendor has been through
-    procurement.
-  </p>
-  <div class="cta-row">
-    <a class="cta primary" href="../#esrs">Open the ESRS tool &rarr;</a>
-    <a class="cta ghost" href="../guides/esrs-csrd-reporting-guide.html">Read the guide</a>
-  </div>
-  <div class="trust">Free &middot; No sign-up &middot; Nothing leaves your browser &middot; Every figure sourced</div>
-
   <div class="kpis">
     <div class="kpi"><b>12</b><span>ESRS covered</span></div>
     <div class="kpi"><b>65</b><span>Disclosure requirements</span></div>
@@ -141,23 +69,23 @@ footer a{color:var(--ink3)}
   </div>
 
   <h2>What it does</h2>
-  <div class="grid">
-    <div class="card"><div class="n">01 &middot; Scope</div><h3>Are you caught?</h3>
+  <div class="cards">
+    <div class="card"><h3>Are you caught?</h3>
       <p>The Omnibus made the EU test an AND, not an either/or: over 1,000 employees <em>and</em>
       over &euro;450mn net turnover. Non-EU parent groups are tested on EU-generated turnover.</p></div>
-    <div class="card"><div class="n">02 &middot; Materiality</div><h3>Double, not financial</h3>
+    <div class="card"><h3>Double, not financial</h3>
       <p>A topic counts if it is material to the world <em>or</em> to the company. An IFRS S2
       assessment is never sufficient evidence for an ESRS omission.</p></div>
-    <div class="card"><div class="n">03 &middot; Disclosures</div><h3>65 requirements, tracked</h3>
+    <div class="card"><h3>65 requirements, tracked</h3>
       <p>Enumerated across ten standards and filtered by your materiality assessment, so you see
       what you file rather than the whole of Set 1.</p></div>
-    <div class="card"><div class="n">04 &middot; Taxonomy</div><h3>Article 8 alignment</h3>
+    <div class="card"><h3>Article 8 alignment</h3>
       <p>Turnover, CapEx and OpEx computed over entered denominators, through all four gates, with
       the 10% materiality floor applied per KPI independently.</p></div>
-    <div class="card"><div class="n">05 &middot; Tagging</div><h3>Where the mandate stands</h3>
+    <div class="card"><h3>Where the mandate stands</h3>
       <p>Mandatory XBRL tagging is suspended by Directive (EU) 2026/470. We say so, and score
       whether your statement could be tagged when it resumes.</p></div>
-    <div class="card"><div class="n">06 &middot; Interop</div><h3>IFRS S2 carry-across</h3>
+    <div class="card"><h3>IFRS S2 carry-across</h3>
       <p>Eleven mappings from the joint IFRS Foundation and EFRAG guidance, so a company already
       reporting under IFRS S2 or AASB S2 does not rebuild its climate disclosure.</p></div>
   </div>
@@ -233,7 +161,7 @@ footer a{color:var(--ink3)}
     <p class="case-res"><strong>Result:</strong> In scope, with E1-6 reading its evidence straight from the GHG inventory already built for IFRS S2 — but E3 water and E5 circularity are new, because impact materiality reaches them and financial materiality did not.</p>
     <p>A data centre is the clearest case: water for cooling and equipment circularity are rarely financially material and are frequently impact-material. That asymmetry is the whole reason double materiality exists.</p>
   </div>
-  <p><a class="cta ghost" href="../#esrs">Load any of these in the tool &rarr;</a></p>
+  <p><a class="cta line" href="../#esrs">Load any of these in the tool</a></p>
 <!-- CASES:END -->
 
   <h2>Questions</h2>
@@ -277,12 +205,20 @@ footer a{color:var(--ink3)}
     tag XBRL. Those limits are published in the product beside the comparison against Workiva,
     Position Green and the other platforms, rather than left for you to discover.
   </div>
-
-  <footer>
-    ReGenesis Impact &middot; <a href="https://regenesisimpact.in/">regenesisimpact.in</a> &middot;
-    <a href="../guides/esrs-csrd-reporting-guide.html">ESRS guide</a> &middot;
-    <a href="../research/">Research</a>
-  </footer>
 </div>
+</main>
+<!-- foot -->
+<footer class="ft"><div class="in">
+  <div class="ft-grid">
+    <div class="ft-id"><div class="ft-name">ReGenesis Impact</div>
+      <p>Free, browser-based climate disclosure tools for the European Union, Australia and Singapore.</p>
+      <a href="mailto:info@regenesisimpact.in">info@regenesisimpact.in</a></div>
+    <nav class="ft-col" aria-label="Tools"><h2>Tools</h2><a href="../app/">Workspace</a><a href="../#issb">Sustainability Reports</a><a href="../#ghg">GHG Inventory</a><a href="../#esrs">ESRS and CSRD</a><a href="../#climate">Climate Intelligence</a><a href="../#assurance">Assurance Studio</a></nav>
+    <nav class="ft-col" aria-label="Read"><h2>Read</h2><a href="../guides/">Guides</a><a href="../research/">Research</a><a href="../#factors">Factor register</a><a href="../esrs/">The European stack</a></nav>
+    <nav class="ft-col" aria-label="Company"><h2>Company</h2><a href="../">Home</a><a href="../#trial">Book a session</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav>
+  </div>
+  <p class="ft-base">Educational guidance, not professional advice. Check it against the cited primary sources.</p>
+</div></footer>
+<!-- /foot -->
 </body>
 </html>

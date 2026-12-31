@@ -1,65 +1,62 @@
-/* ReGenesis Impact — the workspace's design, shared with /app/, the
-   instruments and the static pages. Light by default, dark as an equal
-   theme; the saved choice (rg_ws_theme) is shared across the whole site.
-   Chrome is ink on paper; colour is for data and status. The old names
-   below are kept as aliases so the components move with the tokens. */
+/* ReGenesis Impact: the fund app's tokens, the same values as styles/site.css.
+   Sky for the shell, carbon for ink and data, heat only for a figure that is
+   missing or failing. Light by default, dark as an equal theme; the saved
+   choice (rg_ws_theme) is shared across the whole site. The old names are
+   kept as aliases so the components move with the tokens. */
 :root {
   color-scheme: light;
-  --paper: #F4F3EF; --panel: #FBFAF7; --raised-1: #FFFFFF; --sunk: #ECEAE4;
-  --ink: #111317; --ink-2: #4A4F57; --ink-3: #62676F;
-  --ink-rgb: 17, 19, 23;
-  --line: #DEDCD6; --line-strong: #C4C1B9;
-  --invert-ink: #FBFAF7;
-  --series: #2a78d6; --series-rgb: 42, 120, 214;
+  --sky: #A9D5F7; --heat: #EE3F0C; --heat-tx: #B92F08;
+  --paper: #FFFFFF; --panel: #FFFFFF; --raised-1: #FFFFFF; --sunk: #ECF1F5;
+  --ink: #0B0F14; --ink-2: #41454B; --ink-3: #575C63;
+  --ink-rgb: 11, 15, 20;
+  --line: #DCE3E9; --line-strong: #B4BFC9;
+  --invert-ink: #FFFFFF;
+  --series: #0B0F14;
   --ok-c: #097909; --warn-c: #70500B; --warn-fill: #FAB219; --danger-c: #BD3636;
   --warn-rgb: 112, 80, 11; --danger-rgb: 189, 54, 54;
 
-  /* aliases: the names the components were written against */
-  --void: var(--paper); --forest: var(--paper); --moss: var(--sunk);
-  --bio: var(--ink); --phosphor: var(--ink); --spore: var(--ink-2);
-  --amber: var(--warn-c); --alert: var(--danger-c);
-  --cream: var(--ink); --sand: var(--ink-2);
   --bg: var(--paper);
   --surface: var(--panel);
   --surface-raised: var(--raised-1);
   --border: var(--line);
   --border-strong: var(--line-strong);
   --text: var(--ink); --text-dim: var(--ink-2); --text-faint: var(--ink-3);
-  --accent: var(--ink); --accent-2: var(--ink-2); --accent-rgb: var(--ink-rgb);
+  --accent: var(--ink); --accent-2: var(--ink); --accent-rgb: var(--ink-rgb);
   --accent-ink: var(--invert-ink);
   --ok: var(--ok-c); --warn: var(--warn-c); --danger: var(--danger-c);
+  --amber: var(--warn-c);
 
   --font-body: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
-  --font-display: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Special Gothic Display', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
 
-  --radius-sm: 4px; --radius: 8px; --radius-lg: 8px;
-  --shadow: 0 1px 0 rgba(17,19,23,.04), 0 18px 48px -18px rgba(17,19,23,.28);
+  --radius-sm: 2px; --radius: 3px; --radius-lg: 4px; --radius-pill: 999px;
+  --gutter: clamp(20px, 4vw, 56px);
 
-  --dq-measured: var(--ok-c);
-  --dq-estimated: var(--warn-c);
-  --dq-missing: var(--ink-3);
-  --dq-stale: var(--danger-c);
+  --dq-measured: var(--ink);
+  --dq-estimated: var(--warn-fill);
+  --dq-missing: var(--heat);
+  --dq-stale: var(--ink-3);
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
-    --paper: #0E1013; --panel: #15171B; --raised-1: #1C1F24; --sunk: #0A0B0E;
-    --ink: #EDEEF0; --ink-2: #AEB3BB; --ink-3: #8E949D; --ink-rgb: 237, 238, 240;
-    --line: #262A30; --line-strong: #363B43; --invert-ink: #0E1013;
-    --series: #3987e5; --series-rgb: 57, 135, 229;
-    --ok-c: #18A818; --warn-c: #FAB219; --danger-c: #DD7272;
-    --warn-rgb: 250, 178, 25; --danger-rgb: 221, 114, 114;
-    --shadow: 0 1px 0 rgba(255,255,255,.03), 0 24px 60px -20px rgba(0,0,0,.7);
+    --sky: #10263B; --heat: #FF6A3D; --heat-tx: #FF8A66;
+    --paper: #111820; --panel: #111820; --raised-1: #18212B; --sunk: #0B1016;
+    --ink: #EAF1F7; --ink-2: #B9C2CB; --ink-3: #9AA5B0; --ink-rgb: 234, 241, 247;
+    --line: #26313C; --line-strong: #3D4A57; --invert-ink: #0B0F14;
+    --series: #C4E2FA;
+    --ok-c: #22B022; --warn-c: #FAB219; --danger-c: #E57E7E;
+    --warn-rgb: 250, 178, 25; --danger-rgb: 229, 126, 126;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0E1013; --panel: #15171B; --raised-1: #1C1F24; --sunk: #0A0B0E;
-  --ink: #EDEEF0; --ink-2: #AEB3BB; --ink-3: #8E949D; --ink-rgb: 237, 238, 240;
-  --line: #262A30; --line-strong: #363B43; --invert-ink: #0E1013;
-  --series: #3987e5; --series-rgb: 57, 135, 229;
-  --ok-c: #18A818; --warn-c: #FAB219; --danger-c: #DD7272;
-  --warn-rgb: 250, 178, 25; --danger-rgb: 221, 114, 114;
-  --shadow: 0 1px 0 rgba(255,255,255,.03), 0 24px 60px -20px rgba(0,0,0,.7);
+  --sky: #10263B; --heat: #FF6A3D; --heat-tx: #FF8A66;
+  --paper: #111820; --panel: #111820; --raised-1: #18212B; --sunk: #0B1016;
+  --ink: #EAF1F7; --ink-2: #B9C2CB; --ink-3: #9AA5B0; --ink-rgb: 234, 241, 247;
+  --line: #26313C; --line-strong: #3D4A57; --invert-ink: #0B0F14;
+  --series: #C4E2FA;
+  --ok-c: #22B022; --warn-c: #FAB219; --danger-c: #E57E7E;
+  --warn-rgb: 250, 178, 25; --danger-rgb: 229, 126, 126;
 }

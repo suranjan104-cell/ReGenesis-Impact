@@ -15,12 +15,12 @@ import SettingsPage from './features/settings/SettingsPage'
 import { BrandMark } from './components/BrandMark'
 
 const NAV = [
-  { to: '/dashboard', ico: '◳', label: 'Dashboard' },
-  { to: '/portfolio', ico: '▤', label: 'Portfolio' },
-  { to: '/metrics', ico: '◎', label: 'Metrics' },
-  { to: '/data', ico: '✎', label: 'Data Collection' },
-  { to: '/scoring', ico: '◧', label: 'Impact Scores' },
-  { to: '/reports', ico: '▣', label: 'Reports' },
+  { to: '/dashboard', label: 'Dashboard' },
+  { to: '/portfolio', label: 'Portfolio' },
+  { to: '/metrics', label: 'Metrics' },
+  { to: '/data', label: 'Data collection' },
+  { to: '/scoring', label: 'Impact scores' },
+  { to: '/reports', label: 'Reports' },
 ]
 
 export default function App() {
@@ -29,7 +29,7 @@ export default function App() {
   const location = useLocation()
   const closeMenu = () => setMenuOpen(false)
 
-  if (loading) return <LoadingPane label="LOADING PLATFORM" />
+  if (loading) return <LoadingPane label="Opening your fund" />
 
   const onboarded = data.fund?.onboarded ?? false
   const isReportView = location.pathname.startsWith('/reports/view')
@@ -58,52 +58,40 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <div className="aurora-field" aria-hidden />
       {menuOpen && <div className="sidebar-scrim" onClick={() => setMenuOpen(false)} />}
       <aside className={`app-sidebar ${menuOpen ? 'open' : ''}`} aria-label="Main navigation">
         <div className="app-logo">
           <div className="app-logo-mark" aria-hidden><BrandMark size={22} /></div>
-          <div>
-            <div className="app-logo-name">ReGenesis IMM</div>
-            <div className="app-logo-sub">Impact Platform</div>
-          </div>
+          <div className="app-logo-name">ReGenesis IMM</div>
         </div>
 
-        <div className="nav-section">Manage</div>
         {NAV.map(n => (
           <NavLink key={n.to} to={n.to} onClick={closeMenu}
             className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-            <span className="ico" aria-hidden>{n.ico}</span>{n.label}
+            {n.label}
           </NavLink>
         ))}
 
-        <div className="nav-section">Account</div>
+        <div className="nav-rule" />
         <NavLink to="/settings" onClick={closeMenu} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-          <span className="ico" aria-hidden>⚙</span>Settings
+          Settings
         </NavLink>
-        <a className="nav-link" href="../" target="_blank" rel="noreferrer">
-          <span className="ico" aria-hidden>↗</span>Main Site
+        <a className="nav-link" href="../">
+          Back to ReGenesis Impact
         </a>
 
-        <div style={{ flex: 1 }} />
-        <div style={{ padding: '0.8rem 0.6rem', fontSize: '0.62rem', color: 'var(--text-faint)', fontFamily: 'var(--font-mono)' }}>
-          {data.fund?.name ?? ''}
-        </div>
+        <div className="app-fund">{data.fund?.name ?? ''}</div>
       </aside>
 
-      <div style={{ flex: 1, minWidth: 0 }}>
+      <div className="app-body">
         <div className="mobile-topbar">
-          <button className="burger" onClick={() => setMenuOpen(true)} aria-label="Open navigation menu">☰</button>
-          <span style={{ fontWeight: 700, fontSize: '0.88rem' }}>ReGenesis IMM</span>
+          <span className="app-logo-name">ReGenesis IMM</span>
+          <button className="burger" onClick={() => setMenuOpen(true)} aria-expanded={menuOpen}>Menu</button>
         </div>
         <main className="app-main">
           {saveError && (
-            <div role="alert" style={{
-              margin: '0 0 1rem', padding: '0.7rem 1rem', borderRadius: 8,
-              border: '1px solid rgba(var(--danger-rgb),.4)', background: 'rgba(var(--danger-rgb),.08)',
-              color: 'var(--danger)', fontSize: '0.8rem',
-            }}>
-              ⚠ Your latest changes could not be saved — browser storage is full or unavailable.
+            <div role="alert" className="save-error">
+              Your latest changes could not be saved. Browser storage is full or unavailable.
               Download a backup from Settings before closing this tab.
             </div>
           )}

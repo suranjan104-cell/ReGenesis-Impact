@@ -1,0 +1,197 @@
+{
+ "meta": {
+  "title": "From ledger to forecast",
+  "description": "What climate scenario analysis and transition plans require that emissions reporting never collected, and what four supervisors said about their own data when they ran the analysis.",
+  "dek": "What climate scenario analysis requires that reporting never collected. Every supervisor that has run the analysis at scale has reported the same constraint, and published it.",
+  "published": "2026-08-01",
+  "reviewed": "2026-08-01",
+  "dateNote": "Data as at",
+  "cover": "ledger-forecast",
+  "meta": "26 sources. Corrected 31 December 2026.",
+  "stats": [
+   [
+    "~70%",
+    "of reported Scope 1, 2 and 3 emissions in the ECB’s 2022 stress test relied on proxies{{cite:ecb}}"
+   ],
+   [
+    "60%",
+    "of sampled banks had no well-integrated climate risk stress-testing framework{{cite:ecb}}"
+   ],
+   [
+    "Lower",
+    "loss projections came from Bank of England exercise firms using third-party models they could not challenge{{cite:boe}}"
+   ],
+   [
+    "0",
+    "assurance over scenario analysis and transition plans in the first Australian reporting year{{cite:auasb}}"
+   ],
+   [
+    "3 years",
+    "of modified liability covers Scope 3, scenario analysis and transition plans{{cite:austlii}}"
+   ],
+   [
+    "⅔",
+    "just under two-thirds of first-wave Australian reporters disclosed a transition plan{{cite:pwcau}}"
+   ]
+  ],
+  "modified": "2026-12-31"
+ },
+ "sources": {
+  "ifrs2": {
+   "title": "IFRS S2 “Climate-related Disclosures”, paragraphs 14, 15–21, 22 and 36, and Appendix B",
+   "date": "June 2023, amended December 2025",
+   "host": "ifrs.org",
+   "url": "https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s2-climate-related-disclosures/"
+  },
+  "aasb": {
+   "title": "AASB S2 “Climate-related Disclosures”, Appendix B (AusB1)",
+   "date": "September 2024",
+   "host": "standards.aasb.gov.au",
+   "url": "https://standards.aasb.gov.au/aasb-s2-sep-2024"
+  },
+  "rg280": {
+   "title": "ASIC, Regulatory Guide 280 “Sustainability reporting”",
+   "date": "31 March 2025",
+   "host": "asic.gov.au",
+   "url": "https://download.asic.gov.au/media/j4rhwyiz/rg280-published-31-march-2025.pdf"
+  },
+  "afe": {
+   "title": "IFRS Foundation, “Disclosing information about anticipated financial effects applying ISSB Standards”",
+   "date": "August 2025",
+   "host": "ifrs.org",
+   "url": "https://www.ifrs.org/news-and-events/news/2025/08/disclosing-information-anticipated-financial-effects/"
+  },
+  "tpguid": {
+   "title": "IFRS Foundation, guidance on disclosing information about an entity’s climate-related transition",
+   "date": "23 June 2025",
+   "host": "ifrs.org",
+   "url": "https://www.ifrs.org/news-and-events/news/2025/06/ifrs-publishes-guidance-disclosures-transition-plans/"
+  },
+  "tpt": {
+   "title": "UK Transition Plan Taskforce, Disclosure Framework; materials transferred to the IFRS Foundation in 2024",
+   "date": "October 2023",
+   "host": "ifrs.org",
+   "url": "https://www.ifrs.org/content/dam/ifrs/knowledge-hub/resources/tpt/disclosure-framework-oct-2023.pdf"
+  },
+  "mastp": {
+   "title": "MAS, Guidelines on Environmental Risk Management: transition planning, for banks, insurers and asset managers",
+   "date": "5 March 2026",
+   "host": "mas.gov.sg",
+   "url": "https://www.mas.gov.sg/news/media-releases/2026/guidelines-on-transition-planning"
+  },
+  "ngfs": {
+   "title": "NGFS, Climate scenarios for central banks and supervisors, Phase V",
+   "date": "November 2024",
+   "host": "ngfs.net",
+   "url": "https://www.ngfs.net/system/files/import/ngfs/media/2024/11/05/ngfs_scenarios_high-level_overview.pdf"
+  },
+  "ngfsret": {
+   "title": "NGFS, “Statement regarding physical risk estimates in Phase V of NGFS long-term scenarios”",
+   "date": "3 December 2025",
+   "host": "ngfs.net",
+   "url": "https://www.ngfs.net/en/press-release/statement-regarding-physical-risk-estimates-phase-v-ngfs-long-term-scenarios"
+  },
+  "ngfsst": {
+   "title": "NGFS, short-term climate scenarios: main takeaways",
+   "date": "May 2025",
+   "host": "ngfs.net",
+   "url": "https://www.ngfs.net/system/files/2025-05/NGFS%20Short-term%20scenarios%20-%20Main%20takeaways.pdf"
+  },
+  "fsb": {
+   "title": "FSB and NGFS, “Current climate scenario analysis exercises may understate climate exposures and vulnerabilities”",
+   "date": "15 November 2022",
+   "host": "fsb.org",
+   "url": "https://www.fsb.org/2022/11/current-climate-scenario-analysis-exercises-may-understate-climate-exposures-and-vulnerabilities-warn-fsb-and-ngfs/"
+  },
+  "ecb": {
+   "title": "ECB, 2022 climate risk stress test: report, with its press annex for the 70% figure",
+   "date": "8 July 2022",
+   "host": "bankingsupervision.europa.eu",
+   "url": "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.climate_stress_test_report.20220708~2e3cc0999f.en.pdf"
+  },
+  "boe": {
+   "title": "Bank of England, Climate Biennial Exploratory Scenario (CBES) results",
+   "date": "24 May 2022",
+   "host": "bankofengland.co.uk",
+   "url": "https://www.bankofengland.co.uk/stress-testing/2022/results-of-the-2021-climate-biennial-exploratory-scenario"
+  },
+  "apracva": {
+   "title": "APRA, Climate Vulnerability Assessment results, five largest banks",
+   "date": "30 November 2022",
+   "host": "apra.gov.au",
+   "url": "https://www.apra.gov.au/news-and-publications/climate-vulnerability-assessment-november-2022"
+  },
+  "apra": {
+   "title": "APRA, “Mind the Gap: an insurance climate vulnerability assessment”",
+   "date": "24 March 2026",
+   "host": "apra.gov.au",
+   "url": "https://www.apra.gov.au/mind-gap-an-insurance-climate-vulnerability-assessment"
+  },
+  "iif": {
+   "title": "PwC and IIF, joint financial institutions survey on sustainability disclosure",
+   "date": "surveyed November–December 2025",
+   "host": "pwc.com",
+   "url": "https://www.pwc.com/us/en/services/esg/library/pwc-iif-issb-financial-institutions-survey.html"
+  },
+  "dtt": {
+   "title": "Deloitte, “Early insights into Wave 1 of Australian climate reporting”",
+   "date": "2026",
+   "host": "deloitte.com/au",
+   "url": "https://www.deloitte.com/au/en/services/audit-assurance/analysis/early-insights-wave-1-australian-climate-reporting.html"
+  },
+  "pwcau": {
+   "title": "PwC Australia, “AASB S2 unpacked”, review of 22 first-wave Group 1 reporters",
+   "date": "February 2026",
+   "host": "pwc.com.au",
+   "url": "https://www.pwc.com.au/assurance/sustainability-reporting-and-assurance/aasb-s2-unpacked.html"
+  },
+  "asic": {
+   "title": "ASIC, early observations on sustainability reporting ahead of 30 June 2026",
+   "date": "18 May 2026",
+   "host": "asic.gov.au",
+   "url": "https://www.asic.gov.au/about-asic/news-centre/news-items/asic-issues-early-observations-on-sustainability-reporting-ahead-of-30-june-2026"
+  },
+  "auasb": {
+   "title": "AUASB, ASSA 5000 and ASSA 5010 sustainability assurance standards",
+   "date": "January 2025",
+   "host": "auasb.gov.au",
+   "url": "https://www.auasb.gov.au/media/yffbehwp/assa-5010-timeline-for-audits-and-reviews-of-information-in-sustainability-reports-under-the-corporations-act-2001.pdf"
+  },
+  "issa": {
+   "title": "IAASB, ISSA 5000 “General requirements for sustainability assurance engagements”",
+   "date": "2024",
+   "host": "iaasb.org",
+   "url": "https://www.iaasb.org/consultations-projects/international-standard-sustainability-assurance-5000-issa-5000"
+  },
+  "austlii": {
+   "title": "Treasury Laws Amendment (Financial Market Infrastructure and Other Measures) Act 2024, Schedule 4",
+   "date": "17 September 2024",
+   "host": "legislation.gov.au",
+   "url": "https://www.legislation.gov.au/C2024A00087/latest/text"
+  },
+  "pwcinv": {
+   "title": "PwC, Global Investor Survey 2023",
+   "date": "November 2023",
+   "host": "pwc.com",
+   "url": "https://www.pwc.com/gx/en/issues/c-suite-insights/global-investor-survey/global-investor-survey-2023.html"
+  },
+  "actu": {
+   "title": "Actuaries Institute, “Home insurance affordability and home loans at risk”",
+   "date": "August 2024",
+   "host": "actuaries.asn.au",
+   "url": "https://www.actuaries.asn.au/research-analysis/thought-leadership/home-insurance-affordability-and-home-loans-at-risk"
+  },
+  "db": {
+   "title": "Deutsche Bank, Transition Finance Framework",
+   "date": "November 2025",
+   "host": "db.com",
+   "url": "https://www.db.com/what-we-do/responsibility/sustainability/documents/2025-11-november/Transition-Finance-Framework.pdf"
+  },
+  "asicvol": {
+   "title": "ASIC, Reporting and audit update issue 1, on a review of voluntary climate disclosures",
+   "date": "2025",
+   "host": "asic.gov.au",
+   "url": "https://www.asic.gov.au/about-asic/news-centre/news-items/reporting-and-audit-update-issue-1"
+  }
+ }
+}

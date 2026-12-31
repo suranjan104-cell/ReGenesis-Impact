@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useData } from '../../data/useData'
 import { SdgChip } from '../../components/ui'
-import { DonutChart } from '../../components/charts'
+import { HBarChart } from '../../components/charts'
 import { scoreColor } from '../../components/exporters'
 import {
   aggregateMetricTotal, capitalBySdg, capitalWeightedScore, companyScore,
@@ -17,9 +17,9 @@ import './report.css'
 import { BrandMark } from '../../components/BrandMark'
 
 const KIND_TITLES: Record<ReportKind, string> = {
-  annual: 'Annual Impact Report',
-  lp_quarterly: 'LP Quarterly Summary',
-  sdg_alignment: 'SDG Alignment Summary',
+  annual: 'Annual impact report',
+  lp_quarterly: 'LP quarterly summary',
+  sdg_alignment: 'SDG alignment summary',
 }
 
 const DEFAULT_NARRATIVES: Record<ReportKind, ReportNarratives> = {
@@ -93,9 +93,9 @@ export default function ReportView() {
   return (
     <div className="rpt-page">
       <div className="rpt-toolbar no-print">
-        <Link to="/reports" className="btn btn-subtle btn-sm">← Back to reports</Link>
+        <Link to="/reports" className="btn btn-subtle btn-sm">Back to reports</Link>
         <span style={{ flex: 1 }} />
-        <button className="btn btn-primary" onClick={() => window.print()}>🖨 Print / Save PDF</button>
+        <button className="btn btn-primary" onClick={() => window.print()}>Print or save as PDF</button>
       </div>
 
       <header className="rpt-header">
@@ -153,12 +153,11 @@ export default function ReportView() {
         <section className="rpt-section">
           <h2 className="rpt-h2">SDG alignment</h2>
           <div className="rpt-sdg-flex">
-            <div style={{ width: 200, flexShrink: 0 }}>
-              <DonutChart
-                slices={sdgCapital.map(([n, v]) => ({ label: `SDG ${n}`, value: v, color: sdgByNumber.get(n)?.color ?? '#888' }))}
-                centerLabel={`${sdgCapital.length} SDGs`} />
+            <div style={{ flex: '1 1 380px' }}>
+              <HBarChart format={fmtUsd}
+                rows={sdgCapital.map(([n, v]) => ({ label: `${n}. ${sdgByNumber.get(n)?.name ?? ''}`, value: v }))} />
             </div>
-            <table className="rpt-table" style={{ flex: 1 }}>
+            <table className="rpt-table" style={{ flex: '1 1 340px' }}>
               <thead><tr><th>Goal</th><th>Capital deployed</th><th>Companies</th></tr></thead>
               <tbody>
                 {sdgCapital.map(([n, v]) => (
@@ -184,7 +183,7 @@ export default function ReportView() {
                 const s = scores.get(c.id)
                 return (
                   <tr key={c.id}>
-                    <td><strong>{c.name}</strong><br /><span style={{ fontSize: '0.66rem', opacity: 0.6 }}>{c.geography}</span></td>
+                    <td><strong>{c.name}</strong><br /><span style={{ fontSize: '0.875rem', opacity: 0.6 }}>{c.geography}</span></td>
                     <td>{c.sector}</td>
                     <td className="mono">{fmtUsd(c.deployedUsd)}</td>
                     <td><span style={{ display: 'flex', gap: 2 }}>{c.sdgs.slice(0, 5).map(n => <SdgChip key={n} n={n} size={18} />)}</span></td>
@@ -200,12 +199,12 @@ export default function ReportView() {
 
       {kind === 'annual' && data.fund?.theoryOfChange && Object.values(data.fund.theoryOfChange).some(v => v.trim()) && (
         <section className="rpt-section">
-          <h2 className="rpt-h2">Theory of Change</h2>
+          <h2 className="rpt-h2">Theory of change</h2>
           <div className="rpt-toc">
             {(['inputs', 'activities', 'outputs', 'outcomes', 'impact'] as const).map(k =>
               data.fund!.theoryOfChange[k].trim() ? (
                 <div key={k} className="rpt-toc-item">
-                  <div className="rpt-toc-label">{k}</div>
+                  <div className="rpt-toc-label">{k[0].toUpperCase() + k.slice(1)}</div>
                   <p>{data.fund!.theoryOfChange[k]}</p>
                 </div>
               ) : null)}
@@ -246,7 +245,7 @@ function NarrativeBlock(props: {
       ) : (
         <p className="rpt-narrative" onClick={props.onStartEdit} title="Click to edit">
           {props.text}
-          <span className="rpt-edit-hint no-print"> ✎ edit</span>
+          <span className="rpt-edit-hint no-print"> Edit</span>
         </p>
       )}
     </section>
