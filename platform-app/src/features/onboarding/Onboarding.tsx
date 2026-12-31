@@ -4,6 +4,7 @@ import { useData } from '../../data/useData'
 import { newId } from '../../data/store'
 import { buildDemoData } from '../../seed/demoData'
 import { Field, Tip } from '../../components/ui'
+import { DotPic } from '../../components/dots'
 import { formatMoneyShort, parseMoney } from '../../domain/money'
 import { FRAMEWORK_INFO, FUND_TYPES, GEOGRAPHIES, SECTORS } from '../../catalog/dimensions'
 import type { Framework, FundType, TheoryOfChange } from '../../domain/types'
@@ -86,26 +87,24 @@ export default function Onboarding() {
   }
 
   return (
-    <div className="ob-wrap">
+    <main className="ob-wrap">
+      <aside className="ob-side">
+        <a className="ob-brand" href="../"><BrandMark size={24} /> ReGenesis IMM</a>
+        <div className="ob-say">What did the money change?</div>
+        <p>Track what each company in your fund was meant to do, what it did, and what nobody has measured yet.</p>
+        <div className="ob-pic"><DotPic kind="fund" /></div>
+      </aside>
       <div className="ob-card">
-        <div className="ob-brand">
-          <div className="app-logo-mark" aria-hidden><BrandMark size={22} /></div>
-          <div>
-            <div className="app-logo-name">ReGenesis IMM</div>
-            <div className="app-logo-sub">Impact Measurement &amp; Management</div>
-          </div>
-        </div>
-
-        <div className="steps" aria-label={`Step ${step + 1} of 3`}>
+        <div className="steps" role="group" aria-label={`Step ${step + 1} of 3`}>
           {[0, 1, 2].map(i => <div key={i} className={`step-pill ${i <= step ? 'done' : ''}`} />)}
         </div>
 
         {step === 0 && (
           <>
-            <h1 className="ob-title">Welcome. Let's set up your fund.</h1>
-            <p className="ob-sub">Three quick steps — about 3 minutes. You can change everything later in Settings.</p>
+            <h1 className="ob-title">Set up your fund</h1>
+            <p className="ob-sub">Three short steps, about 3 minutes. You can change any of it later in Settings.</p>
 
-            <Field label="Fund / portfolio name" error={nameErr}>
+            <Field label="Fund or portfolio name" error={nameErr}>
               <input className={`field-input ${nameErr ? 'invalid' : ''}`} value={name}
                 onChange={e => setName(e.target.value)} placeholder="e.g. Horizon Impact Fund I"
                 autoFocus />
@@ -117,7 +116,7 @@ export default function Onboarding() {
                   {FUND_TYPES.map(t => <option key={t.key} value={t.key}>{t.label}</option>)}
                 </select>
               </Field>
-              <Field label="Assets under management" hint="Optional — used for context in reports." help="Total capital you manage. Type 50M for $50 million.">
+              <Field label="Assets under management" hint="Optional. Shown in your reports." help="Total capital you manage. Type 50M for $50 million.">
                 <input className="field-input" value={aum} onChange={e => setAum(e.target.value)} placeholder="e.g. 50M" inputMode="decimal" />
               </Field>
             </div>
@@ -148,17 +147,16 @@ export default function Onboarding() {
 
         {step === 1 && (
           <>
-            <h1 className="ob-title">Your Theory of Change</h1>
+            <h1 className="ob-title">Your theory of change</h1>
             <p className="ob-sub">
-              How does your money turn into impact? Fill in any boxes you can — one line each is plenty.
-              You can skip this and come back later. <Tip text="A Theory of Change is the story of how your inputs lead to real-world impact. LPs increasingly expect one. Keep it simple." />
+              How does your money turn into impact? One line for each is plenty.
+              Skip it and come back later if you like. <Tip text="A Theory of Change is the story of how your inputs lead to real-world impact. LPs increasingly expect one. Keep it simple." />
             </p>
 
             <div className="toc-chain" aria-hidden>
-              {TOC_STEPS.map((s, i) => (
+              {TOC_STEPS.map(s => (
                 <span key={s.key}>
                   <span className={`toc-node ${toc[s.key].trim() ? 'filled' : ''}`}>{s.label}</span>
-                  {i < TOC_STEPS.length - 1 && <span className="toc-arrow">→</span>}
                 </span>
               ))}
             </div>
@@ -177,7 +175,7 @@ export default function Onboarding() {
           <>
             <h1 className="ob-title">How do you want to report?</h1>
             <p className="ob-sub">
-              These are reporting "lenses" — standard ways to describe impact that LPs recognise.
+              These are standard ways to describe impact that LPs recognise.
               The defaults work for most funds.
             </p>
 
@@ -186,11 +184,11 @@ export default function Onboarding() {
                 className={`fw-option ${frameworks.includes(f.key) ? 'on' : ''}`}
                 aria-pressed={frameworks.includes(f.key)}
                 onClick={() => setFrameworks(toggle(frameworks, f.key))}>
-                <span className="fw-check" aria-hidden>{frameworks.includes(f.key) ? '✓' : ''}</span>
+                <span className="fw-check" aria-hidden />
                 <span className="fw-body">
                   <span className="fw-name">
                     {f.label}
-                    {f.recommended && <span className="tag" style={{ marginLeft: 8 }}>Recommended</span>}
+                    {f.recommended && <span className="tag">Recommended</span>}
                   </span>
                   <span className="fw-help">{f.help}</span>
                 </span>
@@ -201,18 +199,18 @@ export default function Onboarding() {
 
         <div className="ob-actions">
           {step > 0
-            ? <button className="btn btn-subtle" onClick={() => setStep(s => s - 1)}>← Back</button>
-            : <button className="btn btn-subtle" onClick={loadDemo}>Explore with demo data</button>}
+            ? <button className="btn btn-subtle" onClick={() => setStep(s => s - 1)}>Back</button>
+            : <button className="btn btn-subtle" onClick={loadDemo}>Look around an example fund</button>}
           {step < 2
-            ? <button className="btn btn-primary" onClick={next}>Continue →</button>
-            : <button className="btn btn-primary" onClick={finish}>Open my dashboard →</button>}
+            ? <button className="btn btn-primary" onClick={next}>Continue</button>
+            : <button className="btn btn-primary" onClick={finish}>Open my dashboard</button>}
         </div>
 
         {confirmDemo && (
           <div className="modal-scrim" onClick={e => { if (e.target === e.currentTarget) setConfirmDemo(false) }}>
             <div className="modal" role="alertdialog" aria-modal="true" aria-label="Confirm demo data">
               <div className="modal-title">Replace your data with the demo?</div>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-dim)' }}>
+              <p style={{ fontSize: '0.9375rem', color: 'var(--text-dim)' }}>
                 Loading the demo replaces your fund profile, {data.companies.length} companies and{' '}
                 {data.dataPoints.length} data points with a fictional portfolio. This cannot be undone.
               </p>
@@ -226,6 +224,6 @@ export default function Onboarding() {
           </div>
         )}
       </div>
-    </div>
+    </main>
   )
 }

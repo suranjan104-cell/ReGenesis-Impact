@@ -1,0 +1,175 @@
+{
+ "meta": {
+  "title": "The denominator problem",
+  "description": "Financed emissions is the only emissions figure that moves when the market moves. How it is calculated, the five places it breaks, and what actually closes the data gap.",
+  "dek": "Scope 3 Category 15 is the only emissions figure that moves when the market moves. How financed emissions is calculated, the five places the calculation breaks, and what actually closes the data gap.",
+  "published": "2026-08-01",
+  "reviewed": "2026-08-01",
+  "dateNote": "Data as at",
+  "cover": "denominator",
+  "meta": "20 sources. Corrected 31 December 2026.",
+  "stats": [
+   [
+    "3",
+    "data vintages can sit inside one ratio: exposure, EVIC and counterparty emissions are measured at different dates{{cite:pcafa}}"
+   ],
+   [
+    "3–5",
+    "are the only data quality scores an emission factor database can supply; 1 and 2 require counterparty data{{cite:pcafdb}}"
+   ],
+   [
+    "33%",
+    "weighting applied to facilitated emissions, leaving the remaining two-thirds attributed to no one{{cite:pcafb}}"
+   ],
+   [
+    "6",
+    "asset classes carry GHG Protocol conformance review; those added since 2020 do not{{cite:pcaf1}}"
+   ],
+   [
+    "10",
+    "asset classes in the December 2025 third edition, from six in 2020{{cite:pcafa}}"
+   ],
+   [
+    "2030",
+    "reasonable assurance over Australian climate disclosures, financed emissions included, from 1 July{{cite:auasb}}"
+   ]
+  ],
+  "modified": "2026-12-31",
+  "faq": [
+   [
+    "Why do financed emissions change when markets move?",
+    "The attribution factor is the outstanding amount divided by the counterparty's total value. For listed equity and corporate bonds that value is EVIC, a market value. When valuations rise the denominator rises, the attribution factor falls, and reported financed emissions fall even though exposure and physical emissions are unchanged."
+   ],
+   [
+    "Can an emission factor database improve a PCAF data quality score?",
+    "Only up to a point. Emission factor databases supply scores 3 to 5 by construction. Scores 1 and 2 require reported or primary activity data from the counterparty, so every route above score 3 runs through counterparty engagement."
+   ],
+   [
+    "Must Australian financial institutions disclose financed emissions under AASB S2?",
+    "Yes. Financed emissions is not an industry-based metric: under IFRS S2 it sits at paragraph 29(a)(vi)(2) with guidance at B58 to B63. AASB S2 omitted the industry-based metrics requirement but retained the financed emissions package, and AASB S2025-1 amends it. The weaker wording that circulates came from Exposure Draft SR1 and was not carried into the final standard."
+   ]
+  ]
+ },
+ "sources": {
+  "pcafa": {
+   "title": "PCAF, The Global GHG Accounting and Reporting Standard for the Financial Industry, Part A, Third Edition",
+   "date": "December 2025",
+   "host": "carbonaccountingfinancials.com",
+   "url": "https://carbonaccountingfinancials.com/files/standard-launch-2025/PCAF-PartA-2025-Full-Document-Clean.pdf"
+  },
+  "pcaf1": {
+   "title": "PCAF, Part A, Second Edition, which records the GHG Protocol’s review of the 2020 first edition and what was still awaiting review",
+   "date": "December 2022",
+   "host": "carbonaccountingfinancials.com",
+   "url": "https://carbonaccountingfinancials.com/files/downloads/PCAF-Global-GHG-Standard.pdf"
+  },
+  "pcafb": {
+   "title": "PCAF, Part B: facilitated emissions for capital markets, executive summary",
+   "date": "December 2023",
+   "host": "carbonaccountingfinancials.com",
+   "url": "https://carbonaccountingfinancials.com/files/PCAF-PartB-ExecSum.pdf"
+  },
+  "pcafdb": {
+   "title": "PCAF, on adding CEDA to its emission factor database",
+   "date": "17 November 2025",
+   "host": "carbonaccountingfinancials.com",
+   "url": "https://carbonaccountingfinancials.com/en/newsitem/pcaf-integrates-ceda-into-database-to-improve-emissions-measurement"
+  },
+  "pcafcdp": {
+   "title": "PCAF and CDP, “The importance of data quality in the journey toward decarbonization”",
+   "date": "June 2023",
+   "host": "carbonaccountingfinancials.com",
+   "url": "https://carbonaccountingfinancials.com/files/Importance-of-data-quality-CDP-PCAF.pdf"
+  },
+  "ghgp": {
+   "title": "GHG Protocol, Corporate Value Chain (Scope 3) Standard, Technical Guidance chapter 15: Investments",
+   "date": "2013",
+   "host": "ghgprotocol.org",
+   "url": "https://ghgprotocol.org/sites/default/files/standards_supporting/Chapter15.pdf"
+  },
+  "ghgpc1": {
+   "title": "GHG Protocol, Scope 3 Standard revisions: phase 1 progress update, series C on investments",
+   "date": "31 March 2026",
+   "host": "ghgprotocol.org",
+   "url": "https://ghgprotocol.org/sites/default/files/2026-03/S3-Phase1ProgressUpdate-20260331.pdf"
+  },
+  "evic": {
+   "title": "EU Delegated Regulation 2020/1818 on climate benchmarks, which codified the EVIC definition of the Technical Expert Group on Sustainable Finance",
+   "date": "17 July 2020",
+   "host": "eur-lex.europa.eu",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32020R1818"
+  },
+  "rabo": {
+   "title": "Rabobank, “Double checking double counting: quantifying the overlap in input-output-table-based scope 3 emissions”",
+   "date": "2 September 2024",
+   "host": "rabobank.com",
+   "url": "https://www.rabobank.com/knowledge/d011439980-double-checking-double-counting-quantifying-the-overlap-in-input-output-table-based-scope-3-emissions"
+  },
+  "ifrs2": {
+   "title": "IFRS S2 “Climate-related Disclosures”, paragraph 29(a)(vi)(2) and paragraphs B58–B63",
+   "date": "June 2023",
+   "host": "ifrs.org",
+   "url": "https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s2-climate-related-disclosures/"
+  },
+  "issb25": {
+   "title": "ISSB, Amendments to IFRS S2: Amendments to Greenhouse Gas Emissions Disclosures (ISSB/2025/1)",
+   "date": "11 December 2025",
+   "host": "ifrs.org",
+   "url": "https://www.ifrs.org/news-and-events/news/2025/12/issb-issues-targeted-amendments-ifrs-s2/"
+  },
+  "aasb": {
+   "title": "AASB S2 “Climate-related Disclosures”; AASB S2025-1 amending the financed-emissions requirements",
+   "date": "September 2024; 17 December 2025",
+   "host": "standards.aasb.gov.au",
+   "url": "https://standards.aasb.gov.au/sites/default/files/2025-12/AASBS2025-1_12-25.pdf"
+  },
+  "aasbkh": {
+   "title": "AASB S2 Knowledge Hub, technical FAQs on industry-based metrics and financed emissions",
+   "date": "2025",
+   "host": "aasb.gov.au",
+   "url": "https://aasb.gov.au/research-resources/knowledge-hub/aasb-s2-knowledge-hub/aasb-s2-frequently-asked-questions/technical-faqs/"
+  },
+  "sr1": {
+   "title": "AASB Exposure Draft SR1, draft paragraphs AusB59.1, AusB61.1 and AusB63.1 (superseded)",
+   "date": "October 2023",
+   "host": "aasb.gov.au",
+   "url": "https://www.aasb.gov.au/admin/file/content105/c9/AASBED_SR1_10-23.pdf"
+  },
+  "auasb": {
+   "title": "AUASB, ASSA 5000 and ASSA 5010 sustainability assurance standards",
+   "date": "January 2025",
+   "host": "auasb.gov.au",
+   "url": "https://www.auasb.gov.au/media/yffbehwp/assa-5010-timeline-for-audits-and-reviews-of-information-in-sustainability-reports-under-the-corporations-act-2001.pdf"
+  },
+  "mas": {
+   "title": "MAS, Guidelines on Environmental Risk Management: transition planning",
+   "date": "5 March 2026",
+   "host": "mas.gov.sg",
+   "url": "https://www.mas.gov.sg/news/media-releases/2026/guidelines-on-transition-planning"
+  },
+  "abs": {
+   "title": "Association of Banks in Singapore, guide for the Environmental Risk Questionnaire",
+   "date": "April 2022",
+   "host": "abs.org.sg",
+   "url": "https://abs.org.sg/docs/library/erq-guide.pdf"
+  },
+  "db": {
+   "title": "Deutsche Bank, Transition Finance Framework",
+   "date": "November 2025",
+   "host": "db.com",
+   "url": "https://www.db.com/what-we-do/responsibility/sustainability/documents/2025-11-november/Transition-Finance-Framework.pdf"
+  },
+  "exio": {
+   "title": "EXIOBASE multi-regional environmentally extended input-output database; US EPA USEEIO",
+   "date": "Current",
+   "host": "exiobase.eu",
+   "url": "https://www.exiobase.eu/"
+  },
+  "wb": {
+   "title": "World Bank, GDP at purchasing power parity, current international dollars",
+   "date": "Current",
+   "host": "worldbank.org",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.CD"
+  }
+ }
+}

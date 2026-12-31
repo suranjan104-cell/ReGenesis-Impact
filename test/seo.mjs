@@ -23,7 +23,8 @@ const PAGES = [
   // The built workspace. Its static #root content is what crawlers that do
   // not run JavaScript read, so it is held to the same bar as every page.
   'app/index.html',
-  'research/financed-emissions.html', 'research/emission-factor-register.html',
+  'research/australia-climate-methodology-benchmark.html', 'research/the-denominator-problem.html',
+  'research/from-ledger-to-forecast.html', 'research/emission-factor-register.html',
   'privacy.html', 'terms.html',
   ...readdirSync(join(ROOT, 'guides')).filter(f => f.endsWith('.html')).map(f => `guides/${f}`),
 ];
@@ -97,6 +98,22 @@ for (const f of readdirSync(join(ROOT, 'research')).filter(f => f.endsWith('.htm
   if (noindex && listed.includes(`${SITE}/research/${f}`)) fail.push(`sitemap: research/${f} is a noindex draft but is listed`);
   if (noindex && PAGES.includes(`research/${f}`)) fail.push(`research/${f} is a noindex draft but is in the indexable PAGES list`);
 }
+
+/* A card must open the briefing it names. "From ledger to forecast" once
+   downloaded the denominator PDF, on two pages, and every link was live. */
+const words = t => t.replace(/<[^>]+>/g, ' ').replace(/&[lr]squo;|’/g, "'").replace(/&\w+;/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+const h1of = f => words((read(f).match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, ''])[1]);
+const cards = [
+  ...[...read('research/index.html').matchAll(/<a(?: class="lead")? href="([\w-]+\.\w+)"><span class="pic">[\s\S]*?<h2>([\s\S]*?)<\/h2>/g)].map(m => ['research/index.html', `research/${m[1]}`, m[2]]),
+  ...[...read('index.html').matchAll(/<a class="rs-item[^"]*" href="(research\/[\w-]+\.\w+)">[\s\S]*?<h3>([\s\S]*?)<\/h3>/g)].map(m => ['index.html', m[1], m[2]]),
+];
+if (cards.length < 8) fail.push(`research cards: found ${cards.length}, expected at least 8`);
+for (const [from, to, title] of cards) {
+  if (!to.endsWith('.html') || !existsSync(join(ROOT, to))) fail.push(`${from}: the card "${words(title)}" opens ${to}, which is not a page`);
+  else if (!h1of(to).includes(words(title))) fail.push(`${from}: the card "${words(title)}" opens ${to}, whose heading is "${h1of(to)}"`);
+}
+for (const f of readdirSync(join(ROOT, 'research')).filter(f => f.endsWith('.html') && f !== 'index.html' && !/http-equiv="refresh"/.test(read(`research/${f}`))))
+  if (!cards.some(c => c[0] === 'research/index.html' && c[1] === `research/${f}`)) fail.push(`research/index.html: no card for research/${f}`);
 
 // ── crawler directives ────────────────────────────────────────────────
 const robots = read('robots.txt');

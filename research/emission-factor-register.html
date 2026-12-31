@@ -17,67 +17,37 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The emission factor register","description":"Every emission factor ReGenesis Impact applies, published with source, vintage and confidence.","url":"https://regenesisimpact.in/research/emission-factor-register.html","publisher":{"@type":"Organization","name":"ReGenesis Impact"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://regenesisimpact.in/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://regenesisimpact.in/research/"},{"@type":"ListItem","position":3,"name":"Emission factor register","item":"https://regenesisimpact.in/research/emission-factor-register.html"}]}</script>
 <script>try{var t=localStorage.getItem('rg_ws_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
-<meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
+<!-- head -->
+<meta name="theme-color" content="#A9D5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10263B" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../fonts/special-gothic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/geist.css">
 <link rel="stylesheet" href="../styles/site.css">
+<!-- /head -->
 <style>
-:root{
-  /* Aliases onto styles/site.css — the workspace's tokens. */
-  --paper-hi:var(--raised); --ink2:var(--ink-2); --ink3:var(--ink-3);
-  --emerald:var(--ink); --signal:var(--warn);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);line-height:1.65}
-.wrap{max-width:860px;margin:0 auto;padding:2.5rem 1.35rem 5rem}
-a{color:var(--emerald)}
-.home{display:inline-flex;gap:.5rem;align-items:center;font-size:.82rem;text-decoration:none;margin-bottom:2.4rem;
-  border:1px solid var(--line);border-radius:var(--r-2);padding:.42rem 1rem;color:var(--ink2)}
-.home:hover{border-color:var(--emerald);color:var(--emerald)}
-.eyebrow{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--emerald);display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
-.eyebrow::before{content:'';width:26px;height:1px;background:var(--emerald)}
-h1{font-family:var(--f-ui);font-weight:900;font-size:clamp(2rem,5.5vw,3.1rem);line-height:1.04;
-  letter-spacing:-.02em;margin-bottom:1.1rem}
-h1 em{font-style:normal;color:var(--ink-3)}
-.standfirst{font-size:1.13rem;color:var(--ink2);margin-bottom:1.5rem;max-width:44rem}
-.meta{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;color:var(--ink3);
-  padding-top:1rem;border-top:1px solid var(--line);margin-bottom:2.4rem}
-h2{font-family:var(--f-ui);font-weight:700;font-size:1.65rem;line-height:1.15;margin:2.6rem 0 .9rem}
-p{margin-bottom:1rem;color:var(--ink2)}
-strong{color:var(--ink)}
-.find{border-left:3px solid var(--signal);padding:.9rem 0 .9rem 1.3rem;margin:1.4rem 0}
-.find b{display:block;color:var(--ink);margin-bottom:.25rem}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.9rem;margin:1.8rem 0 2.2rem}
-.kpi{background:var(--paper-hi);border:1px solid var(--line);border-radius:var(--r-3);padding:.9rem 1rem}
-.kpi b{display:block;font-family:var(--f-ui);font-size:1.6rem;color:var(--emerald)}
-.kpi.warn b{color:var(--signal)}
-.kpi span{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
-.cta{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem;border-radius:var(--r-3);
-  padding:.85rem 1.5rem;text-decoration:none;background:var(--emerald);color:var(--paper);margin-top:.6rem}
-.cta:hover{filter:brightness(1.2)}
-.pull{border-left:3px solid var(--emerald);padding:1.1rem 0 1.1rem 1.4rem;margin:2rem 0;font-size:1.05rem;color:var(--ink)}
-footer{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--line);
-  font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;color:var(--ink3)}
+.reg .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(32px,6vw,96px);align-items:end}
+@media(max-width:980px){.reg .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="site-top">
-    <a class="brand" href="../"><svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.2C24.8 8.4 27.2 19 16 28.8C4.8 19 7.2 8.4 16 3.2Z" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M16 28.8L16 11.5M16 22L22.6 16.6M16 22L9.4 16.6M16 15.5L21.4 10.4M16 15.5L10.6 10.4" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><circle cx="16" cy="22" r="1.9" style="fill:currentColor"/><circle cx="16" cy="15.5" r="1.9" style="fill:currentColor"/><circle cx="16" cy="8.9" r="3.3" style="fill:var(--eu, currentColor)"/></svg><span>ReGenesis Impact</span></a><span class="sep">/</span><span class="where">Research</span>
-    <span class="go"><a class="btn ink" href="../app/">What do I owe? →</a></span>
-  </header>
-  <div class="eyebrow">Emission factor register</div>
-  <h1>We audited our own<br>emission factors</h1>
-  <p class="standfirst">
-    Our assurance tool told users to build a register &mdash; factor, source, vintage,
+<!-- top:research -->
+<header class="top"><div class="in">
+  <a class="brand" href="../"><svg class="mark" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.2C24.8 8.4 27.2 19 16 28.8C4.8 19 7.2 8.4 16 3.2Z" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M16 28.8L16 11.5M16 22L22.6 16.6M16 22L9.4 16.6M16 15.5L21.4 10.4M16 15.5L10.6 10.4" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><circle cx="16" cy="22" r="1.9" style="fill:currentColor"/><circle cx="16" cy="15.5" r="1.9" style="fill:currentColor"/><circle cx="16" cy="8.9" r="3.3" style="fill:var(--eu, currentColor)"/></svg><span>ReGenesis Impact</span></a>
+  <nav aria-label="Main"><a href="../#features">Tools</a><a href="../guides/">Guides</a><a href="../research/" aria-current="page">Research</a></nav>
+  <a class="btn" href="../app/">See what applies</a>
+</div></header>
+<!-- /top -->
+<main id="main">
+<div class="mast reg"><div class="in">
+  <div class="mast-say"><h1>We audited our own emission factors</h1>
+    <p>Our assurance tool told users to build a register &mdash; factor, source, vintage,
     applied-to &mdash; and to treat a factor older than three years as a finding. We did not
     have one ourselves. So we built it, ran our own code against it, and published the result
-    including the parts that do not flatter us.
-  </p>
-  <div class="meta">27 factors &middot; 4 with no establishable source &middot; 8 low confidence</div>
-
+    including the parts that do not flatter us.</p></div>
+  <!-- cover:register --><svg class="cv" viewBox="0 0 640 400" role="img" aria-label="27 dots, one for each emission factor. 4 are flagged as having no source."><path class="cd" stroke-width="48" d="M48 132h0"/><path class="cd" stroke-width="48" d="M116 132h0M184 132h0M252 132h0M320 132h0M388 132h0M456 132h0M524 132h0M592 132h0M48 200h0M116 200h0M184 200h0M252 200h0M320 200h0M388 200h0M456 200h0M524 200h0M592 200h0M48 268h0"/><path class="cd cb" stroke-width="41" d="M116 132h0M184 132h0M252 132h0M320 132h0M388 132h0M456 132h0M524 132h0M592 132h0M48 200h0M116 200h0M184 200h0M252 200h0M320 200h0M388 200h0M456 200h0M524 200h0M592 200h0M48 268h0"/><path class="cs" d="M116 111a21 21 0 0 1 0 42z"/><path class="cs" d="M184 111a21 21 0 0 1 0 42z"/><path class="cs" d="M252 111a21 21 0 0 1 0 42z"/><path class="cs" d="M320 111a21 21 0 0 1 0 42z"/><path class="cs" d="M388 111a21 21 0 0 1 0 42z"/><path class="cs" d="M456 111a21 21 0 0 1 0 42z"/><path class="cs" d="M524 111a21 21 0 0 1 0 42z"/><path class="cs" d="M592 111a21 21 0 0 1 0 42z"/><path class="cs" d="M48 179a21 21 0 0 1 0 42z"/><path class="cs" d="M116 179a21 21 0 0 1 0 42z"/><path class="cs" d="M184 179a21 21 0 0 1 0 42z"/><path class="cs" d="M252 179a21 21 0 0 1 0 42z"/><path class="cs" d="M320 179a21 21 0 0 1 0 42z"/><path class="cs" d="M388 179a21 21 0 0 1 0 42z"/><path class="cs" d="M456 179a21 21 0 0 1 0 42z"/><path class="cs" d="M524 179a21 21 0 0 1 0 42z"/><path class="cs" d="M592 179a21 21 0 0 1 0 42z"/><path class="cs" d="M48 247a21 21 0 0 1 0 42z"/><path class="cd" stroke-width="48" d="M116 268h0M184 268h0M252 268h0M320 268h0"/><path class="cd cb" stroke-width="41" d="M116 268h0M184 268h0M252 268h0M320 268h0"/><path class="cd ch" stroke-width="48" d="M388 268h0M456 268h0M524 268h0M592 268h0"/></svg><!-- /cover -->
+</div></div>
+<div class="wrap">
   <div class="kpis">
     <div class="kpi"><b>27</b><span>Factors in the register</span></div>
     <div class="kpi"><b>AR6</b><span>GWP assessment set (since Dec 2026)</span></div>
@@ -87,36 +57,24 @@ footer{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--line);
 
   <h2>Four things we found in our own code</h2>
 
-  <div class="find">
-    <b>One factor lived in three places.</b>
-    The arithmetic, the label shown to the user, and the CSV export each held their own copy.
+  <div class="fact"><h3>One factor lived in three places</h3><div><p>The arithmetic, the label shown to the user, and the CSV export each held their own copy.
     Changing one did not change the others &mdash; so an audit trail could state a factor that
-    was not the one applied.
-  </div>
+    was not the one applied.</p></div></div>
 
-  <div class="find">
-    <b>R-22 carried three vintages in one control.</b>
-    The engine computed with 1760, the selector beside it displayed 1810, and the audit trail
+  <div class="fact"><h3>R-22 carried three vintages in one control</h3><div><p>The engine computed with 1760, the selector beside it displayed 1810, and the audit trail
     described the set as AR6. The set is AR4, recoverable by arithmetic from our own blend
     values: solving R-410A against our R-32 implies R-125 = 3501, which then reproduces our
     R-407C and R-404A. The label was right; the engine was wrong.
-    <br><br><em>Update, December 2026:</em> the register has since moved to AR6 GWP100 values
+    </p><p><em>Update, December 2026:</em> the register has since moved to AR6 GWP100 values
     (IPCC AR6 WG1, Table 7.SM.7), which IFRS S2 and ESRS E1 ask for. Blends are still derived
-    from their mass fractions, so R-410A is now 2256.
-  </div>
+    from their mass fractions, so R-410A is now 2256.</p></div></div>
 
-  <div class="find">
-    <b>A project finance intensity sat roughly 4,000&times; too low.</b>
-    0.035 tCO<sub>2</sub>e per USD mn against 150 for corporate lending in the same units. Not
+  <div class="fact"><h3>A project finance intensity sat roughly 4,000&times; too low</h3><div><p>0.035 tCO<sub>2</sub>e per USD mn against 150 for corporate lending in the same units. Not
     plausible for the asset class. No sourced replacement could be established, so the default
-    was withdrawn rather than replaced with a better-looking guess.
-  </div>
+    was withdrawn rather than replaced with a better-looking guess.</p></div></div>
 
-  <div class="find">
-    <b>A table nobody used disagreed with what users got.</b>
-    India grid 0.82 against the 0.716 actually applied; waste 0.58 against 0.467. Dead
-    configuration that read as authoritative.
-  </div>
+  <div class="fact"><h3>A table nobody used disagreed with what users got</h3><div><p>India grid 0.82 against the 0.716 actually applied; waste 0.58 against 0.467. Dead
+    configuration that read as authoritative.</p></div></div>
 
   <h2>What the register does now</h2>
   <p>
@@ -132,7 +90,7 @@ footer{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--line);
     the logic without claiming to be it.
   </p>
 
-  <div class="pull">
+  <div class="say">
     None of this is unusual in emissions software. It is unusual to publish it.
   </div>
 
@@ -144,11 +102,24 @@ footer{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--line);
   </p>
 
   <p>
-    <a href="../demo/how-it-works.html">See the whole chain in six steps &rarr;</a>
+    <a href="../demo/how-it-works.html">See the whole chain in six steps</a>
   </p>
 
-  <a class="cta" href="../#factors">Open the register &rarr;</a>
-  <footer>ReGenesis Impact &middot; regenesisimpact.in</footer>
+  <p><a class="btn" href="../#factors">Open the register</a></p>
 </div>
+</main>
+<!-- foot -->
+<footer class="ft"><div class="in">
+  <div class="ft-grid">
+    <div class="ft-id"><div class="ft-name">ReGenesis Impact</div>
+      <p>Free, browser-based climate disclosure tools for the European Union, Australia and Singapore.</p>
+      <a href="mailto:info@regenesisimpact.in">info@regenesisimpact.in</a></div>
+    <nav class="ft-col" aria-label="Tools"><h2>Tools</h2><a href="../app/">Workspace</a><a href="../#issb">Sustainability Reports</a><a href="../#ghg">GHG Inventory</a><a href="../#esrs">ESRS and CSRD</a><a href="../#climate">Climate Intelligence</a><a href="../#assurance">Assurance Studio</a></nav>
+    <nav class="ft-col" aria-label="Read"><h2>Read</h2><a href="../guides/">Guides</a><a href="../research/">Research</a><a href="../#factors">Factor register</a><a href="../esrs/">The European stack</a></nav>
+    <nav class="ft-col" aria-label="Company"><h2>Company</h2><a href="../">Home</a><a href="../#trial">Book a session</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav>
+  </div>
+  <p class="ft-base">Educational guidance, not professional advice. Check it against the cited primary sources.</p>
+</div></footer>
+<!-- /foot -->
 </body>
 </html>

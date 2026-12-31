@@ -21,7 +21,7 @@ export function Evidence({ regimes, ledger }: { regimes: RegimeResult[]; ledger:
   if (!cols.length) {
     return (
       <section className="card prove empty" id="prove" aria-labelledby="prove-h">
-        <div className="panel-head"><span className="eyebrow">03 · Prove</span><h2 id="prove-h">Evidence</h2></div>
+        <div className="panel-head"><h2 id="prove-h">Evidence</h2></div>
         <p className="empty-line">When a regime applies, this shows what it needs evidenced, which instrument produces each piece, and whether you have run it.</p>
       </section>
     );
@@ -37,7 +37,7 @@ export function Evidence({ regimes, ledger }: { regimes: RegimeResult[]; ledger:
   return (
     <section className="card prove" id="prove" aria-labelledby="prove-h">
       <div className="panel-head row">
-        <div><span className="eyebrow">03 · Prove</span><h2 id="prove-h">Evidence</h2></div>
+        <div><h2 id="prove-h">Evidence</h2></div>
         <div className="coverage" aria-label={`${covered} of ${rows.length} evidenced`}>
           <span className="coverage-n"><b>{covered}</b>/{rows.length}</span>
           <span className="coverage-bar"><span style={{ width: `${(covered / rows.length) * 100}%` }} /></span>

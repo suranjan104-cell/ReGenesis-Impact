@@ -34,7 +34,7 @@ ${cases.map(c => `  <div class="case">
     <p class="case-res"><strong>Result:</strong> ${esc(c.expect)}</p>
     <p>${esc(c.note)}</p>
   </div>`).join('\n')}
-  <p><a class="cta ghost" href="../#esrs">Load any of these in the tool &rarr;</a></p>
+  <p><a class="cta line" href="../#esrs">Load any of these in the tool</a></p>
 ${END}`;
 
 /* The cases also go into the FAQ schema: "what happens if minimum safeguards

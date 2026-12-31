@@ -1,6 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, cloneElement, isValidElement, useId } from 'react'
 import type { ReactNode } from 'react'
 import { sdgByNumber } from '../catalog/sdgs'
+import { DotPic } from './dots'
+import type { PicKind } from './dots'
 import type { QualityFlag } from '../domain/aggregate'
 
 /** Inline help tooltip — keyboard accessible (focusable). */
@@ -20,13 +22,18 @@ export function Field(props: {
   hint?: string
   children: ReactNode
 }) {
+  // Connect the label to the control it wraps, so it has an accessible name.
+  const auto = useId()
+  const control = isValidElement<{ id?: string }>(props.children) && typeof props.children.type === 'string'
+    ? props.children : null
+  const id = control ? control.props.id ?? auto : undefined
   return (
     <div className="field">
-      <label className="field-label">
+      <label className="field-label" htmlFor={id}>
         {props.label}
         {props.help && <Tip text={props.help} />}
       </label>
-      {props.children}
+      {control ? cloneElement(control, { id }) : props.children}
       {props.error && <div className="field-error" role="alert">{props.error}</div>}
       {!props.error && props.hint && <div className="field-hint">{props.hint}</div>}
     </div>
@@ -34,22 +41,22 @@ export function Field(props: {
 }
 
 export function EmptyState(props: {
-  icon: string
+  pic?: PicKind
   title: string
   sub: string
   action?: ReactNode
 }) {
   return (
     <div className="empty">
-      <div className="empty-icon" aria-hidden>{props.icon}</div>
+      <div className="empty-pic"><DotPic kind={props.pic ?? 'ring'} /></div>
       <div className="empty-title">{props.title}</div>
       <p className="empty-sub">{props.sub}</p>
-      {props.action}
+      {props.action && <div>{props.action}</div>}
     </div>
   )
 }
 
-export function LoadingPane({ label = 'LOADING' }: { label?: string }) {
+export function LoadingPane({ label = 'Loading' }: { label?: string }) {
   return (
     <div className="loading-pane" role="status" aria-live="polite">
       <div>
@@ -91,7 +98,7 @@ export function SdgChip({ n, size = 26 }: { n: number; size?: number }) {
   return (
     <span
       className="sdg-chip"
-      title={`SDG ${n} — ${sdg.name}`}
+      title={`SDG ${n}, ${sdg.name}`}
       style={{ background: sdg.color, width: size, height: size, fontSize: size * 0.42 }}
     >
       {n}
@@ -100,10 +107,10 @@ export function SdgChip({ n, size = 26 }: { n: number; size?: number }) {
 }
 
 const DQ_LABEL: Record<QualityFlag, string> = {
-  measured: 'Measured — backed by primary data',
-  estimated: 'Estimated — modelled or extrapolated',
-  stale: 'Stale — last data is more than 2 quarters old',
-  missing: 'Missing — no data reported yet',
+  measured: 'Measured, from primary data',
+  estimated: 'Estimated, modelled or extrapolated',
+  stale: 'Stale, last reported more than two quarters ago',
+  missing: 'Missing, nothing reported yet',
 }
 
 export function QualityDot({ flag }: { flag: QualityFlag }) {

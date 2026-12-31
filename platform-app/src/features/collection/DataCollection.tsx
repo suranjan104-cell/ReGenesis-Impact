@@ -103,12 +103,12 @@ export default function DataCollection() {
     return (
       <>
         <div className="page-head">
-          <h1 className="page-title">Data Collection</h1>
+          <h1 className="page-title">Data collection</h1>
           <p className="page-sub">Enter impact data per company per period, or import a CSV.</p>
         </div>
-        <EmptyState icon="✎" title="Nothing to collect yet"
+        <EmptyState title="Nothing to collect yet"
           sub="Add a portfolio company and assign it metrics first — then enter its numbers here."
-          action={<Link to="/portfolio" className="btn btn-primary">Go to Portfolio →</Link>} />
+          action={<Link to="/portfolio" className="btn btn-primary">Go to Portfolio</Link>} />
       </>
     )
   }
@@ -117,7 +117,7 @@ export default function DataCollection() {
     <>
       <div className="page-head page-head-row">
         <div>
-          <h1 className="page-title">Data Collection</h1>
+          <h1 className="page-title">Data collection</h1>
           <p className="page-sub">Enter values for one company and period at a time — or bulk-import a CSV.</p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -132,8 +132,8 @@ export default function DataCollection() {
             }
             downloadCsv(`imm-data-template-${period}.csv`, rows)
             showToast('Template downloaded — fill in the value column and import it back')
-          }}>⬇ CSV template</button>
-          <button className="btn btn-ghost" onClick={() => setImporting(true)}>⬆ Import CSV</button>
+          }}>CSV template</button>
+          <button className="btn btn-ghost" onClick={() => setImporting(true)}>Import CSV</button>
         </div>
       </div>
 
@@ -144,16 +144,16 @@ export default function DataCollection() {
         <select className="field-select" value={period} onChange={e => setPeriod(e.target.value)} aria-label="Select period">
           {periodOptions.map(p => <option key={p} value={p}>{formatPeriod(p)}</option>)}
         </select>
-        <span style={{ fontSize: '0.7rem', color: 'var(--text-faint)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+        <span style={{ fontSize: '0.875rem', color: 'var(--text-faint)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
           Entering data for <strong style={{ color: 'var(--text-dim)' }}>{formatPeriod(period)}</strong>
           <Tip text="Pick the reporting period, then fill in each metric below. Mark values as Measured (from real records) or Estimated (modelled). Save happens per row." />
         </span>
       </div>
 
       {myAssignments.length === 0 ? (
-        <EmptyState icon="◎" title={`${company?.name ?? 'This company'} has no metrics assigned`}
+        <EmptyState title={`${company?.name ?? 'This company'} has no metrics assigned`}
           sub="Assign metrics from the company page first — then their data entry rows appear here."
-          action={<Link to={`/portfolio/${effectiveCompanyId}`} className="btn btn-primary">Open company page →</Link>} />
+          action={<Link to={`/portfolio/${effectiveCompanyId}`} className="btn btn-primary">Open company page</Link>} />
       ) : (
         <div style={{ display: 'grid', gap: 10 }}>
           {myAssignments.map(a => {
@@ -204,11 +204,11 @@ function EntryRow(props: {
     <div className="card" style={{ margin: 0, padding: '0.85rem 1.1rem' }}>
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
         <div style={{ flex: 1, minWidth: 200 }}>
-          <div style={{ fontWeight: 600, fontSize: '0.84rem', display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ fontWeight: 600, fontSize: '0.9375rem', display: 'flex', alignItems: 'center', gap: 8 }}>
             <QualityDot flag={props.latestFlag} />
             {props.metricName}
           </div>
-          <div style={{ fontSize: '0.64rem', color: 'var(--text-faint)', fontFamily: 'var(--font-mono)' }}>
+          <div style={{ fontSize: '0.875rem', color: 'var(--text-faint)', }}>
             {props.irisRef ? `IRIS+ ${props.irisRef}` : 'Custom'} · {props.unit}
           </div>
         </div>

@@ -40,8 +40,9 @@ const CHROME = (() => {
 
 const PAGES = [
   ...readdirSync(`${ROOT}/guides`).filter(f => f.endsWith('.html')).sort().map(f => `/guides/${f}`),
-  '/esrs/', '/research/', '/research/financed-emissions.html', '/research/emission-factor-register.html',
-  '/research/private-markets-climate-ai.html',
+  '/esrs/', '/research/', '/research/emission-factor-register.html',
+  '/research/australia-climate-methodology-benchmark.html', '/research/australia-year-one-climate-reports.html',
+  '/research/private-markets-climate-ai.html', '/research/the-denominator-problem.html', '/research/from-ledger-to-forecast.html',
   '/demo/how-it-works.html', '/platform/', '/privacy.html', '/terms.html',
 ];
 

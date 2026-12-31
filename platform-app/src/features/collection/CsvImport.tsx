@@ -141,7 +141,7 @@ export function CsvImport({ onClose, onDone }: { onClose: () => void; onDone: (c
     <Modal title="Import data from CSV" onClose={onClose} wide>
       {!rows ? (
         <>
-          <p style={{ fontSize: '0.8rem', color: 'var(--text-dim)', marginBottom: 14, lineHeight: 1.55 }}>
+          <p style={{ fontSize: '0.9375rem', color: 'var(--text-dim)', marginBottom: 14, lineHeight: 1.55 }}>
             Your CSV needs one row per data point with columns for <strong>company</strong>, <strong>metric</strong> (name or IRIS+ code),{' '}
             <strong>period</strong> (like <code>2024-Q1</code> or <code>2024</code>) and <strong>value</strong>.
             An optional <strong>quality</strong> column can say "measured" or "estimated".
@@ -155,7 +155,7 @@ export function CsvImport({ onClose, onDone }: { onClose: () => void; onDone: (c
       ) : rows.length < 2 ? (
         <>
           <p className="field-error">That file doesn't look like a CSV with a header row and data. Try another file.</p>
-          <div className="modal-actions"><button className="btn btn-subtle" onClick={() => setRows(null)}>← Back</button></div>
+          <div className="modal-actions"><button className="btn btn-subtle" onClick={() => setRows(null)}>Back</button></div>
         </>
       ) : (
         <>
@@ -171,7 +171,7 @@ export function CsvImport({ onClose, onDone }: { onClose: () => void; onDone: (c
             ))}
           </div>
 
-          <div style={{ fontSize: '0.74rem', color: 'var(--text-dim)', margin: '4px 0 10px' }}>
+          <div style={{ fontSize: '0.875rem', color: 'var(--text-dim)', margin: '4px 0 10px' }}>
             <strong style={{ color: 'var(--accent)' }}>{okRows.length}</strong> of {preview.length} rows ready to import
             {okRows.length < preview.length && ' — rows with problems are skipped, never guessed'}
           </div>
@@ -183,17 +183,17 @@ export function CsvImport({ onClose, onDone }: { onClose: () => void; onDone: (c
                 {preview.slice(0, 100).map((p, i) => (
                   <tr key={i}>
                     <td>{p.status === 'ok' ? <span className="tag">OK</span> : <span className="tag danger">Skip</span>}</td>
-                    <td style={{ fontSize: '0.68rem', fontFamily: 'var(--font-mono)' }}>{p.raw.slice(0, 4).join(' · ').slice(0, 60)}</td>
-                    <td style={{ fontSize: '0.7rem', color: p.status === 'ok' ? 'var(--text-faint)' : 'var(--danger)' }}>{p.message}</td>
+                    <td style={{ fontSize: '0.875rem', }}>{p.raw.slice(0, 4).join(' · ').slice(0, 60)}</td>
+                    <td style={{ fontSize: '0.875rem', color: p.status === 'ok' ? 'var(--text-faint)' : 'var(--danger)' }}>{p.message}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            {preview.length > 100 && <p style={{ fontSize: '0.68rem', color: 'var(--text-faint)', padding: 8 }}>…and {preview.length - 100} more rows</p>}
+            {preview.length > 100 && <p style={{ fontSize: '0.875rem', color: 'var(--text-faint)', padding: 8 }}>…and {preview.length - 100} more rows</p>}
           </div>
 
           <div className="modal-actions">
-            <button className="btn btn-subtle" onClick={() => setRows(null)}>← Different file</button>
+            <button className="btn btn-subtle" onClick={() => setRows(null)}>Different file</button>
             <button className="btn btn-primary" disabled={okRows.length === 0} onClick={doImport}>
               Import {okRows.length} data point{okRows.length === 1 ? '' : 's'}
             </button>
