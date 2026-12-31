@@ -13,7 +13,7 @@
   --sky: #A9D5F7; --sky-line: #86B9E0; --dot: #0B0F14; --heat: #EE3F0C; --heat-tx: #9E2A0A;
   --foot: #0B0F14; --foot-ink: #EAF1F7; --foot-ink-2: #A5AFB9; --foot-line: #2A323B;
   --eu: #2a78d6; --au: #C98500; --sg: #1baf7a; --neutral: #5D6873;
-  --good: #097909; --warn: #70500B; --warn-fill: #FAB219; --crit: #BD3636;
+  --good: #0B0F14; --warn: #B92F08; --warn-fill: #EE3F0C; --crit: #B92F08;
   --f-ui: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --f-display: 'Special Gothic Display', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
@@ -32,7 +32,7 @@
     --sky: #10263B; --sky-line: #2B4A67; --dot: #C4E2FA; --heat: #FF6A3D; --heat-tx: #FF9470;
     --foot: #04070A; --foot-ink: #EAF1F7; --foot-ink-2: #9AA5B0; --foot-line: #222B34;
     --eu: #3987e5; --au: #C98500; --sg: #199e70; --neutral: #8E99A4;
-    --good: #22B022; --warn: #FAB219; --warn-fill: #FAB219; --crit: #E57E7E;
+    --good: #EAF1F7; --warn: #FF8A66; --warn-fill: #FF6A3D; --crit: #FF8A66;
     --series: #3987e5;
     --dq-1: #cde2fb; --dq-2: #9ec5f4; --dq-3: #6da7ec; --dq-4: #3987e5; --dq-5: #1c5cab;
   }
@@ -45,7 +45,7 @@
   --sky: #10263B; --sky-line: #2B4A67; --dot: #C4E2FA; --heat: #FF6A3D; --heat-tx: #FF9470;
   --foot: #04070A; --foot-ink: #EAF1F7; --foot-ink-2: #9AA5B0; --foot-line: #222B34;
   --eu: #3987e5; --au: #C98500; --sg: #199e70; --neutral: #8E99A4;
-  --good: #22B022; --warn: #FAB219; --warn-fill: #FAB219; --crit: #E57E7E;
+  --good: #EAF1F7; --warn: #FF8A66; --warn-fill: #FF6A3D; --crit: #FF8A66;
   --series: #3987e5;
   --dq-1: #cde2fb; --dq-2: #9ec5f4; --dq-3: #6da7ec; --dq-4: #3987e5; --dq-5: #1c5cab;
 }

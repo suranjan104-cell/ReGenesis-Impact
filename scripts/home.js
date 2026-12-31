@@ -33,7 +33,7 @@
   /* ── the figure ───────────────────────────────────────────────────────── */
   var fig = $('fig'), pin, field, unit = 0, group, counts;
   var st = { p: 0, to: 0, intro: 0, hi: 3, hiAmt: 0, want: 3, px: null, py: null, tx: null, ty: null, over: false };
-  var L = {}, pinned = 3, dotAt = -1, raf = 0, stepOn = -1, tip;
+  var laid = { w: 0, h: 0 }, L = {}, pinned = 3, dotAt = -1, raf = 0, stepOn = -1, tip;
 
   function box(el) {                    // place inside the pinned stage, ignoring transforms
     var x = 0, y = 0, e = el;
@@ -93,7 +93,7 @@
     var w = pin.clientWidth, h = pin.clientHeight, small = w < 700;
     var u = small ? 10 : 1;
     if (u !== unit) populate(u); else field.colours();
-    field.size(w, h);
+    field.size(w, h); laid.w = pin.clientWidth; laid.h = pin.clientHeight;
     var n = group.length, slot = box($('fig-slot')), stage = box($('fig-stage')), i;
     var r = D.rng(3), perm = [];
     for (i = 0; i < n; i++) perm.push(i);
@@ -414,12 +414,20 @@
     window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(function () { if (c.clientWidth && c.clientWidth !== w0) { w0 = c.clientWidth; layEnd(); endKick(); } }, 160); });
   }
 
+  // Drawn a screen and a half before it is reached, so the first paint pays for nothing below it.
+  function near(id, fn) {
+    var el = $(id); if (!el) return;
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fn(); } }, { rootMargin: '150% 0px' });
+    io.observe(el);
+  }
+
   /* ── start, and follow the theme and the route ────────────────────────── */
   var started = false;
   function start() {
     if (started || !D || !homeOn()) return;
     started = true;
-    var go = function () { startFigure(); startTools(); startEnd(); };
+    var go = function () { startFigure(); near('tl-list', startTools); near('end-canvas', startEnd); };
     // The figure is set in the display face, so wait for it, but not forever.
     var face = document.fonts && document.fonts.load ? document.fonts.load('700 100px "Special Gothic Display"', '0123456789,') : Promise.resolve();
     Promise.race([face, new Promise(function (r) { setTimeout(r, 2500); })]).then(go, go);
@@ -432,9 +440,10 @@
   }
   new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+  var came = 'home';                 // retheme only on coming back from another page
   window.addEventListener('rg:page', function (e) {
-    if (e.detail !== 'home') { document.body.classList.remove('on-sky', 'fig-on', 'fig-moved'); return; }
-    if (!started) start(); else { if (field) relayout(); retheme(); if (!end.f || !end.f.w) layEnd(); }
+    if (e.detail !== 'home') { came = e.detail; document.body.classList.remove('on-sky', 'fig-on', 'fig-moved'); return; }
+    if (!started) start(); else { if (field && (pin.clientWidth !== laid.w || pin.clientHeight !== laid.h)) relayout(); else if (field) { onScroll(); kick(); } if (e.detail !== came) retheme(); if (end.f && !end.f.w) layEnd(); came = 'home'; }
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

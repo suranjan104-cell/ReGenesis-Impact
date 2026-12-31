@@ -234,11 +234,11 @@
   /* ── status: reserved, text-safe. Each step clears 4.5:1 on all four
         grounds; warning has a separate bright step for its two fills, where
         the text on it is ink. ── */
-  --ok-rgb:9,121,9;      --ok:#097909;
-  --warn-rgb:112,80,11;  --warn:#70500B;  --warn-fill:#FAB219;
-  --crit-rgb:189,54,54;  --crit:#BD3636;
+  --ok-rgb:11,15,20;     --ok:#0B0F14;
+  --warn-rgb:185,47,8;   --warn:#B92F08;  --warn-fill:#EE3F0C;
+  --crit-rgb:185,47,8;   --crit:#B92F08;
   --info-rgb:42,120,214; --info:#2A78D6;
-  --crit-tx:#BD3636;
+  --crit-tx:#B92F08;
   /* Former decorative accents (cyan, purple): ink, per the workspace. */
   --info-tx:rgba(11,15,20,.78); --cat-4-tx:rgba(11,15,20,.78);
 
@@ -312,11 +312,11 @@
     --line-1:rgba(234,241,247,.14);
     --line-2:rgba(234,241,247,.26);
     --acc-rgb:234,241,247; --acc:#EAF1F7; --acc-fill:#EAF1F7; --acc-ink:#0B1016;
-    --ok-rgb:34,176,34;    --ok:#22B022;
-    --warn-rgb:250,178,25; --warn:#FAB219; --warn-fill:#FAB219;
-    --crit-rgb:229,126,126; --crit:#E57E7E;
+    --ok-rgb:234,241,247;  --ok:#EAF1F7;
+    --warn-rgb:255,138,102; --warn:#FF8A66; --warn-fill:#FF6A3D;
+    --crit-rgb:255,138,102; --crit:#FF8A66;
     --info-rgb:57,135,229; --info:#3987E5;
-    --crit-tx:#E57E7E;
+    --crit-tx:#FF8A66;
     --info-tx:rgba(234,241,247,.78); --cat-4-tx:rgba(234,241,247,.78);
     --cat-1:#3987E5; --cat-2:#C98500; --cat-3:#9085E9; --cat-4:#199E70;
     --cat-1-rgb:57,135,229; --cat-2-rgb:201,133,0;
@@ -344,11 +344,11 @@
   --line-1:rgba(234,241,247,.14);
   --line-2:rgba(234,241,247,.26);
   --acc-rgb:234,241,247; --acc:#EAF1F7; --acc-fill:#EAF1F7; --acc-ink:#0B1016;
-  --ok-rgb:34,176,34;    --ok:#22B022;
-  --warn-rgb:250,178,25; --warn:#FAB219; --warn-fill:#FAB219;
-  --crit-rgb:229,126,126; --crit:#E57E7E;
+  --ok-rgb:234,241,247;  --ok:#EAF1F7;
+  --warn-rgb:255,138,102; --warn:#FF8A66; --warn-fill:#FF6A3D;
+  --crit-rgb:255,138,102; --crit:#FF8A66;
   --info-rgb:57,135,229; --info:#3987E5;
-  --crit-tx:#E57E7E;
+  --crit-tx:#FF8A66;
   --info-tx:rgba(234,241,247,.78); --cat-4-tx:rgba(234,241,247,.78);
   --cat-1:#3987E5; --cat-2:#C98500; --cat-3:#9085E9; --cat-4:#199E70;
   --cat-1-rgb:57,135,229; --cat-2-rgb:201,133,0;
@@ -2157,7 +2157,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink-0)!important;
   background:var(--acc-fill)!important;color:var(--acc-ink)!important;border:0!important;
   font:600 .8rem/1 var(--font-ui);box-shadow:var(--lift-2)!important;display:inline-flex;align-items:center;gap:8px}
 .sage-fab:hover{transform:none!important;filter:brightness(1.2)}
-.sage-fab::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.sage-fab::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--sky)}
 .sage-fab-tip,.sage-fab-dot{display:none!important}
 @media(max-width:700px){.rg-editorial .sage-fab span{display:none}}
 
@@ -2262,36 +2262,22 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
 <!-- SCROLL TO TOP -->
 <button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
 <!-- LOGIN MODAL -->
-<div id="login-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display:none;position:fixed;inset:0;background:var(--scrim);z-index:9999;align-items:center;justify-content:center;">
-  <div style="background:var(--bg-1);border:1px solid rgba(var(--acc-rgb),0.2);border-radius:var(--r-3);padding:2.5rem;width:100%;max-width:400px;position:relative;">
-    <button onclick="closeLoginModal()" aria-label="Close sign-in dialog" style="position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--ink-2);font-size:1.2rem;cursor:pointer;">✕</button>
-
-    <!-- Mode tabs -->
-    <div style="display:flex;gap:0;margin-bottom:1.75rem;border:1px solid rgba(var(--acc-rgb),0.2);border-radius:var(--r-2);overflow:hidden;">
-      <button id="tab-signin" onclick="authSetMode('signin')" style="flex:1;padding:0.6rem;font-family:var(--font-ui);font-size:.75rem;font-weight:700;border:none;cursor:pointer;background:var(--acc);color:var(--bg-0);">Sign in</button>
-      <button id="tab-signup" onclick="authSetMode('signup')" style="flex:1;padding:0.6rem;font-family:var(--font-ui);font-size:.75rem;font-weight:700;border:none;cursor:pointer;background:transparent;color:var(--ink-2);">Sign up</button>
+<div id="login-modal" class="dlg-wrap" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display:none">
+  <div class="dlg">
+    <button class="dlg-x" onclick="closeLoginModal()" aria-label="Close sign-in dialog">✕</button>
+    <h3 id="modal-title" class="dlg-t">Welcome back</h3>
+    <p id="modal-subtitle" class="dlg-s">You do not need an account to use the tools. Your work stays in this browser either way.</p>
+    <div class="dlg-tabs" role="group" aria-label="Sign in or create an account">
+      <button id="tab-signin" onclick="authSetMode('signin')" aria-pressed="true">Sign in</button>
+      <button id="tab-signup" onclick="authSetMode('signup')" aria-pressed="false">Create account</button>
     </div>
-
-    <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--acc);margin-bottom:0.5rem;">ReGenesis Impact</div>
-    <h3 id="modal-title" style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:0.4rem;">Access the Platform</h3>
-    <p id="modal-subtitle" style="font-size:0.8rem;color:var(--ink-2);margin-bottom:1.5rem;">Sign in to your account to continue.</p>
-
-    <input id="modal-user" type="email" placeholder="Email address" aria-label="Email address" onkeydown="if(event.key==='Enter')doModalLogin()" style="width:100%;background:var(--bg-sunk);border:1px solid rgba(var(--acc-rgb),0.2);border-radius:var(--r-2);padding:0.75rem 1rem;color:var(--ink-0);font-family:var(--font-ui);font-size:0.9rem;outline:none;margin-bottom:0.75rem;box-sizing:border-box;">
-    <input id="modal-pass" type="password" placeholder="Password" aria-label="Password" onkeydown="if(event.key==='Enter')doModalLogin()" style="width:100%;background:var(--bg-sunk);border:1px solid rgba(var(--acc-rgb),0.2);border-radius:var(--r-2);padding:0.75rem 1rem;color:var(--ink-0);font-family:var(--font-ui);font-size:0.9rem;outline:none;margin-bottom:0.5rem;box-sizing:border-box;">
-
-    <div id="modal-forgot" style="text-align:right;margin-bottom:0.75rem;">
-      <button onclick="authForgotPassword()" style="background:none;border:none;color:var(--acc);font-size:.75rem;cursor:pointer;padding:0;">Forgot password?</button>
-    </div>
-
-    <div id="modal-error" style="display:none;font-size:0.75rem;color:var(--crit);margin-bottom:0.75rem;padding:0.5rem 0.75rem;background:rgba(var(--crit-rgb),0.1);border-radius:var(--r-2);border-left:2px solid var(--crit);"></div>
-    <div id="modal-success" style="display:none;font-size:0.75rem;color:var(--acc);margin-bottom:0.75rem;padding:0.5rem 0.75rem;background:rgba(var(--acc-rgb),0.08);border-radius:var(--r-2);border-left:2px solid var(--acc);"></div>
-
-    <button id="modal-btn" onclick="doModalLogin()" style="width:100%;background:var(--acc);color:var(--bg-0);padding:0.85rem;border-radius:var(--r-2);font-family:var(--font-ui);font-size:0.8rem;font-weight:700;border:none;cursor:pointer;">Sign In</button>
-
-    <p style="font-size:.75rem;color:var(--ink-2);text-align:center;margin-top:1.25rem;">
-      By continuing you agree to our <a href="terms.html" style="color:var(--acc);">Terms</a> and <a href="privacy.html" style="color:var(--acc);">Privacy notice</a><br>
-      Questions? <a href="mailto:info@regenesisimpact.in" style="color:var(--acc);">info@regenesisimpact.in</a>
-    </p>
+    <label class="dlg-f">Email<input id="modal-user" type="email" autocomplete="email" onkeydown="if(event.key==='Enter')doModalLogin()"></label>
+    <label class="dlg-f" id="modal-pass-f">Password<input id="modal-pass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doModalLogin()"></label>
+    <div id="modal-error" class="dlg-err" role="alert" style="display:none"></div>
+    <div id="modal-success" class="dlg-ok" role="status" style="display:none"></div>
+    <div class="dlg-go"><button id="modal-btn" class="dlg-b" onclick="doModalLogin()">Sign in</button>
+      <button id="modal-forgot" class="dlg-l" onclick="authForgotPassword()">Forgot password?</button></div>
+    <p class="dlg-n">By continuing you agree to our <a href="terms.html">terms</a> and <a href="privacy.html">privacy notice</a>. Questions? <a href="mailto:info@regenesisimpact.in">info@regenesisimpact.in</a></p>
   </div>
 </div>
 
@@ -2299,66 +2285,59 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
 <div id="lead-modal" role="dialog" aria-modal="true" aria-label="Get started with ReGenesis Impact">
   <div class="lm-box">
     <button class="lm-close" onclick="closeLeadModal()" aria-label="Close">✕</button>
-    <div class="lm-progress">
+    <div class="lm-progress" aria-hidden="true">
       <div class="lm-progress-dot active" id="lm-dot-1"></div>
       <div class="lm-progress-dot" id="lm-dot-2"></div>
       <div class="lm-progress-dot" id="lm-dot-3"></div>
     </div>
     <!-- Step 1: Market -->
     <div class="lm-step active" id="lm-step-1">
-      <div class="lm-eyebrow">Step 1 of 3 · Your Market</div>
       <div class="lm-title">Where are you reporting?</div>
-      <div class="lm-sub">We'll tailor your experience to your jurisdiction's mandatory frameworks and deadlines.</div>
+      <div class="lm-sub">We will point you to the rules and dates that apply there.</div>
       <div class="lm-market-grid" role="group" aria-label="Where are you reporting?">
         <button type="button" class="lm-market-tile" data-market="eu" aria-pressed="false" onclick="lmSelectMarket(this,'eu')">
-          <div class="lm-market-flag" aria-hidden="true">EU</div>
           <div class="lm-market-name">Europe</div>
           <div class="lm-market-sub">CSRD · ESRS · EU Taxonomy</div>
         </button>
         <button type="button" class="lm-market-tile" data-market="au" aria-pressed="false" onclick="lmSelectMarket(this,'au')">
-          <div class="lm-market-flag" aria-hidden="true">AU</div>
           <div class="lm-market-name">Australia</div>
           <div class="lm-market-sub">AASB S2 · APRA · ASIC</div>
         </button>
         <button type="button" class="lm-market-tile" data-market="sg" aria-pressed="false" onclick="lmSelectMarket(this,'sg')">
-          <div class="lm-market-flag" aria-hidden="true">SG</div>
           <div class="lm-market-name">Singapore</div>
           <div class="lm-market-sub">SGX · ACRA · MAS</div>
         </button>
         <button type="button" class="lm-market-tile" data-market="other" aria-pressed="false" onclick="lmSelectMarket(this,'other')">
-          <div class="lm-market-flag" aria-hidden="true">Intl</div>
-          <div class="lm-market-name">Other / global</div>
+          <div class="lm-market-name">Somewhere else</div>
           <div class="lm-market-sub">ISSB · GRI</div>
         </button>
       </div>
       <div class="lm-nav" style="justify-content:flex-end">
-        <button class="lm-next" onclick="lmGoStep(2)" id="lm-next-1" disabled style="opacity:.4;cursor:not-allowed">Select a market</button>
+        <button class="lm-next" onclick="lmGoStep(2)" id="lm-next-1" disabled>Select a market</button>
       </div>
     </div>
     <!-- Step 2: Needs -->
     <div class="lm-step" id="lm-step-2">
-      <div class="lm-eyebrow">Step 2 of 3 · Your Needs</div>
       <div class="lm-title">What do you need to report on?</div>
-      <div class="lm-sub">Select all that apply — we'll show you exactly which tools cover each obligation.</div>
+      <div class="lm-sub">Pick as many as you like.</div>
       <div class="lm-check-grid" role="group" aria-label="What do you need to report on?">
-        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'climate_disclosure')"><div class="lm-check-box" aria-hidden="true">✓</div><div class="lm-check-label">Climate Disclosure</div><div class="lm-check-tag">ISSB S2 / AASB S2 / ESRS</div></button>
-        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'ghg_inventory')"><div class="lm-check-box" aria-hidden="true">✓</div><div class="lm-check-label">GHG Inventory (Scope 1-2-3)</div><div class="lm-check-tag">GHG Protocol / PCAF</div></button>
-        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'tcfd_scenario')"><div class="lm-check-box" aria-hidden="true">✓</div><div class="lm-check-label">TCFD Scenario Analysis</div><div class="lm-check-tag">NGFS v5 / Physical Risk CVaR</div></button>
-        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'esg_dd')"><div class="lm-check-box" aria-hidden="true">✓</div><div class="lm-check-label">ESG Due Diligence</div><div class="lm-check-tag">PRI / ICMA GBP / Basel</div></button>
-        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'carbon_credits')"><div class="lm-check-box" aria-hidden="true">✓</div><div class="lm-check-label">Carbon / Blue Credits</div><div class="lm-check-tag">Verra / Gold Standard / EPR</div></button>
-        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'apra_cps')"><div class="lm-check-box" aria-hidden="true">✓</div><div class="lm-check-label">APRA CPG 229 / MAS guidelines</div><div class="lm-check-tag">Bank / Insurer Climate Risk</div></button>
+        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'climate_disclosure')"><div class="lm-check-box" aria-hidden="true"></div><div class="lm-check-label">Climate disclosure</div><div class="lm-check-tag">ISSB S2 / AASB S2 / ESRS</div></button>
+        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'ghg_inventory')"><div class="lm-check-box" aria-hidden="true"></div><div class="lm-check-label">GHG inventory, scopes 1 to 3</div><div class="lm-check-tag">GHG Protocol / PCAF</div></button>
+        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'tcfd_scenario')"><div class="lm-check-box" aria-hidden="true"></div><div class="lm-check-label">TCFD scenario analysis</div><div class="lm-check-tag">NGFS v5 / physical risk CVaR</div></button>
+        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'esg_dd')"><div class="lm-check-box" aria-hidden="true"></div><div class="lm-check-label">ESG due diligence</div><div class="lm-check-tag">PRI / ICMA GBP / Basel</div></button>
+        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'carbon_credits')"><div class="lm-check-box" aria-hidden="true"></div><div class="lm-check-label">Carbon and blue credits</div><div class="lm-check-tag">Verra / Gold Standard / EPR</div></button>
+        <button type="button" class="lm-check-item" aria-pressed="false" onclick="lmToggleCheck(this,'apra_cps')"><div class="lm-check-box" aria-hidden="true"></div><div class="lm-check-label">APRA CPG 229 / MAS guidelines</div><div class="lm-check-tag">Bank and insurer climate risk</div></button>
       </div>
       <div class="lm-nav"><button class="lm-back" onclick="lmGoStep(1)">Back</button><button class="lm-next" onclick="lmGoStep(3)">Continue</button></div>
     </div>
     <!-- Step 3: Contact -->
     <div class="lm-step" id="lm-step-3">
-      <div class="lm-eyebrow">Step 3 of 3 · Your Details</div>
       <div class="lm-title">Where should we reply?</div>
       <div class="lm-sub">We use these details only to reply to you. See our <a href="privacy.html">privacy notice</a>.</div>
-      <div class="lm-field"><label for="lm-name">Full Name</label><input type="text" id="lm-name" placeholder="Jane Smith"></div>
-      <div class="lm-field"><label for="lm-company">Company / Organisation</label><input type="text" id="lm-company" placeholder="Acme Holdings"></div>
-      <div class="lm-field"><label for="lm-email">Work Email</label><input type="email" id="lm-email" placeholder="jane@company.com" autocomplete="email" required></div>
-      <div class="lm-field"><label for="lm-role">Your Role</label>
+      <div class="lm-field"><label for="lm-name">Full name</label><input type="text" id="lm-name" placeholder="Jane Smith"></div>
+      <div class="lm-field"><label for="lm-company">Company or organisation</label><input type="text" id="lm-company" placeholder="Acme Holdings"></div>
+      <div class="lm-field"><label for="lm-email">Work email</label><input type="email" id="lm-email" placeholder="jane@company.com" autocomplete="email" required></div>
+      <div class="lm-field"><label for="lm-role">Your role</label>
         <select id="lm-role">
           <option value="">Select your role...</option>
           <option value="cfo">CFO / Finance Director</option>
@@ -2370,7 +2349,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
           <option value="other">Other</option>
         </select>
       </div>
-      <div class="lm-field"><label for="lm-org-type">Organisation Type</label>
+      <div class="lm-field"><label for="lm-org-type">Organisation type</label>
         <select id="lm-org-type">
           <option value="">Select type...</option>
           <option value="listed">Listed Company (Euronext / ASX / SGX)</option>
@@ -2382,16 +2361,15 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
           <option value="consultant">Consulting Firm</option>
         </select>
       </div>
-      <div class="lm-nav"><button class="lm-back" onclick="lmGoStep(2)">Back</button><button class="lm-next" onclick="lmSubmit()" id="lm-submit-btn">Get Access</button></div>
+      <div class="lm-nav"><button class="lm-back" onclick="lmGoStep(2)">Back</button><button class="lm-next" onclick="lmSubmit()" id="lm-submit-btn">Send</button></div>
     </div>
     <!-- Step 4: Success -->
     <div class="lm-step" id="lm-step-4">
-      <div class="lm-eyebrow">Request received</div>
       <div class="lm-title">Thank you</div>
       <div class="lm-sub" id="lm-success-sub" role="status">Your request is saved. We will reply by email.</div>
-      <div style="display:flex;flex-direction:column;gap:.6rem;margin-top:1.5rem">
-        <button onclick="closeLeadModal();showPage('advisor')" style="background:rgba(var(--acc-rgb),.08);border:1px solid rgba(var(--acc-rgb),.2);color:var(--acc);padding:.7rem;border-radius:var(--r-2);cursor:pointer;font-family:var(--font-ui);font-size:.75rem;transition:all .2s">Chat with Ask ReGenesis now</button>
-        <button onclick="closeLeadModal();navTo('features')" style="background:none;border:1px solid rgba(var(--ink-rgb),.1);color:var(--ink-2);padding:.65rem;border-radius:var(--r-2);cursor:pointer;font-family:var(--font-ui);font-size:.75rem;transition:all .2s">Explore the platform</button>
+      <div class="lm-nav">
+        <button class="lm-next" onclick="closeLeadModal();showPage('advisor')">Ask a question now</button>
+        <button class="lm-back" onclick="closeLeadModal();navTo('features')">See the tools</button>
       </div>
     </div>
   </div>
@@ -3022,6 +3000,7 @@ body.rab-on{--rab:44px}
   .fig.is-live .fig-slot{margin:16px 0 8px}
   .fig.is-live .fig-cap{margin-top:8px}.fig-cap-x{display:none}
 }
+@media(max-width:350px){.fig-hero .hm-btn{padding-left:13px;padding-right:13px;font-size:.875rem}}
 @media(max-height:480px){.fig.is-live{height:auto}.fig.is-live .fig-pin{position:relative;height:auto}
   .fig.is-live .fig-hero,.fig.is-live .fig-steps{position:relative;display:block}
   .fig.is-live .fig-step{position:relative;left:auto;top:auto;width:auto;opacity:1;visibility:visible;transform:none;padding:0 20px;margin:32px 0}
@@ -3041,6 +3020,7 @@ body.rab-on{--rab:44px}
      The numbers are gated against knowledge/factors.json by
      test/home-figure.mjs. -->
 <section class="fig" id="fig" aria-label="How a total opens">
+  <script>if('IntersectionObserver' in window)document.currentScript.parentNode.classList.add('is-live')</script>
   <span class="fig-anchor" id="how-it-works" tabindex="-1"></span>
   <div class="fig-pin">
     <div class="fig-sheets" id="fig-sheets" aria-hidden="true"></div>
@@ -4591,7 +4571,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="g-info"><div class="g-scope">Inventory results</div><div class="g-name">Summary & audit trail</div></div>
  </div>
 <div style="padding:.7rem 1rem 1rem;border-top:1px solid rgba(var(--warn-rgb),.1);margin-top:.3rem;">
-  <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--warn);margin-bottom:.45rem">Running total, tCO₂e</div>
+  <div style="font-family:var(--font-ui);font-size:.875rem;color:var(--ink-0);margin-bottom:.45rem">Running total, tCO₂e</div>
   <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.2rem"><span style="color:var(--ink-2)">Scope 1</span><span id="ghg-live-s1" style="font-family:var(--font-ui);color:var(--crit-tx);font-size:.75rem">—</span></div>
   <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.2rem"><span style="color:var(--ink-2)">Scope 2</span><span id="ghg-live-s2" style="font-family:var(--font-ui);color:var(--info-tx);font-size:.75rem">—</span></div>
   <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.3rem"><span style="color:var(--ink-2)">Scope 3</span><span id="ghg-live-s3" style="font-family:var(--font-ui);color:var(--cat-4-tx);font-size:.75rem">—</span></div>
@@ -6025,7 +6005,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <div class="moverlay" id="exp-modal" role="dialog" aria-modal="true" aria-labelledby="exp-modal-title">
  <div class="modal">
  <div class="modal-t" id="exp-modal-title">Export this conversation</div>
- <div class="modal-d">Download your full conversation with Ask ReGenesis as a formatted PDF — including all ESG guidance, IFRS S2 snippets, and strategic recommendations. Perfect for sharing with your sustainability team or board.</div>
+ <div class="modal-d">Saves every question and answer in this conversation as a PDF.</div>
  <div class="mbtns">
  <button class="mbtn s" onclick="hideExport()">Cancel</button>
  <button class="mbtn p" onclick="doExport()">Download PDF</button>
@@ -6038,7 +6018,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 
 <!-- ===== SAGE WIDGET ===== -->
 <div class="sage-widget" id="sage-widget">
- <button type="button" class="sage-fab" onclick="showPage('advisor')" aria-label="Ask ReGenesis, the AI assistant">Ask<span>ReGenesis</span></button>
+ <button type="button" class="sage-fab" onclick="showPage('advisor')" aria-label="Ask ReGenesis">Ask<span>ReGenesis</span></button>
 </div>
 
 <!-- ===== CLIMATE INTELLIGENCE PAGE ===== -->
@@ -6295,9 +6275,9 @@ canvas { display:block; max-width:100%; }
   <!-- ══ SIDEBAR ══════════════════════════════════════════════════ -->
   <aside class="cip-side">
     <div class="cip-org-block">
-      <label for="cip-org" class="cip-label">Organisation</label>
-      <input id="cip-org" class="cip-input" value="" placeholder="Enter your organisation…" oninput="var t=document.getElementById('cip-tcfd-org');if(t&&!t._manual)t.value=this.value;">
-      <label for="cip-sector" class="cip-label" style="margin-top:.6rem">Sector</label>
+      <div><label for="cip-org" class="cip-label">Organisation</label>
+      <input id="cip-org" class="cip-input" value="" placeholder="Enter your organisation…" oninput="var t=document.getElementById('cip-tcfd-org');if(t&&!t._manual)t.value=this.value;"></div>
+      <div><label for="cip-sector" class="cip-label">Sector</label>
       <select id="cip-sector" class="cip-input cip-select">
         <option value="">Select sector…</option>
         <option>Asset Management</option>
@@ -6312,43 +6292,43 @@ canvas { display:block; max-width:100%; }
         <option>Agriculture &amp; Food</option>
         <option>Transportation</option>
         <option>Healthcare</option>
-      </select>
-      <button class="cip-btn" style="margin-top:.65rem;width:100%;padding:.4rem" onclick="cipSetOrg()">Set organisation</button>
+      </select></div>
+      <button class="cip-btn" onclick="cipSetOrg()">Set organisation</button>
     </div>
     <nav class="cip-nav">
       <!-- ── FOUR MAIN TOOLS ── -->
-      <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--acc);padding:.6rem .9rem .3rem;">Tools</div>
+      <div class="cip-nav-h">Tools</div>
       <button class="cip-nav-btn on" id="ciptn-scenario" onclick="cipNav('scenario')" style="padding:.7rem .9rem">
         
         <span style="flex:1">
           <span class="cip-nav-lbl" style="display:block">Climate scenario analysis</span>
-          <span style="font-size:.75rem;color:var(--ink-2);font-family:var(--font-ui);">NGFS v5 · TCFD · MACC · SBTi</span>
+          <span class="cip-nav-s">NGFS v5 · TCFD · MACC · SBTi</span>
         </span>
       </button>
       <button class="cip-nav-btn" id="ciptn-geo" onclick="cipNav('geo')" style="padding:.7rem .9rem">
         
         <span style="flex:1">
           <span class="cip-nav-lbl" style="display:block">Geospatial intelligence</span>
-          <span style="font-size:.75rem;color:var(--ink-2);font-family:var(--font-ui);">Live Hazard Map · Climate Risk</span>
+          <span class="cip-nav-s">Live Hazard Map · Climate Risk</span>
         </span>
       </button>
       <button class="cip-nav-btn" id="ciptn-transition" onclick="cipNav('transition')" style="padding:.7rem .9rem">
         
         <span style="flex:1">
           <span class="cip-nav-lbl" style="display:block">Transition planning</span>
-          <span style="font-size:.75rem;color:var(--ink-2);font-family:var(--font-ui);">GFANZ · NZAMI · Net Zero</span>
+          <span class="cip-nav-s">GFANZ · NZAMI · Net Zero</span>
         </span>
       </button>
       <button class="cip-nav-btn" id="ciptn-tnfd" onclick="cipNav('tnfd')" style="padding:.7rem .9rem">
         
         <span style="flex:1">
           <span class="cip-nav-lbl" style="display:block">Nature-related risk</span>
-          <span style="font-size:.75rem;color:var(--ink-2);font-family:var(--font-ui);">TNFD V1 · LEAP · SBTN · CBD</span>
+          <span class="cip-nav-s">TNFD V1 · LEAP · SBTN · CBD</span>
         </span>
       </button>
       <!-- ── SECONDARY ── -->
-      <div style="height:1px;background:rgba(var(--acc-rgb),.08);margin:.65rem .9rem"></div>
-      <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--acc);padding:.3rem .9rem;">Outputs</div>
+      <div class="cip-nav-r"></div>
+      <div class="cip-nav-h">Outputs</div>
       <button class="cip-nav-btn" id="ciptn-report" onclick="cipNav('report')">
         <span class="cip-nav-lbl">Reports</span>
         <span class="cip-nav-tag">IFRS S2</span>
@@ -7082,7 +7062,7 @@ canvas { display:block; max-width:100%; }
 
       <!-- LEAP Framework -->
       <div class="cip-st">TNFD LEAP framework assessment</div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.25rem">
+      <div class="cip-leap">
         <div class="cip-card" style="margin:0;border-top:3px solid var(--acc)">
           <div style="font-size:.75rem;color:var(--acc);margin-bottom:.4rem;font-family:var(--font-ui)">L — Locate</div>
           <div style="font-size:.8125rem;font-weight:600;margin-bottom:.4rem">Interface with Nature</div>
@@ -7661,76 +7641,18 @@ window.cipCopyTCFD = function() {
 
 window.cipExportTCFDPdf = function() {
   var el = document.getElementById('cip-tcfd-text'); if (!el || !el.innerHTML.trim()) return;
-  var org  = rgEsc((document.getElementById('cip-tcfd-org')||{}).value || 'Organisation');
+  var P = RGPaper;
+  var org  = (document.getElementById('cip-tcfd-org')||{}).value || 'Organisation';
   var fw   = (document.getElementById('cip-tcfd-fw')||{}).value || 'ifrs2';
-  var fwLabels = { ifrs2:'IFRS S2 (ISSB)', aasb2:'AASB S2', mas:'MAS ERM', tcfd:'TCFD', esrs:'ESRS' };
-  var fwLabel = fwLabels[fw] || 'IFRS S2 (ISSB)';
+  var fwLabel = { ifrs2:'IFRS S2', aasb2:'AASB S2', mas:'MAS environmental risk guidelines', tcfd:'TCFD', esrs:'ESRS' }[fw] || 'IFRS S2';
   var sc   = _SC_DATA[_CIP_SC] || _SC_DATA.nze;
   var date = new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});
-  var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + org + ' Climate Disclosure</title>' +
-    '<style>@import url("' + new URL('fonts/geist.css', document.baseURI).href + '");' +
-    '*{box-sizing:border-box;margin:0;padding:0}' +
-    'body{background:#fff;color:#1a1a1a;font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:10pt;line-height:1.6}' +
-    '@page{size:A4 portrait;margin:0}' +
-    '@page:not(:first){margin:2cm 2cm 2.5cm}' +
-    '.cover{width:210mm;height:297mm;background:#030a06;color:#f0ede8;display:flex;flex-direction:column;page-break-after:always;position:relative;overflow:hidden}' +
-    '.cover-glow{position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(0,232,122,.22) 0%,transparent 70%);border-radius:50%}' +
-    '.cover-body{flex:1;padding:3.5cm 2.5cm;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}' +
-    '.clogo{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.8rem;font-weight:700;color:#00e87a;letter-spacing:-.02em}' +
-    '.clogo span{color:#f0ede8}' +
-    '.ctag{font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,237,232,.35);margin-top:.3rem;margin-bottom:2cm}' +
-    '.cdiv{width:60px;height:3px;background:#00e87a;margin-bottom:1.5cm}' +
-    '.corg{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:2.8rem;font-weight:700;color:#f0ede8;line-height:1.1;margin-bottom:.4rem}' +
-    '.csub{font-size:.95rem;color:rgba(240,237,232,.5);margin-bottom:.6cm}' +
-    '.cbadge{display:inline-block;background:#00e87a;color:#030a06;padding:.35rem 1rem;border-radius:2rem;font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;font-size:.62rem;font-weight:600;letter-spacing:.06em;margin-bottom:1.5cm}' +
-    '.cmeta{border-top:1px solid rgba(0,232,122,.18);padding-top:.65cm}' +
-    '.cmeta-row{display:flex;justify-content:space-between;padding:.28rem 0;border-bottom:1px solid rgba(240,237,232,.06);font-size:.78rem}' +
-    '.cmeta-row span{color:rgba(240,237,232,.38)}' +
-    '.cmeta-row strong{color:#f0ede8}' +
-    '.cfoot{padding:.8cm 2.5cm;font-size:.56rem;color:rgba(240,237,232,.22);line-height:1.45;border-top:1px solid rgba(0,232,122,.08);position:relative;z-index:1}' +
-    '.page{padding:2cm;page-break-after:always}' +
-    '.hdr{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:1rem;border-bottom:2.5px solid #030a06;margin-bottom:1.8rem}' +
-    '.hdr-logo{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.25rem;font-weight:700;color:#030a06}' +
-    '.hdr-logo span{color:#00a85a}' +
-    '.hdr-badge{background:#030a06;color:#00e87a;padding:.18rem .6rem;border-radius:2rem;font-size:.58rem;font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;letter-spacing:.07em;display:inline-block}' +
-    '.hdr-meta{font-size:.68rem;color:#999;margin-top:.25rem;text-align:right}' +
-    '.scenario-box{background:#f6f9f6;border:1px solid #ddeedd;border-left:4px solid #00a85a;border-radius:.45rem;padding:.9rem 1.1rem;margin:1.2rem 0 1.8rem;display:flex;gap:1.5rem;align-items:center}' +
-    '.sb-label{font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;font-size:.58rem;letter-spacing:.08em;color:#888;text-transform:uppercase;margin-bottom:.25rem}' +
-    '.sb-val{font-size:.9rem;font-weight:600;color:#030a06}' +
-    '.content{font-size:.88rem;line-height:1.7;color:#2a2a2a}' +
-    '.content p{margin-bottom:.7rem}' +
-    '.content strong{font-weight:600;color:#030a06}' +
-    '.refs{margin-top:1.5rem;padding-top:.75rem;border-top:1px solid #eee;font-size:.65rem;color:#aaa;font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;line-height:1.6}' +
-    '</style></head><body>' +
-    '<div class="cover">' +
-      '<div class="cover-glow"></div>' +
-      '<div class="cover-body">' +
-        '<div class="clogo">ReGenesis<span> Impact</span></div>' +
-        '<div class="ctag">Sustainability Intelligence Platform</div>' +
-        '<div class="cdiv"></div>' +
-        '<div class="corg">' + org + '</div>' +
-        '<div class="csub">Climate-related Financial Disclosure</div>' +
-        '<div class="cbadge">' + fwLabel + ' · ' + sc.label + ' · DRAFT</div>' +
-        '<div class="cmeta">' +
-          '<div class="cmeta-row"><span>Framework</span><strong>' + fwLabel + '</strong></div>' +
-          '<div class="cmeta-row"><span>Climate Scenario</span><strong>' + sc.label + '</strong></div>' +
-          '<div class="cmeta-row"><span>Generated</span><strong>' + date + '</strong></div>' +
-          '<div class="cmeta-row"><span>Status</span><strong>Draft — For Review</strong></div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="cfoot">This draft outline was prepared with the ReGenesis Impact climate tools. Content is AI-generated and must be reviewed by a qualified sustainability or climate risk professional before submission to regulators or publication. · regenesisimpact.in</div>' +
-    '</div>' +
-    '<div class="page">' +
-      '<div class="hdr"><div><div class="hdr-logo">ReGenesis<span> Impact</span></div><div class="hdr-meta">' + org + ' · Climate Disclosure</div></div><div style="text-align:right"><div class="hdr-badge">' + fwLabel + '</div><div class="hdr-meta">Generated ' + date + '</div></div></div>' +
-      '<div class="scenario-box"><div><div class="sb-label">Climate Scenario</div><div class="sb-val">' + sc.label + '</div></div><div><div class="sb-label">Framework</div><div class="sb-val">' + fwLabel + '</div></div></div>' +
-      '<div class="content">' + el.innerHTML + '</div>' +
-      '<div class="refs">Drafted with an AI assistant from a name, sector and scenario. Check every requirement against the standard itself.</div>' +
-    '</div>' +
-    '</body></html>';
-  var blob = new Blob([html],{type:'text/html'});
-  var url = URL.createObjectURL(blob);
-  var w = window.open(url,'_blank');
-  if (w) w.onload = function(){ setTimeout(function(){ w.print(); URL.revokeObjectURL(url); },500); };
+  P.open(P.head(org + ' climate disclosure', org + ', climate disclosure, draft', true) +
+    P.cover({ status: 'Draft', title: org, sub: 'Climate disclosure, drafted for ' + fwLabel, pic: 'climate',
+      facts: [['Framework', fwLabel], ['Scenario', sc.label], ['Generated', date], ['Status', 'Draft for review']],
+      note: 'This outline was written by an AI assistant from a name, a sector and a scenario. Have a qualified sustainability or climate risk professional review it before it goes to a regulator or is published. regenesisimpact.in' }) +
+    '<main class="sheet"><h1>Climate disclosure</h1><p class="sub">' + P.esc(org) + ', ' + P.esc(sc.label) + '</p><div class="content">' + el.innerHTML + '</div>' +
+    '<p class="foot">Check every requirement against the standard itself.</p></main></body></html>');
 };
 
 // ── Report sub-tabs ─────────────────────────────────────────────────
@@ -8316,11 +8238,11 @@ function cipDrawPathway() {
   for(var i=0;i<5;i++){
     var y=padT+i*(H-padT-padB)/4;
     ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(W-padR,y); ctx.stroke();
-    ctx.fillStyle=rgTokA('--ink-rgb',.58); ctx.font='10px monospace';
+    ctx.fillStyle=rgTokA('--ink-rgb',.58); ctx.font='11px "Geist Variable",sans-serif';
     ctx.fillText(Math.round(maxV-(maxV/4)*i).toLocaleString(),2,y+4);
   }
   // Year labels
-  ctx.fillStyle=rgTokA('--ink-rgb',.58); ctx.font='10px monospace';
+  ctx.fillStyle=rgTokA('--ink-rgb',.58); ctx.font='11px "Geist Variable",sans-serif';
   years.forEach(function(yr,i){ ctx.fillText(yr,xp(i)-12,H-5); });
   // NZE reference (if not NZE)
   if (_CIP_SC !== 'nze') {
@@ -8368,7 +8290,7 @@ function cipDrawMacc() {
   ctx.strokeStyle=rgTokA('--ink-rgb',.14); ctx.lineWidth=1;
   ctx.beginPath(); ctx.moveTo(padL,padT); ctx.lineTo(padL,H-padB); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(padL,baseline); ctx.lineTo(W-padR,baseline); ctx.stroke();
-  ctx.fillStyle=rgTokA('--ink-rgb',.58); ctx.font='10px monospace';
+  ctx.fillStyle=rgTokA('--ink-rgb',.58); ctx.font='11px "Geist Variable",sans-serif';
   ctx.fillText('€/tCO₂e',2,padT+10);
   ctx.fillText('0',padL-18,baseline+4);
   // Bars
@@ -8381,7 +8303,7 @@ function cipDrawMacc() {
     ctx.fillStyle=l.color+'cc'; ctx.fillRect(x,yStart,bw,bH);
     ctx.fillStyle=rgTokA('--ink-rgb',.74); ctx.font='9px sans-serif';
     ctx.fillText(l.name.split(' ')[0],x,H-5);
-    ctx.fillStyle=l.color; ctx.font='bold 9px monospace';
+    ctx.fillStyle=l.color; ctx.font='600 11px "Geist Variable",sans-serif';
     ctx.fillText((l.abate/1000).toFixed(0)+'k t',x,l.cost>0?yStart-4:yStart+bH+12);
   });
 }
@@ -8405,7 +8327,7 @@ function cipDrawGauge() {
   ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI,Math.PI*(1+pct)); ctx.arc(cx,cy,r-14,Math.PI*(1+pct),Math.PI,true); ctx.closePath();
   ctx.fillStyle=rgTok('--acc'); ctx.fill();
   // Labels
-  ctx.fillStyle=rgTokA('--ink-rgb',.58); ctx.font='11px monospace';
+  ctx.fillStyle=rgTokA('--ink-rgb',.58); ctx.font='11px "Geist Variable",sans-serif';
   ctx.fillText('0%',cx-r-5,cy+15); ctx.fillText('50%',cx+r-8,cy+15);
   ctx.fillStyle=rgTok('--ink-0'); ctx.font='bold 22px serif'; ctx.textAlign='center';
   ctx.fillText('−12%',cx,cy-10);
@@ -8435,10 +8357,10 @@ function cipDrawPhysical() {
     ctx.fillStyle=d.c+'cc'; ctx.fillRect(padL,y+3,bw,bH-8);
     ctx.fillStyle=rgTokA('--ink-rgb',.74); ctx.font='11px sans-serif';
     ctx.fillText(d.name,2,y+bH/2+4);
-    ctx.fillStyle=d.c; ctx.font='bold 11px monospace';
+    ctx.fillStyle=d.c; ctx.font='600 11px "Geist Variable",sans-serif';
     ctx.fillText(d.v+'%',padL+bw+4,y+bH/2+4);
   });
-  ctx.fillStyle=rgTokA('--ink-rgb',.58); ctx.font='9px monospace';
+  ctx.fillStyle=rgTokA('--ink-rgb',.58); ctx.font='11px "Geist Variable",sans-serif';
   ctx.fillText('Physical Risk Score (0-100)',padL,H-3);
 }
 
@@ -8774,7 +8696,7 @@ function openLeadModal(source) {
   document.querySelectorAll('.lm-market-tile').forEach(function(t){ t.classList.remove('selected'); });
   document.querySelectorAll('.lm-check-item').forEach(function(t){ t.classList.remove('selected'); });
   var btn = document.getElementById('lm-next-1');
-  if (btn) { btn.disabled = true; btn.style.opacity='.4'; btn.style.cursor='not-allowed'; btn.textContent='Select a market →'; }
+  if (btn) { btn.disabled = true; btn.textContent='Select a market'; }
   [1,2,3].forEach(function(i){ var d=document.getElementById('lm-dot-'+i); if(d){ d.classList.remove('active','done'); if(i===1) d.classList.add('active'); } });
   var modal = document.getElementById('lead-modal');
   if (modal) { modal.classList.add('open'); document.body.style.overflow='hidden'; }
@@ -8842,7 +8764,7 @@ function lmSelectMarket(el, market) {
   el.classList.add('selected'); el.setAttribute('aria-pressed','true');
   _leadData.market = market;
   var btn = document.getElementById('lm-next-1');
-  if (btn) { btn.disabled=false; btn.style.opacity='1'; btn.style.cursor='pointer'; btn.textContent='Continue →'; }
+  if (btn) { btn.disabled=false; btn.textContent='Continue'; }
 }
 
 function lmToggleCheck(el, fw) {
@@ -8880,7 +8802,7 @@ async function lmSubmit() {
   if (sub) sub.textContent = saveFailed
     ? 'We could not save your request just now. Please email info@regenesisimpact.in so we don’t miss you.'
     : 'Your '+(mktNames[leadData.market] ? mktNames[leadData.market] + ' ' : '')+'request is saved. We will reply by email.';
-  if (btn) { btn.textContent='Get Access →'; btn.disabled=false; }
+  if (btn) { btn.textContent='Send'; btn.disabled=false; }
 }
 
 // ── Regulatory Alert Bar ──────────────────────────────────────
@@ -9304,7 +9226,7 @@ function dbUpdateMarket() {
   var due = new Date(now.getFullYear() + '-' + dl.md + 'T23:59:59');
   if (due < now) due = new Date((now.getFullYear() + 1) + '-' + dl.md + 'T23:59:59');
   var days = Math.max(0, Math.ceil((due - now) / 86400000));
-  var cd = document.getElementById('db-dl-countdown'); if (cd) cd.innerHTML = days + '<span>days to period end</span>';
+  var cd = document.getElementById('db-dl-countdown'); if (cd) cd.innerHTML = days + '<span>' + (days === 1 ? 'day' : 'days') + ' to period end</span>';
 }
 
 function _onSignedOut() {
@@ -9350,30 +9272,28 @@ function authSetMode(mode) {
   var btn = document.getElementById('modal-btn');
   var tabIn = document.getElementById('tab-signin');
   var tabUp = document.getElementById('tab-signup');
-  var activeStyle = 'background:var(--acc);color:var(--acc-ink);';
-  var inactiveStyle = 'background:transparent;color:var(--ink-2);';
   if (mode === 'signin') {
     if (title) title.textContent = 'Welcome back';
-    if (sub) sub.textContent = 'Sign in to access your ReGenesis Impact tools.';
-    if (passWrap) passWrap.style.display = '';
-    if (forgot) forgot.style.display = 'block';
-    if (btn) btn.textContent = 'Sign In →';
-    if (tabIn) tabIn.style.cssText += activeStyle;
-    if (tabUp) tabUp.style.cssText += inactiveStyle;
+    if (sub) sub.textContent = 'You do not need an account to use the tools. Your work stays in this browser either way.';
+    if (passWrap) passWrap.parentNode.style.display = '';
+    if (forgot) forgot.style.display = '';
+    if (btn) btn.textContent = 'Sign in';
+    if (tabIn) tabIn.setAttribute('aria-pressed', 'true');
+    if (tabUp) tabUp.setAttribute('aria-pressed', 'false');
   } else if (mode === 'signup') {
-    if (title) title.textContent = 'Create account';
-    if (sub) sub.textContent = 'Start your free sustainability reporting journey.';
-    if (passWrap) passWrap.style.display = '';
+    if (title) title.textContent = 'Create an account';
+    if (sub) sub.textContent = 'Free. You do not need one to use the tools, and your work stays in this browser either way.';
+    if (passWrap) passWrap.parentNode.style.display = '';
     if (forgot) forgot.style.display = 'none';
-    if (btn) btn.textContent = 'Create Account →';
-    if (tabIn) tabIn.style.cssText += inactiveStyle;
-    if (tabUp) tabUp.style.cssText += activeStyle;
+    if (btn) btn.textContent = 'Create account';
+    if (tabIn) tabIn.setAttribute('aria-pressed', 'false');
+    if (tabUp) tabUp.setAttribute('aria-pressed', 'true');
   } else if (mode === 'reset') {
     if (title) title.textContent = 'Reset password';
-    if (sub) sub.textContent = 'Enter your email — we\'ll send a reset link.';
-    if (passWrap) passWrap.style.display = 'none';
+    if (sub) sub.textContent = 'Enter your email and we will send a reset link.';
+    if (passWrap) passWrap.parentNode.style.display = 'none';
     if (forgot) forgot.style.display = 'none';
-    if (btn) btn.textContent = 'Send Reset Email →';
+    if (btn) btn.textContent = 'Send reset link';
   }
 }
 
@@ -9557,14 +9477,14 @@ document.addEventListener('DOMContentLoaded', function() {
        '<td>' + esc(f.name) + (f.editable ? '<span class="fx-unit"> · editable</span>' : '') +
          (f.note ? '<div class="fx-note">' + esc(f.note) + '</div>' : '') + '</td>' +
        '<td class="fx-val">' + f.value + '<div class="fx-unit">' + esc(f.unit) + '</div></td>' +
-       '<td>' + esc(f.basis) + (f.gwp_set ? '<div class="fx-unit">' + esc(f.gwp_set) + '</div>' : '') + '</td>' +
-       '<td class="fx-val">' + esc(f.region) + '</td>' +
-       '<td class="fx-src"><a href="' + esc(f.source.url) + '" target="_blank" rel="noopener noreferrer" ' +
+       '<td data-l="Basis">' + esc(f.basis) + (f.gwp_set ? '<div class="fx-unit">' + esc(f.gwp_set) + '</div>' : '') + '</td>' +
+       '<td class="fx-val" data-l="Region">' + esc(f.region) + '</td>' +
+       '<td class="fx-src" data-l="Source"><a href="' + esc(f.source.url) + '" target="_blank" rel="noopener noreferrer" ' +
          'onclick="rgTrack(RG_EVENTS.FACTOR_SOURCE_CLICK, \'' + esc(f.id) + '\')">' + esc(f.source.publisher) + '</a>' +
          '<span class="fx-pub">' + esc(f.source.document) + '</span></td>' +
-       '<td class="fx-val">' + (f.vintage || '—') + '</td>' +
-       '<td><span class="fx-conf ' + esc(f.confidence) + '">' + esc(f.confidence) + '</span></td>' +
-       '<td class="fx-applies">' + f.applies_to.map(esc).join('<br>') + '</td>' +
+       '<td class="fx-val" data-l="Year">' + (f.vintage || '—') + '</td>' +
+       '<td data-l="Confidence"><span class="fx-conf ' + esc(f.confidence) + '">' + esc(f.confidence) + '</span></td>' +
+       '<td class="fx-applies" data-l="Used in">' + f.applies_to.map(esc).join('<br>') + '</td>' +
      '</tr>';
    }).join('');
  };
@@ -9842,18 +9762,10 @@ document.addEventListener('DOMContentLoaded', function() {
    var rows = function(arr){ return arr.join(''); };
    var fig = function(k, v){ return '<tr><th>' + esc(k) + '</th><td class="n">' + v.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2}) + '</td></tr>'; };
 
-   var html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">' +
-     '<title>Evidence pack — ' + esc(entity) + ' — ' + esc(period) + '</title><style>' +
-     'body{font-family:Georgia,serif;color:#111;max-width:52rem;margin:0 auto;padding:2.5rem 1.5rem 4rem;line-height:1.55}' +
-     'h1{font-size:1.9rem;margin:0 0 .3rem}h2{font-size:1.15rem;margin:2.2rem 0 .6rem;border-bottom:1px solid #ccc;padding-bottom:.3rem}' +
-     '.sub{color:#555;margin-bottom:1.6rem}table{width:100%;border-collapse:collapse;font-size:.85rem;margin-bottom:.8rem}' +
-     'th,td{text-align:left;padding:.42rem .5rem;border-bottom:1px solid #e5e5e5;vertical-align:top}' +
-     'th{font-weight:600;width:16rem}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}' +
-     '.mono{font-family:ui-monospace,Menlo,monospace;font-size:.76rem}.muted{color:#666}' +
-     '.warn{color:#9a3412}.note{background:#faf7f0;border-left:3px solid #999;padding:.8rem 1rem;margin:1rem 0;font-size:.85rem}' +
-     '@media print{body{padding:0}h2{page-break-after:avoid}tr{page-break-inside:avoid}}' +
-     '</style></head><body>' +
-     '<h1>Evidence pack</h1><div class="sub">' + esc(entity) + ' · ' + esc(period) + ' · generated ' + now + ' UTC</div>' +
+   var dots = RGPaper.scopes(r);
+   var html = RGPaper.head('Evidence pack, ' + entity + ', ' + period, entity + ', evidence pack, ' + period) +
+     RGPaper.mast({ status: 'Evidence pack', title: entity, sub: period + '. Generated ' + now + ' UTC.', pic: 'ledger' }) + '<main class="sheet">' +
+     (dots ? '<div style="max-width:150mm">' + dots.svg + '</div><p class="muted">' + dots.key + '</p>' : '') +
 
      '<h2>Inventory</h2><table>' +
      fig('Scope 1', r.s1) + fig('Scope 2 (location-based)', r.s2) + fig('Scope 2 (market-based)', r.s2_mkt) +
@@ -9881,15 +9793,15 @@ document.addEventListener('DOMContentLoaded', function() {
      '<h2>Figure lineage</h2>' +
      '<p class="muted">Every reported line traced to its activity and calculation, the factor applied (and whether it was the register default), ' +
      'the factor’s publisher, vintage and licence, and the preparer’s evidence reference. The same table is available as CSV.</p><table>' +
-     '<tr><th>Ref</th><th>Line and calculation</th><th>Factor applied</th><th>Evidence</th><th class="n">tCO2e</th></tr>' +
+     '<tr><th>Ref</th><th>Line and calculation</th><th>Factor applied</th><th>Evidence</th><th class="n">t CO₂e</th></tr>' +
      rows(M.lines.map(function(l){
-       return '<tr><td class="mono">' + l.ref + '</td><td>' + esc(l.scope) + ' · ' + esc(l.source) + '<br><span class="muted mono">' + esc(l.calculation) + '</span></td>' +
+       return '<tr><td class="mono ref">' + l.ref + '</td><td>' + esc(l.scope) + ' · ' + esc(l.source) + '<br><span class="muted mono">' + esc(l.calculation) + '</span></td>' +
          '<td>' + rows(l.factors.map(function(f){
            return '<div class="mono">' + esc(f.id) + ' = ' + esc(f.value_applied) + (f.overridden ? ' <span class="warn">(overridden; register ' + esc(f.register_value) + ')</span>' : '') + '</div>' +
              '<div class="muted" style="font-size:.78rem">' + esc(f.publisher || '—') + (f.vintage ? ' · ' + esc(f.vintage) : '') + ' · ' + esc(f.licence || 'licence not recorded') + '</div>';
          })) + '</td>' +
          '<td>' + (l.evidence ? esc(l.evidence) : '<span class="warn">none</span>') + '</td>' +
-         '<td class="n mono">' + l.tCO2e.toFixed(2) + '</td></tr>';
+         '<td class="n mono">' + RGPaper.t2(l.tCO2e) + '</td></tr>';
      })) + '</table>' +
 
      '<h2>Estimates and assumptions</h2>' +
@@ -9898,19 +9810,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
      '<h2>Version history</h2>' +
      '<p class="muted">A new version is recorded whenever the figures, boundary or stated assumptions change, so a restatement shows what moved.</p><table>' +
-     '<tr><th>Version</th><th>Recorded (UTC)</th><th class="n">Total tCO2e</th><th class="n">Change</th><th>Fingerprint</th></tr>' +
+     '<tr><th>Version</th><th>Recorded (UTC)</th><th class="n">Total t CO₂e</th><th class="n">Change</th><th>Fingerprint</th></tr>' +
      rows(M.versions.slice().reverse().map(function(v, i, arr){
        var prev = arr[i + 1], d = prev ? v.total - prev.total : null;
        return '<tr><td class="mono">v' + v.version + (v.fingerprint === M.fingerprint ? ' (this pack)' : '') + '</td><td class="mono">' + esc(String(v.at).replace('T', ' ').slice(0, 16)) + '</td>' +
-         '<td class="n mono">' + v.total.toFixed(2) + '</td><td class="n mono">' + (d === null ? '—' : (d >= 0 ? '+' : '') + d.toFixed(2)) + '</td><td class="mono">' + esc(v.fingerprint) + '</td></tr>';
+         '<td class="n mono">' + RGPaper.t2(v.total) + '</td><td class="n mono">' + (d === null ? '—' : (d >= 0 ? '+' : '') + d.toFixed(2)) + '</td><td class="mono">' + esc(v.fingerprint) + '</td></tr>';
      })) + '</table>' +
 
      '<h2>Methodology</h2><table>' +
      '<tr><th>Standard</th><td>GHG Protocol Corporate Standard; PCAF Standard for Category 15</td></tr>' +
-     '<tr><th>Consolidation approach</th><td>' + esc(ghg_sel('g-consolidation')) + '</td></tr>' +
+     '<tr><th>Consolidation approach</th><td>' + esc(RGPaper.cap(ghg_sel('g-consolidation'))) + '</td></tr>' +
      '<tr><th>Base year</th><td>' + esc(ghg_str('g-baseyear')) + '</td></tr>' +
      '<tr><th>GWP set</th><td>' + esc((typeof _fxData !== 'undefined' && _fxData && _fxData.gwpSet) || 'see register') + ' (GWP100)</td></tr>' +
-     '<tr><th>Verification status</th><td>' + esc(ghg_sel('g-verification')) + '</td></tr>' +
+     '<tr><th>Verification status</th><td>' + esc(RGPaper.cap(ghg_sel('g-verification'))) + '</td></tr>' +
      '<tr><th>Scope 2 method</th><td>Location-based and market-based both presented</td></tr></table>' +
 
      '<h2>Emission factors applied</h2>' +
@@ -9936,21 +9848,21 @@ document.addEventListener('DOMContentLoaded', function() {
        var g = r.lines.filter(function(l){ return l[6] >= 4; }).sort(function(a,b){ return b[3] - a[3]; });
        if (!g.length) return '<p>No line scores below data quality tier 3.</p>';
        return '<p class="muted">Ordered by tonnage: the gap worth closing first is the one carrying the most emissions.</p><table>' +
-         '<tr><th>Line</th><th class="n">tCO2e</th><th class="n">Share</th><th class="n">DQ</th></tr>' +
+         '<tr><th>Line</th><th class="n">t CO₂e</th><th class="n">Share</th><th class="n">DQ</th></tr>' +
          rows(g.map(function(l){
-           return '<tr><td>' + esc(l[1]) + '</td><td class="n mono">' + l[3].toFixed(2) + '</td>' +
+           return '<tr><td>' + esc(l[1]) + '</td><td class="n mono">' + RGPaper.t2(l[3]) + '</td>' +
              '<td class="n mono">' + (l[3] / r.total * 100).toFixed(1) + '%</td>' +
              '<td class="n mono warn">' + l[6] + '</td></tr>';
          })) + '</table>';
      })() +
 
      '<h2>Audit trail</h2><table>' +
-     '<tr><th>Scope / category</th><th>Method</th><th>Calculation</th><th class="n">tCO2e</th><th class="n">DQ</th></tr>' +
+     '<tr><th>Scope / category</th><th>Method</th><th>Calculation</th><th class="n">t CO₂e</th><th class="n">DQ</th></tr>' +
      rows(r.lines.map(function(l){
        var ev = document.getElementById(l[4]);
        return '<tr><td>' + esc(l[0]) + '</td><td>' + esc(l[1]) +
          (ev && ev.value ? '<br><span class="muted mono">evidence: ' + esc(ev.value) + '</span>' : '') + '</td>' +
-         '<td class="mono">' + esc(l[2]) + '</td><td class="n mono">' + l[3].toFixed(2) + '</td>' +
+         '<td class="mono">' + esc(l[2]) + '</td><td class="n mono">' + RGPaper.t2(l[3]) + '</td>' +
          '<td class="n mono">' + l[6] + '</td></tr>';
      })) + '</table>' +
 
@@ -9967,23 +9879,23 @@ document.addEventListener('DOMContentLoaded', function() {
          'the three scopes. Categories 1 and 2 correspond to Scope 1 and Scope 2; categories 3 to 6 ' +
          'together are Scope 3, split on a different principle. Mapping graded ' + esc(_std.iso.confidence) +
          ' confidence and published at <span class="mono">knowledge/standards/iso-14064.json</span>.</p><table>' +
-         '<tr><th>Cat</th><th>Category</th><th>Covers</th><th class="n">tCO2e</th></tr>' +
+         '<tr><th>Cat</th><th>Category</th><th>Covers</th><th class="n">t CO₂e</th></tr>' +
          rows(_std.iso.part1.categories.map(function(c){
            var v = view.categories[c.code], t = v ? v.tCO2e : 0;
            return '<tr><td class="mono">' + c.code + '</td><td>' + esc(c.name) + '</td>' +
              '<td class="muted mono">' + (v ? esc(v.lines.join(', ')) : 'nothing entered') + '</td>' +
-             '<td class="n mono">' + t.toFixed(2) + '</td></tr>';
+             '<td class="n mono">' + RGPaper.t2(t) + '</td></tr>';
          })) +
          (view.unmapped.length
            ? '<tr><td class="mono warn">—</td><td class="warn">Unmapped lines</td><td class="mono warn">' +
              esc(view.unmapped.map(function(u){ return u.line; }).join(', ')) + '</td><td class="n mono warn">' +
-             view.unmappedTotal.toFixed(2) + '</td></tr>'
+             RGPaper.t2(view.unmappedTotal) + '</td></tr>'
            : '') +
          '<tr><th>Total across categories</th><td></td><td></td><td class="n mono">' +
-           (view.mappedTotal + view.unmappedTotal).toFixed(2) + '</td></tr>' +
+           RGPaper.t2((view.mappedTotal + view.unmappedTotal)) + '</td></tr>' +
          '<tr><th>Scope 1 + 2 + 3 total</th><td colspan="2" class="' + (view.reconciles ? 'muted' : 'warn') + '">' +
            (view.reconciles ? 'The two views reconcile.' : 'THE TWO VIEWS DO NOT RECONCILE — do not rely on this table.') +
-           '</td><td class="n mono">' + r.total.toFixed(2) + '</td></tr></table>';
+           '</td><td class="n mono">' + RGPaper.t2(r.total) + '</td></tr></table>';
      })() +
 
      /* Everything else the ledger holds. The pack was GHG-only while the
@@ -10050,7 +9962,7 @@ document.addEventListener('DOMContentLoaded', function() {
      '<li>This pack is generated from a live calculation and is not itself assurance.</li>' +
      '</ul></div>' +
      '<p class="muted mono" style="margin-top:2rem">Generated by ReGenesis Impact · regenesisimpact.in</p>' +
-     '</body></html>';
+     '</main></body></html>';
 
    var w = window.open('', '_blank');
    if (!w) { alert('Allow pop-ups to open the evidence pack.'); return; }
@@ -12327,97 +12239,22 @@ document.addEventListener('DOMContentLoaded', function() {
 
  window.ghgExportReport = function() {
    var el = document.getElementById('ghg-ai-report-text'); if (!el || !el.innerHTML.trim()) return;
+   var P = RGPaper, r = ghg_compute(), n = P.num;
    var org    = ghg_str('g-entity') !== '—' ? ghg_str('g-entity') : 'Organisation';
    var period = ghg_str('g-period') || rgDefaultPeriod();
    var sector = ghg_sel('g-sector') !== '—' ? ghg_sel('g-sector') : '';
    var date   = new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});
-   var s1     = (document.getElementById('ghg-r-s1')||{}).textContent || '—';
-   var s2     = (document.getElementById('ghg-r-s2')||{}).textContent || '—';
-   var s3     = (document.getElementById('ghg-r-s3')||{}).textContent || '—';
-   var total  = (document.getElementById('ghg-r-total')||{}).textContent || '—';
-   var s2mkt  = (document.getElementById('ghg-r-s2mkt')||{}).textContent || '—';
    var intens = (document.getElementById('ghg-r-intensity')||{}).textContent || '—';
-   var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + org + ' GHG Inventory ' + period + '</title>' +
-     '<style>@import url("' + new URL('fonts/geist.css', document.baseURI).href + '");' +
-     '*{box-sizing:border-box;margin:0;padding:0}' +
-     'body{background:#fff;color:#1a1a1a;font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:10pt;line-height:1.6}' +
-     '@page{size:A4 portrait;margin:0}' +
-     '@page:not(:first){margin:2cm 2cm 2.5cm}' +
-     '.cover{width:210mm;height:297mm;background:#030a06;color:#f0ede8;display:flex;flex-direction:column;page-break-after:always;position:relative;overflow:hidden}' +
-     '.cover-glow{position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(0,232,122,.22) 0%,transparent 70%);border-radius:50%}' +
-     '.cover-body{flex:1;padding:3.5cm 2.5cm;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}' +
-     '.clogo{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.8rem;font-weight:700;color:#00e87a;letter-spacing:-.02em}' +
-     '.clogo span{color:#f0ede8}' +
-     '.ctag{font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,237,232,.35);margin-top:.3rem;margin-bottom:2cm}' +
-     '.cdiv{width:60px;height:3px;background:#00e87a;margin-bottom:1.5cm}' +
-     '.corg{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:2.8rem;font-weight:700;color:#f0ede8;line-height:1.1;margin-bottom:.4rem}' +
-     '.csub{font-size:.95rem;color:rgba(240,237,232,.5);margin-bottom:.6cm}' +
-     '.cbadge{display:inline-block;background:#00e87a;color:#030a06;padding:.35rem 1rem;border-radius:2rem;font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;font-size:.62rem;font-weight:600;letter-spacing:.06em;margin-bottom:1.5cm}' +
-     '.cmeta{border-top:1px solid rgba(0,232,122,.18);padding-top:.65cm}' +
-     '.cmeta-row{display:flex;justify-content:space-between;padding:.28rem 0;border-bottom:1px solid rgba(240,237,232,.06);font-size:.78rem}' +
-     '.cmeta-row span{color:rgba(240,237,232,.38)}' +
-     '.cmeta-row strong{color:#f0ede8}' +
-     '.cfoot{padding:.8cm 2.5cm;font-size:.56rem;color:rgba(240,237,232,.22);line-height:1.45;border-top:1px solid rgba(0,232,122,.08);position:relative;z-index:1}' +
-     '.page{padding:2cm;page-break-after:always}' +
-     '.hdr{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:1rem;border-bottom:2.5px solid #030a06;margin-bottom:1.8rem}' +
-     '.hdr-logo{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.25rem;font-weight:700;color:#030a06}' +
-     '.hdr-logo span{color:#00a85a}' +
-     '.hdr-badge{background:#030a06;color:#00e87a;padding:.18rem .6rem;border-radius:2rem;font-size:.58rem;font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;letter-spacing:.07em;display:inline-block}' +
-     '.hdr-meta{font-size:.68rem;color:#999;margin-top:.25rem;text-align:right}' +
-     '.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.2rem 0 1.8rem}' +
-     '.kpi{background:#f6f9f6;border:1px solid #ddeedd;border-radius:.45rem;padding:.85rem;text-align:center}' +
-     '.kpi-val{font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;font-size:1.3rem;font-weight:700;color:#030a06}' +
-     '.kpi-unit{font-size:.58rem;color:#888;margin-top:.1rem}' +
-     '.kpi-lbl{font-size:.68rem;color:#666;margin-top:.3rem;font-weight:600}' +
-     '.kpi-total{background:#030a06;border-color:#030a06}' +
-     '.kpi-total .kpi-val{color:#00e87a}' +
-     '.kpi-total .kpi-unit,.kpi-total .kpi-lbl{color:rgba(240,237,232,.5)}' +
-     '.sec{margin-bottom:1.8rem;page-break-inside:avoid}' +
-     '.sec-hdr{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.05rem;font-weight:700;color:#030a06;padding-bottom:.35rem;border-bottom:2px solid #00a85a;margin-bottom:.9rem}' +
-     '.content{font-size:.88rem;line-height:1.7;color:#2a2a2a}' +
-     '.content p{margin-bottom:.7rem}' +
-     '.content strong{font-weight:600;color:#030a06}' +
-     '.refs{margin-top:1.5rem;padding-top:.75rem;border-top:1px solid #eee;font-size:.65rem;color:#aaa;font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;line-height:1.6}' +
-     '</style></head><body>' +
-     '<div class="cover">' +
-       '<div class="cover-glow"></div>' +
-       '<div class="cover-body">' +
-         '<div class="clogo">ReGenesis<span> Impact</span></div>' +
-         '<div class="ctag">Sustainability Intelligence Platform</div>' +
-         '<div class="cdiv"></div>' +
-         '<div class="corg">' + org + '</div>' +
-         '<div class="csub">GHG Inventory Report' + (sector ? ' · ' + sector : '') + '</div>' +
-         '<div class="cbadge">GHG Protocol · IFRS S2 · ' + period + '</div>' +
-         '<div class="cmeta">' +
-           '<div class="cmeta-row"><span>Reporting Period</span><strong>' + period + '</strong></div>' +
-           '<div class="cmeta-row"><span>Scope 1 Emissions</span><strong>' + s1 + ' tCO₂e</strong></div>' +
-           '<div class="cmeta-row"><span>Scope 2 (LB)</span><strong>' + s2 + ' tCO₂e</strong></div>' +
-           '<div class="cmeta-row"><span>Scope 3 (Selected)</span><strong>' + s3 + ' tCO₂e</strong></div>' +
-           '<div class="cmeta-row"><span>Total Emissions</span><strong>' + total + ' tCO₂e</strong></div>' +
-           '<div class="cmeta-row"><span>Generated</span><strong>' + date + '</strong></div>' +
-           '<div class="cmeta-row"><span>Status</span><strong>Draft — For Review</strong></div>' +
-         '</div>' +
-       '</div>' +
-       '<div class="cfoot">Draft prepared with ReGenesis Impact. Emission factors: the ReGenesis Impact factor register (DESNZ/DEFRA 2024 conversion factors; national grid factors for Australia, Singapore, the UK and India; PCAF 2022) or the factors you entered, each listed in the audit trail with its source. Global warming potentials: IPCC AR6 GWP100. Not reviewed or assured: verify every figure with a qualified professional before any external use. · regenesisimpact.in</div>' +
-     '</div>' +
-     '<div class="page">' +
-       '<div class="hdr"><div><div class="hdr-logo">ReGenesis<span> Impact</span></div><div class="hdr-meta">' + org + ' · GHG Inventory · ' + period + '</div></div><div style="text-align:right"><div class="hdr-badge">GHG Protocol · IFRS S2</div><div class="hdr-meta">Generated ' + date + '</div></div></div>' +
-       '<div class="kpi-grid">' +
-         '<div class="kpi"><div class="kpi-val" style="color:#e05252">' + s1 + '</div><div class="kpi-unit">tCO₂e</div><div class="kpi-lbl">Scope 1 · Direct</div></div>' +
-         '<div class="kpi"><div class="kpi-val" style="color:#3cb9ff">' + s2 + '</div><div class="kpi-unit">tCO₂e</div><div class="kpi-lbl">Scope 2 · LB</div></div>' +
-         '<div class="kpi"><div class="kpi-val" style="color:#c084fc">' + s3 + '</div><div class="kpi-unit">tCO₂e</div><div class="kpi-lbl">Scope 3 · Indirect</div></div>' +
-         '<div class="kpi"><div class="kpi-val" style="color:#3cb9ff;font-size:.95rem">' + s2mkt + '</div><div class="kpi-unit">tCO₂e</div><div class="kpi-lbl">Scope 2 · Market-based</div></div>' +
-         '<div class="kpi"><div class="kpi-val" style="color:#888;font-size:.95rem">' + intens + '</div><div class="kpi-unit">tCO₂e / €mn</div><div class="kpi-lbl">Intensity</div></div>' +
-         '<div class="kpi kpi-total"><div class="kpi-val">' + total + '</div><div class="kpi-unit">tCO₂e</div><div class="kpi-lbl">Total Emissions</div></div>' +
-       '</div>' +
-       '<div class="sec"><div class="sec-hdr">AI-Generated Inventory Report</div><div class="content">' + el.innerHTML + '</div></div>' +
-       '<div class="refs">Methodology: GHG Protocol Corporate Standard (revised 2015) · IFRS S2 (2023) · Emission factors: the ReGenesis Impact factor register (DESNZ/DEFRA 2024 conversion factors; national grid factors for Australia, Singapore, the UK and India; PCAF 2022) or the factors you entered, each listed in the audit trail with its source. Global warming potentials: IPCC AR6 GWP100.</div>' +
-     '</div>' +
-   '</body></html>';
-   var blob = new Blob([html], {type:'text/html'});
-   var url = URL.createObjectURL(blob);
-   var w = window.open(url,'_blank');
-   if (w) w.onload = function(){ setTimeout(function(){ w.print(); URL.revokeObjectURL(url); },500); };
+   var dots   = P.scopes(r);
+   P.open(P.head(org + ' GHG inventory ' + period, org + ', GHG inventory ' + period + ', draft', true) +
+     P.cover({ status: 'Draft', title: org, sub: 'Greenhouse gas inventory, ' + period, wide: dots && dots.svg, pic: 'ghg',
+       facts: [['Total', n(r.total) + ' t CO₂e'], ['Scope 2, market-based', n(r.s2_mkt) + ' t CO₂e'], ['Sector', P.cap(sector)], ['Data quality', r.dq != null ? r.dq.toFixed(1) + ' of 5, where 1 is best' : ''], ['Generated', date], ['Status', 'Draft for review']],
+       note: (dots ? dots.key + ' ' : '') + 'Emission factors come from the ReGenesis Impact factor register or are the ones you entered; the evidence pack lists each with its source. This inventory has not been verified or assured. regenesisimpact.in' }) +
+     '<main class="sheet"><h1>GHG inventory</h1><p class="sub">' + P.esc(org) + ', ' + P.esc(period) + '</p>' +
+     P.figs([[n(r.s1), 'Scope 1, t CO₂e'], [n(r.s2), 'Scope 2, location-based, t CO₂e'], [n(r.s3), 'Scope 3, selected categories, t CO₂e'],
+       [n(r.total), 'Total, t CO₂e'], [n(r.s2_mkt), 'Scope 2, market-based, t CO₂e'], [intens, 'Intensity, t CO₂e per €mn']], 'three') +
+     '<div class="content">' + el.innerHTML + '</div>' +
+     '<p class="foot">Method: GHG Protocol Corporate Standard. The text above was drafted by an AI assistant from the figures entered. Check it before you use it.</p></main></body></html>');
  };
 
  // The export names the source of the factor actually applied, or says it is the user's own.
@@ -13117,111 +12954,20 @@ window.srExportPDF = function() {
   var btn = document.getElementById('sr-pdf-btn');
   if (btn) { btn.textContent = 'Preparing…'; btn.disabled = true; }
 
-  var org    = rgEsc(rptRaw('c-name') || rptRaw('gri-org-name') || 'Organisation');
-  var period = rgEsc(rptRaw('c-period') || 'Period to be completed');
+  var P = RGPaper;
+  var org    = rptRaw('c-name') || rptRaw('gri-org-name') || 'Organisation';
+  var period = rptRaw('c-period') || rptRaw('gri-period') || 'period to be completed';
   var fwMeta = (typeof _SR_FW_META !== 'undefined' && typeof _SR_FW !== 'undefined') ? (_SR_FW_META[_SR_FW] || {}) : {};
-  var fwLabel = fwMeta.name || 'Sustainability Report';
-  var fwColor = fwMeta.color || '#00a85a';
+  var fwLabel = fwMeta.name || 'Sustainability report';
   var date   = new Date().toLocaleDateString('en-GB', {year:'numeric',month:'long',day:'numeric'});
-
-  var coverPage = '<div class="cover-page">' +
-    '<div class="cover-accent"></div>' +
-    '<div class="cover-body">' +
-      '<div class="cover-logo">ReGenesis<span> Impact</span></div>' +
-      '<div class="cover-tagline">Sustainability Intelligence Platform</div>' +
-      '<div class="cover-divider"></div>' +
-      '<h1 class="cover-org">' + org + '</h1>' +
-      '<p class="cover-fw-label">' + fwLabel + '</p>' +
-      '<div class="cover-badge" style="background:' + fwColor + '">' + fwLabel + ' · ' + period + '</div>' +
-      '<div class="cover-meta">' +
-        '<div class="cover-meta-row"><span>Reporting Period</span><strong>' + period + '</strong></div>' +
-        '<div class="cover-meta-row"><span>Generated</span><strong>' + date + '</strong></div>' +
-        '<div class="cover-meta-row"><span>Prepared by</span><strong>The reporting entity, using ReGenesis Impact</strong></div>' +
-        '<div class="cover-meta-row"><span>Status</span><strong>Draft — For Review</strong></div>' +
-      '</div>' +
-    '</div>' +
-    '<div class="cover-footer">This draft was assembled by ReGenesis Impact from information entered by the preparer. All content should be reviewed and approved by a qualified sustainability professional before publication. ReGenesis Impact accepts no liability for regulatory compliance of final disclosures. · regenesisimpact.in</div>' +
-  '</div>';
-
-  var printStyles = '<style>' +
-    '@import url("' + new URL('fonts/geist.css', document.baseURI).href + '");' +
-    '*{box-sizing:border-box;margin:0;padding:0}' +
-    'body{background:#fff;color:#1a1a1a;font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:10pt;line-height:1.6}' +
-    '@page{size:A4 portrait;margin:0}' +
-    '@page:not(:first){margin:2cm 2cm 2.5cm}' +
-
-    /* Cover page */
-    '.cover-page{width:210mm;height:297mm;background:#030a06;color:#f0ede8;display:flex;flex-direction:column;page-break-after:always;position:relative;overflow:hidden}' +
-    '.cover-accent{position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(0,232,122,.25) 0%,transparent 70%);border-radius:50%}' +
-    '.cover-body{flex:1;padding:3.5cm 2.5cm;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}' +
-    '.cover-logo{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.8rem;font-weight:700;color:#00e87a;letter-spacing:-.02em}' +
-    '.cover-logo span{color:#f0ede8}' +
-    '.cover-tagline{font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,237,232,.4);margin-top:.3rem;margin-bottom:2cm}' +
-    '.cover-divider{width:60px;height:3px;background:#00e87a;margin-bottom:1.5cm}' +
-    '.cover-org{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:2.8rem;font-weight:700;color:#f0ede8;line-height:1.1;margin-bottom:.5rem}' +
-    '.cover-fw-label{font-size:1rem;color:rgba(240,237,232,.55);margin-bottom:1cm}' +
-    '.cover-badge{display:inline-block;color:#fff;padding:.4rem 1.1rem;border-radius:2rem;font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;font-size:.65rem;font-weight:500;letter-spacing:.08em;margin-bottom:1.5cm}' +
-    '.cover-meta{border-top:1px solid rgba(0,232,122,.2);padding-top:.75cm}' +
-    '.cover-meta-row{display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid rgba(240,237,232,.06);font-size:.8rem}' +
-    '.cover-meta-row span{color:rgba(240,237,232,.4)}' +
-    '.cover-meta-row strong{color:#f0ede8}' +
-    '.cover-footer{padding:1cm 2.5cm;font-size:.58rem;color:rgba(240,237,232,.25);line-height:1.5;border-top:1px solid rgba(0,232,122,.1);position:relative;z-index:1}' +
-
-    /* Report content */
-    '.rpt-page{padding:2cm;page-break-after:always}' +
-    '.rpt-header{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:1.2rem;border-bottom:3px solid #030a06;margin-bottom:2rem}' +
-    '.rpt-logo{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.3rem;font-weight:700;color:#030a06}' +
-    '.rpt-logo span{color:#00a85a}' +
-    '.rpt-meta{text-align:right}' +
-    '.rpt-badge{background:#030a06;color:#00e87a;padding:.2rem .65rem;border-radius:2rem;font-size:.6rem;font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;letter-spacing:.08em;display:inline-block;margin-bottom:.3rem}' +
-    '.rpt-meta p{font-size:.7rem;color:#888;line-height:1.4}' +
-    '.rpt-title{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:2rem;font-weight:700;color:#030a06;line-height:1.1;margin-bottom:.3rem}' +
-    '.rpt-sub{font-size:.85rem;color:#666;margin-bottom:2rem}' +
-    '.rpt-sec{margin-bottom:2rem}.rpt-sec-hdr{page-break-after:avoid}' +
-    '.rpt-sec-hdr{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.1rem;font-weight:700;color:#030a06;padding-bottom:.4rem;border-bottom:2px solid #00a85a;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}' +
-    '.rpt-sec-num{background:#030a06;color:#00e87a;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;flex-shrink:0}' +
-    '.rpt-para-ref{font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;font-size:.58rem;color:#aaa;margin-left:auto}' +
-    '.rpt-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:.8rem}' +
-    '.rpt-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8rem;margin-bottom:.8rem}' +
-    '.rpt-grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:.8rem;margin-bottom:.8rem}' +
-    '.rpt-metric{background:#f8f8f6;border:1px solid #e0dbd0;border-radius:.5rem;padding:.75rem;text-align:center}' +
-    '.rpt-metric-val{font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;font-size:1.1rem;font-weight:700;color:#030a06}' +
-    '.rpt-metric-label{font-size:.65rem;color:#888;margin-top:.2rem}' +
-    '.rpt-table{width:100%;border-collapse:collapse;font-size:.78rem;margin-bottom:.8rem;page-break-inside:avoid}' +
-    '.rpt-table th{background:#030a06;color:#00e87a;padding:.5rem .75rem;text-align:left;font-size:.62rem;letter-spacing:.05em;font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace}' +
-    '.rpt-table td{padding:.5rem .75rem;border-bottom:1px solid #e8e2d8;color:#333}' +
-    '.rpt-total{background:#e8f5ee;border:2px solid #00a85a;border-radius:.5rem;padding:1rem;text-align:center;margin-bottom:1rem}' +
-    '.rpt-total-val{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:2rem;font-weight:700;color:#030a06}' +
-    '.rpt-total-label{font-size:.8rem;color:#00a85a;font-weight:600}' +
-    '.rpt-gap{display:inline-block;padding:0 .35rem;border:1px dashed #7a4800;border-radius:.25rem;color:#7a4800;font-size:.68rem;font-weight:500}' +
-    '.rpt-table th.rpt-q{background:none;color:#333;font-family:inherit;font-size:.74rem;letter-spacing:0;font-weight:600;width:40%;vertical-align:top;border-bottom:1px solid #e8e2d8}' +
-    '.rpt-qa{page-break-inside:auto}.rpt-qa tr{page-break-inside:avoid}.rpt-qa td{vertical-align:top;overflow-wrap:anywhere}' +
-    '.rpt-ref{display:block;font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;font-size:.55rem;font-weight:400;color:#888}' +
-    '.rpt-note{margin:0 0 .8rem;padding:.6rem .8rem;background:#f5f2ec;border-radius:.5rem;font-size:.7rem;color:#444;line-height:1.5}' +
-    '.rpt-disclaimer{margin-top:2rem;padding:1rem;background:#f5f2ec;border-radius:.5rem;font-size:.7rem;color:#888;line-height:1.6;border-left:3px solid #00a85a}' +
-    '.tag{display:inline-block;background:rgba(0,168,90,.1);color:#005a30;border:1px solid rgba(0,168,90,.2);padding:.15rem .55rem;border-radius:2rem;font-size:.65rem;margin:.1rem}' +
-    '.tag.red{background:rgba(220,50,50,.07);color:#8b0000;border-color:rgba(220,50,50,.15)}' +
-    '.tag.amber{background:rgba(200,120,0,.08);color:#7a4800;border-color:rgba(200,120,0,.15)}' +
-    '.dbox{background:#fff;border:1px solid #e0dbd0;border-radius:.5rem;padding:.9rem;margin-top:.5rem}' +
-    '.dbox p{font-size:.78rem;color:#333;line-height:1.6}' +
-    'strong{font-weight:600}' +
-    'h3{font-size:.9rem;font-weight:700;margin-bottom:.5rem}' +
-  '</style>';
-
-  var fullHtml = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + org + ' — ' + fwLabel + ' ' + period + '</title>' +
-    printStyles + '</head><body>' +
-    coverPage +
-    '<div>' + rptEl.innerHTML + '</div>' +
-    '</body></html>';
-
-  var blob = new Blob([fullHtml], {type:'text/html'});
-  var url  = URL.createObjectURL(blob);
-  var win  = window.open(url, '_blank');
-  if (win) {
-    win.onload = function(){ setTimeout(function(){ win.print(); URL.revokeObjectURL(url); }, 600); };
-  }
+  var done   = rptEl.querySelector('.rpt-complete strong');
+  P.open(P.head(org + ', ' + fwLabel + ', ' + period, org + ', ' + fwLabel + ', draft', true) +
+    P.cover({ status: 'Draft', title: org, sub: fwLabel + ', ' + period, pic: 'issb',
+      facts: [['Reporting period', period], ['Generated', date], ['Filled in', done ? done.textContent.replace(/ items entered\.$/, ' items') : ''], ['Status', 'Draft for review']],
+      note: 'Assembled by ReGenesis Impact from what the preparer entered. Have a qualified sustainability professional review and approve it before publication. ReGenesis Impact accepts no liability for the regulatory compliance of the final disclosure. regenesisimpact.in' }) +
+    '<main class="sheet">' + rptEl.innerHTML + '</main></body></html>');
   setTimeout(function(){
-    if (btn) { btn.textContent = '⬇ Export PDF'; btn.disabled = false; }
+    if (btn) { btn.textContent = 'Export PDF'; btn.disabled = false; }
   }, 1500);
 };
 
@@ -13611,44 +13357,16 @@ window.issb_backToForm = function() {
  window.hideExport();
  var msgs = Array.from(document.querySelectorAll('.msg'));
  if (!msgs.length) { addMsg('ai', 'Nothing to export yet — ask a question first, then export the transcript.'); return; }
- var date = new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});
- var _es = '</' + 'style>'; var _eb = '</bo' + 'dy>';
- var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Ask ReGenesis Transcript</title><sty'+'le>' +
-   '@import url("' + new URL('fonts/geist.css', document.baseURI).href + '");' +
-   '*{box-sizing:border-box;margin:0;padding:0}' +
-   'body{background:#fff;font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;max-width:800px;margin:0 auto;padding:2.5cm 2cm;color:#1a1a1a;font-size:10.5pt;line-height:1.65}' +
-   '@page{size:A4;margin:2cm}' +
-   '.doc-hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2.5px solid #030a06;padding-bottom:.9rem;margin-bottom:1.5rem}' +
-   '.doc-logo{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.4rem;font-weight:700;color:#030a06}' +
-   '.doc-logo span{color:#00a85a}' +
-   '.doc-badge{background:#030a06;color:#00e87a;padding:.18rem .6rem;border-radius:2rem;font-size:.58rem;font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;letter-spacing:.07em;display:inline-block}' +
-   '.doc-meta{font-size:.68rem;color:#999;margin-top:.25rem;text-align:right}' +
-   '.doc-title{font-family:"Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.8rem;font-weight:700;color:#030a06;margin-bottom:.25rem}' +
-   '.doc-sub{font-size:.82rem;color:#888;margin-bottom:1.8rem}' +
-   '.msg{margin-bottom:1rem;padding:.85rem 1rem;border-radius:.45rem;page-break-inside:avoid}' +
-   '.ai{background:#f4faf6;border-left:4px solid #00a85a}' +
-   '.user{background:#f8f8f8;border-left:4px solid #ccc}' +
-   '.msg-role{font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}' +
-   '.ai .msg-role{color:#00a85a}' +
-   '.user .msg-role{color:#999}' +
-   '.msg-body{font-size:.88rem;line-height:1.7}' +
-   '.msg-body strong{font-weight:600;color:#030a06}' +
-   '.doc-foot{margin-top:2rem;padding-top:.75rem;border-top:1px solid #eee;font-size:.65rem;color:#bbb;font-family:"Geist Mono Variable",ui-monospace,Menlo,monospace;line-height:1.5}' +
- _es + '</'+'head>'+'<bo'+'dy>' +
- '<div class="doc-hdr"><div><div class="doc-logo">ReGenesis<span> Impact</span></div></div><div style="text-align:right"><div class="doc-badge">SAGE AI ADVISOR</div><div class="doc-meta">Generated ' + date + '</div></div></div>' +
- '<div class="doc-title">Ask ReGenesisy Session</div>' +
- '<div class="doc-sub">Sustainability advisory conversation — ' + msgs.length + ' exchanges · ReGenesis Impact Platform</div>';
+ var P = RGPaper, date = new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'}), asked = 0, out = '';
  msgs.forEach(function(m) {
-   var isAI = m.classList.contains('ai');
-   var bub = m.querySelector('.mbub');
+   var isAI = m.classList.contains('ai'), bub = m.querySelector('.mbub');
    if (!bub) return;
-   html += '<div class="msg ' + (isAI?'ai':'user') + '"><div class="msg-role">' + (isAI?'Ask ReGenesis':'You') + '</div><div class="msg-body">' + bub.innerHTML + '</div></div>';
+   if (!isAI) asked++;
+   out += '<div class="turn ' + (isAI ? 'a' : 'q') + '"><div class="who">' + (isAI ? 'Ask ReGenesis' : 'You') + '</div><div class="say">' + bub.innerHTML + '</div></div>';
  });
- html += '<div class="doc-foot">Generated by ReGenesis Impact Ask ReGenesis · regenesisimpact.in · This transcript is for internal use. All AI-generated guidance should be reviewed by a qualified sustainability professional before acting on it.</div>' + _eb + '</html>';
- var blob = new Blob([html], {type:'text/html'});
- var burl = URL.createObjectURL(blob);
- var w = window.open(burl, '_blank');
- if (w) { setTimeout(function(){ w.print(); URL.revokeObjectURL(burl); }, 600); }
+ P.open(P.head('Ask ReGenesis conversation', 'Ask ReGenesis, ' + date) +
+   P.mast({ status: 'Ask ReGenesis', title: 'Conversation', sub: asked + (asked === 1 ? ' question, ' : ' questions, ') + date, pic: 'trial' }) +
+   '<main class="sheet">' + out + '<p class="foot">Answers are written by an AI assistant from public frameworks and the ReGenesis knowledge base. They can be wrong. Check every cited source, and have a qualified professional verify anything you report.</p></main></body></html>');
  };
 
  // ── TOOLS functions ──────────────────────────────────────────
@@ -15014,7 +14732,7 @@ table.fx tr:hover td{background:rgba(var(--acc-rgb),.03)}
 .fx-src a{color:var(--acc);text-decoration:none;border-bottom:1px dotted rgba(var(--acc-rgb),.35)}
 .fx-src a:hover{color:var(--acc)}
 .fx-pub{display:block;color:var(--ink-2);font-size:.75rem}
-.fx-note{margin-top:.35rem;font-size:.75rem;color:var(--warn);line-height:1.5}
+.fx-note{margin-top:.35rem;font-size:.8125rem;color:var(--ink-2);line-height:1.5}
 .fx-applies{font-family:var(--font-ui);font-size:.75rem;color:var(--ink-2);line-height:1.6}
 .fx-empty{padding:2rem;text-align:center;color:var(--ink-2);font-size:.8rem}
 .fx-foot{margin-top:1.4rem;padding:1rem 1.2rem;border:1px solid rgba(var(--acc-rgb),.14);background:rgba(var(--bg-rgb),.6);font-size:.8125rem;color:var(--ink-2);line-height:1.7}
@@ -16069,28 +15787,15 @@ window.crGoRetire = function(holdingId) {
 window.crDownloadCert = function() {
   var c = window._crLastCert;
   if (!c) { rgToast('Retire credits first — the certificate is generated from the retirement', true); return; }
-  var e = function(v){ return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
-  var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Practice record ' + e(c.certId) + '</title>' +
-    '<style>body{font-family:system-ui,sans-serif;max-width:700px;margin:3rem auto;padding:2.5rem;border:2px solid #14171C;color:#14171C}' +
-    'h1{font-size:1.4rem;letter-spacing:-.01em;margin:0 0 .4rem}.warn{border:2px solid #70500B;color:#70500B;padding:.8rem 1rem;font-weight:600;margin:1rem 0 1.5rem}' +
-    '.k{color:#5b6068;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-top:1.1rem}' +
-    '.v{font-size:1.02rem;margin-top:.15rem}.foot{margin-top:2.5rem;font-size:.75rem;color:#5b6068;border-top:1px solid #ddd;padding-top:1rem}</style></head><body>' +
-    '<h1>Practice record: simulated carbon credit retirement</h1>' +
-    '<div class="warn">NOT A RETIREMENT CERTIFICATE. Produced by the ReGenesis Impact simulator. No credits were bought, held or retired, and this record must not be used as evidence in any disclosure, claim or filing.</div>' +
-    '<div class="k">Practice reference</div><div class="v">' + e(c.certId) + '</div>' +
-    '<div class="k">Organisation (as typed)</div><div class="v">' + e(c.org) + '</div>' +
-    '<div class="k">Illustrative project</div><div class="v">' + e(c.project) + '</div>' +
-    '<div class="k">Standard / vintage (illustrative)</div><div class="v">' + e(c.registry || '—') + ' · ' + e(c.vintage || '—') + '</div>' +
-    '<div class="k">Quantity</div><div class="v">' + e(c.amount.toLocaleString()) + ' tCO₂e</div>' +
-    '<div class="k">Scope it would be disclosed beside</div><div class="v">' + e(String(c.scope).toUpperCase()) + ' — reported separately, never netted</div>' +
-    '<div class="k">Date recorded</div><div class="v">' + e(c.date) + '</div>' +
-    '<div class="foot">For a real disclosure, retire credits in the issuing registry (for example Verra or Gold Standard) and keep the registry’s retirement record with serial numbers. IFRS S2 paragraph 36(e) and ESRS E1-7 require credits to be disclosed separately from gross emissions. regenesisimpact.in</div>' +
-    '</body></html>';
-  var blob = new Blob([html], { type: 'text/html' });
-  var url = URL.createObjectURL(blob);
-  var w = window.open(url, '_blank');
-  if (w) { setTimeout(function(){ w.print(); URL.revokeObjectURL(url); }, 500); }
-  else { rgToast('Popup blocked — allow popups to download the certificate', true); }
+  var P = RGPaper, row = function(k, v){ return '<tr><th>' + k + '</th><td>' + P.esc(v) + '</td></tr>'; };
+  P.open(P.head('Practice record ' + c.certId, 'Practice record, not a retirement certificate') +
+    P.mast({ status: 'Practice record', title: 'Simulated credit retirement', sub: 'No credits were bought, held or retired.', pic: 'credits' }) +
+    '<main class="sheet"><p class="warn" style="font-size:13pt;line-height:1.35;margin-bottom:7mm">This is not a retirement certificate. The ReGenesis Impact simulator produced it. Do not use it as evidence in any disclosure, claim or filing.</p><table>' +
+    row('Practice reference', c.certId) + row('Organisation, as typed', c.org) + row('Illustrative project', c.project) +
+    row('Standard and vintage, illustrative', (c.registry || '—') + ', ' + (c.vintage || '—')) + row('Quantity', c.amount.toLocaleString('en-GB') + ' t CO₂e') +
+    row('Scope it would be disclosed beside', String(c.scope).replace(/^s([123])$/i, 'Scope $1').replace(/^total$/i, 'Total inventory') + '. Reported separately, never netted.') + row('Date recorded', c.date) + '</table>' +
+    '<p class="foot">For a real disclosure, retire credits in the issuing registry (for example Verra or Gold Standard) and keep its retirement record with serial numbers. IFRS S2 paragraph 36(e) and ESRS E1-7 require credits to be disclosed separately from gross emissions.</p></main></body></html>',
+    function(){ rgToast('Popup blocked. Allow popups to download the record.', true); });
 };
 
 function crUpdateSidebarPosition() {
@@ -16650,38 +16355,24 @@ document.addEventListener('DOMContentLoaded', function(){
 <!-- ══════════════════════════════════════════════════ -->
 <!-- PURCHASE MODAL -->
 <!-- ══════════════════════════════════════════════════ -->
-<div id="buy-modal" role="dialog" aria-modal="true" aria-labelledby="buy-modal-badge" style="display:none;position:fixed;inset:0;z-index:9999;background:var(--scrim);backdrop-filter:blur(6px);align-items:center;justify-content:center">
-  <div style="background:var(--bg-1);border:1px solid rgba(var(--acc-rgb),.2);border-radius:var(--r-3);padding:2rem;max-width:460px;width:90%;position:relative;box-shadow:0 24px 60px rgba(var(--shadow-rgb),.6)">
-    <button onclick="document.getElementById('buy-modal').style.display='none'" aria-label="Close purchase dialog" style="position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--ink-2);font-size:1.2rem;cursor:pointer;line-height:1">✕</button>
-    <div id="buy-modal-badge" style="font-family:var(--font-ui);font-size:.75rem;color:var(--lime);margin-bottom:.6rem;">Purchase Credits</div>
-    <div id="buy-modal-name" style="font-size:1.1rem;font-weight:700;color:var(--cream);margin-bottom:.3rem"></div>
-    <div id="buy-modal-meta" style="font-size:.75rem;color:var(--ink-2);margin-bottom:1.25rem;font-family:var(--font-ui)"></div>
-    <div style="background:rgba(var(--acc-rgb),.04);border:1px solid rgba(var(--acc-rgb),.1);border-radius:var(--r-2);padding:.85rem 1rem;margin-bottom:1.25rem">
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;text-align:center">
-        <div><div id="buy-modal-price" style="font-size:1rem;font-weight:700;color:var(--lime);font-family:var(--font-ui)"></div><div style="font-size:.75rem;color:var(--ink-2);margin-top:.15rem">Price / unit</div></div>
-        <div><div id="buy-modal-avail" style="font-size:1rem;font-weight:700;color:var(--cream);font-family:var(--font-ui)"></div><div style="font-size:.75rem;color:var(--ink-2);margin-top:.15rem">Available</div></div>
-        <div><div id="buy-modal-total" style="font-size:1rem;font-weight:700;color:var(--warn);font-family:var(--font-ui)">€0</div><div style="font-size:.75rem;color:var(--ink-2);margin-top:.15rem">Order total</div></div>
-      </div>
-    </div>
-    <div style="margin-bottom:1rem">
-      <label for="buy-modal-qty" style="font-size:.75rem;color:var(--ink-2);display:block;margin-bottom:.4rem">Quantity (<span id="buy-modal-unit">tCO₂e</span>)</label>
-      <input id="buy-modal-qty" type="number" min="1" step="1" placeholder="Enter quantity..." oninput="crUpdateOrderTotal()" style="width:100%;background:rgba(var(--ink-rgb),.05);border:1px solid rgba(var(--acc-rgb),.2);border-radius:var(--r-2);padding:.7rem .9rem;color:var(--cream);font-size:.9rem;font-family:var(--font-ui);outline:none">
-    </div>
-    <div style="margin-bottom:1.25rem">
-      <label for="buy-modal-scope" style="font-size:.75rem;color:var(--ink-2);display:block;margin-bottom:.4rem">Offset against (scope)</label>
-      <select id="buy-modal-scope" style="width:100%;background:rgba(var(--ink-rgb),.05);border:1px solid rgba(var(--acc-rgb),.2);border-radius:var(--r-2);padding:.7rem .9rem;color:var(--cream);font-size:.85rem;font-family:var(--font-ui);outline:none">
-        <option value="s1">Scope 1 — Direct emissions</option>
-        <option value="s2">Scope 2 — Electricity & heat</option>
-        <option value="s3" selected>Scope 3 — Value chain</option>
+<div id="buy-modal" class="dlg-wrap" role="dialog" aria-modal="true" aria-labelledby="buy-modal-name" style="display:none">
+  <div class="dlg">
+    <button class="dlg-x" onclick="document.getElementById('buy-modal').style.display='none'" aria-label="Close practice purchase">✕</button>
+    <div id="buy-modal-name" class="dlg-t"></div>
+    <p class="dlg-s"><span id="buy-modal-meta"></span><span id="buy-modal-badge" hidden></span></p>
+    <dl class="dlg-n3"><div><dt>Price per unit</dt><dd id="buy-modal-price"></dd></div><div><dt>Available</dt><dd id="buy-modal-avail"></dd></div><div><dt>Total</dt><dd id="buy-modal-total">€0</dd></div></dl>
+    <label class="dlg-f"><span>Quantity (<span id="buy-modal-unit">tCO₂e</span>)</span><input id="buy-modal-qty" type="number" min="1" step="1" oninput="crUpdateOrderTotal()"></label>
+    <label class="dlg-f">Set against
+      <select id="buy-modal-scope">
+        <option value="s1">Scope 1, direct emissions</option>
+        <option value="s2">Scope 2, electricity and heat</option>
+        <option value="s3" selected>Scope 3, value chain</option>
         <option value="total">Total inventory</option>
-      </select>
-    </div>
-    <div id="buy-modal-err" style="display:none;font-size:.75rem;color:var(--crit-tx);margin-bottom:.75rem;padding:.5rem .75rem;background:rgba(var(--crit-rgb),.06);border-radius:var(--r-2)"></div>
-    <div style="display:flex;gap:.75rem">
-      <button onclick="document.getElementById('buy-modal').style.display='none'" style="flex:1;background:none;border:1px solid rgba(var(--ink-rgb),.12);color:var(--ink-2);padding:.75rem;border-radius:var(--r-1);cursor:pointer;font-size:.85rem">Cancel</button>
-      <button onclick="crConfirmBuy()" style="flex:2;background:var(--lime);color:var(--forest);border:none;padding:.75rem;border-radius:var(--r-1);cursor:pointer;font-size:.85rem;font-weight:700">Confirm Purchase</button>
-    </div>
-    <div style="text-align:center;margin-top:.85rem;font-size:.75rem;color:var(--ink-2)">Simulation only — no purchase is made and no payment is taken.</div>
+      </select></label>
+    <div id="buy-modal-err" class="dlg-err" role="alert" style="display:none"></div>
+    <div class="dlg-go"><button class="dlg-b" onclick="crConfirmBuy()">Record practice purchase</button>
+      <button class="dlg-l" onclick="document.getElementById('buy-modal').style.display='none'">Cancel</button></div>
+    <p class="dlg-n">This is a simulation. Nothing is bought and no payment is taken.</p>
   </div>
 </div>
 
@@ -16915,7 +16606,7 @@ document.addEventListener('DOMContentLoaded', function(){
     elWrap.innerHTML = '<div class="rg-cmdk-panel">' +
       '<input class="rg-cmdk-input" placeholder="Search tools, guides, actions…" aria-label="Search">' +
       '<div class="rg-cmdk-list" role="listbox"></div>' +
-      '<div class="rg-cmdk-hint"><span>↑↓ navigate</span><span>↵ open</span><span>esc close</span></div></div>';
+      '<div class="rg-cmdk-hint"><span>Arrow keys to move</span><span>Enter to open</span><span>Esc to close</span></div></div>';
     document.body.appendChild(elWrap);
     elInput = elWrap.querySelector('input');
     elList = elWrap.querySelector('.rg-cmdk-list');
@@ -17110,5 +16801,6 @@ document.addEventListener('DOMContentLoaded', function(){
 <script src="scripts/dots.js" defer></script>
 <script src="scripts/home.js" defer></script>
 <script src="scripts/tools.js" defer></script>
+<script src="scripts/paper.js" defer></script>
 </body>
 </html>
