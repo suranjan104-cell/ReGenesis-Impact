@@ -72,7 +72,7 @@ export function AssignMetricModal({ companyId, onClose, onDone }: {
           </div>
           <div style={{ maxHeight: 340, overflowY: 'auto', display: 'grid', gap: 6 }}>
             {results.length === 0 && (
-              <p style={{ color: 'var(--text-faint)', fontSize: '0.8rem', padding: '1rem', textAlign: 'center' }}>
+              <p style={{ color: 'var(--text-faint)', fontSize: '0.9375rem', padding: '1rem', textAlign: 'center' }}>
                 No unassigned metrics match. Try a different search, or create a custom metric from the Metrics page.
               </p>
             )}
@@ -82,12 +82,12 @@ export function AssignMetricModal({ companyId, onClose, onDone }: {
                   textAlign: 'left', background: 'rgba(var(--accent-rgb),.03)', border: '1px solid var(--border)',
                   borderRadius: 'var(--radius-sm)', padding: '0.65rem 0.85rem', cursor: 'pointer', color: 'var(--text)',
                 }}>
-                <div style={{ fontWeight: 600, fontSize: '0.82rem' }}>{m.name}</div>
-                <div style={{ fontSize: '0.66rem', color: 'var(--text-faint)', fontFamily: 'var(--font-mono)', marginTop: 2 }}>
+                <div style={{ fontWeight: 600, fontSize: '0.9375rem' }}>{m.name}</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--text-faint)', marginTop: 2 }}>
                   {m.irisRef ? `IRIS+ ${m.irisRef}` : 'Custom'} · {m.unit}
                   {m.sdgs.length > 0 && ` · SDG ${m.sdgs.join(', ')}`}
                 </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)', marginTop: 3 }}>{m.definition}</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--text-dim)', marginTop: 3 }}>{m.definition}</div>
               </button>
             ))}
           </div>
@@ -95,11 +95,11 @@ export function AssignMetricModal({ companyId, onClose, onDone }: {
       ) : (
         <>
           <div style={{ background: 'rgba(var(--accent-rgb),.05)', border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)', padding: '0.7rem 0.9rem', marginBottom: '1rem' }}>
-            <div style={{ fontWeight: 600, fontSize: '0.84rem' }}>{selected.name}</div>
-            <div style={{ fontSize: '0.66rem', color: 'var(--text-faint)', fontFamily: 'var(--font-mono)' }}>
+            <div style={{ fontWeight: 600, fontSize: '0.9375rem' }}>{selected.name}</div>
+            <div style={{ fontSize: '0.875rem', color: 'var(--text-faint)', }}>
               {selected.irisRef ? `IRIS+ ${selected.irisRef}` : 'Custom'} · {selected.unit}
             </div>
-            <button className="btn btn-subtle btn-sm" style={{ marginTop: 6 }} onClick={() => setMetricId('')}>← Choose different metric</button>
+            <button className="btn btn-subtle btn-sm" style={{ marginTop: 6 }} onClick={() => setMetricId('')}>Choose different metric</button>
           </div>
 
           <div className="form-grid">
@@ -137,7 +137,7 @@ export function AssignMetricModal({ companyId, onClose, onDone }: {
           <Field label="ABC classification" help="How would you class this company's impact via this metric? A = avoids harm, B = benefits stakeholders, C = contributes to solutions.">
             <div style={{ display: 'grid', gap: 6 }}>
               {ABC_CLASSES.map(c => (
-                <label key={c.key} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: '0.78rem', cursor: 'pointer' }}>
+                <label key={c.key} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: '0.9375rem', cursor: 'pointer' }}>
                   <input type="radio" name="abc" checked={abc === c.key} onChange={() => setAbc(c.key)} style={{ marginTop: 3 }} />
                   <span><strong>{c.label}</strong> <Tip text={c.help} /></span>
                 </label>

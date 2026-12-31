@@ -128,7 +128,7 @@ export default function SettingsPage() {
             </div>
           </Field>
           <details style={{ marginTop: 10 }}>
-            <summary style={{ cursor: 'pointer', fontSize: '0.8rem', color: 'var(--text-dim)' }}>Theory of Change</summary>
+            <summary style={{ cursor: 'pointer', fontSize: '0.9375rem', color: 'var(--text-dim)' }}>Theory of Change</summary>
             {TOC_LABELS.map(t => (
               <Field key={t.key} label={t.label}>
                 <textarea className="field-textarea" rows={2} value={fund.theoryOfChange[t.key]}
@@ -140,7 +140,7 @@ export default function SettingsPage() {
             ))}
           </details>
           <button className="btn btn-ghost btn-sm" style={{ marginTop: 10 }} onClick={() => nav('/onboarding')}>
-            Re-run onboarding wizard →
+            Re-run onboarding wizard
           </button>
         </div>
       )}
@@ -149,7 +149,7 @@ export default function SettingsPage() {
         <div className="card-title">Demo data</div>
         {data.isDemo ? (
           <>
-            <p style={{ fontSize: '0.8rem', color: 'var(--text-dim)', marginBottom: 12 }}>
+            <p style={{ fontSize: '0.9375rem', color: 'var(--text-dim)', marginBottom: 12 }}>
               You're currently using the demo dataset. Clearing it removes the fictional fund, companies and data so you can start with your own.
             </p>
             <button className="btn btn-danger" onClick={() => { reset(); nav('/onboarding') }}>
@@ -158,7 +158,7 @@ export default function SettingsPage() {
           </>
         ) : (
           <>
-            <p style={{ fontSize: '0.8rem', color: 'var(--text-dim)', marginBottom: 12 }}>
+            <p style={{ fontSize: '0.9375rem', color: 'var(--text-dim)', marginBottom: 12 }}>
               Load a realistic fictional portfolio (8 companies, 2 years of quarterly data) to explore every feature.
               <strong> This replaces your current data.</strong>
             </p>
@@ -174,8 +174,8 @@ export default function SettingsPage() {
 
       <div className="card">
         <div className="card-title">Data management</div>
-        <p style={{ fontSize: '0.8rem', color: 'var(--text-dim)', marginBottom: 12 }}>
-          All data lives in your browser (localStorage) in this Phase 1 release — nothing is sent to a server.
+        <p style={{ fontSize: '0.9375rem', color: 'var(--text-dim)', marginBottom: 12 }}>
+          Everything you enter stays in this browser. Nothing is sent to a server.
           Export everything as a JSON backup, or wipe it completely.
         </p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -187,8 +187,8 @@ export default function SettingsPage() {
             a.click()
             URL.revokeObjectURL(a.href)
             showToast('Backup downloaded')
-          }}>⬇ Download backup (JSON)</button>
-          <button className="btn btn-ghost" onClick={() => restoreInput.current?.click()}>⬆ Restore from backup</button>
+          }}>Download backup (JSON)</button>
+          <button className="btn btn-ghost" onClick={() => restoreInput.current?.click()}>Restore from backup</button>
           <input ref={restoreInput} type="file" accept=".json,application/json" style={{ display: 'none' }}
             onChange={e => {
               const f = e.target.files?.[0]
@@ -203,7 +203,7 @@ export default function SettingsPage() {
         <div className="modal-scrim" onClick={e => { if (e.target === e.currentTarget) setConfirmDemo(false) }}>
           <div className="modal" role="alertdialog" aria-modal="true" aria-label="Confirm demo data">
             <div className="modal-title">Replace your data with the demo?</div>
-            <p style={{ fontSize: '0.82rem', color: 'var(--text-dim)' }}>
+            <p style={{ fontSize: '0.9375rem', color: 'var(--text-dim)' }}>
               This replaces your fund profile, {data.companies.length} companies and {data.dataPoints.length} data
               points with a fictional portfolio. Download a backup first if you might want this data back.
             </p>
@@ -221,7 +221,7 @@ export default function SettingsPage() {
         <div className="modal-scrim" onClick={e => { if (e.target === e.currentTarget) setConfirmReset(false) }}>
           <div className="modal" role="alertdialog" aria-modal="true" aria-label="Confirm erase">
             <div className="modal-title">Erase everything?</div>
-            <p style={{ fontSize: '0.82rem', color: 'var(--text-dim)' }}>
+            <p style={{ fontSize: '0.9375rem', color: 'var(--text-dim)' }}>
               This permanently deletes your fund profile, all {data.companies.length} companies,{' '}
               {data.assignments.length} metric assignments and {data.dataPoints.length} data points from this browser.
               Download a backup first if you might want this data back.

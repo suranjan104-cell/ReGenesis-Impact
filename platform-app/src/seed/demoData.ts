@@ -1,14 +1,11 @@
 import type {
   Company, DataPoint, MetricAssignment, PlatformData,
 } from '../domain/types'
+import { recentPeriods } from '../domain/periods'
 
-// Deterministic demo dataset: 1 fund, 8 companies, 8 quarters (2024–2025),
-// mixed data quality, a few gaps — so dashboards feel alive on first open.
-
-const Q_PERIODS = [
-  '2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4',
-  '2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4',
-]
+// The example fund: 8 companies and the last 8 complete quarters, counted back
+// from today so its figures never go stale. Mixed data quality and a few gaps
+// on purpose, because the gaps are what the app is for.
 
 interface SeedCompany {
   c: Omit<Company, 'createdAt'>
@@ -16,7 +13,7 @@ interface SeedCompany {
     metricId: string
     baseline: number
     target: number
-    start: number          // value at 2024-Q1
+    start: number          // value in the first quarter
     growth: number         // multiplicative growth per quarter
     quality: ('m' | 'e')[] // per-quarter quality pattern, cycled
     skip?: number[]        // quarter indexes with missing data
@@ -76,7 +73,7 @@ const SEED: SeedCompany[] = [
     },
     metrics: [
       { metricId: 'PI2822W', baseline: 5000, target: 80000, start: 9000, growth: 1.17, quality: ['e', 'm'] },
-      { metricId: 'PI7059', baseline: 1200, target: 20000, start: 2100, growth: 1.18, quality: ['e'], skip: [5, 6, 7] },
+      { metricId: 'PI7059', baseline: 1200, target: 20000, start: 2100, growth: 1.18, quality: ['e'], skip: [0, 1, 2, 3, 4, 5, 6, 7] },
     ],
   },
   {
@@ -90,7 +87,7 @@ const SEED: SeedCompany[] = [
     metrics: [
       { metricId: 'PI2389', baseline: 30000, target: 400000, start: 52000, growth: 1.2, quality: ['m'] },
       { metricId: 'PI8372', baseline: 6000, target: 120000, start: 11000, growth: 1.21, quality: ['m', 'm', 'm', 'e'] },
-      { metricId: 'PI9596', baseline: 0, target: 25, start: 5, growth: 1.15, quality: ['e'], skip: [1, 3] },
+      { metricId: 'PI9596', baseline: 0, target: 25, start: 5, growth: 1.15, quality: ['e'], skip: [0, 1, 2, 3, 4, 5, 6, 7] },
     ],
   },
   {
@@ -141,6 +138,8 @@ export function buildDemoData(): PlatformData {
   const companies: Company[] = []
   const assignments: MetricAssignment[] = []
   const dataPoints: DataPoint[] = []
+  const quarters = recentPeriods('quarterly', 8)
+  const targetYear = new Date().getFullYear() + 1
 
   for (const seed of SEED) {
     companies.push({ ...seed.c, createdAt: now })
@@ -152,13 +151,13 @@ export function buildDemoData(): PlatformData {
         metricId: m.metricId,
         baseline: m.baseline,
         target: m.target,
-        targetYear: 2027,
+        targetYear,
         frequency: 'quarterly',
         impDimensions: ['what', 'who', 'how_much'],
         abcClass: mi === 0 ? 'C' : 'B',
         createdAt: now,
       })
-      Q_PERIODS.forEach((period, qi) => {
+      quarters.forEach((period, qi) => {
         if (m.skip?.includes(qi)) return
         const value = Math.round(m.start * Math.pow(m.growth, qi) * 100) / 100
         const q = m.quality[qi % m.quality.length]

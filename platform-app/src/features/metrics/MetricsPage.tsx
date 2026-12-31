@@ -31,7 +31,7 @@ export default function MetricsPage() {
     <>
       <div className="page-head page-head-row">
         <div>
-          <h1 className="page-title">Metrics Catalog</h1>
+          <h1 className="page-title">Metrics</h1>
           <p className="page-sub">
             {METRICS_CATALOG.length} standard metrics aligned to the IRIS+ taxonomy, plus your own.
             Assign them to companies from each company's page.
@@ -50,7 +50,7 @@ export default function MetricsPage() {
       </div>
 
       {results.length === 0 ? (
-        <EmptyState icon="◎" title="No metrics match"
+        <EmptyState title="No metrics match"
           sub="Try a different search term, or create a custom metric for what you need to measure."
           action={<button className="btn btn-primary" onClick={() => setCreating(true)}>+ Create custom metric</button>} />
       ) : (
@@ -59,15 +59,15 @@ export default function MetricsPage() {
             <div key={m.id} className="card" style={{ padding: '0.85rem 1.1rem', margin: 0 }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, flexWrap: 'wrap' }}>
                 <div style={{ flex: 1, minWidth: 240 }}>
-                  <div style={{ fontWeight: 600, fontSize: '0.86rem' }}>
+                  <div style={{ fontWeight: 600, fontSize: '0.9375rem' }}>
                     {m.name}
                     {m.custom && <span className="tag cyan" style={{ marginLeft: 8 }}>Custom</span>}
                   </div>
-                  <div style={{ fontSize: '0.66rem', color: 'var(--text-faint)', fontFamily: 'var(--font-mono)', margin: '3px 0' }}>
+                  <div style={{ fontSize: '0.875rem', color: 'var(--text-faint)', margin: '3px 0' }}>
                     {m.irisRef ? `IRIS+ ${m.irisRef}` : m.id} · {m.unit} · {THEMES.find(t => t.key === m.theme)?.label}
                     {m.sdgTargets.length > 0 && ` · targets ${m.sdgTargets.join(', ')}`}
                   </div>
-                  <p style={{ fontSize: '0.76rem', color: 'var(--text-dim)', lineHeight: 1.5 }}>{m.definition}</p>
+                  <p style={{ fontSize: '0.9375rem', color: 'var(--text-dim)', lineHeight: 1.5 }}>{m.definition}</p>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
                   <div style={{ display: 'flex', gap: 3 }}>

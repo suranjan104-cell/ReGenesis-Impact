@@ -20,7 +20,11 @@ export function downloadCsv(filename: string, rows: (string | number | null)[][]
 
 /** Serialize an inline SVG element to a PNG download. */
 export function downloadSvgAsPng(svg: SVGSVGElement, filename: string, scale = 2) {
+  // A standalone image cannot see the page's custom properties, so every
+  // colour and font is written out as its computed value first.
+  const css = getComputedStyle(document.documentElement)
   const xml = new XMLSerializer().serializeToString(svg)
+    .replace(/var\((--[\w-]+)\)/g, (_, name: string) => css.getPropertyValue(name).trim().replace(/"/g, "'"))
   const svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' })
   const url = URL.createObjectURL(svgBlob)
   const img = new Image()
@@ -33,7 +37,7 @@ export function downloadSvgAsPng(svg: SVGSVGElement, filename: string, scale = 2
     canvas.height = h
     const ctx = canvas.getContext('2d')
     if (!ctx) return
-    ctx.fillStyle = '#020806'
+    ctx.fillStyle = css.getPropertyValue('--paper').trim() || '#FFFFFF'
     ctx.fillRect(0, 0, w, h)
     ctx.drawImage(img, 0, 0, w, h)
     URL.revokeObjectURL(url)
@@ -49,10 +53,8 @@ export function downloadSvgAsPng(svg: SVGSVGElement, filename: string, scale = 2
   img.src = url
 }
 
-/** Score → traffic-light color used across heat maps, tables and charts. */
-export function scoreColor(score: number | null): string {
-  if (score == null) return 'rgba(240,237,232,.15)'
-  if (score >= 70) return '#00e87a'
-  if (score >= 40) return '#ffb547'
-  return '#ff5a3c'
+/** A score below 40 is drawn in red; any other score is ink. */
+export function scoreColor(score: number | null, mark = false): string {
+  if (score != null && score < 40) return mark ? 'var(--heat)' : 'var(--heat-tx)'
+  return mark ? 'var(--series)' : 'var(--ink)'
 }
