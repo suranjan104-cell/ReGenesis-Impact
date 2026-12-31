@@ -32,4 +32,5 @@ try {
   await run('--run-all-compositor-stages-before-draw', '--no-pdf-header-footer', '--generate-pdf-document-outline', `--print-to-pdf=${out}`);
 } finally { await srv.close(); }
 console.log(`${report.warn.length ? '✗' : '✓'} research/${slug}.pdf: ${report.pages} pages, ${(statSync(out).size / 1024).toFixed(0)} KB. Fill ${report.fill.join(' ')}`);
+if (readFileSync(out).includes('http://127.0.0.1')) report.warn.push('a link in the PDF points at this machine');
 if (report.warn.length) { console.error('  ' + report.warn.join('\n  ')); process.exit(1); }

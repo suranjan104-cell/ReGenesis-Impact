@@ -75,8 +75,15 @@
   }
   out.prepend(cov);
   if (cov.querySelector('.cf').getBoundingClientRect().bottom > cov.getBoundingClientRect().bottom - 30) warn.push('cover overflow');
-  const bak = el('section', 'pg bak', `<div class="in2"><div></div><div><h2>Every number opens.</h2><p>Read this briefing online, with every source linked:<br><b>regenesisimpact.in/research/${P.slug}.html</b></p><p>Build your own inventory and evidence pack, free and in your browser: <b>regenesisimpact.in</b></p></div><p class="sm">Educational analysis, not investment, legal or assurance advice. Figures are as published by each source on the date given. Corrections: info@regenesisimpact.in</p></div>`);
+  const SITE = 'https://regenesisimpact.in';
+  const bak = el('section', 'pg bak', `<div class="in2"><div></div><div><h2>Every number opens.</h2><p>Read this briefing online, with every source linked:<br><b><a href="${SITE}/research/${P.slug}.html">regenesisimpact.in/research/${P.slug}.html</a></b></p><p>Build your own inventory and evidence pack, free and in your browser: <b><a href="${SITE}/">regenesisimpact.in</a></b></p></div><p class="sm">Educational analysis, not investment, legal or assurance advice. Figures are as published by each source on the date given. Corrections: <a href="mailto:info@regenesisimpact.in">info@regenesisimpact.in</a></p></div>`);
   bak.querySelector('.in2 > div').append(brand.cloneNode(true)); out.append(bak);
   document.title = `${P.title} | ReGenesis Impact`;
+  // A relative link would keep the address of the machine that printed it.
+  document.querySelectorAll('a[href]').forEach(a => {
+    if (a.getAttribute('href').startsWith('#')) return;
+    if (a.origin === location.origin) a.href = SITE + a.pathname + a.search + a.hash;
+    if (!/^(https:|mailto:)/.test(a.href)) warn.push('not a public link: ' + a.href);
+  });
   document.documentElement.dataset.report = JSON.stringify({ pages: out.children.length, warn, fill: sheets.map(s => { const g = s.querySelector('.pgb'), r = g.getBoundingClientRect(); let m = r.top; for (const c of g.children) m = Math.max(m, c.getBoundingClientRect().bottom); return Math.round((m - r.top) / r.height * 100); }) });
 })();

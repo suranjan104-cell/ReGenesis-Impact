@@ -115,6 +115,10 @@ for (const [from, to, title] of cards) {
 for (const f of readdirSync(join(ROOT, 'research')).filter(f => f.endsWith('.html') && f !== 'index.html' && !/http-equiv="refresh"/.test(read(`research/${f}`))))
   if (!cards.some(c => c[0] === 'research/index.html' && c[1] === `research/${f}`)) fail.push(`research/index.html: no card for research/${f}`);
 
+/* The first five briefing PDFs shipped with links to the build machine. */
+for (const f of readdirSync(join(ROOT, 'research')).filter(f => f.endsWith('.pdf')))
+  if (/https?:\/\/(127\.0\.0\.1|localhost)/.test(readFileSync(join(ROOT, 'research', f), 'latin1'))) fail.push(`research/${f}: links to the machine that built it — rerun seo/build-briefing-pdf.mjs`);
+
 // ── crawler directives ────────────────────────────────────────────────
 const robots = read('robots.txt');
 if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) fail.push('robots.txt: no sitemap reference');
