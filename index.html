@@ -1233,29 +1233,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
    someone generates a report — so the contrast gate never saw it. It has its
    own ink now. */
 .rpt-wrap{max-width:900px;margin:0 auto;padding:3.5rem 3rem}
-.rpt-header{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:1.75rem;border-bottom:2px solid var(--pa-rule);margin-bottom:2.5rem}
-.rpt-logo{font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--pa-rule)}
-.rpt-logo span{color:var(--pa-acc)}
-.rpt-meta{text-align:right}
-.rpt-badge{background:var(--pa-rule);color:var(--pa-bg);padding:.25rem .75rem;border-radius:var(--r-1);font-size:.65rem;font-family:var(--font-mono);letter-spacing:.1em;display:inline-block;margin-bottom:.4rem}
-.rpt-meta p{font-size:.75rem;color:var(--pa-ink-1);line-height:1.5}
-.rpt-title{font-family:var(--font-display);font-size:2.4rem;font-weight:700;color:var(--pa-ink-0);line-height:1.1;margin-bottom:.4rem}
-.rpt-sub{font-size:.95rem;color:var(--pa-ink-1);margin-bottom:2.5rem}
-.rpt-sec{margin-bottom:2.75rem}
-.rpt-sec-hdr{font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--pa-ink-0);padding-bottom:.5rem;border-bottom:2px solid var(--pa-acc);margin-bottom:1.25rem;display:flex;align-items:center;gap:.65rem}
-.rpt-sec-num{background:var(--pa-rule);color:var(--pa-bg);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-family:var(--font-mono);flex-shrink:0}
-.rpt-para-ref{font-family:var(--font-mono);font-size:.6rem;color:var(--pa-ink-2);margin-left:auto}
-.rpt-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1rem}
-.rpt-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1rem}
-.rpt-grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:.9rem;margin-bottom:1rem}
-.rf label{font-size:.65rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--pa-ink-2);display:block;margin-bottom:.2rem}
-.rf p{font-size:.85rem;color:var(--pa-ink-0);line-height:1.5}
-.rpt-metric{background:var(--pa-bg-2);border:1px solid var(--pa-line);border-radius:var(--r-2);padding:1.1rem;text-align:center}
-.rpt-metric-val{font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:var(--pa-ink-0);line-height:1;font-variant-numeric:tabular-nums}
-.rpt-metric-label{font-size:.68rem;color:var(--pa-ink-1);margin-top:.2rem;line-height:1.3}
-.rpt-total{background:var(--pa-bg-2);border:2px solid var(--pa-acc);border-radius:var(--r-2);padding:1.25rem;text-align:center;margin:1rem 0}
-.rpt-total-val{font-family:var(--font-display);font-size:2.5rem;font-weight:700;color:var(--pa-ink-0);font-variant-numeric:tabular-nums}
-.rpt-total-label{font-size:.85rem;color:var(--pa-acc);font-weight:600;margin-top:.2rem}
 /* .tag is a generic name and the app uses it too — in the homepage footer, on
    the FY2026 route options, on assurance flags. The paper version is scoped to
    the sheet; unscoped, it painted a cream chip onto the dark pages. */
@@ -1264,39 +1241,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
   font-size:.7rem;font-weight:500;margin:.15rem}
 .tag.red{background:rgba(var(--crit-rgb),.10);color:var(--crit-tx);border-color:rgba(var(--crit-rgb),.3)}
 .tag.amber{background:rgba(var(--warn-rgb),.10);color:var(--warn);border-color:rgba(var(--warn-rgb),.3)}
-#rpt .tag{background:var(--pa-bg-2);color:var(--pa-acc);border-color:var(--pa-line)}
-#rpt .tag.red{color:var(--pa-crit)}
-#rpt .tag.amber{color:var(--pa-warn)}
-.rpt-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-bottom:1rem}
-.rpt-table th{background:var(--pa-rule);color:var(--pa-bg);padding:.6rem .9rem;text-align:left;font-size:.68rem;letter-spacing:.05em;font-family:var(--font-mono)}
-.rpt-table td{padding:.6rem .9rem;border-bottom:1px solid var(--pa-line);color:var(--pa-ink-0)}
-.rpt-table tr:hover td{background:var(--pa-bg-2)}
-.dbox{background:var(--pa-bg-2);border:1px solid var(--pa-line);border-radius:var(--r-2);padding:1.1rem;margin-top:.75rem}
-.dbox p{font-size:.83rem;color:var(--pa-ink-0);line-height:1.65}
-.rpt-gap{display:inline-block;padding:.05rem .45rem;border:1px dashed var(--pa-warn);border-radius:var(--r-1);color:var(--pa-warn);font-family:var(--font-ui);font-size:.72rem;font-weight:500;line-height:1.5}
-.rpt-table th.rpt-q{background:none;color:var(--pa-ink-1);font-family:var(--font-ui);font-size:.8rem;font-weight:600;letter-spacing:0;width:40%;vertical-align:top;border-bottom:1px solid var(--pa-line)}
-.rpt-qa td{vertical-align:top;overflow-wrap:anywhere}
-.rpt-ref{display:block;margin-top:.15rem;font-family:var(--font-mono);font-size:.62rem;font-weight:400;color:var(--pa-ink-2)}
-.rpt-note{margin:0 0 1rem;padding:.8rem 1rem;background:var(--pa-bg-2);border-radius:var(--r-2);font-size:.78rem;line-height:1.55;color:var(--pa-ink-1)}
-.rpt-complete{margin-bottom:1.75rem;border-left:3px solid var(--pa-warn)}
-.rpt-disclaimer{margin-top:2.5rem;padding:1.25rem;background:var(--pa-bg-2);border-radius:var(--r-2);font-size:.75rem;color:var(--pa-ink-1);line-height:1.6;border-left:3px solid var(--pa-acc)}
 @media print{
-  .rpt-actions,nav,.sidebar,#sr-landing,.sr-fw-badge{display:none!important}
+  .rpt-actions,nav,.sidebar,#sr-landing,.sr-fw-badge,.tm-do,.tm-prog,.tool-actions,.sage-fab,footer{display:none!important}
   body::before{display:none}
-  body{background:var(--pa-bg)!important}
-  #rpt{display:block!important}
-  #rpt.on{display:block!important}
-  .rpt-wrap{max-width:100%;padding:1.5cm 2cm;margin:0}
-  .rpt-page{page-break-after:always}
-  .rpt-sec-hdr{page-break-after:avoid}
-  .rpt-qa tr{page-break-inside:avoid}
-  .rpt-table{page-break-inside:avoid;font-size:.75rem}
-  .rpt-grid,.rpt-grid3,.rpt-grid4{grid-template-columns:1fr 1fr;page-break-inside:avoid}
-  .rpt-metric{border:1px solid var(--pa-line)!important;background:var(--pa-bg-2)!important}
-  @page{size:A4 portrait;margin:2cm 2cm 2.5cm;@bottom-center{content:'Page ' counter(page) ' of ' counter(pages)}}
-  h1,h2,h3{page-break-after:avoid}
-  .rpt-disclaimer{page-break-before:avoid}
-  .rpt-total{border:2px solid var(--pa-acc)!important;background:var(--pa-bg-2)!important}
+  @page{size:A4 portrait;margin:16mm 18mm 18mm}
+  h1,h2,h3{break-after:avoid}
 }
 @media(max-width:768px){.app{grid-template-columns:1fr}.sidebar{display:none}.main{padding:1.5rem}.grid2,.grid3,.grid4,.scope-row,.check-grid{grid-template-columns:1fr}#rpt .rpt-wrap{padding:2rem 1rem}.rpt-grid,.rpt-grid3,.rpt-grid4{grid-template-columns:1fr}}
 
@@ -2411,9 +2360,9 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
     <li><button onclick="rgCmdkOpen()" id="nb-cmdk" title="Search everything (Ctrl+K)">Search<span class="nav-kbd">Ctrl K</span></button></li>
     <li><button onclick="showPage('advisor')" id="nb-advisor">Ask ReGenesis</button></li>
     <li id="nav-user-wrap" style="display:none;align-items:center;gap:0.5rem">
-      <button onclick="showPage('dashboard')" style="background:rgba(var(--acc-rgb),0.12);border:1px solid rgba(var(--acc-rgb),0.3);color:var(--acc);padding:0.3rem 0.75rem;border-radius:var(--r-1);font-size:.75rem;cursor:pointer;font-family:var(--font-ui)">Dashboard</button>
-      <span id="nav-user-email" style="font-size:.75rem;color:var(--acc);font-family:var(--font-ui);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
-      <button onclick="authSignOut()" style="background:rgba(var(--crit-rgb),0.15);border:1px solid rgba(var(--crit-rgb),0.3);color:var(--crit-tx);padding:0.3rem 0.75rem;border-radius:var(--r-1);font-size:.75rem;cursor:pointer;font-family:var(--font-ui)">Sign Out</button>
+      <button onclick="showPage('dashboard')" style="background:rgba(var(--acc-rgb),0.12);border:1px solid rgba(var(--acc-rgb),0.3);color:var(--ink-0);padding:0.3rem 0.75rem;border-radius:var(--r-1);font-size:.75rem;cursor:pointer;font-family:var(--font-ui)">Dashboard</button>
+      <span id="nav-user-email" style="font-size:.75rem;color:var(--ink-0);font-family:var(--font-ui);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+      <button onclick="authSignOut()" style="background:rgba(var(--crit-rgb),0.15);border:1px solid rgba(var(--crit-rgb),0.3);color:var(--ink-0);padding:0.3rem 0.75rem;border-radius:var(--r-1);font-size:.75rem;cursor:pointer;font-family:var(--font-ui)">Sign Out</button>
     </li>
     <li id="nav-login-wrap"><button onclick="requireLogin('home')" class="nav-cta">Sign in</button></li>
   </ul>
@@ -2456,7 +2405,7 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
   <button onclick="closeMobileMenu();rgCmdkOpen()">Search everything</button>
   <div class="mob-section">Account</div>
   <button id="mob-dashboard" style="display:none" onclick="closeMobileMenu();showPage('dashboard')">My dashboard</button>
-  <button id="mob-signout" style="display:none;color:var(--crit-tx)" onclick="closeMobileMenu();authSignOut()">Sign out</button>
+  <button id="mob-signout" style="display:none;color:var(--ink-0)" onclick="closeMobileMenu();authSignOut()">Sign out</button>
   <button id="mob-signin" onclick="closeMobileMenu();requireLogin('home')">Sign in</button>
   <button class="mob-cta" id="mob-cta-lead" onclick="closeMobileMenu();openLeadModal('mobile_cta')">Get early access</button>
 </div>
@@ -2602,8 +2551,8 @@ body:not(.rg-editorial) .page{padding-bottom:4.5rem}
        is_admin()) — this client-side hide is just to avoid showing/fetching it
        for everyone else. -->
   <div id="db-insights-wrap" style="display:none">
-  <div class="db-section-label" style="margin-top:2.5rem">Platform Insights <span style="font-family:var(--font-ui);font-size:.75rem;color:var(--acc);margin-left:.5rem">Last 30 days</span>
-    <button onclick="dbLoadInsights()" style="float:right;background:rgba(var(--acc-rgb),.1);border:1px solid rgba(var(--acc-rgb),.3);color:var(--acc);padding:.3rem .9rem;border-radius:var(--r-2);font-family:var(--font-ui);font-size:.75rem;cursor:pointer">Refresh</button>
+  <div class="db-section-label" style="margin-top:2.5rem">Platform Insights <span style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-left:.5rem">Last 30 days</span>
+    <button onclick="dbLoadInsights()" style="float:right;background:none;border:1px solid var(--line-1);color:var(--ink-0);padding:.3rem .9rem;border-radius:var(--r-2);font-family:var(--font-ui);font-size:.75rem;cursor:pointer">Refresh</button>
   </div>
   <div id="db-insights">
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem;margin-bottom:1.25rem" id="db-ins-kpis">
@@ -3521,7 +3470,7 @@ body.rab-on{--rab:44px}
 
  <div class="issb-refs" id="sr-std-ref">
  <div class="issb-refs-label" id="sr-std-ref-label">Standard reference</div>
- <div class="issb-ref" id="sr-std-ref-body">IFRS S2 Climate-related Disclosures<br>Effective: 1 Jan 2024<br>Amended: Dec 2025 (GHG Emissions)<br>GHG Protocol Scope 3 Standard 2011<br><span style="color:var(--warn)">ESRS Set 1 — Reg. (EU) 2023/2772<br>Revised ESRS adopted 3 Jul 2026 · applies FY2027</span></div>
+ <div class="issb-ref" id="sr-std-ref-body">IFRS S2 Climate-related Disclosures<br>Effective: 1 Jan 2024<br>Amended: Dec 2025 (GHG Emissions)<br>GHG Protocol Scope 3 Standard 2011<br><span style="color:var(--ink-0)">ESRS Set 1 — Reg. (EU) 2023/2772<br>Revised ESRS adopted 3 Jul 2026 · applies FY2027</span></div>
  </div>
 </aside>
 
@@ -3602,12 +3551,12 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="g-controls">Controls &amp; procedures integrated? (para 6(b)(ii))</label><select id="g-controls"><option value="">Select</option><option>Yes — fully integrated with ERM</option><option>Yes — partially integrated</option><option>No — standalone process</option><option>In development</option></select></div>
  <div class="fg full"><label for="g-mgmt-desc">How Management Monitors &amp; Manages Climate Risks (Para 6(b))</label><textarea id="g-mgmt-desc" placeholder="Describe management's role, oversight of sustainability team, and how controls integrate with other internal functions..."></textarea></div>
  </div>
- <div id="issb-sec-sage-wrap-2" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--info-tx);margin-bottom:.5rem;">Ask ReGenesis — Section 2 Draft</div>
+ <div id="issb-sec-sage-wrap-2" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem;">Ask ReGenesis — Section 2 Draft</div>
  <div id="issb-sec-sage-2" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
- <button class="btn-s sage-trigger" onclick="issb_ask(2,'gov')" style="background:rgba(var(--info-rgb),.1);border-color:var(--info-tx);color:var(--info-tx);">Draft governance disclosure</button>
+ <button class="btn-s sage-trigger" onclick="issb_ask(2,'gov')" style="background:none;border-color:var(--info-tx);color:var(--ink-0);">Draft governance disclosure</button>
 <button class="btn-s" onclick="issb_prv(2)">Back</button><button class="btn-p" onclick="issb_nxt(2)">Next: strategy</button></div>
 </div>
 
@@ -3653,12 +3602,12 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="chk-card" onclick="issb_tog(this)"><input type="checkbox" id="rk-16" aria-label="New Markets"><div class="chk-title">New markets</div><div class="chk-desc">New markets driven by climate-aligned growth</div></div>
  </div>
  <div class="fg" style="margin-top:1rem;"><label for="r-opp-conc">Where opportunities are concentrated (para 29(d))</label><input id="r-opp-conc" placeholder="e.g. EV transition advisory, green building retrofits, sustainable agriculture"></div>
- <div id="issb-sec-sage-wrap-3" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--info-tx);margin-bottom:.5rem;">Ask ReGenesis — Section 3 Draft</div>
+ <div id="issb-sec-sage-wrap-3" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem;">Ask ReGenesis — Section 3 Draft</div>
  <div id="issb-sec-sage-3" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
- <button class="btn-s sage-trigger" onclick="issb_ask(3,'strat')" style="background:rgba(var(--info-rgb),.1);border-color:var(--info-tx);color:var(--info-tx);">Draft strategy section</button>
+ <button class="btn-s sage-trigger" onclick="issb_ask(3,'strat')" style="background:none;border-color:var(--info-tx);color:var(--ink-0);">Draft strategy section</button>
 <button class="btn-s" onclick="issb_prv(3)">Back</button><button class="btn-p" onclick="issb_nxt(3)">Next: business model</button></div>
 </div>
 
@@ -3691,12 +3640,12 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg full"><label for="tp-assumptions">Key assumptions in transition plan (para 14(a)(iv))</label><textarea id="tp-assumptions" placeholder="Carbon price assumptions, technology availability (green hydrogen, CCS), policy trajectory, energy mix projections..." style="min-height:70px;"></textarea></div>
  <div class="fg full"><label for="tp-dependencies">Key dependencies the plan relies on (para 14(a)(iv))</label><textarea id="tp-dependencies" placeholder="Government policy support, grid decarbonisation, supplier capability development, technology cost reductions..." style="min-height:70px;"></textarea></div>
  </div>
- <div id="issb-sec-sage-wrap-4" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--info-tx);margin-bottom:.5rem;">Ask ReGenesis — Section 4 Draft</div>
+ <div id="issb-sec-sage-wrap-4" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem;">Ask ReGenesis — Section 4 Draft</div>
  <div id="issb-sec-sage-4" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
- <button class="btn-s sage-trigger" onclick="issb_ask(4,'bm')" style="background:rgba(var(--info-rgb),.1);border-color:var(--info-tx);color:var(--info-tx);">Draft business model & transition plan</button>
+ <button class="btn-s sage-trigger" onclick="issb_ask(4,'bm')" style="background:none;border-color:var(--info-tx);color:var(--ink-0);">Draft business model & transition plan</button>
 <button class="btn-s" onclick="issb_prv(4)">Back</button><button class="btn-p" onclick="issb_nxt(4)">Next: financial effects</button></div>
 </div>
 
@@ -3736,12 +3685,12 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="fi-carbon-cost">Potential annual carbon cost exposure</label><input id="fi-carbon-cost" placeholder="e.g. $750K annually by 2030"></div>
  <div class="fg full"><label for="fi-icp-desc">How Internal Carbon Price Applied in Decision-making (Para 29(f)(i))</label><textarea id="fi-icp-desc" placeholder="Describe use in investment decisions, transfer pricing, scenario analysis, project NPV calculations..." style="min-height:70px;"></textarea></div>
  </div>
- <div id="issb-sec-sage-wrap-5" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--info-tx);margin-bottom:.5rem;">Ask ReGenesis — Section 5 Draft</div>
+ <div id="issb-sec-sage-wrap-5" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem;">Ask ReGenesis — Section 5 Draft</div>
  <div id="issb-sec-sage-5" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
- <button class="btn-s sage-trigger" onclick="issb_ask(5,'fi')" style="background:rgba(var(--info-rgb),.1);border-color:var(--info-tx);color:var(--info-tx);">Draft financial effects</button>
+ <button class="btn-s sage-trigger" onclick="issb_ask(5,'fi')" style="background:none;border-color:var(--info-tx);color:var(--ink-0);">Draft financial effects</button>
 <button class="btn-s" onclick="issb_prv(5)">Back</button><button class="btn-p" onclick="issb_nxt(5)">Next: climate resilience</button></div>
 </div>
 
@@ -3778,12 +3727,12 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="sc-fin-flex">Financial Resources Available to Respond (Para 22(a)(iii)(1))</label><textarea id="sc-fin-flex" placeholder="Flexibility in existing financial resources to respond to scenario outcomes..." style="min-height:70px;"></textarea></div>
  <div class="fg"><label for="sc-assets">Asset redeployment capacity (para 22(a)(iii)(2))</label><textarea id="sc-assets" placeholder="Capacity to redeploy, repurpose, upgrade or decommission existing assets..." style="min-height:70px;"></textarea></div>
  </div>
- <div id="issb-sec-sage-wrap-6" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--info-tx);margin-bottom:.5rem;">Ask ReGenesis — Section 6 Draft</div>
+ <div id="issb-sec-sage-wrap-6" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem;">Ask ReGenesis — Section 6 Draft</div>
  <div id="issb-sec-sage-6" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
- <button class="btn-s sage-trigger" onclick="issb_ask(6,'sc')" style="background:rgba(var(--info-rgb),.1);border-color:var(--info-tx);color:var(--info-tx);">Draft climate resilience section</button>
+ <button class="btn-s sage-trigger" onclick="issb_ask(6,'sc')" style="background:none;border-color:var(--info-tx);color:var(--ink-0);">Draft climate resilience section</button>
 <button class="btn-s" onclick="issb_prv(6)">Back</button><button class="btn-p" onclick="issb_nxt(6)">Next: risk management</button></div>
 </div>
 
@@ -3805,12 +3754,12 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="rm-changes">Changes vs prior period (para 25(a)(vi))</label><textarea id="rm-changes" placeholder="Any changes to climate risk processes compared to previous reporting period..." style="min-height:70px;"></textarea></div>
  <div class="fg"><label for="rm-erm">ERM integration (para 25(c))</label><textarea id="rm-erm" placeholder="Extent to which climate risk processes are integrated into overall ERM framework, risk committees, board reporting..." style="min-height:70px;"></textarea></div>
  </div>
- <div id="issb-sec-sage-wrap-7" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--info-tx);margin-bottom:.5rem;">Ask ReGenesis — Section 7 Draft</div>
+ <div id="issb-sec-sage-wrap-7" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem;">Ask ReGenesis — Section 7 Draft</div>
  <div id="issb-sec-sage-7" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
- <button class="btn-s sage-trigger" onclick="issb_ask(7,'rm')" style="background:rgba(var(--info-rgb),.1);border-color:var(--info-tx);color:var(--info-tx);">Draft risk management</button>
+ <button class="btn-s sage-trigger" onclick="issb_ask(7,'rm')" style="background:none;border-color:var(--info-tx);color:var(--ink-0);">Draft risk management</button>
 <button class="btn-s" onclick="issb_prv(7)">Back</button><button class="btn-p" onclick="issb_nxt(7)">Next: GHG emissions</button></div>
 </div>
 
@@ -3865,12 +3814,12 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="gas-sf6">SF6 (tCO2e)</label><input id="gas-sf6" type="number" placeholder="0"></div>
  <div class="fg"><label for="gas-nf3">NF3 (tCO2e)</label><input id="gas-nf3" type="number" placeholder="0"></div>
  </div>
- <div id="issb-sec-sage-wrap-8" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--info-tx);margin-bottom:.5rem;">Ask ReGenesis — Section 8 Draft</div>
+ <div id="issb-sec-sage-wrap-8" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem;">Ask ReGenesis — Section 8 Draft</div>
  <div id="issb-sec-sage-8" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
- <button class="btn-s sage-trigger" onclick="issb_ask(8,'gh')" style="background:rgba(var(--info-rgb),.1);border-color:var(--info-tx);color:var(--info-tx);">Draft GHG emissions section</button>
+ <button class="btn-s sage-trigger" onclick="issb_ask(8,'gh')" style="background:none;border-color:var(--info-tx);color:var(--ink-0);">Draft GHG emissions section</button>
 <button class="btn-s" onclick="issb_prv(8)">Back</button><button class="btn-p" onclick="issb_nxt(8)">Next: cross-industry metrics</button></div>
 </div>
 
@@ -3896,12 +3845,12 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="m-water">Water consumption (megalitres)</label><input id="m-water" placeholder="e.g. 450 ML"></div>
  <div class="fg"><label for="m-waste">Waste generated (tonnes)</label><input id="m-waste" placeholder="e.g. 1200 tonnes"></div>
  </div>
- <div id="issb-sec-sage-wrap-9" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--info-tx);margin-bottom:.5rem;">Ask ReGenesis — Section 9 Draft</div>
+ <div id="issb-sec-sage-wrap-9" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem;">Ask ReGenesis — Section 9 Draft</div>
  <div id="issb-sec-sage-9" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
- <button class="btn-s sage-trigger" onclick="issb_ask(9,'metrics')" style="background:rgba(var(--info-rgb),.1);border-color:var(--info-tx);color:var(--info-tx);">Draft cross-industry metrics</button>
+ <button class="btn-s sage-trigger" onclick="issb_ask(9,'metrics')" style="background:none;border-color:var(--info-tx);color:var(--ink-0);">Draft cross-industry metrics</button>
 <button class="btn-s" onclick="issb_prv(9)">Back</button><button class="btn-p" onclick="issb_nxt(9)">Next: climate targets</button></div>
 </div>
 
@@ -3945,12 +3894,12 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg full"><label for="t-performance">Performance against targets this period (para 35)</label><textarea id="t-performance" placeholder="Actual performance vs targets — % achieved, trends, changes in trajectory, explanation of variances..."></textarea></div>
  <div class="fg full"><label for="t-revisions">Target revisions &amp; explanation (para 34(d))</label><textarea id="t-revisions" placeholder="Any revisions to targets since last reporting period and rationale..." style="min-height:60px;"></textarea></div>
  </div>
- <div id="issb-sec-sage-wrap-10" style="display:none;margin:1rem 0;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.12);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--info-tx);margin-bottom:.5rem;">Ask ReGenesis — Section 10 Draft</div>
+ <div id="issb-sec-sage-wrap-10" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--info);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem;">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem;">Ask ReGenesis — Section 10 Draft</div>
  <div id="issb-sec-sage-10" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
 </div>
 <div class="step-actions">
- <button class="btn-s sage-trigger" onclick="issb_ask(10,'targets')" style="background:rgba(var(--info-rgb),.1);border-color:var(--info-tx);color:var(--info-tx);">Draft targets & performance</button>
+ <button class="btn-s sage-trigger" onclick="issb_ask(10,'targets')" style="background:none;border-color:var(--info-tx);color:var(--ink-0);">Draft targets & performance</button>
 
  <button class="btn-s" onclick="issb_prv(10)">Back</button>
  <button class="btn-gen" onclick="generate()">Generate IFRS S2 report</button>
@@ -3966,7 +3915,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- GRI-1: Organisational Details -->
 <div class="step active" id="sg-1">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">GRI 2-1 / 2-2 / 2-3 · General Disclosures</div>
+ <div class="step-tag" style="background:none;border-color:var(--acc);color:var(--ink-0)">GRI 2-1 / 2-2 / 2-3 · General Disclosures</div>
  <h2>Organisational <em>Details</em></h2>
  <p>Core identification and legal information required under GRI 2 General Disclosures for all reporting organisations.</p>
  </div>
@@ -3979,12 +3928,12 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="gri-index-loc">GRI content index location</label><input id="gri-index-loc" placeholder="URL or page reference"></div>
  <div class="fg full"><label for="gri-ownership-desc">Nature of ownership &amp; legal form — description</label><textarea id="gri-ownership-desc" placeholder="Describe the ownership structure, listed exchanges, major shareholders, and legal form of the organisation..."></textarea></div>
  </div>
- <div id="gri-sage-wrap-1" style="display:none;margin:1rem 0;background:rgba(var(--acc-rgb),.04);border:1px solid rgba(var(--acc-rgb),.15);border-left:3px solid var(--acc);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--acc);margin-bottom:.5rem">Ask ReGenesis draft: GRI 2 draft</div>
+ <div id="gri-sage-wrap-1" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--acc);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: GRI 2 draft</div>
  <div id="gri-sage-text-1" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
- <button class="btn-s" onclick="sr_ask('gri-org','gri','gri-sage-wrap-1','gri-sage-text-1')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('gri-org','gri','gri-sage-wrap-1','gri-sage-text-1')" style="background:none;border-color:var(--acc);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_gri(2)">Next: activities &amp; workers</button>
  </div>
 </div>
@@ -3992,7 +3941,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- GRI-2: Activities & Workers -->
 <div class="step" id="sg-2">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">GRI 2-6 / 2-7 / 2-8</div>
+ <div class="step-tag" style="background:none;border-color:var(--acc);color:var(--ink-0)">GRI 2-6 / 2-7 / 2-8</div>
  <h2>Activities, Value Chain <em>&amp; Workers</em></h2>
  <p>Disclosure of principal activities, value chain, and worker composition per GRI 2.</p>
  </div>
@@ -4005,14 +3954,14 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="gri-emp-countries">Countries with significant employment</label><input id="gri-emp-countries" placeholder="e.g. Germany (58%), USA (21%)"></div>
  </div>
  <div class="fg" style="margin-top:.75rem"><label for="gri-supply-chain">Supply chain overview</label><textarea id="gri-supply-chain" placeholder="Key upstream suppliers, downstream distributors, and significant supply chain partners..."></textarea></div>
- <div id="gri-sage-wrap-2" style="display:none;margin:1rem 0;background:rgba(var(--acc-rgb),.04);border:1px solid rgba(var(--acc-rgb),.15);border-left:3px solid var(--acc);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--acc);margin-bottom:.5rem">Ask ReGenesis draft: GRI 2-6/2-7 draft</div>
+ <div id="gri-sage-wrap-2" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--acc);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: GRI 2-6/2-7 draft</div>
  <div id="gri-sage-text-2" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_gri(1)">Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('gri-activities','gri','gri-sage-wrap-2','gri-sage-text-2')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('gri-activities','gri','gri-sage-wrap-2','gri-sage-text-2')" style="background:none;border-color:var(--acc);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_gri(3)">Next: governance</button>
  </div>
  </div>
@@ -4021,7 +3970,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- GRI-3: Governance -->
 <div class="step" id="sg-3">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">GRI 2-9 / 2-10 / 2-18 / 2-22</div>
+ <div class="step-tag" style="background:none;border-color:var(--acc);color:var(--ink-0)">GRI 2-9 / 2-10 / 2-18 / 2-22</div>
  <h2>Governance <em>Structure</em></h2>
  <p>Governance body composition, highest decision-making authority, and sustainability oversight per GRI 2.</p>
  </div>
@@ -4033,14 +3982,14 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg full"><label for="gri-gov-role">Role of governance body in sustainability oversight</label><textarea id="gri-gov-role" placeholder="Describe how the board/committee oversees sustainability strategy, risks, targets, and performance reporting..."></textarea></div>
  <div class="fg full"><label for="gri-gov-stmt">Statement from senior decision-maker (GRI 2-22)</label><textarea id="gri-gov-stmt" placeholder="CEO / Chair statement on sustainability strategy and commitments..."></textarea></div>
  </div>
- <div id="gri-sage-wrap-3" style="display:none;margin:1rem 0;background:rgba(var(--acc-rgb),.04);border:1px solid rgba(var(--acc-rgb),.15);border-left:3px solid var(--acc);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--acc);margin-bottom:.5rem">Ask ReGenesis draft: GRI 2-9 governance draft</div>
+ <div id="gri-sage-wrap-3" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--acc);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: GRI 2-9 governance draft</div>
  <div id="gri-sage-text-3" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_gri(2)">Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('gri-governance','gri','gri-sage-wrap-3','gri-sage-text-3')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('gri-governance','gri','gri-sage-wrap-3','gri-sage-text-3')" style="background:none;border-color:var(--acc);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_gri(4)">Next: material topics</button>
  </div>
  </div>
@@ -4049,7 +3998,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- GRI-4: Material Topics -->
 <div class="step" id="sg-4">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">GRI 3-1 / 3-2 / 3-3</div>
+ <div class="step-tag" style="background:none;border-color:var(--acc);color:var(--ink-0)">GRI 3-1 / 3-2 / 3-3</div>
  <h2>Material <em>Topics</em></h2>
  <p>Process to determine, manage and report on material topics and their boundaries per GRI 3.</p>
  </div>
@@ -4057,14 +4006,14 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg" style="margin-top:.75rem"><label for="gri-mat-topics">Top material topics (comma-separated)</label><input id="gri-mat-topics" placeholder="e.g. Climate change, Water use, Employee health &amp; safety, Supply chain labour standards, Data privacy"></div>
  <div class="fg" style="margin-top:.75rem"><label for="gri-mat-boundary">Reporting boundary for material topics</label><textarea id="gri-mat-boundary" placeholder="Define the value chain boundary for each material topic — operations, Tier 1 suppliers, downstream etc."></textarea></div>
  <div class="fg" style="margin-top:.75rem"><label for="gri-mat-mgmt">Management approach — most material topic</label><textarea id="gri-mat-mgmt" placeholder="Policies, commitments, goals and targets for the most material topic..."></textarea></div>
- <div id="gri-sage-wrap-4" style="display:none;margin:1rem 0;background:rgba(var(--acc-rgb),.04);border:1px solid rgba(var(--acc-rgb),.15);border-left:3px solid var(--acc);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--acc);margin-bottom:.5rem">Ask ReGenesis draft: GRI 3 material topics draft</div>
+ <div id="gri-sage-wrap-4" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--acc);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: GRI 3 material topics draft</div>
  <div id="gri-sage-text-4" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_gri(3)">Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('gri-material','gri','gri-sage-wrap-4','gri-sage-text-4')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('gri-material','gri','gri-sage-wrap-4','gri-sage-text-4')" style="background:none;border-color:var(--acc);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_gri(5)">Next: energy</button>
  </div>
  </div>
@@ -4073,7 +4022,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- GRI-5: Energy (GRI 302) -->
 <div class="step" id="sg-5">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">GRI 302 — Energy</div>
+ <div class="step-tag" style="background:none;border-color:var(--acc);color:var(--ink-0)">GRI 302 — Energy</div>
  <h2>Energy <em>Consumption</em></h2>
  <p>Total energy consumed within and outside the organisation, intensity, and reduction targets per GRI 302.</p>
  </div>
@@ -4086,14 +4035,14 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="gri-302-reduction">Reduction vs prior year (%)</label><input id="gri-302-reduction" type="number" placeholder="e.g. 5.2"></div>
  <div class="fg full"><label for="gri-302-actions">Reduction initiatives &amp; actions</label><textarea id="gri-302-actions" placeholder="Describe energy efficiency programmes, renewable procurement (PPAs, RECs), building retrofits, process optimisation..."></textarea></div>
  </div>
- <div id="gri-sage-wrap-5" style="display:none;margin:1rem 0;background:rgba(var(--acc-rgb),.04);border:1px solid rgba(var(--acc-rgb),.15);border-left:3px solid var(--acc);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--acc);margin-bottom:.5rem">Ask ReGenesis draft: GRI 302 energy draft</div>
+ <div id="gri-sage-wrap-5" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--acc);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: GRI 302 energy draft</div>
  <div id="gri-sage-text-5" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_gri(4)">Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('gri-energy','gri','gri-sage-wrap-5','gri-sage-text-5')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('gri-energy','gri','gri-sage-wrap-5','gri-sage-text-5')" style="background:none;border-color:var(--acc);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_gri(6)">Next: emissions</button>
  </div>
  </div>
@@ -4102,7 +4051,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- GRI-6: Emissions (GRI 305) -->
 <div class="step" id="sg-6">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">GRI 305 — Emissions</div>
+ <div class="step-tag" style="background:none;border-color:var(--acc);color:var(--ink-0)">GRI 305 — Emissions</div>
  <h2>GHG <em>Emissions</em></h2>
  <p>Direct and indirect GHG emissions with intensity metrics per GRI 305.</p>
  </div>
@@ -4116,14 +4065,14 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="gri-305-baseyear">Base year</label><input id="gri-305-baseyear" placeholder="e.g. 2019"></div>
  <div class="fg"><label for="gri-305-method">Methodology / standard used</label><select id="gri-305-method"><option value="">Select</option><option>GHG Protocol Corporate Standard</option><option>ISO 14064</option><option>IPCC AR6 emission factors</option><option>National inventory factors</option><option>Other</option></select></div>
  </div>
- <div id="gri-sage-wrap-6" style="display:none;margin:1rem 0;background:rgba(var(--acc-rgb),.04);border:1px solid rgba(var(--acc-rgb),.15);border-left:3px solid var(--acc);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--acc);margin-bottom:.5rem">Ask ReGenesis draft: GRI 305 emissions draft</div>
+ <div id="gri-sage-wrap-6" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--acc);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: GRI 305 emissions draft</div>
  <div id="gri-sage-text-6" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_gri(5)">Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('gri-emissions','gri','gri-sage-wrap-6','gri-sage-text-6')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('gri-emissions','gri','gri-sage-wrap-6','gri-sage-text-6')" style="background:none;border-color:var(--acc);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_gri(7)">Next: water &amp; waste</button>
  </div>
  </div>
@@ -4132,7 +4081,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- GRI-7: Water & Waste (GRI 303 / 306) -->
 <div class="step" id="sg-7">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">GRI 303 · GRI 306</div>
+ <div class="step-tag" style="background:none;border-color:var(--acc);color:var(--ink-0)">GRI 303 · GRI 306</div>
  <h2>Water <em>&amp; Waste</em></h2>
  <p>Water withdrawal, consumption and discharge (GRI 303) and waste generation and disposal (GRI 306).</p>
  </div>
@@ -4150,14 +4099,14 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="gri-306-hazardous">Hazardous waste (tonnes)</label><input id="gri-306-hazardous" type="number" placeholder="e.g. 45"></div>
  <div class="fg"><label for="gri-306-method">Waste recovery method</label><select id="gri-306-method"><option value="">Select</option><option>Recycling</option><option>Composting</option><option>Energy recovery</option><option>Mix of methods</option></select></div>
  </div>
- <div id="gri-sage-wrap-7" style="display:none;margin:1rem 0;background:rgba(var(--acc-rgb),.04);border:1px solid rgba(var(--acc-rgb),.15);border-left:3px solid var(--acc);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--acc);margin-bottom:.5rem">Ask ReGenesis draft: GRI 303/306 draft</div>
+ <div id="gri-sage-wrap-7" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--acc);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: GRI 303/306 draft</div>
  <div id="gri-sage-text-7" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_gri(6)">Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('gri-water','gri','gri-sage-wrap-7','gri-sage-text-7')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('gri-water','gri','gri-sage-wrap-7','gri-sage-text-7')" style="background:none;border-color:var(--acc);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_gri(8)">Next: employment</button>
  </div>
  </div>
@@ -4166,7 +4115,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- GRI-8: Employment & Supply Chain (GRI 401 / 414) -->
 <div class="step" id="sg-8">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">GRI 401 · GRI 414</div>
+ <div class="step-tag" style="background:none;border-color:var(--acc);color:var(--ink-0)">GRI 401 · GRI 414</div>
  <h2>Employment <em>&amp; Supply Chain</em></h2>
  <p>New employee hires, turnover, benefits, and supplier social assessment per GRI 401 and GRI 414.</p>
  </div>
@@ -4183,14 +4132,14 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="gri-414-negative">Suppliers with negative social impacts</label><input id="gri-414-negative" type="number" placeholder="Count identified"></div>
  <div class="fg full"><label for="gri-414-engagement">Supplier engagement — social standards</label><textarea id="gri-414-engagement" placeholder="Describe supplier code of conduct, audits, capacity building, and remediation processes for social standards..."></textarea></div>
  </div>
- <div id="gri-sage-wrap-8" style="display:none;margin:1rem 0;background:rgba(var(--acc-rgb),.04);border:1px solid rgba(var(--acc-rgb),.15);border-left:3px solid var(--acc);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--acc);margin-bottom:.5rem">Ask ReGenesis draft: GRI 401/414 draft</div>
+ <div id="gri-sage-wrap-8" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--acc);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: GRI 401/414 draft</div>
  <div id="gri-sage-text-8" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_gri(7)">Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('gri-employment','gri','gri-sage-wrap-8','gri-sage-text-8')" style="background:rgba(var(--acc-rgb),.08);border-color:var(--acc);color:var(--acc)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('gri-employment','gri','gri-sage-wrap-8','gri-sage-text-8')" style="background:none;border-color:var(--acc);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="srGenerateReport('gri')" style="background:var(--acc-fill);color:var(--acc-ink);border:none;padding:.8rem 1.9rem;border-radius:var(--r-1);font-weight:700;cursor:pointer">Generate GRI report</button>
  </div>
  </div>
@@ -4206,12 +4155,12 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- ASSB-1: Governance -->
 <div class="step active" id="sa-1">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">AASB S2.6–9 · Governance</div>
+ <div class="step-tag" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--ink-0)">AASB S2.6–9 · Governance</div>
  <h2>Governance <em>Oversight</em></h2>
  <p>Governance body oversight of climate-related risks and opportunities per AASB S2 paragraphs 6–9.</p>
  </div>
  <div class="info-box" style="border-left-color:var(--cat-2);background:rgba(var(--ink-rgb),.05);border-color:var(--line-2)">
-   <strong style="color:var(--cat-4-tx)">AASB S2 Note:</strong> Australian mandatory reporting applies to large proprietary companies and listed entities from 1 Jan 2025 (Group 1). Aligns with IFRS S2 with Australian-specific transition arrangements.
+   <strong style="color:var(--ink-0)">AASB S2 Note:</strong> Australian mandatory reporting applies to large proprietary companies and listed entities from 1 Jan 2025 (Group 1). Aligns with IFRS S2 with Australian-specific transition arrangements.
  </div>
  <div class="grid2">
  <div class="fg"><label for="assb-gov-body">Governance body</label><select id="assb-gov-body"><option value="">Select</option><option>Board of Directors</option><option>Audit &amp; Risk Committee</option><option>Sustainability Committee</option><option>Executive Leadership Team</option></select></div>
@@ -4221,11 +4170,11 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="assb-mgmt-role">Management role / climate officer</label><input id="assb-mgmt-role" placeholder="e.g. Chief Sustainability Officer, GM Sustainability"></div>
  </div>
  <div id="assb-sage-wrap-1" style="display:none;margin:1rem 0;background:rgba(var(--ink-rgb),.04);border:1px solid rgba(var(--ink-rgb),.15);border-left:3px solid var(--cat-2);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--cat-4-tx);margin-bottom:.5rem">Ask ReGenesis draft: AASB S2.6–9 governance draft</div>
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: AASB S2.6–9 governance draft</div>
  <div id="assb-sage-text-1" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
- <button class="btn-s" onclick="sr_ask('assb-gov','assb','assb-sage-wrap-1','assb-sage-text-1')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('assb-gov','assb','assb-sage-wrap-1','assb-sage-text-1')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_assb(2)">Next: strategy</button>
  </div>
 </div>
@@ -4233,7 +4182,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- ASSB-2: Strategy & Climate Risks -->
 <div class="step" id="sa-2">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">AASB S2.10–18 · Strategy</div>
+ <div class="step-tag" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--ink-0)">AASB S2.10–18 · Strategy</div>
  <h2>Climate Risks <em>&amp; Strategy</em></h2>
  <p>Climate-related risks and opportunities and their effects on business strategy, financial planning per AASB S2.10–18.</p>
  </div>
@@ -4247,13 +4196,13 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg full"><label for="assb-strat-effects">Effects on strategy &amp; business model (AASB S2.14)</label><textarea id="assb-strat-effects" placeholder="Describe how climate risks and opportunities have influenced current strategy, product lines, capex allocation, and business model..."></textarea></div>
  </div>
  <div id="assb-sage-wrap-2" style="display:none;margin:1rem 0;background:rgba(var(--ink-rgb),.04);border:1px solid rgba(var(--ink-rgb),.15);border-left:3px solid var(--cat-2);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--cat-4-tx);margin-bottom:.5rem">Ask ReGenesis draft: AASB S2 strategy draft</div>
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: AASB S2 strategy draft</div>
  <div id="assb-sage-text-2" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_assb(1)">Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('assb-strategy','assb','assb-sage-wrap-2','assb-sage-text-2')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('assb-strategy','assb','assb-sage-wrap-2','assb-sage-text-2')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_assb(3)">Next: scenario analysis</button>
  </div>
  </div>
@@ -4262,7 +4211,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- ASSB-3: Scenario Analysis & Resilience -->
 <div class="step" id="sa-3">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">AASB S2.19–24 · Resilience</div>
+ <div class="step-tag" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--ink-0)">AASB S2.19–24 · Resilience</div>
  <h2>Scenario Analysis <em>&amp; Resilience</em></h2>
  <p>Climate resilience assessment using scenario analysis per AASB S2.19–24.</p>
  </div>
@@ -4273,13 +4222,13 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg full"><label for="assb-sc-assumptions">Key assumptions used in scenarios</label><textarea id="assb-sc-assumptions" placeholder="Carbon price trajectory, technology deployment rates, policy assumptions, physical climate modelling inputs..."></textarea></div>
  </div>
  <div id="assb-sage-wrap-3" style="display:none;margin:1rem 0;background:rgba(var(--ink-rgb),.04);border:1px solid rgba(var(--ink-rgb),.15);border-left:3px solid var(--cat-2);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--cat-4-tx);margin-bottom:.5rem">Ask ReGenesis draft: AASB S2 resilience draft</div>
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: AASB S2 resilience draft</div>
  <div id="assb-sage-text-3" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_assb(2)">Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('assb-resilience','assb','assb-sage-wrap-3','assb-sage-text-3')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('assb-resilience','assb','assb-sage-wrap-3','assb-sage-text-3')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_assb(4)">Next: risk management</button>
  </div>
  </div>
@@ -4288,7 +4237,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- ASSB-4: Risk Management -->
 <div class="step" id="sa-4">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">AASB S2.25–28 · Risk Management</div>
+ <div class="step-tag" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--ink-0)">AASB S2.25–28 · Risk Management</div>
  <h2>Risk <em>Management</em></h2>
  <p>How climate-related risks are identified, assessed, managed, and integrated into ERM per AASB S2.25–28.</p>
  </div>
@@ -4298,13 +4247,13 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg full"><label for="assb-rm-erm">Integration into enterprise risk management (AASB S2.25(c))</label><textarea id="assb-rm-erm" placeholder="Describe how climate risk is integrated into the organisation's enterprise risk management framework, risk register, and board reporting..."></textarea></div>
  </div>
  <div id="assb-sage-wrap-4" style="display:none;margin:1rem 0;background:rgba(var(--ink-rgb),.04);border:1px solid rgba(var(--ink-rgb),.15);border-left:3px solid var(--cat-2);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--cat-4-tx);margin-bottom:.5rem">Ask ReGenesis draft: AASB S2 risk management draft</div>
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: AASB S2 risk management draft</div>
  <div id="assb-sage-text-4" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_assb(3)">Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('assb-risk','assb','assb-sage-wrap-4','assb-sage-text-4')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('assb-risk','assb','assb-sage-wrap-4','assb-sage-text-4')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_assb(5)">Next: GHG &amp; metrics</button>
  </div>
  </div>
@@ -4313,7 +4262,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- ASSB-5: GHG & Metrics -->
 <div class="step" id="sa-5">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">AASB S2.29 · Metrics &amp; GHG</div>
+ <div class="step-tag" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--ink-0)">AASB S2.29 · Metrics &amp; GHG</div>
  <h2>GHG Emissions <em>&amp; Metrics</em></h2>
  <p>GHG emissions across all scopes and cross-industry metrics per AASB S2.29.</p>
  </div>
@@ -4328,13 +4277,13 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="assb-capex">Capital allocation to climate (AUD M)</label><input id="assb-capex" type="number" placeholder="e.g. 45"></div>
  </div>
  <div id="assb-sage-wrap-5" style="display:none;margin:1rem 0;background:rgba(var(--ink-rgb),.04);border:1px solid rgba(var(--ink-rgb),.15);border-left:3px solid var(--cat-2);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--cat-4-tx);margin-bottom:.5rem">Ask ReGenesis draft: AASB S2.29 metrics draft</div>
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: AASB S2.29 metrics draft</div>
  <div id="assb-sage-text-5" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_assb(4)">Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('assb-metrics','assb','assb-sage-wrap-5','assb-sage-text-5')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('assb-metrics','assb','assb-sage-wrap-5','assb-sage-text-5')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_assb(6)">Next: targets</button>
  </div>
  </div>
@@ -4343,7 +4292,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- ASSB-6: Targets -->
 <div class="step" id="sa-6">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">AASB S2.33–37 · Targets</div>
+ <div class="step-tag" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--ink-0)">AASB S2.33–37 · Targets</div>
  <h2>Climate <em>Targets</em></h2>
  <p>Climate-related targets, performance against targets per AASB S2.33–37.</p>
  </div>
@@ -4356,13 +4305,13 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg full"><label for="assb-actions">Planned actions to achieve targets</label><textarea id="assb-actions" placeholder="Electrification, renewable energy procurement, operational efficiency, supply chain engagement, offsets policy..."></textarea></div>
  </div>
  <div id="assb-sage-wrap-6" style="display:none;margin:1rem 0;background:rgba(var(--ink-rgb),.04);border:1px solid rgba(var(--ink-rgb),.15);border-left:3px solid var(--cat-2);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--cat-4-tx);margin-bottom:.5rem">Ask ReGenesis draft: AASB S2.33–37 targets draft</div>
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: AASB S2.33–37 targets draft</div>
  <div id="assb-sage-text-6" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_assb(5)">Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('assb-targets','assb','assb-sage-wrap-6','assb-sage-text-6')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--cat-4-tx)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('assb-targets','assb','assb-sage-wrap-6','assb-sage-text-6')" style="background:rgba(var(--ink-rgb),.08);border-color:var(--line-2);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="srGenerateReport('assb')" style="background:var(--acc-fill);color:var(--acc-ink);border:none;padding:.8rem 1.9rem;border-radius:var(--r-1);font-weight:700;cursor:pointer">Generate AASB S2 report</button>
  </div>
  </div>
@@ -4378,7 +4327,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- CDP-1: C1 Governance -->
 <div class="step active" id="sc-1">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--warn-rgb),.08);border-color:var(--warn);color:var(--warn)">CDP Climate Change 2025 · Module C1</div>
+ <div class="step-tag" style="background:none;border-color:var(--warn);color:var(--ink-0)">CDP Climate Change 2025 · Module C1</div>
  <h2>C1 — <em>Governance</em></h2>
  <p>CDP C1 — Board-level oversight and management responsibility for climate change.</p>
  </div>
@@ -4389,12 +4338,12 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="cdp-c1-comp">C1.2 — climate-linked executive compensation?</label><select id="cdp-c1-comp"><option value="">Select</option><option>Yes — incentives linked</option><option>No incentives</option></select></div>
  <div class="fg"><label for="cdp-c1-risk">C1.3 — climate in risk management</label><select id="cdp-c1-risk"><option value="">Select</option><option>Integrated into enterprise-wide risk framework</option><option>Separate climate risk process</option><option>Ad hoc</option><option>Not integrated</option></select></div>
  </div>
- <div id="cdp-sage-wrap-1" style="display:none;margin:1rem 0;background:rgba(var(--warn-rgb),.04);border:1px solid rgba(var(--warn-rgb),.15);border-left:3px solid var(--warn);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--warn);margin-bottom:.5rem">Ask ReGenesis draft: CDP C1 governance draft</div>
+ <div id="cdp-sage-wrap-1" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--warn);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: CDP C1 governance draft</div>
  <div id="cdp-sage-text-1" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
- <button class="btn-s" onclick="sr_ask('cdp-c1','cdp','cdp-sage-wrap-1','cdp-sage-text-1')" style="background:rgba(var(--warn-rgb),.08);border-color:var(--warn);color:var(--warn)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('cdp-c1','cdp','cdp-sage-wrap-1','cdp-sage-text-1')" style="background:none;border-color:var(--warn);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_cdp(2)">Next: C2 risks</button>
  </div>
 </div>
@@ -4402,7 +4351,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- CDP-2: C2 Risks & Opportunities -->
 <div class="step" id="sc-2">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--warn-rgb),.08);border-color:var(--warn);color:var(--warn)">CDP Climate Change 2025 · Module C2</div>
+ <div class="step-tag" style="background:none;border-color:var(--warn);color:var(--ink-0)">CDP Climate Change 2025 · Module C2</div>
  <h2>C2 — Risks <em>&amp; Opportunities</em></h2>
  <p>CDP C2 — Identification and assessment of substantive climate-related risks and opportunities.</p>
  </div>
@@ -4413,14 +4362,14 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="cdp-c2-impact">C2.3 — potential financial impact (USD)</label><select id="cdp-c2-impact"><option value="">Select</option><option>Under $1M</option><option>$1M–$10M</option><option>$10M–$100M</option><option>$100M–$1B</option><option>Over $1B</option></select></div>
  <div class="fg full"><label for="cdp-c2-opps">C2.4 — substantive opportunities</label><textarea id="cdp-c2-opps" placeholder="Describe the most significant climate-related opportunities — products, services, markets, resource efficiency, resilience..."></textarea></div>
  </div>
- <div id="cdp-sage-wrap-2" style="display:none;margin:1rem 0;background:rgba(var(--warn-rgb),.04);border:1px solid rgba(var(--warn-rgb),.15);border-left:3px solid var(--warn);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--warn);margin-bottom:.5rem">Ask ReGenesis draft: CDP C2 risks draft</div>
+ <div id="cdp-sage-wrap-2" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--warn);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: CDP C2 risks draft</div>
  <div id="cdp-sage-text-2" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_cdp(1)">Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('cdp-c2','cdp','cdp-sage-wrap-2','cdp-sage-text-2')" style="background:rgba(var(--warn-rgb),.08);border-color:var(--warn);color:var(--warn)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('cdp-c2','cdp','cdp-sage-wrap-2','cdp-sage-text-2')" style="background:none;border-color:var(--warn);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_cdp(3)">Next: C3/C4 strategy</button>
  </div>
  </div>
@@ -4429,7 +4378,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- CDP-3: C3/C4 Business Strategy & Targets -->
 <div class="step" id="sc-3">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--warn-rgb),.08);border-color:var(--warn);color:var(--warn)">CDP Climate Change 2025 · Module C3/C4</div>
+ <div class="step-tag" style="background:none;border-color:var(--warn);color:var(--ink-0)">CDP Climate Change 2025 · Module C3/C4</div>
  <h2>Business Strategy <em>&amp; Targets</em></h2>
  <p>CDP C3 — Business strategy integration; C4 — Emissions targets and performance.</p>
  </div>
@@ -4444,14 +4393,14 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="cdp-c4-sbt">C4.2 — science-based target?</label><select id="cdp-c4-sbt"><option value="">Select</option><option>SBTi-validated (1.5°C)</option><option>SBTi-validated (2°C)</option><option>SBTi-committed</option><option>Not pursuing SBTi</option></select></div>
  <div class="fg"><label for="cdp-c4-2030">C4.3 — 2030 reduction target (%)</label><input id="cdp-c4-2030" type="number" placeholder="e.g. 42"></div>
  </div>
- <div id="cdp-sage-wrap-3" style="display:none;margin:1rem 0;background:rgba(var(--warn-rgb),.04);border:1px solid rgba(var(--warn-rgb),.15);border-left:3px solid var(--warn);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--warn);margin-bottom:.5rem">Ask ReGenesis draft: CDP C3/C4 strategy draft</div>
+ <div id="cdp-sage-wrap-3" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--warn);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: CDP C3/C4 strategy draft</div>
  <div id="cdp-sage-text-3" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_cdp(2)">Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('cdp-c3c4','cdp','cdp-sage-wrap-3','cdp-sage-text-3')" style="background:rgba(var(--warn-rgb),.08);border-color:var(--warn);color:var(--warn)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('cdp-c3c4','cdp','cdp-sage-wrap-3','cdp-sage-text-3')" style="background:none;border-color:var(--warn);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="sr_go_cdp(4)">Next: C6/C7 emissions</button>
  </div>
  </div>
@@ -4460,7 +4409,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 <!-- CDP-4: C6/C7 Emissions & Energy -->
 <div class="step" id="sc-4">
  <div class="step-hdr">
- <div class="step-tag" style="background:rgba(var(--warn-rgb),.08);border-color:var(--warn);color:var(--warn)">CDP Climate Change 2025 · Module C6/C7</div>
+ <div class="step-tag" style="background:none;border-color:var(--warn);color:var(--ink-0)">CDP Climate Change 2025 · Module C6/C7</div>
  <h2>C6/C7 — Emissions <em>&amp; Energy</em></h2>
  <p>CDP C6 — GHG emissions data; C7 — Energy consumption and mix.</p>
  </div>
@@ -4480,14 +4429,14 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="fg"><label for="cdp-c7-intensity">C7.3 — energy intensity (MWh / unit)</label><input id="cdp-c7-intensity" placeholder="e.g. 0.8 MWh / €mn revenue"></div>
  <div class="fg"><label for="cdp-c7-re-target">C7.5 — renewable energy target (%)</label><input id="cdp-c7-re-target" type="number" placeholder="e.g. 80 by 2030"></div>
  </div>
- <div id="cdp-sage-wrap-4" style="display:none;margin:1rem 0;background:rgba(var(--warn-rgb),.04);border:1px solid rgba(var(--warn-rgb),.15);border-left:3px solid var(--warn);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--warn);margin-bottom:.5rem">Ask ReGenesis draft: CDP C6/C7 emissions draft</div>
+ <div id="cdp-sage-wrap-4" style="display:none;margin:1rem 0;background:none;border:1px solid var(--line-1);border-left:3px solid var(--warn);border-radius:0 var(--r-2) var(--r-2) 0;padding:.9rem 1.1rem">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: CDP C6/C7 emissions draft</div>
  <div id="cdp-sage-text-4" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="step-actions">
  <button class="btn-s" onclick="sr_go_cdp(3)">Back</button>
  <div style="display:flex;gap:.6rem">
- <button class="btn-s" onclick="sr_ask('cdp-c6c7','cdp','cdp-sage-wrap-4','cdp-sage-text-4')" style="background:rgba(var(--warn-rgb),.08);border-color:var(--warn);color:var(--warn)">Draft with Ask ReGenesis</button>
+ <button class="btn-s" onclick="sr_ask('cdp-c6c7','cdp','cdp-sage-wrap-4','cdp-sage-text-4')" style="background:none;border-color:var(--warn);color:var(--ink-0)">Draft with Ask ReGenesis</button>
  <button class="btn-p" onclick="srGenerateReport('cdp')" style="background:var(--acc-fill);color:var(--acc-ink);border:none;padding:.8rem 1.9rem;border-radius:var(--r-1);font-weight:700;cursor:pointer">Generate CDP response</button>
  </div>
  </div>
@@ -4507,8 +4456,8 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <button class="rpt-btn dark" id="sr-pdf-btn" onclick="srExportPDF()">Export PDF</button>
  </div>
  <div class="rpt-wrap" id="rpt-content"></div>
- <div id="issb-sage-output" style="display:none;margin-top:1.25rem;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.15);border-radius:var(--r-2);padding:1.25rem 1.5rem;">
-  <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--info-tx);margin-bottom:.75rem">Ask ReGenesis draft: IFRS S2 disclosure draft</div>
+ <div id="issb-sage-output" style="display:none;margin-top:1.25rem;background:none;border:1px solid var(--line-1);border-radius:var(--r-2);padding:1.25rem 1.5rem;">
+  <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.75rem">Ask ReGenesis draft: IFRS S2 disclosure draft</div>
   <div id="issb-sage-text" style="font-size:.8rem;line-height:1.8;color:var(--ink-1)"></div>
  </div>
 </div>
@@ -4572,10 +4521,10 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  </div>
 <div style="padding:.7rem 1rem 1rem;border-top:1px solid rgba(var(--warn-rgb),.1);margin-top:.3rem;">
   <div style="font-family:var(--font-ui);font-size:.875rem;color:var(--ink-0);margin-bottom:.45rem">Running total, tCO₂e</div>
-  <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.2rem"><span style="color:var(--ink-2)">Scope 1</span><span id="ghg-live-s1" style="font-family:var(--font-ui);color:var(--crit-tx);font-size:.75rem">—</span></div>
-  <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.2rem"><span style="color:var(--ink-2)">Scope 2</span><span id="ghg-live-s2" style="font-family:var(--font-ui);color:var(--info-tx);font-size:.75rem">—</span></div>
-  <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.3rem"><span style="color:var(--ink-2)">Scope 3</span><span id="ghg-live-s3" style="font-family:var(--font-ui);color:var(--cat-4-tx);font-size:.75rem">—</span></div>
-  <div style="display:flex;justify-content:space-between;font-size:.75rem;border-top:1px solid rgba(var(--warn-rgb),.1);padding-top:.3rem"><strong style="color:var(--ink-1)">Total</strong><strong id="ghg-live-tot" style="font-family:var(--font-ui);color:var(--warn)">—</strong></div>
+  <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.2rem"><span style="color:var(--ink-2)">Scope 1</span><span id="ghg-live-s1" style="font-family:var(--font-ui);color:var(--ink-0);font-size:.75rem">—</span></div>
+  <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.2rem"><span style="color:var(--ink-2)">Scope 2</span><span id="ghg-live-s2" style="font-family:var(--font-ui);color:var(--ink-0);font-size:.75rem">—</span></div>
+  <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.3rem"><span style="color:var(--ink-2)">Scope 3</span><span id="ghg-live-s3" style="font-family:var(--font-ui);color:var(--ink-0);font-size:.75rem">—</span></div>
+  <div style="display:flex;justify-content:space-between;font-size:.75rem;border-top:1px solid rgba(var(--warn-rgb),.1);padding-top:.3rem"><strong style="color:var(--ink-1)">Total</strong><strong id="ghg-live-tot" style="font-family:var(--font-ui);color:var(--ink-0)">—</strong></div>
 </div>
 </aside>
 
@@ -5084,7 +5033,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="ghg-hdr">
  <div class="ghg-badge">GHG inventory results · audit trail · conformance checked, not asserted</div>
  <h2>Inventory summary & audit trail</h2>
- <p>Full traceable GHG inventory with data lineage per GHG Protocol. Each emission line item references its source, methodology, emission factor and PCAF data quality score. Every factor applied below is published with its source and vintage in the <a href="#factors" onclick="showPage('factors');return false" style="color:var(--acc);border-bottom:1px dotted rgba(var(--acc-rgb),.4);text-decoration:none">emission factor register</a>.</p>
+ <p>Full traceable GHG inventory with data lineage per GHG Protocol. Each emission line item references its source, methodology, emission factor and PCAF data quality score. Every factor applied below is published with its source and vintage in the <a href="#factors" onclick="showPage('factors');return false" style="color:var(--ink-0);border-bottom:1px dotted rgba(var(--acc-rgb),.4);text-decoration:none">emission factor register</a>.</p>
  </div>
 
  <!-- Summary KPIs -->
@@ -5245,26 +5194,26 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="ghg-actions">
  <button class="btn-ghg-s" onclick="ghg_prev(8)">Edit data</button>
  <div class="ghg-kpi-row" style="display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin-bottom:1.25rem;">
-  <div class="ghg-kpi"><div class="ghg-kpi-lbl">Scope 1</div><div class="ghg-kpi-val" id="ghg-r-s1" style="color:var(--crit-tx)">—</div><div class="ghg-kpi-unit">tCO₂e</div></div>
-  <div class="ghg-kpi"><div class="ghg-kpi-lbl">Scope 2 (LB)</div><div class="ghg-kpi-val" id="ghg-r-s2" style="color:var(--info-tx)">—</div><div class="ghg-kpi-unit">tCO₂e</div></div>
-  <div class="ghg-kpi"><div class="ghg-kpi-lbl">Scope 3</div><div class="ghg-kpi-val" id="ghg-r-s3" style="color:var(--cat-4-tx)">—</div><div class="ghg-kpi-unit">tCO₂e</div></div>
-  <div class="ghg-kpi"><div class="ghg-kpi-lbl">Total</div><div class="ghg-kpi-val" id="ghg-r-total" style="color:var(--warn)">—</div><div class="ghg-kpi-unit">tCO₂e</div></div>
+  <div class="ghg-kpi"><div class="ghg-kpi-lbl">Scope 1</div><div class="ghg-kpi-val" id="ghg-r-s1" style="color:var(--ink-0)">—</div><div class="ghg-kpi-unit">tCO₂e</div></div>
+  <div class="ghg-kpi"><div class="ghg-kpi-lbl">Scope 2 (LB)</div><div class="ghg-kpi-val" id="ghg-r-s2" style="color:var(--ink-0)">—</div><div class="ghg-kpi-unit">tCO₂e</div></div>
+  <div class="ghg-kpi"><div class="ghg-kpi-lbl">Scope 3</div><div class="ghg-kpi-val" id="ghg-r-s3" style="color:var(--ink-0)">—</div><div class="ghg-kpi-unit">tCO₂e</div></div>
+  <div class="ghg-kpi"><div class="ghg-kpi-lbl">Total</div><div class="ghg-kpi-val" id="ghg-r-total" style="color:var(--ink-0)">—</div><div class="ghg-kpi-unit">tCO₂e</div></div>
 </div>
 <div style="display:flex;gap:.75rem;align-items:center;margin-bottom:1rem;font-size:.75rem;color:var(--ink-2)">
-  <span>Scope 2 Market-based: <strong id="ghg-r-s2mkt" style="color:var(--info-tx)">—</strong> tCO₂e</span>
+  <span>Scope 2 Market-based: <strong id="ghg-r-s2mkt" style="color:var(--ink-0)">—</strong> tCO₂e</span>
   <span>·</span>
-  <span>Intensity: <strong id="ghg-r-intensity" style="color:var(--warn)">—</strong> tCO₂e / USD bn</span>
+  <span>Intensity: <strong id="ghg-r-intensity" style="color:var(--ink-0)">—</strong> tCO₂e / USD bn</span>
   <span>·</span>
-  <span title="Emissions-weighted across every line. 1 is best. Our scheme, mirroring PCAF's logic — the method is on the factor register page.">Data quality: <strong id="ghg-r-dq" style="color:var(--acc)">—</strong> / 5</span>
+  <span title="Emissions-weighted across every line. 1 is best. Our scheme, mirroring PCAF's logic — the method is on the factor register page.">Data quality: <strong id="ghg-r-dq" style="color:var(--ink-0)">—</strong> / 5</span>
 </div>
 <button class="btn-ghg-p" onclick="ghg_generate()">Generate AI inventory report</button>
- <div id="ghg-ai-report" style="display:none;margin-top:1.25rem;background:rgba(var(--warn-rgb),.04);border:1px solid rgba(var(--warn-rgb),.15);border-radius:var(--r-2);padding:1.1rem 1.25rem;">
+ <div id="ghg-ai-report" style="display:none;margin-top:1.25rem;background:none;border:1px solid var(--line-1);border-radius:var(--r-2);padding:1.1rem 1.25rem;">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
-    <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--warn);">Ask ReGenesis — GHG Inventory Report</div>
+    <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);">Ask ReGenesis — GHG Inventory Report</div>
     <div style="display:flex;gap:.5rem">
-      <button onclick="ghgCopyReport()" style="background:rgba(var(--warn-rgb),.1);border:1px solid rgba(var(--warn-rgb),.25);color:var(--warn);padding:.25rem .65rem;border-radius:var(--r-1);font-size:.75rem;font-family:var(--font-ui);cursor:pointer;" id="ghg-copy-btn">Copy</button>
-      <button onclick="ghgExportReport()" style="background:rgba(var(--warn-rgb),.1);border:1px solid rgba(var(--warn-rgb),.25);color:var(--warn);padding:.25rem .65rem;border-radius:var(--r-1);font-size:.75rem;font-family:var(--font-ui);cursor:pointer;">Export PDF</button>
-      <button onclick="ghgExportCSV()" style="background:rgba(var(--acc-rgb),.08);border:1px solid rgba(var(--acc-rgb),.2);color:var(--acc);padding:.25rem .65rem;border-radius:var(--r-1);font-size:.75rem;font-family:var(--font-ui);cursor:pointer;">CSV</button>
+      <button onclick="ghgCopyReport()" style="background:none;border:1px solid var(--line-1);color:var(--ink-0);padding:.25rem .65rem;border-radius:var(--r-1);font-size:.75rem;font-family:var(--font-ui);cursor:pointer;" id="ghg-copy-btn">Copy</button>
+      <button onclick="ghgExportReport()" style="background:none;border:1px solid var(--line-1);color:var(--ink-0);padding:.25rem .65rem;border-radius:var(--r-1);font-size:.75rem;font-family:var(--font-ui);cursor:pointer;">Export PDF</button>
+      <button onclick="ghgExportCSV()" style="background:none;border:1px solid var(--line-1);color:var(--ink-0);padding:.25rem .65rem;border-radius:var(--r-1);font-size:.75rem;font-family:var(--font-ui);cursor:pointer;">CSV</button>
     </div>
   </div>
   <div id="ghg-ai-report-text" style="font-size:.8rem;line-height:1.75;color:var(--ink-1)">Calculating emissions and generating report...</div>
@@ -5339,7 +5288,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <option>Infrastructure</option><option>Real Estate PE</option><option>Distressed / Special Situations</option><option>Fund of Funds</option>
  </select>
  </div>
- <div class="t-field"><label for="am-fund-size">FUND SIZE (USD mn)</label><input type="number" id="am-fund-size" placeholder="e.g. 2500"></div>
+ <div class="t-field"><label for="am-fund-size">Fund size (USD mn)</label><input type="number" id="am-fund-size" placeholder="e.g. 2500"></div>
  <div class="t-field"><label for="am-vintage">Vintage year</label><input type="text" id="am-vintage" placeholder="e.g. 2022"></div>
  <div class="t-field"><label for="am-geo">Geography focus</label><input type="text" id="am-geo" placeholder="e.g. Western Europe, Nordics"></div>
  <div class="t-field"><label for="am-sector">Sector focus</label><input type="text" id="am-sector" placeholder="e.g. Consumer Tech, Fintech, Healthcare"></div>
@@ -5395,7 +5344,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 
  <!-- TAB 3: ESG Assessment -->
  <div class="tab-panel" id="am-esg">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--acc);background:rgba(var(--acc-rgb),.06);border:1px solid rgba(var(--acc-rgb),.15);border-radius:var(--r-2);padding:.35rem .75rem;margin-bottom:.85rem" id="am-weight-label">Loading market weights…</div>
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);background:none;border:1px solid var(--line-1);border-radius:var(--r-2);padding:.35rem .75rem;margin-bottom:.85rem" id="am-weight-label">Loading market weights…</div>
  <div class="t-section-title">Environmental pillar — PRI module E</div>
  <div class="t-card">
  <div style="font-size:.75rem;color:var(--ink-2);margin-bottom:1rem;">Rate each factor 0–100. These are weighted to produce the E pillar score.</div>
@@ -5462,18 +5411,18 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="t-section-title">Generate full ESG due diligence report</div>
  <div class="t-grid">
  <div class="t-field"><label for="am-rpt-date">Report date</label><input type="text" id="am-rpt-date" placeholder="e.g. March 2026"></div>
- <div class="t-field"><label for="am-rpt-by">Prepared by</label><input type="text" id="am-rpt-by" placeholder="e.g. ReGenesis Impact Advisory"></div>
+ <div class="t-field"><label for="am-rpt-by">Prepared by</label><input type="text" id="am-rpt-by" placeholder="e.g. your name or team"></div>
  <div class="t-field"><label for="am-rpt-class">Report classification</label>
  <select id="am-rpt-class"><option>Confidential — LP use only</option><option>Internal — GP use only</option><option>Restricted distribution</option></select></div>
  <div class="t-field"><label for="am-rpt-fw">Reporting framework</label>
  <select id="am-rpt-fw"><option>PRI LP DDQ 2024</option><option>ILPA ESG Assessment Framework</option><option>UNPRI Reporting Framework</option></select></div>
  </div>
  <div class="tool-actions">
- <button class="btn-tool-p" onclick="window.print()">Download PDF report</button>
+ <button class="btn-tool-p" onclick="RGPaper.tool('am')">Download PDF report</button>
  <button class="btn-tool-s" onclick="am_gen_ai_report()">AI commentary</button>
  </div>
  <div class="ai-commentary" id="am-ai-report" style="display:none">
- <div class="ai-label">Ask ReGenesis · ESG DUE DILIGENCE COMMENTARY</div>
+ <div class="ai-label">Draft commentary</div>
  <div id="am-ai-report-text"></div>
  </div>
  </div>
@@ -5563,7 +5512,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <button class="btn-tool-p" onclick="bk_gen_spo()">Check against ICMA principles</button>
  </div>
  <div class="ai-commentary" id="bk-spo-output" style="display:none">
- <div class="ai-label"> Second Party Opinion — ReGenesis Impact</div>
+ <div class="ai-label">Draft pre-check. Not a Second Party Opinion</div>
  <div id="bk-spo-text" style="white-space:pre-line;font-size:.8rem;line-height:1.9"></div>
  </div>
  </div>
@@ -5580,7 +5529,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <option>Financial Services</option><option>Healthcare</option><option>Consumer</option><option>Technology</option><option>Agriculture</option>
  </select></div>
  <div class="t-field"><label for="bk-co-exposure">Loan or exposure (USD mn)</label><input type="number" id="bk-co-exposure" placeholder="e.g. 250"></div>
- <div class="t-field"><label for="bk-co-tenor">LOAN Tenor (years)</label><input type="number" id="bk-co-tenor" placeholder="e.g. 7"></div>
+ <div class="t-field"><label for="bk-co-tenor">Loan tenor (years)</label><input type="number" id="bk-co-tenor" placeholder="e.g. 7"></div>
  <div class="t-field"><label for="bk-co-purpose">Loan purpose</label><input type="text" id="bk-co-purpose" placeholder="e.g. Capex for new steel plant"></div>
  <div class="t-field"><label for="bk-co-collateral">Collateral type</label>
  <select id="bk-co-collateral"><option value="">Select</option><option>Secured — fixed assets</option><option>Secured — mixed</option><option>Partially secured</option><option>Unsecured</option></select></div>
@@ -5599,7 +5548,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  </div>
  <div class="t-section-title">ESG risk factors — integrated credit assessment</div>
  <div class="t-card">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--acc);background:rgba(var(--acc-rgb),.06);border:1px solid rgba(var(--acc-rgb),.15);border-radius:var(--r-2);padding:.35rem .75rem;margin-bottom:.75rem" id="bk-weight-label">Loading market weights…</div>
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);background:none;border:1px solid var(--line-1);border-radius:var(--r-2);padding:.35rem .75rem;margin-bottom:.75rem" id="bk-weight-label">Loading market weights…</div>
  <div style="font-size:.75rem;color:var(--ink-2);margin-bottom:1rem;">Rate ESG risk factors 0–100 (higher = lower risk / better ESG performance). These adjust the credit risk score.</div>
  <div class="slider-row"><span class="slider-name">Climate transition risk exposure</span><input type="range" class="esg-slider" id="bk-e1" min="0" max="100" value="50" oninput="bk_score_update()"><span class="slider-val" id="bk-e1-v">50</span></div>
  <div class="slider-row"><span class="slider-name">Physical climate risk (assets/ops)</span><input type="range" class="esg-slider" id="bk-e2" min="0" max="100" value="50" oninput="bk_score_update()"><span class="slider-val" id="bk-e2-v">50</span></div>
@@ -5630,10 +5579,10 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="t-card">
  <div class="ghg-badge" style="margin-bottom:.75rem">ESG screening · not a credit rating</div>
  <div style="font-size:.82rem;color:var(--ink-1);line-height:1.9">
- <strong style="color:var(--lime)">How the score is built:</strong> you rate each question from 0 to 100. Each pillar is the plain average of its sliders. The composite is a weighted average of the three pillars. Grades: A from 80, B from 65, C from 50, D from 35, E below.<br><br>
- <strong style="color:var(--lime)">Pillar weights (E / S / G):</strong> Singapore and Australia 40 / 25 / 35; EU 35 / 35 / 30; elsewhere 35 / 30 / 35. These are this tool's own choice. No regulator or standard prescribes them.<br><br>
- <strong style="color:var(--lime)">What it does not do:</strong> it does not change probability of default, price risk or run scenario analysis, and it is not an external review or a credit rating.<br><br>
- <strong style="color:var(--lime)">Guidance a credit process should work from:</strong> <a href="https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-its-final-guidelines-management-esg-risks" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">EBA Guidelines on the management of ESG risks</a> (from 11 January 2026; small and non-complex institutions by 11 January 2027); <a href="https://www.apra.gov.au/practice-guides/cpg-229" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">APRA CPG 229</a>; the ECB Guide on climate-related and environmental risks; the MAS Guidelines on Environmental Risk Management.
+ <strong style="color:var(--ink-0)">How the score is built:</strong> you rate each question from 0 to 100. Each pillar is the plain average of its sliders. The composite is a weighted average of the three pillars. Grades: A from 80, B from 65, C from 50, D from 35, E below.<br><br>
+ <strong style="color:var(--ink-0)">Pillar weights (E / S / G):</strong> Singapore and Australia 40 / 25 / 35; EU 35 / 35 / 30; elsewhere 35 / 30 / 35. These are this tool's own choice. No regulator or standard prescribes them.<br><br>
+ <strong style="color:var(--ink-0)">What it does not do:</strong> it does not change probability of default, price risk or run scenario analysis, and it is not an external review or a credit rating.<br><br>
+ <strong style="color:var(--ink-0)">Guidance a credit process should work from:</strong> <a href="https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-its-final-guidelines-management-esg-risks" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">EBA Guidelines on the management of ESG risks</a> (from 11 January 2026; small and non-complex institutions by 11 January 2027); <a href="https://www.apra.gov.au/practice-guides/cpg-229" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">APRA CPG 229</a>; the ECB Guide on climate-related and environmental risks; the MAS Guidelines on Environmental Risk Management.
  </div>
  </div>
  </div>
@@ -5680,12 +5629,12 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="t-field"><label for="bk-rpt-type">Report type</label>
  <select id="bk-rpt-type"><option>Bond framework pre-check</option><option>ESG credit screen</option><option>Pre-check and credit screen</option></select></div>
  <div class="t-field"><label for="bk-rpt-date">Report date</label><input type="text" id="bk-rpt-date" placeholder="e.g. March 2026"></div>
- <div class="t-field"><label for="bk-rpt-by">Prepared by</label><input type="text" id="bk-rpt-by" placeholder="e.g. ReGenesis Impact Advisory"></div>
+ <div class="t-field"><label for="bk-rpt-by">Prepared by</label><input type="text" id="bk-rpt-by" placeholder="e.g. your name or team"></div>
  <div class="t-field"><label for="bk-rpt-class">Classification</label>
  <select id="bk-rpt-class"><option>Confidential — Client restricted</option><option>For Regulatory Submission</option><option>Public Disclosure</option></select></div>
  </div>
  <div class="tool-actions">
- <button class="btn-tool-p" onclick="window.print()">Download PDF</button>
+ <button class="btn-tool-p" onclick="RGPaper.tool('bank')">Download PDF</button>
  <button class="btn-tool-s" onclick="bk_gen_ai_report()">AI commentary</button>
  </div>
  <div class="ai-commentary" id="bk-ai-report" style="display:none">
@@ -5700,7 +5649,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="tool-workspace" id="ws-scope3" style="display:none">
  <div class="tw-header">
  <div>
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--warn);margin-bottom:.3rem">GHG Protocol Cat 1–15 · supply chain Scope 3 decarbonisation</div>
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.3rem">GHG Protocol Cat 1–15 · supply chain Scope 3 decarbonisation</div>
  <div class="tw-title">Supply chain screener</div>
  </div>
  <button class="tw-back" onclick="close_tool('scope3')">Back to tools</button>
@@ -5739,7 +5688,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
  <!-- Upstream -->
  <div style="background:var(--bg-sunk);border-radius:var(--r-3);padding:1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--warn);margin-bottom:.75rem">Upstream categories</div>
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.75rem">Upstream categories</div>
  <div class="t-field"><label for="s3-c1">Cat 1 — purchased goods &amp; services</label><input type="number" id="s3-c1" placeholder="tCO₂e" oninput="s3Calc()"><div class="hint">Often 60–80% of total Scope 3 for manufacturers</div></div>
  <div class="t-field"><label for="s3-c2">Cat 2 — capital goods</label><input type="number" id="s3-c2" placeholder="tCO₂e" oninput="s3Calc()"></div>
  <div class="t-field"><label for="s3-c3">Cat 3 — fuel &amp; energy related</label><input type="number" id="s3-c3" placeholder="tCO₂e" oninput="s3Calc()"></div>
@@ -5751,7 +5700,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  </div>
  <!-- Downstream -->
  <div style="background:var(--bg-sunk);border-radius:var(--r-3);padding:1rem">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--info-tx);margin-bottom:.75rem">Downstream categories</div>
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.75rem">Downstream categories</div>
  <div class="t-field"><label for="s3-c9">Cat 9 — downstream transportation</label><input type="number" id="s3-c9" placeholder="tCO₂e" oninput="s3Calc()"></div>
  <div class="t-field"><label for="s3-c10">Cat 10 — processing of sold products</label><input type="number" id="s3-c10" placeholder="tCO₂e" oninput="s3Calc()"></div>
  <div class="t-field"><label for="s3-c11">Cat 11 — use of sold products</label><input type="number" id="s3-c11" placeholder="tCO₂e" oninput="s3Calc()"></div>
@@ -5762,11 +5711,11 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  </div>
  </div>
  <!-- Totals -->
- <div style="background:rgba(var(--warn-rgb),.06);border:1px solid rgba(var(--warn-rgb),.2);border-radius:var(--r-3);padding:1rem;margin-top:1rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;text-align:center">
- <div><div style="font-size:1.4rem;font-weight:700;color:var(--warn)" id="s3-upstream-total">—</div><div style="font-size:.75rem;color:var(--ink-2)">Upstream tCO₂e</div></div>
- <div><div style="font-size:1.4rem;font-weight:700;color:var(--info-tx)" id="s3-downstream-total">—</div><div style="font-size:.75rem;color:var(--ink-2)">Downstream tCO₂e</div></div>
- <div><div style="font-size:1.4rem;font-weight:700;color:var(--acc)" id="s3-total-all">—</div><div style="font-size:.75rem;color:var(--ink-2)">Total Scope 3 tCO₂e</div></div>
- <div><div style="font-size:1.4rem;font-weight:700;color:var(--cat-4-tx)" id="s3-vs-s12">—</div><div style="font-size:.75rem;color:var(--ink-2)">vs Scope 1+2</div></div>
+ <div style="background:none;border:1px solid var(--line-1);border-radius:var(--r-3);padding:1rem;margin-top:1rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;text-align:center">
+ <div><div style="font-size:1.4rem;font-weight:700;color:var(--ink-0)" id="s3-upstream-total">—</div><div style="font-size:.75rem;color:var(--ink-2)">Upstream tCO₂e</div></div>
+ <div><div style="font-size:1.4rem;font-weight:700;color:var(--ink-0)" id="s3-downstream-total">—</div><div style="font-size:.75rem;color:var(--ink-2)">Downstream tCO₂e</div></div>
+ <div><div style="font-size:1.4rem;font-weight:700;color:var(--ink-0)" id="s3-total-all">—</div><div style="font-size:.75rem;color:var(--ink-2)">Total Scope 3 tCO₂e</div></div>
+ <div><div style="font-size:1.4rem;font-weight:700;color:var(--ink-0)" id="s3-vs-s12">—</div><div style="font-size:.75rem;color:var(--ink-2)">vs Scope 1+2</div></div>
  </div>
  <div class="tool-actions">
  <button class="btn-tool-p" onclick="scope3_tab('suppliers')">Next: screen suppliers</button>
@@ -5778,15 +5727,15 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="t-section-title">Supplier emissions screening — CDP supply chain methodology</div>
  <div style="font-size:.75rem;color:var(--ink-2);margin-bottom:1rem;line-height:1.6">Identify and score your highest-emitting suppliers. Focus engagement on top 80% of Category 1 emissions (the "80/20 rule" for supply chain decarbonisation). CDP Supply Chain programme targets suppliers representing &gt;80% of spend.</div>
  <div id="s3-supplier-list">
- <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:.6rem;font-family:var(--font-ui);font-size:.75rem;color:var(--acc);margin-bottom:.5rem;padding:0 .5rem">
+ <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:.6rem;font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem;padding:0 .5rem">
  <span>Supplier name</span><span>Sector</span><span>Annual spend (€mn)</span><span>Reported GHG (tCO₂e)</span><span>Engagement status</span>
  </div>
  <div id="s3-supplier-rows"></div>
  <div id="s3-add-form" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:.6rem;margin-top:.75rem;align-items:end">
-   <div><label for="s3-new-name" style="font-size:.75rem;color:var(--ink-2);">Supplier name</label><input id="s3-new-name" placeholder="e.g. Northwind Steel" style="width:100%;background:var(--bg-sunk);border:1px solid rgba(var(--acc-rgb),.2);border-radius:var(--r-2);padding:.45rem .6rem;color:var(--cream);font-size:.75rem"></div>
-   <div><label for="s3-new-sector" style="font-size:.75rem;color:var(--ink-2);">Sector</label><input id="s3-new-sector" placeholder="Steel" style="width:100%;background:var(--bg-sunk);border:1px solid rgba(var(--acc-rgb),.2);border-radius:var(--r-2);padding:.45rem .6rem;color:var(--cream);font-size:.75rem"></div>
-   <div><label for="s3-new-spend" style="font-size:.75rem;color:var(--ink-2);">Spend (€mn)</label><input id="s3-new-spend" type="number" min="0" placeholder="250" style="width:100%;background:var(--bg-sunk);border:1px solid rgba(var(--acc-rgb),.2);border-radius:var(--r-2);padding:.45rem .6rem;color:var(--cream);font-size:.75rem"></div>
-   <div><label for="s3-new-ghg" style="font-size:.75rem;color:var(--ink-2);">GHG (tCO₂e)</label><input id="s3-new-ghg" type="number" min="0" placeholder="0 if unknown" onkeydown="if(event.key==='Enter')s3AddSupplier()" style="width:100%;background:var(--bg-sunk);border:1px solid rgba(var(--acc-rgb),.2);border-radius:var(--r-2);padding:.45rem .6rem;color:var(--cream);font-size:.75rem"></div>
+   <div><label for="s3-new-name" style="font-size:.75rem;color:var(--ink-2);">Supplier name</label><input id="s3-new-name" placeholder="e.g. Northwind Steel" style="width:100%;background:var(--bg-sunk);border:1px solid var(--line-1);border-radius:var(--r-2);padding:.45rem .6rem;color:var(--cream);font-size:.75rem"></div>
+   <div><label for="s3-new-sector" style="font-size:.75rem;color:var(--ink-2);">Sector</label><input id="s3-new-sector" placeholder="Steel" style="width:100%;background:var(--bg-sunk);border:1px solid var(--line-1);border-radius:var(--r-2);padding:.45rem .6rem;color:var(--cream);font-size:.75rem"></div>
+   <div><label for="s3-new-spend" style="font-size:.75rem;color:var(--ink-2);">Spend (€mn)</label><input id="s3-new-spend" type="number" min="0" placeholder="250" style="width:100%;background:var(--bg-sunk);border:1px solid var(--line-1);border-radius:var(--r-2);padding:.45rem .6rem;color:var(--cream);font-size:.75rem"></div>
+   <div><label for="s3-new-ghg" style="font-size:.75rem;color:var(--ink-2);">GHG (tCO₂e)</label><input id="s3-new-ghg" type="number" min="0" placeholder="0 if unknown" onkeydown="if(event.key==='Enter')s3AddSupplier()" style="width:100%;background:var(--bg-sunk);border:1px solid var(--line-1);border-radius:var(--r-2);padding:.45rem .6rem;color:var(--cream);font-size:.75rem"></div>
    <button class="btn-tool-s" onclick="s3AddSupplier()">+ Add</button>
  </div>
  </div>
@@ -5808,12 +5757,12 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="t-field"><label for="s3-capex">CapEx budget for supply chain (€mn)</label><input type="number" id="s3-capex" placeholder="e.g. 250"></div>
  <div class="t-field"><label for="s3-cov-target">Supplier coverage target (%)</label><input type="number" id="s3-cov-target" placeholder="e.g. 67"><div class="hint">SBTi requires 67% of Scope 3 covered by supplier targets (or 80% under FLAG)</div></div>
  </div>
- <div id="s3-targets-sage-wrap" style="display:none;background:rgba(var(--warn-rgb),.04);border:1px solid rgba(var(--warn-rgb),.15);border-radius:var(--r-2);padding:.9rem 1.1rem;margin:1rem 0">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--warn);margin-bottom:.5rem">Ask ReGenesis draft: Scope 3 reduction strategy</div>
+ <div id="s3-targets-sage-wrap" style="display:none;background:none;border:1px solid var(--line-1);border-radius:var(--r-2);padding:.9rem 1.1rem;margin:1rem 0">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: Scope 3 reduction strategy</div>
  <div id="s3-targets-sage-out" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1)"></div>
  </div>
  <div class="tool-actions">
- <button class="btn-tool-s" onclick="s3TargetsAI()" style="background:rgba(var(--warn-rgb),.1);border:1px solid rgba(var(--warn-rgb),.3);color:var(--warn)">Generate reduction roadmap</button>
+ <button class="btn-tool-s" onclick="s3TargetsAI()">Generate reduction roadmap</button>
  <button class="btn-tool-p" onclick="scope3_tab('engage')">Next: engagement letter</button>
  </div>
  </div>
@@ -5822,20 +5771,20 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="tab-panel" id="scope3-engage">
  <div class="t-section-title">Supplier engagement letter generator — CDP supply chain format</div>
  <div class="t-grid">
- <div class="t-field"><label for="s3-engage-supplier">Supplier name</label><input type="text" id="s3-engage-supplier" placeholder="e.g. JSW Steel Ltd"></div>
+ <div class="t-field"><label for="s3-engage-supplier">Supplier name</label><input type="text" id="s3-engage-supplier" placeholder="e.g. Northwind Steel"></div>
  <div class="t-field"><label for="s3-engage-sector">Supplier sector</label><input type="text" id="s3-engage-sector" placeholder="e.g. Steel &amp; Metals"></div>
  <div class="t-field"><label for="s3-engage-spend">Annual spend with supplier (€mn)</label><input type="number" id="s3-engage-spend" placeholder="e.g. 820"></div>
  <div class="t-field"><label for="s3-engage-ghg">Estimated supplier GHG (tCO₂e)</label><input type="number" id="s3-engage-ghg" placeholder="e.g. 42000"></div>
  <div class="t-field"><label for="s3-engage-type">Request type</label><select id="s3-engage-type"><option>GHG data disclosure request (CDP format)</option><option>SBTi commitment request</option><option>Renewable energy adoption request</option><option>Full sustainability questionnaire</option></select></div>
  <div class="t-field"><label for="s3-engage-deadline">Response deadline</label><input type="date" id="s3-engage-deadline"></div>
  </div>
- <div id="s3-engage-sage-wrap" style="display:none;background:rgba(var(--info-rgb),.04);border:1px solid rgba(var(--info-rgb),.15);border-radius:var(--r-2);padding:.9rem 1.1rem;margin:1rem 0">
- <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--info-tx);margin-bottom:.5rem">Ask ReGenesis draft: Supplier engagement letter</div>
+ <div id="s3-engage-sage-wrap" style="display:none;background:none;border:1px solid var(--line-1);border-radius:var(--r-2);padding:.9rem 1.1rem;margin:1rem 0">
+ <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.5rem">Ask ReGenesis draft: Supplier engagement letter</div>
  <div id="s3-engage-sage-out" style="font-size:.8125rem;line-height:1.75;color:var(--ink-1);white-space:pre-wrap"></div>
  </div>
  <div class="tool-actions">
- <button class="btn-tool-s" onclick="s3EngageAI()" style="background:rgba(var(--info-rgb),.1);border:1px solid rgba(var(--info-rgb),.3);color:var(--info-tx)">Generate engagement letter</button>
- <button class="btn-tool-p" onclick="window.print()">Export letter</button>
+ <button class="btn-tool-s" onclick="s3EngageAI()">Generate engagement letter</button>
+ <button class="btn-tool-p" onclick="RGPaper.letter()">Export letter</button>
  </div>
  </div>
 
@@ -6018,7 +5967,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 
 <!-- ===== SAGE WIDGET ===== -->
 <div class="sage-widget" id="sage-widget">
- <button type="button" class="sage-fab" onclick="showPage('advisor')" aria-label="Ask ReGenesis">Ask<span>ReGenesis</span></button>
+ <button type="button" class="sage-fab" onclick="showPage('advisor')" aria-label="Ask ReGenesis">Ask <span>ReGenesis</span></button>
 </div>
 
 <!-- ===== CLIMATE INTELLIGENCE PAGE ===== -->
@@ -6401,7 +6350,7 @@ canvas { display:block; max-width:100%; }
       </div>
 
       <!-- ── Auto Narrative Panel ──────────────────────────────── -->
-      <div id="cip-narrative-panel" style="background:rgba(var(--acc-rgb),.04);border:1px solid rgba(var(--acc-rgb),.15);border-radius:var(--r-2);padding:1rem 1.1rem;margin-bottom:1.25rem;display:none">
+      <div id="cip-narrative-panel" style="background:none;border:1px solid var(--line-1);border-radius:var(--r-2);padding:1rem 1.1rem;margin-bottom:1.25rem;display:none">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem">
           <span style="font-family:var(--font-ui);font-size:.75rem;color:var(--g);" id="cip-narrative-label">Ask ReGenesis · Scenario Narrative</span>
           <div style="display:flex;gap:.5rem">
@@ -7064,10 +7013,10 @@ canvas { display:block; max-width:100%; }
       <div class="cip-st">TNFD LEAP framework assessment</div>
       <div class="cip-leap">
         <div class="cip-card" style="margin:0;border-top:3px solid var(--acc)">
-          <div style="font-size:.75rem;color:var(--acc);margin-bottom:.4rem;font-family:var(--font-ui)">L — Locate</div>
+          <div style="font-size:.75rem;color:var(--ink-0);margin-bottom:.4rem;font-family:var(--font-ui)">L — Locate</div>
           <div style="font-size:.8125rem;font-weight:600;margin-bottom:.4rem">Interface with Nature</div>
           <div style="font-size:.75rem;color:var(--tx3);line-height:1.6">Identify locations of operations &amp; supply chains that interface with nature-sensitive areas. Screen against biodiversity hotspots, protected areas, key biodiversity areas (KBAs), and water stress zones.</div>
-          <div style="margin-top:.65rem;padding:.4rem .6rem;background:rgba(var(--acc-rgb),.08);border-radius:var(--r-2);font-size:.75rem;color:var(--acc)">3 high-risk locations identified in southern Europe</div>
+          <div style="margin-top:.65rem;padding:.4rem .6rem;background:none;border-radius:var(--r-2);font-size:.75rem;color:var(--ink-0)">3 high-risk locations identified in southern Europe</div>
         </div>
         <div class="cip-card" style="margin:0;border-top:3px solid var(--cat-1)">
           <div style="font-size:.75rem;color:var(--ink-1);margin-bottom:.4rem;font-family:var(--font-ui)">E — Evaluate</div>
@@ -7076,16 +7025,16 @@ canvas { display:block; max-width:100%; }
           <div style="margin-top:.65rem;padding:.4rem .6rem;background:rgba(var(--cat-1-rgb),.08);border-radius:var(--r-2);font-size:.75rem;color:var(--ink-0)">Water &amp; soil regulation: critical dependencies</div>
         </div>
         <div class="cip-card" style="margin:0;border-top:3px solid var(--warn)">
-          <div style="font-size:.75rem;color:var(--warn);margin-bottom:.4rem;font-family:var(--font-ui)">A — Assess</div>
+          <div style="font-size:.75rem;color:var(--ink-0);margin-bottom:.4rem;font-family:var(--font-ui)">A — Assess</div>
           <div style="font-size:.8125rem;font-weight:600;margin-bottom:.4rem">Risks &amp; Opportunities</div>
           <div style="font-size:.75rem;color:var(--tx3);line-height:1.6">Assess material nature-related risks (physical, transition, systemic) and opportunities (nature-based solutions, green infrastructure, ecosystem service markets, biodiversity credits).</div>
-          <div style="margin-top:.65rem;padding:.4rem .6rem;background:rgba(var(--warn-rgb),.08);border-radius:var(--r-2);font-size:.75rem;color:var(--warn)">€2,400mn AUM exposed to transition nature risk</div>
+          <div style="margin-top:.65rem;padding:.4rem .6rem;background:none;border-radius:var(--r-2);font-size:.75rem;color:var(--ink-0)">€2,400mn AUM exposed to transition nature risk</div>
         </div>
         <div class="cip-card" style="margin:0;border-top:3px solid var(--cat-4)">
-          <div style="font-size:.75rem;color:var(--cat-4-tx);margin-bottom:.4rem;font-family:var(--font-ui)">P — Prepare</div>
+          <div style="font-size:.75rem;color:var(--ink-0);margin-bottom:.4rem;font-family:var(--font-ui)">P — Prepare</div>
           <div style="font-size:.8125rem;font-weight:600;margin-bottom:.4rem">Strategy &amp; Disclosure</div>
           <div style="font-size:.75rem;color:var(--tx3);line-height:1.6">Prepare nature strategy, set science-based targets for nature (SBTN), integrate into governance, and disclose in line with TNFD v1.0 recommended disclosures (14 disclosures across 4 pillars).</div>
-          <div style="margin-top:.65rem;padding:.4rem .6rem;background:rgba(var(--cat-4-rgb),.08);border-radius:var(--r-2);font-size:.75rem;color:var(--cat-4-tx)">5 of 14 TNFD disclosures ready</div>
+          <div style="margin-top:.65rem;padding:.4rem .6rem;background:none;border-radius:var(--r-2);font-size:.75rem;color:var(--ink-0)">5 of 14 TNFD disclosures ready</div>
         </div>
       </div>
 
@@ -9966,7 +9915,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
    var w = window.open('', '_blank');
    if (!w) { alert('Allow pop-ups to open the evidence pack.'); return; }
-   w.document.write(html); w.document.close();
+   w.document.write(RGPaper.heads(html)); w.document.close();
    if (typeof rgTrack === 'function') rgTrack('pack_export', 'ghg');
  };
 
@@ -12176,7 +12125,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (amt > 0 && isFinite(score)) { wsum += amt * score; w += amt; det.push(p[2] + ': DQ ' + score + ' ($' + amt.toLocaleString() + 'mn)'); }
     });
     dq.innerHTML = w > 0
-      ? 'Exposure-weighted PCAF score, Category 15 only: <strong style="color:var(--warn)">' + (wsum / w).toFixed(2) + '</strong> / 5 (1 = audited actuals, 5 = estimated proxies)<br>' + det.join(' · ')
+      ? 'Exposure-weighted PCAF score, Category 15 only: <strong>' + (wsum / w).toFixed(2) + '</strong> / 5 (1 = audited actuals, 5 = estimated proxies)<br>' + det.join(' · ')
       : 'Enter PCAF outstanding amounts and data-quality scores in step 7 to see the exposure-weighted score.';
   }
  }
@@ -13468,7 +13417,7 @@ window.issb_backToForm = function() {
      var origIdx=_s3Suppliers.indexOf(s);
      return '<div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:.6rem;padding:.55rem .5rem;background:var(--bg-sunk);border-radius:var(--r-2);margin-bottom:.4rem;font-size:.75rem;align-items:center">' +
        '<span style="color:var(--cream)">'+escS(s.name)+'</span><span style="color:var(--ink-2)">'+escS(s.sector)+'</span>' +
-       '<span style="color:var(--warn)">€'+s.spend.toLocaleString()+' mn</span>' +
+       '<span>€'+s.spend.toLocaleString()+' mn</span>' +
        '<span style="color:'+(s.ghg>0?'var(--crit-tx)':'var(--ink-2)')+'">'+( s.ghg>0?s.ghg.toLocaleString()+' t':'Not reported')+'</span>' +
        '<select aria-label="Engagement status" onchange="s3SetStatus('+origIdx+',this.value)" style="background:var(--bg-sunk);border:1px solid rgba(var(--acc-rgb),.2);color:'+sc+';border-radius:var(--r-2);font-size:.75rem;padding:.15rem .3rem">'+
          ['Not contacted','Engaged','Committed'].map(function(st){ return '<option'+(s.status===st?' selected':'')+'>'+st+'</option>'; }).join('')+'</select>' +
@@ -13479,10 +13428,10 @@ window.issb_backToForm = function() {
      var top3=_s3Suppliers.slice().sort(function(a,b){return b.ghg-a.ghg;}).slice(0,3);
      var rep=_s3Suppliers.filter(function(s){return s.ghg>0;}).length;
      analysis.innerHTML='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:.75rem">' +
-       '<div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.6rem;text-align:center"><div style="font-size:1.2rem;font-weight:700;color:var(--acc)">'+_s3Suppliers.length+'</div><div style="font-size:.75rem;color:var(--ink-2)">Suppliers Added</div></div>' +
-       '<div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.6rem;text-align:center"><div style="font-size:1.2rem;font-weight:700;color:var(--warn)">'+rep+'</div><div style="font-size:.75rem;color:var(--ink-2)">GHG Reported</div></div>' +
-       '<div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.6rem;text-align:center"><div style="font-size:1.2rem;font-weight:700;color:var(--crit-tx)">'+(_s3Suppliers.length-rep)+'</div><div style="font-size:.75rem;color:var(--ink-2)">Need Engagement</div></div>' +
-     '</div><div style="font-size:.75rem;color:var(--ink-2);line-height:1.7"><strong style="color:var(--warn)">Priority engagement:</strong> '+( top3.length>0?top3.map(function(s){return s.name;}).join(', '):'Add GHG data to identify top emitters')+'</div>';
+       '<div style="border-top:1.5px solid var(--ink-0);padding:.6rem 0;text-align:left"><div style="font-size:1.2rem;font-weight:700;color:var(--ink-0)">'+_s3Suppliers.length+'</div><div style="font-size:.75rem;color:var(--ink-2)">Suppliers added</div></div>' +
+       '<div style="border-top:1.5px solid var(--ink-0);padding:.6rem 0;text-align:left"><div style="font-size:1.2rem;font-weight:700;color:var(--ink-0)">'+rep+'</div><div style="font-size:.75rem;color:var(--ink-2)">Report emissions</div></div>' +
+       '<div style="border-top:1.5px solid var(--ink-0);padding:.6rem 0;text-align:left"><div style="font-size:1.2rem;font-weight:700;color:var(--crit-tx)">'+(_s3Suppliers.length-rep)+'</div><div style="font-size:.75rem;color:var(--ink-2)">Still to report</div></div>' +
+     '</div><div style="font-size:.75rem;color:var(--ink-2);line-height:1.7"><strong>Priority engagement:</strong> '+( top3.length>0?top3.map(function(s){return s.name;}).join(', '):'Add GHG data to identify top emitters')+'</div>';
    }
  }
 
@@ -13608,7 +13557,7 @@ window.issb_backToForm = function() {
  var avg=Math.round(_amPortfolio.reduce(function(a,c){return a+c.comp;},0)/_amPortfolio.length);
  function escT(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
  tbody.innerHTML=_amPortfolio.map(function(c,i){
- return '<tr><td>'+escT(c.name)+'</td><td>'+escT(c.sector)+'</td><td>'+c.eS+'</td><td>'+c.sS+'</td><td>'+c.gS+'</td><td><strong style="color:var(--lime)">'+c.comp+'</strong></td><td>'+window.grade_badge_html(c.grade)+'</td><td style="white-space:nowrap"><button onclick="am_ai_comment_idx('+i+')" style="background:rgba(var(--acc-rgb),0.1);border:1px solid rgba(var(--acc-rgb),0.2);color:var(--lime);padding:.2rem .6rem;border-radius:var(--r-2);font-size:.75rem;cursor:pointer">AI</button> <button onclick="am_remove_company('+i+')" aria-label="Remove" style="background:none;border:1px solid rgba(var(--crit-rgb),.25);color:var(--crit-tx);padding:.2rem .5rem;border-radius:var(--r-2);font-size:.75rem;cursor:pointer">✕</button></td></tr>';
+ return '<tr><td>'+escT(c.name)+'</td><td>'+escT(c.sector)+'</td><td>'+c.eS+'</td><td>'+c.sS+'</td><td>'+c.gS+'</td><td><strong>'+c.comp+'</strong></td><td>'+window.grade_badge_html(c.grade)+'</td><td style="white-space:nowrap"><button onclick="am_ai_comment_idx('+i+')" style="background:rgba(var(--acc-rgb),0.1);border:1px solid rgba(var(--acc-rgb),0.2);color:var(--lime);padding:.2rem .6rem;border-radius:var(--r-2);font-size:.75rem;cursor:pointer">AI</button> <button onclick="am_remove_company('+i+')" aria-label="Remove" style="background:none;border:1px solid rgba(var(--crit-rgb),.25);color:var(--crit-tx);padding:.2rem .5rem;border-radius:var(--r-2);font-size:.75rem;cursor:pointer">✕</button></td></tr>';
  }).join('');
  var ps=document.getElementById('am-port-score'); if(ps) ps.textContent=avg;
  var pg=document.getElementById('am-port-grade'); if(pg) pg.textContent=window.get_grade(avg);
@@ -13639,7 +13588,7 @@ window.issb_backToForm = function() {
  var ic={'Positive':'#7ed957','Neutral':'#ffc83c','Negative':'#ff503c'};
  function escT(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
  tbody.innerHTML=_bkPortfolio.map(function(c,i){
- return '<tr><td>'+escT(c.name)+'</td><td>'+escT(c.sector)+'</td><td>$'+escT(c.exp)+'mn</td><td>'+c.eS+'</td><td>'+c.sS+'</td><td>'+c.gS+'</td><td><strong style="color:var(--lime)">'+c.comp+'</strong></td><td>'+window.grade_badge_html(c.grade)+'</td><td style="color:'+(ic[c.impact]||'#ffc83c')+'">'+c.impact+' <button onclick="bk_remove_company('+i+')" aria-label="Remove" style="background:none;border:1px solid rgba(var(--crit-rgb),.25);color:var(--crit-tx);padding:.15rem .45rem;border-radius:var(--r-2);font-size:.75rem;cursor:pointer;margin-left:.35rem">✕</button></td></tr>';
+ return '<tr><td>'+escT(c.name)+'</td><td>'+escT(c.sector)+'</td><td>$'+escT(c.exp)+'mn</td><td>'+c.eS+'</td><td>'+c.sS+'</td><td>'+c.gS+'</td><td><strong>'+c.comp+'</strong></td><td>'+window.grade_badge_html(c.grade)+'</td><td style="color:'+(ic[c.impact]||'#ffc83c')+'">'+c.impact+' <button onclick="bk_remove_company('+i+')" aria-label="Remove" style="background:none;border:1px solid rgba(var(--crit-rgb),.25);color:var(--crit-tx);padding:.15rem .45rem;border-radius:var(--r-2);font-size:.75rem;cursor:pointer;margin-left:.35rem">✕</button></td></tr>';
  }).join('');
  var ps=document.getElementById('bk-port-score'); if(ps) ps.textContent=avg;
  var pg=document.getElementById('bk-port-grade'); if(pg) pg.textContent=window.get_grade(avg);
@@ -13982,7 +13931,7 @@ window.bk_gen_ai_report = function() {
     <div class="cr-side-title">Position</div>
     <div class="cr-stats">
       <div class="cr-stat"><div class="cr-stat-val" id="cr-gross-emissions">—</div><div class="cr-stat-lbl">Gross tCO₂e</div></div>
-      <div class="cr-stat"><div class="cr-stat-val" style="color:var(--info-tx)" id="cr-credits-held">0</div><div class="cr-stat-lbl">Credits held (tCO₂e)</div></div>
+      <div class="cr-stat"><div class="cr-stat-val" style="color:var(--ink-0)" id="cr-credits-held">0</div><div class="cr-stat-lbl">Credits held (tCO₂e)</div></div>
       <div class="cr-stat"><div class="cr-stat-val" id="cr-net-position">—</div><div class="cr-stat-lbl">Credits retired (reported separately)</div></div>
     </div>
   </aside>
@@ -14004,7 +13953,7 @@ window.bk_gen_ai_report = function() {
         <button class="cr-filter-btn" onclick="crFilter('removal',this)">Carbon removal</button>
         <button class="cr-filter-btn" onclick="crFilter('plastic',this)" style="border-color:var(--line-2);color:var(--ink-1)">Plastic credits</button>
         <input id="cr-search" type="search" placeholder="Search name, location, registry…" oninput="crRenderMarket()"
-          style="margin-left:auto;min-width:200px;background:rgba(var(--ink-rgb),.04);border:1px solid rgba(var(--acc-rgb),.2);border-radius:var(--r-1);padding:.35rem .9rem;color:var(--cream);font-size:.75rem;outline:none">
+          style="margin-left:auto;min-width:200px;background:rgba(var(--ink-rgb),.04);border:1px solid var(--line-1);border-radius:var(--r-1);padding:.35rem .9rem;color:var(--cream);font-size:.75rem;outline:none">
       </div>
       <div class="cr-grid" id="cr-cards-container"></div>
     </div>
@@ -14019,7 +13968,7 @@ window.bk_gen_ai_report = function() {
         <div>
           <div class="cr-blue-title">What is Blue Carbon?</div>
           <p class="cr-blue-sub">Blue carbon refers to the carbon captured and stored by ocean and coastal ecosystems. These habitats sequester carbon at rates far exceeding terrestrial forests, while also providing coastal protection, fisheries habitat and biodiversity corridors. They are among the most cost-effective nature-based solutions for climate change mitigation.</p>
-          <p class="cr-blue-sub" style="margin-top:.75rem">Verified under <strong style="color:var(--info-tx)">Verra VM0033</strong> (Tidal Wetlands and Seagrass Restoration) and <strong style="color:var(--info-tx)">Gold Standard Blue Carbon</strong> methodology. IPCC AR6 recognised sequestration pathway.</p>
+          <p class="cr-blue-sub" style="margin-top:.75rem">Verified under <strong style="color:var(--ink-0)">Verra VM0033</strong> (Tidal Wetlands and Seagrass Restoration) and <strong style="color:var(--ink-0)">Gold Standard Blue Carbon</strong> methodology. IPCC AR6 recognised sequestration pathway.</p>
         </div>
         <div class="cr-blue-stats">
           <div class="cr-blue-stat"><span class="cr-blue-stat-lbl">Carbon storage density</span><span class="cr-blue-stat-val">3–5×</span></div>
@@ -14040,30 +13989,30 @@ window.bk_gen_ai_report = function() {
 
       <!-- Competitive landscape band -->
       <div style="background:var(--bg-1);border:1px solid var(--line-1);border-top:3px solid var(--cat-3);border-radius:var(--r-3);padding:1.5rem;margin-bottom:1.75rem">
-        <div style="font-size:.75rem;color:var(--info-tx);font-family:var(--font-ui);margin-bottom:.85rem">Market Intelligence — Global Plastic Credit Providers</div>
+        <div style="font-size:.75rem;color:var(--ink-0);font-family:var(--font-ui);margin-bottom:.85rem">Market Intelligence — Global Plastic Credit Providers</div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1rem">
           <div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.85rem">
-            <div style="font-size:.75rem;font-weight:700;color:var(--info-tx);margin-bottom:.25rem">Plastic Bank</div>
+            <div style="font-size:.75rem;font-weight:700;color:var(--ink-0);margin-bottom:.25rem">Plastic Bank</div>
             <div style="font-size:.75rem;color:var(--ink-2);line-height:1.5">Illustrative · Haiti, Philippines, Indonesia, Kenya · Social co-benefits · 1 credit = 1 kg</div>
           </div>
           <div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.85rem">
-            <div style="font-size:.75rem;font-weight:700;color:var(--info-tx);margin-bottom:.25rem">rePurpose Global</div>
+            <div style="font-size:.75rem;font-weight:700;color:var(--ink-0);margin-bottom:.25rem">rePurpose Global</div>
             <div style="font-size:.75rem;color:var(--ink-2);line-height:1.5">Action Standard v3 · Global South focus · 2,400+ waste workers · Impact verified by 3P audit · Plastic neutral certification for corporates · Favoured by FMCG brands</div>
           </div>
           <div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.85rem">
-            <div style="font-size:.75rem;font-weight:700;color:var(--info-tx);margin-bottom:.25rem">Plastic Credit Exchange (PCX)</div>
+            <div style="font-size:.75rem;font-weight:700;color:var(--ink-0);margin-bottom:.25rem">Plastic Credit Exchange (PCX)</div>
             <div style="font-size:.75rem;color:var(--ink-2);line-height:1.5">PCX Standard v2.0 · Singapore-based · Ties to Extended Producer Responsibility · Real-time registry · Strongest EPR regulatory linkage · Active across SEA and Africa</div>
           </div>
           <div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.85rem">
-            <div style="font-size:.75rem;font-weight:700;color:var(--info-tx);margin-bottom:.25rem">Verra PWR Standard</div>
+            <div style="font-size:.75rem;font-weight:700;color:var(--ink-0);margin-bottom:.25rem">Verra PWR Standard</div>
             <div style="font-size:.75rem;color:var(--ink-2);line-height:1.5">Plastic Waste Reduction Standard · Additionality &amp; permanence rigour · Fishing gear methodology · Registry-level traceability · Gold standard of plastic credit quality</div>
           </div>
           <div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.85rem">
-            <div style="font-size:.75rem;font-weight:700;color:var(--info-tx);margin-bottom:.25rem">CleanHub</div>
+            <div style="font-size:.75rem;font-weight:700;color:var(--ink-0);margin-bottom:.25rem">CleanHub</div>
             <div style="font-size:.75rem;color:var(--ink-2);line-height:1.5">Ocean Bound Standard · Real-time GPS waste tracking · Community-first model · Strong Southeast Asia presence · Monthly certified impact reports · Ideal for B2B subscription</div>
           </div>
           <div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.85rem">
-            <div style="font-size:.75rem;font-weight:700;color:var(--info-tx);margin-bottom:.25rem">Prevented Ocean Plastic (POP)</div>
+            <div style="font-size:.75rem;font-weight:700;color:var(--ink-0);margin-bottom:.25rem">Prevented Ocean Plastic (POP)</div>
             <div style="font-size:.75rem;color:var(--ink-2);line-height:1.5">Bureau Veritas certified · Independent audit · B-Corp aligned supply chains · Widely accepted by FMCG &amp; packaging brands for plastic neutral claims · UK &amp; EU market leader</div>
           </div>
         </div>
@@ -14093,37 +14042,37 @@ window.bk_gen_ai_report = function() {
     <!-- NATURE & BIODIVERSITY CREDITS -->
     <div class="cr-section" id="crs-nature-bio">
       <div class="cr-page-hdr">
-        <div class="cr-eyebrow" style="color:var(--cat-4-tx)">Nature &amp; Biodiversity Credits · TNFD · CBD 30×30</div>
-        <h1 class="cr-page-title" style="color:var(--cream)">Nature &amp; <em style="color:var(--cat-4-tx)">Biodiversity</em> Credits</h1>
+        <div class="cr-eyebrow" style="color:var(--ink-0)">Nature &amp; Biodiversity Credits · TNFD · CBD 30×30</div>
+        <h1 class="cr-page-title" style="color:var(--cream)">Nature &amp; <em style="color:var(--ink-0)">Biodiversity</em> Credits</h1>
         <p class="cr-page-sub">Voluntary biodiversity credits and nature-positive instruments aligned with the Kunming-Montreal Global Biodiversity Framework (GBF) 30×30 target, TNFD v1.0 recommendations, and Science-based Targets for Nature (SBTN). Credits represent verified units of biodiversity protection, restoration, and enhancement.</p>
       </div>
 
       <!-- Competitive landscape -->
-      <div style="background:rgba(var(--cat-4-rgb),.05);border:1px solid rgba(var(--cat-4-rgb),.15);border-radius:var(--r-3);padding:1.25rem 1.5rem;margin-bottom:1.5rem">
-        <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--cat-4-tx);margin-bottom:.85rem">Global biodiversity credit providers — market intelligence</div>
+      <div style="background:none;border:1px solid var(--line-1);border-radius:var(--r-3);padding:1.25rem 1.5rem;margin-bottom:1.5rem">
+        <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.85rem">Global biodiversity credit providers — market intelligence</div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;font-size:.75rem">
           <div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.7rem .85rem">
-            <div style="color:var(--cat-4-tx);font-weight:600;margin-bottom:.25rem">Terrasos (Colombia)</div>
+            <div style="color:var(--ink-0);font-weight:600;margin-bottom:.25rem">Terrasos (Colombia)</div>
             <div style="color:var(--ink-2);line-height:1.5">Pioneering Habitat Banking standard. Credits = Habitat Units (HU). BBOP-aligned. Operating in Colombia since 2018, now expanding across Southeast Asia and East Africa. ~$35–80/HU.</div>
           </div>
           <div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.7rem .85rem">
-            <div style="color:var(--cat-4-tx);font-weight:600;margin-bottom:.25rem">NatureFinance / NatureBase</div>
+            <div style="color:var(--ink-0);font-weight:600;margin-bottom:.25rem">NatureFinance / NatureBase</div>
             <div style="color:var(--ink-2);line-height:1.5">UK-based platform linking corporate biodiversity obligations to conservation projects. Integrates with TNFD reporting. Focus on critical natural assets in G20 biodiversity priority zones.</div>
           </div>
           <div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.7rem .85rem">
-            <div style="color:var(--cat-4-tx);font-weight:600;margin-bottom:.25rem">Wildlife Conservation Society</div>
+            <div style="color:var(--ink-0);font-weight:600;margin-bottom:.25rem">Wildlife Conservation Society</div>
             <div style="color:var(--ink-2);line-height:1.5">Biodiversity Action Credits (BAC) methodology. Species + ecosystem area combined metric. Projects in the Cerrado, the Albertine Rift and the Danube Delta. Most rigorous scientific baseline.</div>
           </div>
           <div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.7rem .85rem">
-            <div style="color:var(--cat-4-tx);font-weight:600;margin-bottom:.25rem">Gold Standard BioDiversity</div>
+            <div style="color:var(--ink-0);font-weight:600;margin-bottom:.25rem">Gold Standard BioDiversity</div>
             <div style="color:var(--ink-2);line-height:1.5">Extension of Gold Standard carbon framework to biodiversity co-benefits. Dual-certified projects: carbon credit + biodiversity unit (BDU) from same intervention. SBTN compatible.</div>
           </div>
           <div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.7rem .85rem">
-            <div style="color:var(--cat-4-tx);font-weight:600;margin-bottom:.25rem">KPMG Biodiversity Reporting</div>
+            <div style="color:var(--ink-0);font-weight:600;margin-bottom:.25rem">KPMG Biodiversity Reporting</div>
             <div style="color:var(--ink-2);line-height:1.5">Advisory platform helping corporates use ENCORE, IBAT, and TNFD LEAP tools to map biodiversity dependencies, generate TNFD disclosures, and procure verified offset credits.</div>
           </div>
           <div style="background:var(--bg-sunk);border-radius:var(--r-2);padding:.7rem .85rem">
-            <div style="color:var(--cat-4-tx);font-weight:600;margin-bottom:.25rem">Wilderlands (UK)</div>
+            <div style="color:var(--ink-0);font-weight:600;margin-bottom:.25rem">Wilderlands (UK)</div>
             <div style="color:var(--ink-2);line-height:1.5">Habitat Bank units for UK Biodiversity Net Gain (BNG) compliance. 10% mandatory BNG for UK development projects from Feb 2024. Expanding globally. Price: £10,000–£30,000/unit.</div>
           </div>
         </div>
@@ -14148,7 +14097,7 @@ window.bk_gen_ai_report = function() {
         </div>
       </div>
 
-      <div class="cr-page-hdr" style="margin-bottom:1rem"><div class="cr-eyebrow" style="color:var(--cat-4-tx)">Available Biodiversity Credit Projects</div></div>
+      <div class="cr-page-hdr" style="margin-bottom:1rem"><div class="cr-eyebrow" style="color:var(--ink-0)">Available Biodiversity Credit Projects</div></div>
       <div class="cr-grid" id="cr-nature-bio-cards"></div>
     </div>
 
@@ -14159,16 +14108,16 @@ window.bk_gen_ai_report = function() {
         <p class="cr-page-sub">Your simulated holdings and retirements, kept in this browser only. Credits are shown beside your gross inventory, never netted against it.</p>
       </div>
       <div class="cr-portfolio-header">
-        <div class="cr-pf-card"><div class="cr-pf-val" style="color:var(--lime)" id="pf-held">0 t</div><div class="cr-pf-lbl">Credits held (tCO₂e)</div></div>
-        <div class="cr-pf-card"><div class="cr-pf-val" style="color:var(--crit-tx)" id="pf-retired">0 t</div><div class="cr-pf-lbl">Credits retired (tCO₂e)</div></div>
+        <div class="cr-pf-card"><div class="cr-pf-val" style="color:var(--ink-0)" id="pf-held">0 t</div><div class="cr-pf-lbl">Credits held (tCO₂e)</div></div>
+        <div class="cr-pf-card"><div class="cr-pf-val" style="color:var(--ink-0)" id="pf-retired">0 t</div><div class="cr-pf-lbl">Credits retired (tCO₂e)</div></div>
         <div class="cr-pf-card"><div class="cr-pf-val" id="pf-net">—</div><div class="cr-pf-lbl">Gross emissions (unchanged by credits)</div></div>
       </div>
-      <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--acc);margin-bottom:.75rem;">Holdings</div>
+      <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.75rem;">Holdings</div>
       <table class="cr-holding-table">
         <thead><tr><th>Project</th><th>Type</th><th>Vintage</th><th>Registry</th><th>Credits held</th><th>Value (€)</th><th>Action</th></tr></thead>
         <tbody id="cr-holdings-body"><tr><td colspan="7" style="text-align:center;color:var(--ink-2);padding:2rem;font-size:.8125rem">No credits purchased yet. Visit the Marketplace to buy credits.</td></tr></tbody>
       </table>
-      <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--acc);margin:.75rem 0;margin-top:2rem">Retirement History</div>
+      <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin:.75rem 0;margin-top:2rem">Retirement History</div>
       <table class="cr-holding-table">
         <thead><tr><th>Date</th><th>Project</th><th>Tonnes retired</th><th>Linked to scope</th><th>Reference</th><th>Certificate</th></tr></thead>
         <tbody id="cr-retirements-body"><tr><td colspan="6" style="text-align:center;color:var(--ink-2);padding:2rem;font-size:.8125rem">No retirements yet.</td></tr></tbody>
@@ -14198,7 +14147,7 @@ window.bk_gen_ai_report = function() {
           <div class="cr-cert-title">Retirement Certificate Issued</div>
           <div class="cr-cert-id" id="retire-cert-id"></div>
           <p style="font-size:.8125rem;color:var(--ink-2);margin-top:.75rem;line-height:1.65">This simulated retirement is saved in this browser only. Your gross inventory is unchanged; the credit appears separately, as disclosure rules require. The practice note is not a retirement certificate.</p>
-          <button onclick="crDownloadCert()" style="margin-top:1rem;background:rgba(var(--acc-rgb),.1);border:1px solid rgba(var(--acc-rgb),.25);color:var(--lime);padding:.55rem 1.25rem;border-radius:var(--r-1);font-size:.75rem;cursor:pointer;font-family:var(--font-ui)">Download certificate PDF</button>
+          <button onclick="crDownloadCert()" style="margin-top:1rem;background:none;border:1px solid var(--line-1);color:var(--ink-0);padding:.55rem 1.25rem;border-radius:var(--r-1);font-size:.75rem;cursor:pointer;font-family:var(--font-ui)">Download certificate PDF</button>
         </div>
       </div>
     </div>
@@ -14678,7 +14627,7 @@ table.es-bm td.us{background:rgba(var(--acc-rgb),.045)}
     <div class="es-legend" style="margin-top:.7rem">
       <span><b style="background:var(--acc)"></b>full</span>
       <span><b style="background:var(--warn)"></b>partial</span>
-      <span><b style="background:rgba(var(--crit-rgb),.7)"></b>not offered</span>
+      <span><b style="background:none"></b>not offered</span>
       <span><b style="background:rgba(var(--ink-rgb),.28)"></b>not stated in published material</span>
     </div>
     <div id="es-bm-honest"></div>
@@ -14992,7 +14941,7 @@ table.fx tr:hover td{background:rgba(var(--acc-rgb),.03)}
           <div class="axs-stat"><b id="axs-mat-pm">—</b><span>Performance materiality</span></div>
           <div class="axs-stat"><b id="axs-mat-triv">—</b><span>Clearly trivial</span></div>
         </div>
-        <p style="font-size:.8rem;color:var(--ink-1);line-height:1.7">Misstatements above <b style="color:var(--acc)">planning materiality</b> are material. Aggregate testing works to <b style="color:var(--acc)">performance materiality</b>. Differences below the <b style="color:var(--acc)">clearly trivial</b> threshold need not be accumulated.</p>
+        <p style="font-size:.8rem;color:var(--ink-1);line-height:1.7">Misstatements above <b style="color:var(--ink-0)">planning materiality</b> are material. Aggregate testing works to <b style="color:var(--ink-0)">performance materiality</b>. Differences below the <b style="color:var(--ink-0)">clearly trivial</b> threshold need not be accumulated.</p>
         <div class="axs-golden">Qualitative materiality overrides size: governance failures, incorrect methodology disclosures, missing mandatory disclosures and misleading claims are material regardless of tonnage. Always assess both.</div>
       </div>
     </div>
@@ -15239,7 +15188,7 @@ function axsRunReadiness(){
   if (gaps.length){
     gh = '<h3 style="font-size:.95rem;margin-bottom:.6rem">Close these gaps first</h3>';
     gaps.forEach(function(i){
-      gh += '<div class="axs-flag risk"><span class="tag">GAP</span><span><b>'+AXS_CHECKS[i][1]+'</b><br>'+AXS_GAP_FIX[i]+'</span></div>';
+      gh += '<div class="axs-flag risk"><span class="tag">Gap</span><span><b>'+AXS_CHECKS[i][1]+'</b><br>'+AXS_GAP_FIX[i]+'</span></div>';
     });
   } else {
     gh = '<div class="axs-flag pass"><span class="tag">Ready</span><span>All ten readiness items in place — you are in strong shape for fieldwork. Generate your evidence pack next.</span></div>';
@@ -15296,7 +15245,7 @@ function axsRunDQ(){
     var state = t[0] === null ? 'open' : t[0] ? 'pass' : 'risk';
     if (state === 'risk') risks++;
     if (state === 'open') open++;
-    h += '<div class="axs-flag '+(state==='pass'?'pass':'risk')+'"><span class="tag">'+(state==='open'?'OPEN':state.toUpperCase())+'</span><span><b>'+t[1]+'</b><br>'+(state==='open'?'Not answered yet.':t[2])+'</span></div>';
+    h += '<div class="axs-flag '+(state==='pass'?'pass':'risk')+'"><span class="tag">'+(state==='open'?'Open':state.charAt(0).toUpperCase()+state.slice(1))+'</span><span><b>'+t[1]+'</b><br>'+(state==='open'?'Not answered yet.':t[2])+'</span></div>';
   });
   var head = [];
   if (risks) head.push('<b style="color:var(--warn)">'+risks+' risk flag'+(risks>1?'s':'')+'</b>, each a likely practitioner finding. Fix before fieldwork.');
@@ -16377,8 +16326,8 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 
 <!-- PURCHASE SUCCESS TOAST -->
-<div id="buy-toast" style="display:none;position:fixed;bottom:calc(2rem + env(safe-area-inset-bottom));right:calc(2rem + env(safe-area-inset-right));z-index:10000;background:var(--bg-1);border:1px solid rgba(var(--acc-rgb),.35);border-radius:var(--r-3);padding:1rem 1.4rem;box-shadow:0 12px 32px rgba(var(--shadow-rgb),.5);max-width:340px;animation:fadeUp .3s ease">
-  <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--lime);margin-bottom:.3rem" id="buy-toast-head">Practice purchase recorded</div>
+<div id="buy-toast" style="display:none;position:fixed;bottom:calc(6rem + env(safe-area-inset-bottom));right:calc(2rem + env(safe-area-inset-right));z-index:10000;background:var(--bg-1);border:1px solid var(--line-1);border-radius:var(--r-3);padding:1rem 1.4rem;box-shadow:0 12px 32px rgba(var(--shadow-rgb),.5);max-width:340px;animation:fadeUp .3s ease">
+  <div style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-0);margin-bottom:.3rem" id="buy-toast-head">Practice purchase recorded</div>
   <div id="buy-toast-msg" style="font-size:.82rem;color:var(--cream);line-height:1.5"></div>
   <div id="buy-toast-tx" style="font-family:var(--font-ui);font-size:.75rem;color:var(--ink-2);margin-top:.35rem;word-break:break-all"></div>
 </div>

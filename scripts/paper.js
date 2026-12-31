@@ -24,7 +24,7 @@
     '.rpt-table th.rpt-q{width:40%;font-weight:600}' +
     '.note,.rpt-note,.rpt-disclaimer,.rpt-complete,.dbox{background:' + SKY + ';color:' + INK + ';border:0;border-radius:0;padding:4mm 5mm;margin:0 0 5mm;font-size:9.5pt;line-height:1.5;break-inside:avoid}.dbox p{font-size:9.5pt;line-height:1.5;color:' + INK + ';margin:0}' +
     '.rpt-disclaimer{margin-top:9mm}' +
-    '.figs,.rpt-grid,.rpt-grid3,.rpt-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 6mm;margin:0 0 6mm}.rpt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.figs.three,.rpt-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}' +
+    '.figs,.rpt-grid,.rpt-grid3,.rpt-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 6mm;margin:0 0 6mm;break-inside:avoid}.rpt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.figs.three,.rpt-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}' +
     '.fig1,.rpt-metric,.rpt-total{background:none;border:0;border-top:1.2pt solid ' + INK + ';border-radius:0;padding:2.4mm 0 4mm;margin:0;text-align:left}' +
     '.fig1 b,.rpt-metric-val,.rpt-total-val{display:block;font:700 21pt/1 ' + FACE + ';color:' + INK + ';font-variant-numeric:tabular-nums}' +
     '.fig1 span,.rpt-metric-label,.rpt-total-label{display:block;font-size:9pt;font-weight:400;line-height:1.35;color:' + INK + ';margin-top:1.4mm}' +
@@ -98,8 +98,66 @@
   function facts(rows) { return '<dl class="facts">' + rows.filter(function (r) { return r[1]; }).map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>'; }
   function by(right) { return '<div class="who-by">' + MARK + 'ReGenesis Impact<i>' + esc(right || '') + '</i></div>'; }
 
+  /* A due diligence workspace as a document: what was entered, what was
+     rated, what was drafted. Sections with nothing in them say so once. */
+  function clean(e) { return (e ? e.textContent : '').replace(/\s+/g, ' ').trim(); }
+  function entry(f) {
+    if (f.tagName !== 'SELECT') return String(f.value || '').trim();
+    var o = f.options[f.selectedIndex]; return !o || !o.value || /^select\b/i.test(o.text) ? '' : o.text.trim();
+  }
+  function rows(list) { return '<table>' + list.map(function (r) { return '<tr><th style="width:44%">' + esc(r[0]) + '</th><td>' + (r[1] ? esc(r[1]) : '<span class="rpt-gap">Not entered</span>') + '</td></tr>'; }).join('') + '</table>'; }
+  function draft(id, title) {
+    var e = document.getElementById(id); if (!e || !e.textContent.trim() || (e.parentNode && e.parentNode.style.display === 'none')) return '';
+    return '<h2>' + title + '</h2><p class="muted">Written by an AI assistant from the entries in this document. Check it before you use it.</p><div style="white-space:' + (/pre/.test(e.style.whiteSpace) ? 'pre-line' : 'normal') + '">' + e.innerHTML + '</div>';
+  }
+  var TOOLS = {
+    am: { name: 'am-fund-name', other: 'Investment screening', sub: 'Investment screening', pic: 'share', panels: ['am-report', 'am-fund', 'am-company', 'am-esg', 'am-portfolio'], drafts: [['am-ai-report-text', 'Draft commentary']], note: 'Scores are weighted averages of ratings the preparer chose. They are not an external rating or an investment recommendation.' },
+    bank: { name: 'bk-issuer', alt: 'bk-co-name', other: 'Bond check and credit screen', sub: 'Bond pre-check and credit screen', pic: 'pillars', panels: ['bank-report', 'bank-spo', 'bank-company', 'bank-portfolio'], drafts: [['bk-spo-text', 'Draft pre-check against the ICMA principles'], ['bk-ai-report-text', 'Draft screening note']], note: 'This is not a Second Party Opinion, an external review or a credit rating. Scores are weighted averages of ratings the preparer chose.' }
+  };
+  function panel(id) {
+    var out = '', head = '', body = '', p = document.getElementById(id); if (!p) return '';
+    var flush = function () { if (body) out += '<h2>' + esc(head) + '</h2>' + body; body = ''; };
+    [].forEach.call(p.children, function (el) {
+      if (el.classList.contains('t-section-title')) { flush(); head = /-report$/.test(id) ? 'About this report' : el.textContent.replace(/\s+/g, ' ').trim(); return; }
+      if (el.classList.contains('tool-actions') || el.classList.contains('ai-commentary')) return;
+      var f = [].map.call(el.querySelectorAll('.t-field'), function (x) { var i = x.querySelector('input,select,textarea'); return i ? [clean(x.querySelector('label')), entry(i)] : null; }).filter(Boolean);
+      if (f.length) body += f.some(function (r) { return r[1]; }) ? rows(f) : '<p><span class="rpt-gap">Nothing entered in this section</span></p>';
+      var s = [].map.call(el.querySelectorAll('.slider-row'), function (x) { return [clean(x.querySelector('.slider-name')), x.querySelector('input').value + ' of 100', x.querySelector('input').value]; });
+      if (s.length) body += s.every(function (r) { return r[2] === '50'; }) ? '<p><span class="rpt-gap">Not rated: every factor is still at the starting value of 50</span></p>' : rows(s);
+      if (el.classList.contains('score-display')) {
+        flush(); var v = function (x) { return clean(document.getElementById(x)); }, k = el.id.split('-')[0];
+        head = clean(el.querySelector('.score-label'));
+        if ([].every.call(p.querySelectorAll('.slider-row input'), function (i) { return i.value === '50'; })) { body = '<p><span class="rpt-gap">No score, because nothing has been rated yet</span></p>'; return; }
+        body = window.RGPaper.figs([[v(k + '-score-num') + ', grade ' + v(k + '-score-grade'), 'Composite, out of 100'], [v(k + '-e-score'), 'Environmental'], [v(k + '-s-score'), 'Social'], [v(k + '-g-score'), 'Governance']]);
+      }
+      var t = el.querySelector('table'), c = t ? [].slice.call(t.querySelectorAll('tbody tr')).filter(function (r) { return r.cells.length > 1; }) : [];
+      if (c.length) {
+        var hs = [].map.call(t.querySelectorAll('thead th'), clean), keep = hs.map(function (h, i) { return h && !/commentary/i.test(h) ? i : -1; }).filter(function (i) { return i >= 0; });
+        var cut = function (cell) { var d = cell.cloneNode(true); [].forEach.call(d.querySelectorAll('button'), function (b) { b.remove(); }); return d.textContent.trim(); };
+        body += '<table><thead><tr>' + keep.map(function (i) { return '<th>' + esc(hs[i]) + '</th>'; }).join('') + '</tr></thead>' + c.map(function (r) { return '<tr>' + keep.map(function (i) { return '<td>' + esc(r.cells[i] ? cut(r.cells[i]) : '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+      } else if (t) body += '<p><span class="rpt-gap">No companies added</span></p>';
+    });
+    flush(); return out;
+  }
+  function tool(k) {
+    var o = TOOLS[k], P = window.RGPaper, val = function (id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; };
+    var name = val(o.name) || (o.alt && val(o.alt)) || o.other, date = new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+    var html = o.panels.map(panel).join('') + o.drafts.map(function (d) { return draft(d[0], d[1]); }).join('');
+    return P.open(P.head(name + ', ' + o.sub.toLowerCase(), name + ', ' + o.sub.toLowerCase() + ', draft') + P.mast({ status: 'Draft', title: name, sub: (name === o.other ? '' : o.sub + '. ') + 'Generated ' + date + '.', pic: o.pic }) +
+      '<main class="sheet"><p class="note">' + esc(o.note) + '</p>' + html + '<p class="foot">Generated in the browser by ReGenesis Impact from what the preparer entered. regenesisimpact.in</p></main></body></html>', blocked);
+  }
+  function letter() {
+    var e = document.getElementById('s3-engage-sage-out'), P = window.RGPaper;
+    if (!e || !e.textContent.trim()) { rgToast('Write the letter first, then export it.', true); return false; }
+    return P.open(P.head('Supplier engagement letter', '') + '<main class="sheet" style="padding-top:22mm;font-size:11pt;line-height:1.6"><div style="white-space:pre-line">' + e.innerHTML + '</div></main></body></html>', blocked);
+  }
+  function blocked() { rgToast('Popup blocked. Allow popups to open the document.', true); }
+
   window.RGPaper = {
+    tool: tool, letter: letter,
     esc: esc, num: num, cap: function (v) { v = String(v || ''); return v.charAt(0).toUpperCase() + v.slice(1); }, t2: function (n) { return n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }, scopes: scopes, pic: pic, head: head, body: BODY,
+    /* A first row made only of headings becomes a head that repeats on every page. */
+    heads: function (html) { return html.replace(/<table>(<tr>(?:<th[^>]*>[^<]*<\/th>){2,}<\/tr>)/g, '<table><thead>$1</thead>'); },
     cover: function (o) {
       return '<section class="cover">' + by(o.status) + '<h1' + (o.title.length > 34 ? ' class="long"' : '') + '>' + esc(o.title) + '</h1><p class="sub">' + esc(o.sub) + '</p>' +
         '<div class="art-box' + (o.wide ? '' : ' pic') + '">' + (o.wide || pic(o.pic)) + '</div>' + facts(o.facts) + '<p class="small">' + esc(o.note) + '</p></section>';
@@ -116,7 +174,7 @@
 
   // The on-screen report is the same sheet.
   if (document.getElementById('rpt')) {
-    var st = document.createElement('style'); st.textContent = '#rpt-content{font:400 10pt/1.55 ' + TEXT + ';color:' + INK + ';' + BODY.replace(/(^|\})([^{}]+)\{/g, function (m, a, sel) { return a + sel.split(',').map(function (x) { return '& ' + x.trim(); }).join(',') + '{'; }) + '}';
+    var st = document.createElement('style'); st.textContent = '#rpt #rpt-content{font:400 10pt/1.55 ' + TEXT + ';color:' + INK + ';' + BODY.replace(/(^|\})([^{}]+)\{/g, function (m, a, sel) { return a + sel.split(',').map(function (x) { return '& ' + x.trim(); }).join(',') + '{'; }) + '}';
     document.head.appendChild(st);
   }
 })();

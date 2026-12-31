@@ -127,7 +127,7 @@ const FIRST = { ifrs2: 'c-name', gri: 'gri-org-name', assb: 'assb-gov-body', cdp
       .filter(id => !['', null].includes(w.__initial ? w.__initial[id] : d.getElementById(id).querySelector('option').value));
     w.axsRunDQ();
     const tags = [...d.querySelectorAll('#axs-dq-flags .tag')].map(e => e.textContent);
-    out.dq = { n: tags.length, open: tags.filter(t => t === 'OPEN').length, pass: tags.filter(t => t === 'PASS').length };
+    out.dq = { n: tags.length, open: tags.filter(t => t.toUpperCase() === 'OPEN').length, pass: tags.filter(t => t.toUpperCase() === 'PASS').length };
 
     // The inventory: labels match the maths, and the draft comes from the entries.
     w.location.hash = '#ghg'; await sleep(300);
