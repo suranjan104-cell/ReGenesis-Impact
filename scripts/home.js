@@ -336,53 +336,7 @@
   function relayout() { st.rest = null; stepOn = -1; layout(); onScroll(); kick(); }
 
   /* ── nine pictograms on a board of dots ───────────────────────────────── */
-  var ICON = (D || {}).icons, HOT = (D || {}).hot;
-
-  function Board(canvas, cells) {
-    this.c = canvas; this.g = canvas.getContext('2d'); this.n = cells;
-    this.r = new Float32Array(cells * cells); this.t = new Float32Array(cells * cells); this.h = -1; this.raf = 0;
-  }
-  Board.prototype.show = function (key, instant) {
-    var n = this.n, f = ICON[key], hot = HOT[key], best = 9, self = this;
-    this.key = key; this.start = performance.now();
-    for (var j = 0; j < n; j++) for (var i = 0; i < n; i++) {
-      var x = (i + 0.5) / n * 2 - 1, y = (j + 0.5) / n * 2 - 1, k = j * n + i, v = f(x, y);
-      this.t[k] = 0.13 + 0.87 * Math.max(0, Math.min(1, v));
-      var d = Math.hypot(x - hot[0], y - hot[1]);
-      if (d < best) { best = d; this.h = k; }
-    }
-    this.t[this.h] = 1;
-    if (instant || calm.matches) { this.r.set(this.t); this.paint(); return; }
-    if (!this.raf) (function tick() { self.raf = self.step() ? requestAnimationFrame(tick) : 0; })();
-  };
-  Board.prototype.step = function () {                // a sweep from the lower left
-    var el = performance.now() - this.start, moving = false, n = this.n;
-    for (var k = 0; k < this.r.length; k++) {
-      var i = k % n, j = (k / n) | 0, wait = (i + (n - 1 - j)) / (2 * n) * 300;
-      if (el < wait) { moving = true; continue; }
-      var d = this.t[k] - this.r[k];
-      if (Math.abs(d) > 0.004) { this.r[k] += d * 0.2; moving = true; } else this.r[k] = this.t[k];
-    }
-    this.paint(); return moving;
-  };
-  Board.prototype.paint = function () {
-    var w = this.c.clientWidth, h = this.c.clientHeight; if (!w) return;
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
-    if (this.c.width !== Math.round(w * dpr)) { this.c.width = Math.round(w * dpr); this.c.height = Math.round(h * dpr); }
-    var g = this.g, s = Math.min(w, h) / this.n, ox = (w - s * this.n) / 2, oy = (h - s * this.n) / 2, self = this;
-    var ink = D.colour(this.c, '--dot'), heat = D.colour(this.c, '--heat');
-    function css(v) { return 'rgb(' + v.map(function (x) { return Math.round(x * 255); }).join(',') + ')'; }
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
-    [0, 1].forEach(function (hot) {
-      g.fillStyle = css(hot ? heat : ink); g.beginPath();
-      for (var k = 0; k < self.r.length; k++) {
-        if ((k === self.h) !== !!hot) continue;
-        var x = ox + (k % self.n + 0.5) * s, y = oy + (((k / self.n) | 0) + 0.5) * s, r = self.r[k] * s * 0.47;
-        g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.2832);
-      }
-      g.fill();
-    });
-  };
+  var Board = (D || {}).Board;
 
   var board, minis = [];
   function startTools() {
