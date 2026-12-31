@@ -28,8 +28,8 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bars, grouped, stacked, tiles, esc, CHART_CSS } from './charts.mjs';
-import { markSvg } from '../brand/mark.mjs';
-const BRAND_MARK = markSvg({ size: 22, dot: 'var(--eu, currentColor)' });
+import { HEAD, header, footer } from './chrome.mjs';
+import { cover } from '../brand/covers.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const slug = process.argv[2];
@@ -158,6 +158,12 @@ const articleLd = { '@context': 'https://schema.org', '@type': 'Report', name: m
   publisher: { '@type': 'Organization', name: 'ReGenesis Impact', url: SITE + '/' }, url: `${SITE}/research/${slug}.html`,
   citation: order.map(id => ({ '@type': 'CreativeWork', name: SRC.get(id).title, url: SRC.get(id).url, publisher: SRC.get(id).publisher })) };
 
+// The piece's own heading block moves into the sky masthead; the rest is the article.
+const COVER = { 'private-markets-climate-ai': 'data-gap' }[slug];
+const [, hero] = body.match(/<header class="hero">([\s\S]*?)<\/header>/) || [];
+if (!hero) { console.error(`✗ ${slug}: the template needs a <header class="hero">`); process.exit(1); }
+const rest = body.replace(/<header class="hero">[\s\S]*?<\/header>/, '');
+
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -176,103 +182,98 @@ ${isDraft ? '<meta name="robots" content="noindex">\n' : ''}<link rel="icon" typ
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(articleLd)}</script>
 ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd)}</script>\n` : ''}<script>try{var t=localStorage.getItem('rg_ws_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
-<meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="../fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fonts/geist.css">
-<link rel="stylesheet" href="../styles/site.css">
+${HEAD('../')}
 <style>
-.wrap{max-width:780px;margin:0 auto;padding:0 1.25rem 5rem}
-.hero h1{font-size:clamp(2rem,5vw,3.1rem);margin:.6rem 0 1rem}
-.dek{font-size:1.15rem;color:var(--ink-2);line-height:1.55;margin:0 0 1.2rem}
-.byline{font-size:.82rem;color:var(--ink-3);margin:0 0 2rem}
-.draft{margin:1.2rem 0 2rem;padding:12px 14px;border:1px solid var(--warn);border-radius:var(--r-3);font-size:.88rem;background:var(--surface)}
-.draft b{color:var(--warn)}
-.toc{border:1px solid var(--line);border-radius:var(--r-3);padding:16px 18px;background:var(--surface);margin:0 0 2.4rem}
-.toc ol{margin:.4rem 0 0;padding-left:1.2rem;display:grid;gap:4px;font-size:.92rem}
-.toc a{text-decoration:none}
-article h2{font-size:1.55rem;margin:3rem 0 1rem;scroll-margin-top:24px}
-article h3{font-size:1.1rem;margin:2rem 0 .6rem}
-article p,article li{font-size:1.02rem;line-height:1.7}
-article p{margin:0 0 1rem}
-.plain{border-left:3px solid var(--ink);padding:10px 16px;margin:1.4rem 0;background:var(--surface);border-radius:0 var(--r-3) var(--r-3) 0}
-.plain b{display:block;font:500 .7rem var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
-.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}
-.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 52px;border:1px solid var(--line);border-radius:var(--r-3);background:var(--surface)}
-.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--invert-ink);font:600 .75rem/24px var(--f-mono);text-align:center}
+.mast .has-cover{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end}
+.mast h1{font-size:clamp(2.8rem,5.4vw,5.25rem)}
+.byline{font-size:.9375rem;color:var(--ink-2)}
+.wrap{max-width:calc(760px + 2*clamp(20px,5vw,72px))}
+.wrap h2{font-size:clamp(2.1rem,3.4vw,2.9rem);line-height:1;margin:4.5rem 0 1.2rem;scroll-margin-top:24px}
+.wrap h3{font-size:1.65rem;margin:2.6rem 0 .7rem}
+.wrap p{color:var(--ink)}
+.draft{margin:0 0 3rem;padding:16px 0;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line-strong);font-size:.9375rem}
+.toc{margin:0 0 1rem;padding:18px 0 0;border-top:1.5px solid var(--ink)}
+.toc ol{margin:.8rem 0 0;padding-left:1.4rem;display:grid;gap:7px}
+.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+.plain{padding:22px 26px;margin:2rem 0;background:var(--sky)}
+.plain b{display:block;font:700 1.4rem/1.1 var(--f-display);margin-bottom:6px}
+.plain p:last-child{margin:0}
+.steps{counter-reset:s;list-style:none;padding:0;border-top:1.5px solid var(--ink)}
+.steps li{counter-increment:s;position:relative;padding:18px 0 20px 64px;border-bottom:1px solid var(--line-strong)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;font:700 2.6rem/1 var(--f-display)}
 .steps li b{display:block;margin-bottom:2px}
-.cite{font:600 .66rem var(--f-mono);margin-left:1px}
-.cite a{text-decoration:none;padding:0 2px;border-radius:2px;background:var(--sunk)}
-.sources{padding-left:1.4rem;font-size:.86rem;line-height:1.55;display:grid;gap:8px}
+.cite{font-size:.72rem;font-weight:600;margin-left:1px}
+.cite a{text-decoration:none;padding:0 3px;border-radius:2px;background:var(--sunk)}
+.sources{padding-left:1.8rem;font-size:.9rem;line-height:1.55;display:grid;gap:10px}
 .sources li{padding-left:4px}
 .src-pub{font-weight:600}
-.src-note{display:block;color:var(--ink-3);font-size:.8rem}
-.pending-tag{color:var(--warn);font-style:normal;font-size:.8rem}
-table.data{width:100%;border-collapse:collapse;font-size:.9rem;margin:1.2rem 0 1.6rem}
-table.data th,table.data td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
-table.data thead th{font:500 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.tbl{overflow-x:auto}
-.foot{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--ink-3)}
-.takeaways{border:1px solid var(--line);border-radius:var(--r-3);padding:6px 20px 12px;background:var(--surface);margin:0 0 2rem}
-.takeaways h2{font-size:1.1rem;margin:1rem 0 .4rem}
-.takeaways ul{margin:0;padding-left:1.1rem;display:grid;gap:8px}
-.takeaways li{font-size:.97rem;line-height:1.6}
-.ladder{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-3);overflow:hidden;margin:1.2rem 0 .6rem}
-.rung{display:grid;grid-template-columns:10px 72px 1fr;gap:12px;align-items:center;background:var(--surface);padding:11px 14px}
-.rung i{align-self:stretch;border-radius:3px;min-height:22px}
-.rung b{font:600 .8rem var(--f-mono)}
-.rung span{font-size:.92rem;line-height:1.45}
-.note-s{font-size:.82rem;color:var(--ink-3)}
-.evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:1.6rem 0}
-.evidence div{border:1px solid var(--line);border-radius:var(--r-3);padding:14px 16px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
-.evidence b{font-size:1.5rem;font-weight:650;letter-spacing:-.02em;line-height:1.1}
-.evidence span{font-size:.88rem;line-height:1.5;color:var(--ink-2)}
-.st{display:inline-block;font:600 .68rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:var(--r-1);border:1px solid currentColor;margin:0 4px 4px 0;white-space:nowrap}
-.st.ok{color:var(--good)}.st.wait{color:var(--warn)}.st.stop{color:var(--crit)}
+.src-note{display:block;color:var(--ink-3);font-size:.85rem}
+.pending-tag{color:var(--warn);font-style:normal;font-size:.85rem}
+table.data{width:100%;border-collapse:collapse;font-size:.9375rem;margin:1.4rem 0 1.8rem}
+table.data th,table.data td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line-strong)}
+table.data thead th{font-weight:600;border-bottom:1.5px solid var(--ink)}
 table.data th[scope=row]{font-weight:600;white-space:nowrap}
-.methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:1.4rem 0}
-.method{border:1px solid var(--line);border-radius:var(--r-3);padding:16px 18px;background:var(--surface)}
-.method b{display:block;font-size:.98rem;margin-bottom:6px}
-.method p{font-size:.93rem;line-height:1.6;margin:0 0 10px}
-.method span{display:block;font:500 .72rem var(--f-mono);color:var(--ink-3);border-top:1px solid var(--line);padding-top:8px}
-.callout-warn{border:1px solid var(--warn);border-radius:var(--r-3);padding:14px 18px;margin:1.6rem 0;background:var(--surface)}
-.callout-warn>b{display:block;color:var(--warn);margin-bottom:6px}
-.callout-warn ul{margin:0;padding-left:1.1rem;display:grid;gap:6px}
-.facts,.checks{padding-left:1.1rem;display:grid;gap:8px}
+.takeaways{margin:3rem 0}
+.takeaways h2{margin:0 0 1rem}
+.takeaways ul{margin:0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.takeaways li{padding:14px 0 16px;border-bottom:1px solid var(--line-strong)}
+.ladder{border-top:1.5px solid var(--ink);margin:1.4rem 0 .8rem}
+.rung{display:grid;grid-template-columns:18px 84px 1fr;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line-strong)}
+.rung i{width:16px;height:16px;border-radius:50%}
+.rung b{font-weight:600}
+.rung span{line-height:1.45}
+.note-s{font-size:.9rem;color:var(--ink-3)!important}
+.evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px 36px;margin:2rem 0}
+.evidence div{border-top:1.5px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.evidence b{font:700 2.6rem/.95 var(--f-display)}
+.evidence span{font-size:.9375rem;line-height:1.5;color:var(--ink-2)}
+.st{display:inline-block;font-size:.8125rem;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid currentColor;margin:0 4px 4px 0;white-space:nowrap}
+.st.ok{color:var(--good)}.st.wait{color:var(--warn)}.st.stop{color:var(--crit)}
+.methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px 40px;margin:1.8rem 0}
+.method{border-top:1.5px solid var(--ink);padding-top:14px}
+.method b{display:block;font:700 1.5rem/1.05 var(--f-display);margin-bottom:8px}
+.method p{margin:0 0 10px}
+.method span{display:block;font-size:.875rem;color:var(--ink-3)}
+.callout-warn{border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line-strong);padding:18px 0 20px;margin:2rem 0}
+.callout-warn>b{display:block;margin-bottom:8px}
+.callout-warn ul{margin:0;padding-left:1.1rem;display:grid;gap:8px}
+.facts,.checks{padding-left:1.1rem;display:grid;gap:10px}
 .checks{list-style:none;padding:0}
 .checks li{position:relative;padding-left:26px}
-.checks li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:6px;border-left:2px solid var(--good);border-bottom:2px solid var(--good);transform:rotate(-45deg)}
-.qs{padding-left:1.3rem;display:grid;gap:6px}
-.watch{list-style:none;padding:0;margin:1rem 0;border-left:2px solid var(--line-strong)}
-.watch li{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:8px 0 8px 16px;position:relative}
-.watch li::before{content:"";position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
-.watch time{font:600 .8rem var(--f-mono);padding-top:3px}
-.faq{border-bottom:1px solid var(--line);padding:12px 0}
-.faq summary{cursor:pointer;font-weight:600}
-.faq p{margin:.6rem 0 0}
-.related{margin:3rem 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-3);display:grid;gap:8px;background:var(--surface)}
-.related a{font-size:.95rem}
-@media(max-width:560px){.rung{grid-template-columns:8px 60px 1fr;gap:10px}.watch li{grid-template-columns:1fr;gap:2px}table.data th[scope=row]{white-space:normal}}
+.checks li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--dot)}
+.qs{padding-left:1.4rem;display:grid;gap:8px}
+.watch{list-style:none;padding:0;margin:1.4rem 0;border-top:1.5px solid var(--ink)}
+.watch li{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line-strong)}
+.watch time{font:700 1.35rem/1.15 var(--f-display)}
+.faq{border-bottom:1px solid var(--line-strong);padding:0}
+.faq summary{cursor:pointer;font-weight:600;font-size:1.125rem;padding:16px 0}
+.faq p{margin:0 0 20px}
+.related{margin:4.5rem 0 0;padding:18px 0 0;border-top:1.5px solid var(--ink);display:grid;gap:10px}
+@media(max-width:980px){.mast .has-cover{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.rung{grid-template-columns:16px 64px 1fr;gap:10px}.watch li{grid-template-columns:1fr;gap:2px}table.data th[scope=row]{white-space:normal}}
+@media print{.mast .cv{display:none}}
 ${CHART_CSS}
 </style>
 </head>
 <body>
+${header('../', 'research')}
+<main id="main">
+<div class="mast"><div class="in${COVER ? ' has-cover' : ''}">
+  <div class="mast-say">${hero}</div>${COVER ? `
+  ${cover(COVER, true)}` : ''}
+</div></div>
 <div class="wrap">
-  <header class="site-top">
-    <a class="brand" href="../">${BRAND_MARK}<span>ReGenesis Impact</span></a><span class="sep">/</span><span class="where">Research</span>
-    <span class="go"><a class="btn ink" href="../app/">What do I owe? →</a></span>
-  </header>
-  <main id="main">
   ${isDraft ? `<div class="draft" role="note"><b>Draft.</b> ${pending.length} of ${order.length} sources have been checked only against a search excerpt of the publisher's page, not the full document. They are marked below. This page is not indexed until every figure is verified at its source.</div>` : ''}
-  ${body}
+  ${rest}
   <section aria-labelledby="sources-h">
     <h2 id="sources-h">Sources</h2>
     <p class="byline">${order.length} sources, numbered in the order they are first cited. Every figure on this page links to one.</p>
     ${sourcesHtml}
   </section>
-  </main>
-  <footer class="foot"><p>Educational analysis, not investment or legal advice. Figures are as published by each source on the date given; verify against the source before relying on them.</p></footer>
+  <p class="fine" style="margin-top:48px">Educational analysis, not investment or legal advice. Figures are as published by each source on the date given; verify against the source before relying on them.</p>
 </div>
+</main>
+${footer('../')}
 </body>
 </html>
 `;

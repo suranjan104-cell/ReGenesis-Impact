@@ -86,40 +86,40 @@ function figure({ id, title, caption, cite, body, table }) {
 }
 
 export const CHART_CSS = `
-.chart{margin:2rem 0;padding:20px 20px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-3)}
+.chart{margin:2.8rem 0;padding:16px 0 0;border-top:1.5px solid var(--ink)}
 .chart figcaption{display:flex;flex-direction:column;gap:4px;margin-bottom:16px}
-.chart figcaption b{font-size:1rem;font-weight:600;letter-spacing:-.01em}
+.chart figcaption b{font:700 1.6rem/1.08 var(--f-display)}
 .chart figcaption span{font-size:.85rem;color:var(--ink-2)}
 .bar-row,.stack-row{display:grid;grid-template-columns:minmax(120px,34%) 1fr auto;gap:12px;align-items:center;padding:6px 0}
 .stack-row{grid-template-columns:minmax(120px,34%) 1fr;align-items:start}
-.bar-label{font-size:.86rem;color:var(--ink);line-height:1.3}
+.bar-label{font-size:.9375rem;color:var(--ink);line-height:1.3}
 .bar-track{height:14px;background:var(--sunk);border-radius:0 4px 4px 0;overflow:hidden}
 .bar-fill{display:block;height:100%;border-radius:0 4px 4px 0}
-.bar-val{font:600 .85rem var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-val{font-weight:600;font-size:.9375rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stack{display:flex;gap:2px;height:22px;border-radius:0 4px 4px 0;overflow:hidden}
 .seg{display:flex;align-items:center;justify-content:center;min-width:2px}
 .stack-cell{display:flex;flex-direction:column;gap:6px;min-width:0}
-.stack-vals{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--ink-2)}
+.stack-vals{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--ink-2)}
 .stack-vals span{display:inline-flex;align-items:center;gap:5px}
-.stack-vals i{display:inline-block;width:8px;height:8px;border-radius:2px}
-.stack-vals b{font:600 .78rem var(--f-mono);color:var(--ink)}
+.stack-vals i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.stack-vals b{font-weight:600;color:var(--ink)}
 .group{padding:8px 0;border-bottom:1px solid var(--line)}
 .group:last-child{border-bottom:0}
 .group-label{display:block;font-weight:600;margin-bottom:2px}
 .bar-row.sub{padding:3px 0}
-.sub-label{color:var(--ink-2);font-size:.8rem}
-.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;padding:0;font-size:.8rem;color:var(--ink-2)}
+.sub-label{color:var(--ink-2);font-size:.875rem}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;padding:0;font-size:.875rem;color:var(--ink-2)}
 .legend li{display:inline-flex;align-items:center;gap:6px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
-.chart-src{margin:12px 0 0;font-size:.78rem;color:var(--ink-3)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.chart-src{margin:12px 0 0;font-size:.84rem;color:var(--ink-3)}
 .as-table{margin-top:10px;font-size:.82rem}
 .as-table summary{cursor:pointer;color:var(--ink-2)}
 .as-table table{width:100%;border-collapse:collapse;margin-top:8px}
 .as-table th,.as-table td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
-.as-table td{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-3);overflow:hidden;margin:1.6rem 0}
-.tile{background:var(--surface);padding:18px 16px;display:flex;flex-direction:column;gap:6px}
-.tile b{font-size:clamp(1.35rem,2.2vw,1.65rem);line-height:1;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.tile span{font-size:.84rem;color:var(--ink-2);line-height:1.4}
+.as-table td{font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:28px 32px;margin:0 0 3rem}
+.tile{border-top:1.5px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.tile b{font:700 clamp(2.4rem,4vw,3.4rem)/.92 var(--f-display)}
+.tile span{font-size:.9375rem;color:var(--ink-2);line-height:1.4}
 @media(max-width:560px){.bar-row{grid-template-columns:1fr auto}.bar-row .bar-track{grid-column:1/-1;order:3}.stack-row{grid-template-columns:1fr}}
 `;

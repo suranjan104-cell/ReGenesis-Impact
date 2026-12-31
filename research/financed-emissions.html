@@ -20,89 +20,40 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do financed emissions change when markets move?","acceptedAnswer":{"@type":"Answer","text":"The attribution factor is the outstanding amount divided by the counterparty's total value. For listed equity and corporate bonds that value is EVIC, a market value. When valuations rise the denominator rises, the attribution factor falls, and reported financed emissions fall even though exposure and physical emissions are unchanged."}},{"@type":"Question","name":"Can an emission factor database improve a PCAF data quality score?","acceptedAnswer":{"@type":"Answer","text":"Only up to a point. Emission factor databases supply scores 3 to 5 by construction. Scores 1 and 2 require reported or primary activity data from the counterparty, so every route above score 3 runs through counterparty engagement."}},{"@type":"Question","name":"Must Australian financial institutions disclose financed emissions under AASB S2?","acceptedAnswer":{"@type":"Answer","text":"Yes. Financed emissions is not an industry-based metric — under IFRS S2 it sits at paragraph 29(a)(vi)(2) with guidance at B58 to B63. AASB S2 omitted the industry-based metrics requirement but retained the financed emissions package, and AASB S2025-1 amends it. The weaker wording that circulates came from Exposure Draft SR1 and was not carried into the final standard."}}]}</script>
 
 <script>try{var t=localStorage.getItem('rg_ws_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
-<meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
+<!-- head -->
+<meta name="theme-color" content="#A9D5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10263B" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../fonts/special-gothic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/geist.css">
 <link rel="stylesheet" href="../styles/site.css">
+<!-- /head -->
 <style>
-:root{
-  /* Aliases onto styles/site.css — the workspace's tokens. */
-  --paper-hi:var(--raised); --ink2:var(--ink-2); --ink3:var(--ink-3);
-  --emerald:var(--ink); --signal:var(--warn);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);line-height:1.65}
-.wrap{max-width:860px;margin:0 auto;padding:2.5rem 1.35rem 5rem}
-a{color:var(--emerald)}
-.home{display:inline-flex;gap:.5rem;align-items:center;font-size:.82rem;text-decoration:none;margin-bottom:2.4rem;
-  border:1px solid var(--line);border-radius:var(--r-2);padding:.42rem 1rem;color:var(--ink2)}
-.home:hover{border-color:var(--emerald);color:var(--emerald)}
-.eyebrow{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--emerald);display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
-.eyebrow::before{content:'';width:26px;height:1px;background:var(--emerald)}
-h1{font-family:var(--f-ui);font-weight:900;font-size:clamp(2.1rem,6vw,3.3rem);line-height:1.02;
-  letter-spacing:-.02em;margin-bottom:1.1rem}
-h1 em{font-style:normal;color:var(--ink-3)}
-.standfirst{font-size:1.15rem;color:var(--ink2);margin-bottom:1.6rem;max-width:44rem}
-.meta{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;color:var(--ink3);
-  padding-top:1rem;border-top:1px solid var(--line);margin-bottom:2.6rem}
-
-.dl{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:3rem}
-.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem;border-radius:var(--r-3);
-  padding:.85rem 1.5rem;text-decoration:none;border:1px solid transparent;cursor:pointer}
-.btn-primary{background:var(--emerald);color:var(--paper)}
-.btn-primary:hover{filter:brightness(1.2)}
-.btn-ghost{border-color:var(--line-strong);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--emerald);color:var(--emerald)}
-
-h2{font-family:var(--f-ui);font-weight:700;font-size:1.75rem;line-height:1.15;
-  margin:2.8rem 0 1rem;letter-spacing:-.01em}
-p{margin-bottom:1rem;color:var(--ink2)}
-strong{color:var(--ink)}
-
-.pull{border-left:3px solid var(--emerald);padding:1.1rem 0 1.1rem 1.4rem;margin:1.8rem 0;
-  font-size:1.15rem;line-height:1.45;color:var(--ink)}
-
-.finds{display:grid;gap:1rem;margin:1.6rem 0 2rem}
-@media(min-width:720px){.finds{grid-template-columns:1fr 1fr}}
-.find{background:var(--paper-hi);border:1px solid var(--line);border-left:3px solid var(--signal);
-  border-radius:var(--r-3);padding:1.15rem 1.3rem}
-.find h3{font-size:1rem;margin-bottom:.4rem;font-weight:600}
-.find p{font-size:.9rem;margin:0;color:var(--ink2)}
-
-.toc{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin:1.2rem 0 2rem}
-.toc li{display:flex;gap:.9rem;font-size:.95rem;color:var(--ink2);padding-bottom:.55rem;border-bottom:1px solid var(--line)}
-.toc span{font-family:var(--f-mono);color:var(--emerald);flex:none;width:1.7rem}
-
-.note{font-size:.85rem;color:var(--ink3);border-top:1px solid var(--line);padding-top:1.2rem;margin-top:2.6rem}
-.cta{background:var(--paper-hi);border:1px solid var(--line);border-radius:var(--r-3);padding:1.7rem;margin-top:2.6rem}
-.cta h2{margin-top:0;font-size:1.4rem}
+.reg .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:end}
+@media(max-width:980px){.reg .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="site-top">
-    <a class="brand" href="../"><svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.2C24.8 8.4 27.2 19 16 28.8C4.8 19 7.2 8.4 16 3.2Z" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M16 28.8L16 11.5M16 22L22.6 16.6M16 22L9.4 16.6M16 15.5L21.4 10.4M16 15.5L10.6 10.4" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><circle cx="16" cy="22" r="1.9" style="fill:currentColor"/><circle cx="16" cy="15.5" r="1.9" style="fill:currentColor"/><circle cx="16" cy="8.9" r="3.3" style="fill:var(--eu, currentColor)"/></svg><span>ReGenesis Impact</span></a><span class="sep">/</span><span class="where">Research</span>
-    <span class="go"><a class="btn ink" href="../app/">What do I owe? →</a></span>
-  </header>
-  <main id="main">
-
-  <div class="eyebrow">Research · Financed emissions</div>
-  <h1>The denominator<br><em>problem</em></h1>
-  <p class="standfirst">
-    Scope 3 Category 15 is the only emissions figure that moves when the market moves.
+<!-- top:research -->
+<header class="top"><div class="in">
+  <a class="brand" href="../"><svg class="mark" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.2C24.8 8.4 27.2 19 16 28.8C4.8 19 7.2 8.4 16 3.2Z" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M16 28.8L16 11.5M16 22L22.6 16.6M16 22L9.4 16.6M16 15.5L21.4 10.4M16 15.5L10.6 10.4" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><circle cx="16" cy="22" r="1.9" style="fill:currentColor"/><circle cx="16" cy="15.5" r="1.9" style="fill:currentColor"/><circle cx="16" cy="8.9" r="3.3" style="fill:var(--eu, currentColor)"/></svg><span>ReGenesis Impact</span></a>
+  <nav aria-label="Main"><a href="../#features">Tools</a><a href="../guides/">Guides</a><a href="../research/" aria-current="page">Research</a></nav>
+  <a class="btn" href="../app/">See what applies</a>
+</div></header>
+<!-- /top -->
+<main id="main">
+<div class="mast reg"><div class="in">
+  <div class="mast-say"><h1>The denominator problem</h1>
+    <p>Scope 3 Category 15 is the only emissions figure that moves when the market moves.
     How financed emissions is calculated, the five places the calculation breaks, and
-    what actually closes the data gap.
-  </p>
-  <div class="meta">AUGUST 2026 · 24 PAGES · 9 EXHIBITS · 20 SOURCES · FOR BANKS, INSURERS AND ASSET MANAGERS</div>
-
-  <div class="dl">
-    <a class="btn btn-primary" href="the-denominator-problem.pdf" download>Download the briefing (PDF, 1&nbsp;MB)</a>
-    <a class="btn btn-ghost" href="the-denominator-problem.pdf" target="_blank" rel="noopener">Read in browser</a>
-  </div>
-
-  <p class="pull">
+    what actually closes the data gap.</p>
+    <div class="row"><a class="btn" href="the-denominator-problem.pdf" download>Download the briefing</a>
+      <a class="btn line" href="the-denominator-problem.pdf" target="_blank" rel="noopener">Read in browser</a></div>
+    <p class="meta">August 2026. 24 pages, 9 exhibits, 20 sources. PDF, 1&nbsp;MB.</p></div>
+  <!-- cover:denominator --><svg class="cv" viewBox="0 0 640 400" role="img" aria-label="The same sixty solid dots are half of one cluster and a third of a larger one."><path class="cd" stroke-width="15.2" d="M230.8 157.6h0M129.2 282.5h0M119.7 120.5h0M237.1 234.4h0M72.3 229.7h0M198 121h0M178.6 287.3h0M79.8 150.5h0M246.3 184.9h0M99.2 272.6h0M148.8 107.4h0M224.3 263.8h0M61.8 199.1h0M226.5 136.6h0M146.7 295h0M98.3 123.2h0M251.1 217.8h0M73.4 251.4h0M182.4 105.6h0M200.6 287.9h0M63.1 165.1h0M248.6 162.8h0M112.5 290.6h0M126.7 103.3h0M243.5 251.8h0M55.9 221h0M216 116.4h0M168.3 302.7h0M77.1 132.2h0M260.6 196.7h0M80.7 273.5h0M161.9 94.4h0M223.3 282.3h0M50.2 184.7h0M244.8 139.5h0M131.3 305.2h0M102.9 105.2h0M259.7 234.2h0M55.9 245.1h0M199.6 98.7h0M192.5 304.7h0M57.9 147.2h0M264.5 172.5h0M94.2 294h0M137.9 88.4h0M245.1 270.4h0M42.2 208.3h0M234.7 116.6h0M154.3 315.2h0M79.1 113.5h0M271.6 211.9h0M62.3 269.7h0M178.1 84.8h0M217.8 300.3h0M42.2 167.6h0M262.3 146.8h0M113.4 311.5h0M111.9 88.5h0M264.3 252.6h0M40.1 234.5h0M533.8 157.6h0M432.2 282.5h0M422.7 120.5h0M540.1 234.4h0M375.3 229.7h0M501 121h0M481.6 287.3h0M382.8 150.5h0M549.3 184.9h0M402.2 272.6h0M451.8 107.4h0M527.3 263.8h0M364.8 199.1h0M529.5 136.6h0M449.7 295h0M401.3 123.2h0M554.1 217.8h0M376.4 251.4h0M485.4 105.6h0M503.6 287.9h0M366.1 165.1h0M551.6 162.8h0M415.5 290.6h0M429.7 103.3h0M546.5 251.8h0M358.9 221h0M519 116.4h0M471.3 302.7h0M380.1 132.2h0M563.6 196.7h0M383.7 273.5h0M464.9 94.4h0M526.3 282.3h0M353.2 184.7h0M547.8 139.5h0M434.3 305.2h0M405.9 105.2h0M562.7 234.2h0M358.9 245.1h0M502.6 98.7h0M495.5 304.7h0M360.9 147.2h0M567.5 172.5h0M397.2 294h0M440.9 88.4h0M548.1 270.4h0M345.2 208.3h0M537.7 116.6h0M457.3 315.2h0M382.1 113.5h0M574.6 211.9h0M365.3 269.7h0M481.1 84.8h0M520.8 300.3h0M345.2 167.6h0M565.3 146.8h0M416.4 311.5h0M414.9 88.5h0M567.3 252.6h0M343.1 234.5h0M521.4 95.9h0M483.4 319.4h0M359.9 128.2h0M581.1 186h0M378.1 293.2h0M455.7 76.2h0M545.4 289.4h0M334.4 192.4h0M556.4 121.1h0M440.4 324.5h0M388.4 95.3h0M582.3 229.6h0M347.6 261.7h0M499.6 78.9h0M511.1 317.2h0M341 148.6h0M581.2 158.1h0M397 313.9h0M427.7 73.7h0M567.8 272.2h0M329.5 220.3h0M541.1 97.2h0M468 331.7h0M363.1 108.6h0M591.9 202.6h0M358.9 288.2h0M473.3 66.9h0M538.6 308.2h0M326.8 173.9h0M574.5 129.7h0M421.2 330.3h0M398.6 78h0M586.3 249.3h0M331.4 249.8h0M519.7 76.7h0M497.7 332.4h0M340.7 128.3h0M595.1 172.8h0M376.7 312.3h0M443.8 61.2h0M564.3 292.4h0M318.5 203.1h0M560.8 102.5h0M449.7 341.1h0M370.3 89.4h0M599.6 221.7h0M340.3 279.2h0M493.1 61h0M527.9 325.9h0M322.7 153.6h0M591.2 142h0M400.5 332.5h0M412.5 62.4h0M586.6 270.3h0M317 234.5h0M540.6 78.3h0M481.1 345.2h0M344.3 107.5h0M606.4 190.7h0M356.3 306.8h0"/><path class="cd cb" stroke-width="11.2" d="M230.8 157.6h0M129.2 282.5h0M119.7 120.5h0M237.1 234.4h0M72.3 229.7h0M198 121h0M178.6 287.3h0M79.8 150.5h0M246.3 184.9h0M99.2 272.6h0M148.8 107.4h0M224.3 263.8h0M61.8 199.1h0M226.5 136.6h0M146.7 295h0M98.3 123.2h0M251.1 217.8h0M73.4 251.4h0M182.4 105.6h0M200.6 287.9h0M63.1 165.1h0M248.6 162.8h0M112.5 290.6h0M126.7 103.3h0M243.5 251.8h0M55.9 221h0M216 116.4h0M168.3 302.7h0M77.1 132.2h0M260.6 196.7h0M80.7 273.5h0M161.9 94.4h0M223.3 282.3h0M50.2 184.7h0M244.8 139.5h0M131.3 305.2h0M102.9 105.2h0M259.7 234.2h0M55.9 245.1h0M199.6 98.7h0M192.5 304.7h0M57.9 147.2h0M264.5 172.5h0M94.2 294h0M137.9 88.4h0M245.1 270.4h0M42.2 208.3h0M234.7 116.6h0M154.3 315.2h0M79.1 113.5h0M271.6 211.9h0M62.3 269.7h0M178.1 84.8h0M217.8 300.3h0M42.2 167.6h0M262.3 146.8h0M113.4 311.5h0M111.9 88.5h0M264.3 252.6h0M40.1 234.5h0M533.8 157.6h0M432.2 282.5h0M422.7 120.5h0M540.1 234.4h0M375.3 229.7h0M501 121h0M481.6 287.3h0M382.8 150.5h0M549.3 184.9h0M402.2 272.6h0M451.8 107.4h0M527.3 263.8h0M364.8 199.1h0M529.5 136.6h0M449.7 295h0M401.3 123.2h0M554.1 217.8h0M376.4 251.4h0M485.4 105.6h0M503.6 287.9h0M366.1 165.1h0M551.6 162.8h0M415.5 290.6h0M429.7 103.3h0M546.5 251.8h0M358.9 221h0M519 116.4h0M471.3 302.7h0M380.1 132.2h0M563.6 196.7h0M383.7 273.5h0M464.9 94.4h0M526.3 282.3h0M353.2 184.7h0M547.8 139.5h0M434.3 305.2h0M405.9 105.2h0M562.7 234.2h0M358.9 245.1h0M502.6 98.7h0M495.5 304.7h0M360.9 147.2h0M567.5 172.5h0M397.2 294h0M440.9 88.4h0M548.1 270.4h0M345.2 208.3h0M537.7 116.6h0M457.3 315.2h0M382.1 113.5h0M574.6 211.9h0M365.3 269.7h0M481.1 84.8h0M520.8 300.3h0M345.2 167.6h0M565.3 146.8h0M416.4 311.5h0M414.9 88.5h0M567.3 252.6h0M343.1 234.5h0M521.4 95.9h0M483.4 319.4h0M359.9 128.2h0M581.1 186h0M378.1 293.2h0M455.7 76.2h0M545.4 289.4h0M334.4 192.4h0M556.4 121.1h0M440.4 324.5h0M388.4 95.3h0M582.3 229.6h0M347.6 261.7h0M499.6 78.9h0M511.1 317.2h0M341 148.6h0M581.2 158.1h0M397 313.9h0M427.7 73.7h0M567.8 272.2h0M329.5 220.3h0M541.1 97.2h0M468 331.7h0M363.1 108.6h0M591.9 202.6h0M358.9 288.2h0M473.3 66.9h0M538.6 308.2h0M326.8 173.9h0M574.5 129.7h0M421.2 330.3h0M398.6 78h0M586.3 249.3h0M331.4 249.8h0M519.7 76.7h0M497.7 332.4h0M340.7 128.3h0M595.1 172.8h0M376.7 312.3h0M443.8 61.2h0M564.3 292.4h0M318.5 203.1h0M560.8 102.5h0M449.7 341.1h0M370.3 89.4h0M599.6 221.7h0M340.3 279.2h0M493.1 61h0M527.9 325.9h0M322.7 153.6h0M591.2 142h0M400.5 332.5h0M412.5 62.4h0M586.6 270.3h0M317 234.5h0M540.6 78.3h0M481.1 345.2h0M344.3 107.5h0M606.4 190.7h0M356.3 306.8h0"/><path class="cd" stroke-width="15.2" d="M163.8 200h0M146 209.1h0M157.5 182.6h0M168.6 216.4h0M132.9 195.9h0M177.9 186.1h0M148.7 227.2h0M142 173.1h0M186.3 211.1h0M124.5 213h0M171.2 167.5h0M167.2 235.8h0M122.2 180.4h0M195.7 191.3h0M131.8 234.4h0M150.4 156.8h0M190.3 228.9h0M109.8 201.9h0M189.7 166.4h0M153.7 248.8h0M123.9 161.6h0M206.8 206.8h0M112.9 230h0M167.8 147.7h0M183.2 247.5h0M102.8 183h0M207.7 176.1h0M133.6 253.5h0M136 144.4h0M209.2 227.9h0M96.9 215.6h0M189.6 147.8h0M166.7 262.1h0M105.4 160.8h0M220.7 194.6h0M111.3 248.4h0M156.3 133.2h0M201.5 250.2h0M87.7 193.7h0M211.4 158h0M143.4 269.2h0M118.1 139.7h0M225.5 219.1h0M91.1 233.3h0M181.6 130.8h0M184.1 269.1h0M87.9 167.7h0M228.8 177.5h0M117.1 266.4h0M139.7 123.9h0M220.1 245.5h0M77.3 209.8h0M207.9 139h0M158.9 280.8h0M98.7 141.9h0M238.3 204.2h0M91.9 252.9h0M167.6 117h0M204 269.7h0M72.9 180.9h0M466.8 200h0M449 209.1h0M460.5 182.6h0M471.6 216.4h0M435.9 195.9h0M480.9 186.1h0M451.7 227.2h0M445 173.1h0M489.3 211.1h0M427.5 213h0M474.2 167.5h0M470.2 235.8h0M425.2 180.4h0M498.7 191.3h0M434.8 234.4h0M453.4 156.8h0M493.3 228.9h0M412.8 201.9h0M492.7 166.4h0M456.7 248.8h0M426.9 161.6h0M509.8 206.8h0M415.9 230h0M470.8 147.7h0M486.2 247.5h0M405.8 183h0M510.7 176.1h0M436.6 253.5h0M439 144.4h0M512.2 227.9h0M399.9 215.6h0M492.6 147.8h0M469.7 262.1h0M408.4 160.8h0M523.7 194.6h0M414.3 248.4h0M459.3 133.2h0M504.5 250.2h0M390.7 193.7h0M514.4 158h0M446.4 269.2h0M421.1 139.7h0M528.5 219.1h0M394.1 233.3h0M484.6 130.8h0M487.1 269.1h0M390.9 167.7h0M531.8 177.5h0M420.1 266.4h0M442.7 123.9h0M523.1 245.5h0M380.3 209.8h0M510.9 139h0M461.9 280.8h0M401.7 141.9h0M541.3 204.2h0M394.9 252.9h0M470.6 117h0M507 269.7h0M375.9 180.9h0"/></svg><!-- /cover -->
+</div></div>
+<div class="wrap">
+  <p class="say">
     A bank's financed emissions can fall by a third without a single borrower cutting a tonne.
   </p>
 
@@ -121,39 +72,25 @@ strong{color:var(--ink)}
   </p>
 
   <h2>What the briefing covers</h2>
-  <ul class="toc">
-    <li><span>01</span>The calculation — attribution, the seven denominators, and the PCAF data quality score</li>
-    <li><span>02</span>Where it breaks — five failures, each with a stated mechanism</li>
-    <li><span>03</span>Closing the gap — what moves a portfolio up the scale, and the route that does not exist</li>
-  </ul>
+  <div class="cards">
+    <div class="card"><h3>The calculation</h3><p>Attribution, the seven denominators, and the PCAF data quality score.</p></div>
+    <div class="card"><h3>Where it breaks</h3><p>Five failures, each with a stated mechanism.</p></div>
+    <div class="card"><h3>Closing the gap</h3><p>What moves a portfolio up the scale, and the route that does not exist.</p></div>
+  </div>
 
   <h2>Four findings</h2>
-  <div class="finds">
-    <div class="find">
-      <h3>No database reaches above score 3</h3>
-      <p>Emission factor databases supply scores 3 to 5 by construction. Scores 1 and 2
+  <div class="fact"><h3>No database reaches above score 3</h3><div><p>Emission factor databases supply scores 3 to 5 by construction. Scores 1 and 2
       exist only where the counterparty supplied data — so every route above 3 runs
-      through counterparty engagement, not procurement.</p>
-    </div>
-    <div class="find">
-      <h3>Three vintages in one ratio</h3>
-      <p>Exposure at the reporting date, EVIC at the prior year end, counterparty
+      through counterparty engagement, not procurement.</p></div></div>
+  <div class="fact"><h3>Three vintages in one ratio</h3><div><p>Exposure at the reporting date, EVIC at the prior year end, counterparty
       emissions up to two years earlier. A trend line is not evidence of decarbonisation
-      unless the movement is decomposed.</p>
-    </div>
-    <div class="find">
-      <h3>At scores 4 and 5 the borrower disappears</h3>
-      <p>Two companies in one sector with a tenfold difference in carbon intensity
+      unless the movement is decomposed.</p></div></div>
+  <div class="fact"><h3>At scores 4 and 5 the borrower disappears</h3><div><p>Two companies in one sector with a tenfold difference in carbon intensity
       receive the same estimate per unit of revenue. The figure cannot detect a
-      counterparty decarbonising.</p>
-    </div>
-    <div class="find">
-      <h3>Two-thirds attributed to no one</h3>
-      <p>Facilitated emissions carry a 33% weighting factor, so moving an exposure from
+      counterparty decarbonising.</p></div></div>
+  <div class="fact"><h3>Two-thirds attributed to no one</h3><div><p>Facilitated emissions carry a 33% weighting factor, so moving an exposure from
       the balance sheet to a facilitated structure reduces the attributed share by
-      two-thirds with no change in the underlying activity.</p>
-    </div>
-  </div>
+      two-thirds with no change in the underlying activity.</p></div></div>
 
   <h2>A correction worth carrying</h2>
   <p>
@@ -166,24 +103,32 @@ strong{color:var(--ink)}
     and was not carried into the final standard.
   </p>
 
-  <div class="cta">
-    <h2>Related tools</h2>
-    <p>The GHG inventory, ISSB and AASB disclosure structures, scenario analysis and
-    PCAF-aligned financed-emissions treatment with data quality scoring are free to use
-    and need no account to start.</p>
-    <a class="btn btn-primary" href="/">Open the tools →</a>
-  </div>
+  <nav class="next" aria-label="Next steps">
+    <a href="../#ghg"><b>Work out financed emissions</b><span>PCAF attribution and data quality scores in the GHG inventory. No account needed.</span></a>
+    <a href="../guides/pcaf-financed-emissions-guide.html"><b>PCAF guide</b><span>Attribution, asset classes and the five data quality scores, with sources.</span></a>
+  </nav>
 
-  <p class="note">
+  <p class="fine" style="margin-top:40px">
     Every figure in the briefing is referenced to a named source on the endnotes page.
     Claims that could not be corroborated across independent sources were excluded rather
     than qualified. Corrections are welcome at
     <a href="mailto:info@regenesisimpact.in">info@regenesisimpact.in</a> — this briefing
     describes a standard that is actively being revised.
-    See also the <a href="/guides/pcaf-financed-emissions-guide.html">PCAF financed
-    emissions guide</a>.
   </p>
-  </main>
 </div>
+</main>
+<!-- foot -->
+<footer class="ft"><div class="in">
+  <div class="ft-grid">
+    <div class="ft-id"><div class="ft-name">ReGenesis Impact</div>
+      <p>Free, browser-based climate disclosure tools for the European Union, Australia and Singapore.</p>
+      <a href="mailto:info@regenesisimpact.in">info@regenesisimpact.in</a></div>
+    <nav class="ft-col" aria-label="Tools"><h2>Tools</h2><a href="../app/">Workspace</a><a href="../#issb">Sustainability Reports</a><a href="../#ghg">GHG Inventory</a><a href="../#esrs">ESRS and CSRD</a><a href="../#climate">Climate Intelligence</a><a href="../#assurance">Assurance Studio</a></nav>
+    <nav class="ft-col" aria-label="Read"><h2>Read</h2><a href="../guides/">Guides</a><a href="../research/">Research</a><a href="../#factors">Factor register</a><a href="../esrs/">The European stack</a></nav>
+    <nav class="ft-col" aria-label="Company"><h2>Company</h2><a href="../">Home</a><a href="../#trial">Book a session</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav>
+  </div>
+  <p class="ft-base">Educational guidance, not professional advice. Check it against the cited primary sources.</p>
+</div></footer>
+<!-- /foot -->
 </body>
 </html>

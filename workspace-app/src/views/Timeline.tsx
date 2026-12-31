@@ -34,7 +34,7 @@ export function Timeline(props: {
   if (!lanes.length) {
     return (
       <section className="card plan empty" id="plan" aria-labelledby="plan-h">
-        <div className="panel-head"><span className="eyebrow">02 · Plan</span><h2 id="plan-h">Obligations</h2></div>
+        <div className="panel-head"><h2 id="plan-h">Obligations</h2></div>
         <p className="empty-line">Nothing to plan yet. When a regime applies, every date it sets appears here, on one axis.</p>
       </section>
     );
@@ -68,10 +68,10 @@ export function Timeline(props: {
   return (
     <section className="card plan" id="plan" aria-labelledby="plan-h">
       <div className="panel-head row">
-        <div><span className="eyebrow">02 · Plan</span><h2 id="plan-h">Obligations</h2></div>
+        <div><h2 id="plan-h">Obligations</h2></div>
         <div className="actions">
-          <button type="button" className="btn ghost" onClick={() => props.onExport('ics')}><Download size={14} />Calendar</button>
-          <button type="button" className="btn ghost" onClick={() => props.onExport('csv')}><Download size={14} />CSV</button>
+          <button type="button" className="btn" onClick={() => props.onExport('ics')}><Download size={14} />Calendar</button>
+          <button type="button" className="btn" onClick={() => props.onExport('csv')}><Download size={14} />CSV</button>
         </div>
       </div>
 
@@ -170,7 +170,7 @@ export function Timeline(props: {
               </div>
               <div className="ob-when">
                 <b>{o.date ? fmtDate(o.date) : o.year}</b>
-                <span>{d < 0 ? 'passed' : o.date ? `in ${d} days` : 'during the year'}</span>
+                <span>{d < 0 ? 'passed' : !o.date ? 'during the year' : d === 0 ? 'today' : d === 1 ? 'tomorrow' : `in ${d} days`}</span>
                 <a href={toSite(o.instrument.href)}>{o.instrument.label}<Arrow size={12} /></a>
               </div>
             </li>

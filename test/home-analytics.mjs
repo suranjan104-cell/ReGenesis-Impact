@@ -365,7 +365,8 @@ for (const a of out.alerts || [])
 
 {
   const guides = (html.match(/id="ed-stat-guides"[^>]*data-target="(\d+)"/) || [])[1];
-  const actual = readdirSync(`${ROOT}/guides`).filter(f => f.endsWith('.html')).length;
+  // The index lists the guides; it is not one of them.
+  const actual = readdirSync(`${ROOT}/guides`).filter(f => f.endsWith('.html') && f !== 'index.html').length;
   if (Number(guides) !== actual)
     fail.push(`homepage claims ${guides} guides, ${actual} are published`);
 }

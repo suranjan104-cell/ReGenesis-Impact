@@ -336,57 +336,7 @@
   function relayout() { st.rest = null; stepOn = -1; layout(); onScroll(); kick(); }
 
   /* ── nine pictograms on a board of dots ───────────────────────────────── */
-  function near(d, w) { return Math.max(0, 1 - Math.abs(d) / w); }
-  var ICON = {
-    issb: function (x, y) {                          // a page of text
-      if (Math.abs(x) > 0.62 || Math.abs(y) > 0.88) return 0;
-      var edge = Math.abs(x) > 0.55 || Math.abs(y) > 0.8;
-      if (edge) return 0.9;
-      if (y < -0.45) return x < 0.12 && y > -0.68 ? 1 : 0;
-      return Math.round((y + 1) * 11.5) % 3 === 0 && x > -0.44 && x < (Math.round((y + 1) * 11.5) % 6 === 0 ? 0.42 : 0.2) ? 0.9 : 0;
-    },
-    ghg: function (x, y) {                           // three scopes, to scale
-      var a = Math.hypot(x + 0.62, y - 0.62) / 0.29, b = Math.hypot(x + 0.38, y + 0.38) / 0.385, c = Math.hypot(x - 0.32, y - 0.24) / 0.605;
-      return Math.min(a, b, c) < 1 ? 1 : 0;
-    },
-    esrs: function (x, y) {                          // two materialities, and where they meet
-      var a = Math.hypot(x + 0.33, y) < 0.62, b = Math.hypot(x - 0.33, y) < 0.62;
-      return a && b ? 1 : a || b ? 0.5 : 0;
-    },
-    climate: function (x, y) {                       // one present, four futures
-      var t = (x + 0.95) / 1.9, best = 0;
-      [-0.78, -0.22, 0.34, 0.86].forEach(function (e) { best = Math.max(best, near(y - (0.25 + (e - 0.25) * Math.pow(Math.max(0, t), 1.7)), 0.13)); });
-      return best > 0.25 ? 0.45 + best * 0.55 : 0;
-    },
-    tools: function (x, y) {                         // looking closely at one of many
-      var d = Math.hypot(x + 0.18, y + 0.18);
-      if (Math.abs(d - 0.6) < 0.09) return 1;
-      if (d < 0.5) return 0.55;
-      if (x > 0.2 && y > 0.2 && Math.abs(x - y) < 0.12) return 1;
-      return 0;
-    },
-    credits: function (x, y) {                       // growth rings
-      var a = Math.atan2(y, x), d = Math.hypot(x, y) * (1 + 0.05 * Math.sin(3 * a + 1));
-      return d > 0.93 ? 0 : 0.18 + 0.82 * Math.pow(0.5 + 0.5 * Math.cos(d * 21), 1.5);
-    },
-    assurance: function (x, y) {                     // checked
-      var u = x, v = y - 0.1;
-      var short = Math.abs(u - v + 0.62) < 0.2 && u > -0.84 && u < -0.1, long = Math.abs(u + v - 0.32) < 0.2 && u >= -0.24 && u < 0.88;
-      return short || long ? 1 : 0;
-    },
-    advisor: function (x, y) {                       // a question, answered
-      var inB = Math.abs(x) < 0.86 && y > -0.78 && y < 0.4, tail = x > -0.6 && x < -0.12 && y >= 0.4 && y < 0.4 + (x + 0.66) * 0.95 && y < 0.84;
-      if (!inB && !tail) return 0;
-      if (Math.abs(y + 0.2) < 0.1 && (Math.abs(x) < 0.09 || Math.abs(Math.abs(x) - 0.42) < 0.09)) return 0.14;
-      return 0.92;
-    },
-    imm: function (x, y) {                           // progress, measured
-      var c = Math.floor((x + 0.95) / 0.38), f = (x + 0.95) / 0.38 - c;
-      if (c < 0 || c > 4 || f > 0.74) return 0;
-      return y > 0.7 - (c + 1) * 0.31 && y < 0.9 ? 0.55 + c * 0.11 : 0;
-    }
-  };
-  var HOT = { issb: [-0.26, -0.56], ghg: [-0.62, 0.62], esrs: [0, 0], climate: [-0.95, 0.25], tools: [-0.18, -0.18], credits: [0, 0], assurance: [-0.17, 0.5], advisor: [0.42, -0.2], imm: [0.75, -0.8] };
+  var ICON = (D || {}).icons, HOT = (D || {}).hot;
 
   function Board(canvas, cells) {
     this.c = canvas; this.g = canvas.getContext('2d'); this.n = cells;

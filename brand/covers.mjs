@@ -6,6 +6,7 @@
    a cover is small enough to sit inline and take its colours from the page's
    tokens in either theme. The counts are the point, so each one is exact. */
 import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
 const ROOT = new URL('..', import.meta.url).pathname;
 const f = n => String(Math.round(n * 10) / 10);
 const dots = (pts, r, cls = '') => `<path class="cd${cls}" stroke-width="${f(r * 2)}" d="${pts.map(([x, y]) => `M${f(x)} ${f(y)}h0`).join('')}"/>`;
@@ -42,4 +43,23 @@ export function cover(name, decorative = false) {
   return `<svg class="cv" viewBox="0 0 ${c.w} ${c.h}" ${decorative ? 'aria-hidden="true"' : `role="img" aria-label="${c.alt}"`}>${c.draw()}</svg>`;
 }
 export const names = Object.keys(ART);
+
+/* A pictogram from scripts/dots.js, drawn still for a page with no script. */
+const lib = {}; vm.runInNewContext(readFileSync(ROOT + 'scripts/dots.js', 'utf8'), { window: lib, document: {} });
+export function art(key, n = 25) {
+  const f = lib.RGDots.icons[key], hot = lib.RGDots.hot[key], s = 20, by = {};
+  let best = 9, h = null; const all = [];
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const x = (i + .5) / n * 2 - 1, y = (j + .5) / n * 2 - 1, d = Math.hypot(x - hot[0], y - hot[1]);
+    const dot = { x: (i + .5) * s, y: (j + .5) * s, r: Math.round((.13 + .87 * Math.min(1, Math.max(0, f(x, y)))) * 8) / 8 };
+    all.push(dot); if (d < best) { best = d; h = dot; }
+  }
+  for (const d of all) if (d !== h) (by[d.r] ||= []).push(d);
+  // Each row is one subpath of relative steps, which keeps a board near 4 KB.
+  const run = ds => { let o = '', px = null, py = null; for (const d of ds) { o += d.y === py ? `m${d.x - px} 0h0` : `M${d.x} ${d.y}h0`; px = d.x; py = d.y; } return o; };
+  return `<svg class="art" viewBox="0 0 ${n * s} ${n * s}" aria-hidden="true">` +
+    Object.entries(by).map(([r, ds]) => `<path class="cd" stroke-width="${f1(r * s * .94)}" d="${run(ds)}"/>`).join('') +
+    `<path class="cd ch" stroke-width="${f1(s * .94)}" d="M${h.x} ${h.y}h0"/></svg>`;
+}
+function f1(n) { return String(Math.round(n * 10) / 10); }
 if (process.argv[1] && process.argv[1].endsWith('covers.mjs')) for (const n of names) console.log(n, cover(n).length + ' bytes');

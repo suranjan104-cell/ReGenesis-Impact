@@ -254,5 +254,85 @@
   }
   function discRadius(n, pitch) { return pitch * 0.5642 * Math.sqrt(n); }
 
-  root.RGDots = { Field: Field, rng: rng, ease: ease, text: text, disc: disc, discRadius: discRadius, colour: cssColour };
+  function near(d, w) { return Math.max(0, 1 - Math.abs(d) / w); }
+  /* Pictograms, as a radius for every point of a square board, -1 to 1 each
+     way. The tools list animates them and brand/covers.mjs draws them still. */
+  var ICON = {
+    issb: function (x, y) {                          // a page of text
+      if (Math.abs(x) > 0.62 || Math.abs(y) > 0.88) return 0;
+      var edge = Math.abs(x) > 0.55 || Math.abs(y) > 0.8;
+      if (edge) return 0.9;
+      if (y < -0.45) return x < 0.12 && y > -0.68 ? 1 : 0;
+      return Math.round((y + 1) * 11.5) % 3 === 0 && x > -0.44 && x < (Math.round((y + 1) * 11.5) % 6 === 0 ? 0.42 : 0.2) ? 0.9 : 0;
+    },
+    ghg: function (x, y) {                           // three scopes, to scale
+      var a = Math.hypot(x + 0.62, y - 0.62) / 0.29, b = Math.hypot(x + 0.38, y + 0.38) / 0.385, c = Math.hypot(x - 0.32, y - 0.24) / 0.605;
+      return Math.min(a, b, c) < 1 ? 1 : 0;
+    },
+    esrs: function (x, y) {                          // two materialities, and where they meet
+      var a = Math.hypot(x + 0.33, y) < 0.62, b = Math.hypot(x - 0.33, y) < 0.62;
+      return a && b ? 1 : a || b ? 0.5 : 0;
+    },
+    climate: function (x, y) {                       // one present, four futures
+      var t = (x + 0.95) / 1.9, best = 0;
+      [-0.78, -0.22, 0.34, 0.86].forEach(function (e) { best = Math.max(best, near(y - (0.25 + (e - 0.25) * Math.pow(Math.max(0, t), 1.7)), 0.13)); });
+      return best > 0.25 ? 0.45 + best * 0.55 : 0;
+    },
+    tools: function (x, y) {                         // looking closely at one of many
+      var d = Math.hypot(x + 0.18, y + 0.18);
+      if (Math.abs(d - 0.6) < 0.09) return 1;
+      if (d < 0.5) return 0.55;
+      if (x > 0.2 && y > 0.2 && Math.abs(x - y) < 0.12) return 1;
+      return 0;
+    },
+    credits: function (x, y) {                       // growth rings
+      var a = Math.atan2(y, x), d = Math.hypot(x, y) * (1 + 0.05 * Math.sin(3 * a + 1));
+      return d > 0.93 ? 0 : 0.18 + 0.82 * Math.pow(0.5 + 0.5 * Math.cos(d * 21), 1.5);
+    },
+    assurance: function (x, y) {                     // checked
+      var u = x, v = y - 0.1;
+      var short = Math.abs(u - v + 0.62) < 0.2 && u > -0.84 && u < -0.1, long = Math.abs(u + v - 0.32) < 0.2 && u >= -0.24 && u < 0.88;
+      return short || long ? 1 : 0;
+    },
+    advisor: function (x, y) {                       // a question, answered
+      var inB = Math.abs(x) < 0.86 && y > -0.78 && y < 0.4, tail = x > -0.6 && x < -0.12 && y >= 0.4 && y < 0.4 + (x + 0.66) * 0.95 && y < 0.84;
+      if (!inB && !tail) return 0;
+      if (Math.abs(y + 0.2) < 0.1 && (Math.abs(x) < 0.09 || Math.abs(Math.abs(x) - 0.42) < 0.09)) return 0.14;
+      return 0.92;
+    },
+    imm: function (x, y) {                           // progress, measured
+      var c = Math.floor((x + 0.95) / 0.38), f = (x + 0.95) / 0.38 - c;
+      if (c < 0 || c > 4 || f > 0.74) return 0;
+      return y > 0.7 - (c + 1) * 0.31 && y < 0.9 ? 0.55 + c * 0.11 : 0;
+    },
+    /* The guides' own drawings. */
+    phase: function (x, y) {                         // three groups, each starting later
+      var b = Math.floor((y + 0.93) / 0.62), f = (y + 0.93) / 0.62 - b;
+      if (b < 0 || b > 2 || f > 0.72) return 0;
+      return x > -0.86 + b * 0.56 && x < 0.9 ? 1 - b * 0.24 : 0;
+    },
+    tiers: function (x, y) {                         // the index inside the exchange inside the economy
+      var d = Math.hypot(x, y + 0.02), a = Math.hypot(x + 0.18, y - 0.2), b = Math.hypot(x + 0.3, y - 0.36);
+      return b < 0.34 ? 1 : a < 0.62 ? 0.62 : d < 0.92 ? 0.32 : 0;
+    },
+    cats: function (x, y) {                          // fifteen categories
+      var c = Math.floor((x + 0.95) / 0.38), r = Math.floor((y + 0.75) / 0.5), fx = (x + 0.95) / 0.38 - c, fy = (y + 0.75) / 0.5 - r;
+      if (c < 0 || c > 4 || r < 0 || r > 2 || fx > 0.72 || fy > 0.72) return 0;
+      return [1, 0.5, 0.42, 0.7, 0.42, 0.5, 0.42, 0.35, 0.6, 0.42, 0.9, 0.42, 0.35, 0.35, 0.8][r * 5 + c];
+    },
+    share: function (x, y) {                         // the part of a company a loan answers for
+      var d = Math.hypot(x, y), a = Math.atan2(x, -y); if (a < 0) a += 6.2832;
+      return d > 0.92 ? 0 : a < 1.9 ? 1 : 0.38;
+    },
+    pillars: function (x, y) {                       // four pillars and what they hold up
+      if (y < -0.62 && y > -0.86) return Math.abs(x) < 0.92 ? 1 : 0;
+      if (y > 0.72 && y < 0.9) return Math.abs(x) < 0.92 ? 1 : 0;
+      var c = Math.floor((x + 0.9) / 0.48), f = (x + 0.9) / 0.48 - c;
+      return c >= 0 && c < 4 && f < 0.56 && y > -0.52 && y < 0.62 ? 0.72 : 0;
+    }
+  };
+  var HOT = { issb: [-0.26, -0.56], ghg: [-0.62, 0.62], esrs: [0, 0], climate: [-0.95, 0.25], tools: [-0.18, -0.18], credits: [0, 0], assurance: [-0.17, 0.5], advisor: [0.42, -0.2], imm: [0.75, -0.8],
+    phase: [-0.82, -0.72], tiers: [-0.3, 0.36], cats: [0.75, 0.45], share: [0, 0], pillars: [-0.68, 0.02] };
+
+  root.RGDots = { icons: ICON, hot: HOT, Field: Field, rng: rng, ease: ease, text: text, disc: disc, discRadius: discRadius, colour: cssColour };
 })(window);
