@@ -92,7 +92,7 @@
 .ask-src ol{list-style:none;margin:0;padding:0}
 .ask-src li{display:grid;grid-template-columns:30px minmax(0,1fr);padding:14px 0 16px;border-top:1px solid var(--line-2);scroll-margin:120px;outline-offset:6px}
 .ask-no{font:700 1.45rem/1 var(--font-display)}
-.ask-open{all:unset;cursor:pointer;font-weight:600;font-size:1rem;line-height:1.3;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;display:inline}
+.ask-open{all:unset;cursor:pointer;padding:3px 0;font-weight:600;font-size:1rem;line-height:1.3;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;display:inline}
 .ask-open:hover{text-decoration-color:currentColor}
 .ask-src li p{font-size:.9375rem;line-height:1.45;margin:6px 0 0;color:var(--ink-1);overflow-wrap:anywhere}
 .ask-src li .ask-from{font-size:.875rem}.ask-from a{color:inherit;text-underline-offset:3px}
