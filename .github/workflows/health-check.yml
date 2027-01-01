@@ -90,6 +90,24 @@ jobs:
           else
             echo "register shape not checked — probe blocked ($REGCODE)"
           fi
+          # The assistant was down for four months because nothing asked it a
+          # question: the old endpoint answered 200 with an apology. So ask one
+          # every night and read the answer. A used-up daily allowance is not a
+          # fault (readers then get the passages themselves), and a 403 that is
+          # not ours is the WAF.
+          ANS=$(curl -s --max-time 60 -A "$UA" -w "\n%{http_code}" -X POST "https://regenesisimpact.in/api/ask" \
+            -H "Origin: https://regenesisimpact.in" -H "Content-Type: application/json" \
+            --data '{"task":"ask","question":"When does Group 3 have to report in Australia?","ids":["issb-003"]}')
+          ACODE=$(echo "$ANS" | tail -1)
+          if [ "$ACODE" = "200" ] && echo "$ANS" | grep -q '"content":"[^"]'; then
+            echo "assistant answered"
+          elif echo "$ANS" | grep -q '"daily-limit"\|"busy"'; then
+            echo "assistant is over its free allowance for today"
+          elif [ "$ACODE" = "403" ] && ! echo "$ANS" | grep -q '"origin"'; then
+            BLOCKED="$BLOCKED\n- /api/ask returned 403 (WAF refused the probe)"
+          else
+            FAILS="$FAILS\n- Ask ReGenesis did not answer a test question ($ACODE: $(echo "$ANS" | head -c 200 | tr -d '\`$'))"
+          fi
           if [ -n "$BLOCKED" ]; then
             echo "status_blocked=1" >> "$GITHUB_OUTPUT"
             echo -e "Unverifiable (WAF):$BLOCKED"

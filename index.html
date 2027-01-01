@@ -17,7 +17,7 @@
      can't send headers, so this ships as a meta CSP. 'unsafe-inline' is
      required by the inline architecture, but injected EXTERNAL scripts,
      rogue connects and object embeds are all blocked. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.basemaps.cartocdn.com; connect-src 'self' https://xhymjcgtfuionagqjmio.supabase.co https://sageai.suranjan104.workers.dev https://api.web3forms.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.basemaps.cartocdn.com; connect-src 'self' https://xhymjcgtfuionagqjmio.supabase.co https://regenesisimpact.in https://api.web3forms.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://regenesisimpact.in/">
 <!-- App icons & install -->
@@ -417,7 +417,6 @@ textarea:focus-visible,[tabindex]:focus-visible,[role="button"]:focus-visible,[r
   outline:2px solid var(--sem-focus);outline-offset:2px;border-radius:var(--r-1);
 }
 
-
 /* ===== SHARED BASE =====
    The biopunk names stay as names — they are spelled across the tool CSS —
    but every one of them now resolves to a token above. --bio, --leaf, --lime
@@ -449,7 +448,6 @@ body{background:var(--bg-0);color:var(--ink-0);font-family:var(--font-ui);overfl
 /* PAGE SYSTEM — visibility controlled by JS style.display, not CSS */
 .page{display:none}
 #page-home{display:block}
-#page-advisor.active{height:100vh;overflow:hidden}
 /* HOME PAGE — always visible, stacks above fixed canvas layers */
 #page-home{color:var(--ink-0);background:var(--bg-0);position:relative;z-index:1}
 #page-issb{min-height:100vh}
@@ -880,7 +878,6 @@ nav::after{content:'';position:absolute;bottom:-1px;left:0;width:180px;height:1p
   .lm-market-grid { grid-template-columns: 1fr 1fr; }
 }
 
-
 /* MOCK METRICS */
 .mock-metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-top:2.5rem; }
 .metric-card { background:rgba(var(--bg-rgb),0.6); border:1px solid rgba(var(--acc-rgb),0.1); border-radius:var(--r-3); padding:2rem; text-align:center; transition:border-color 0.3s, transform 0.3s; }
@@ -889,7 +886,6 @@ nav::after{content:'';position:absolute;bottom:-1px;left:0;width:180px;height:1p
 .metric-val { font-family:var(--font-ui); font-size:2.5rem; font-weight:700; color:var(--bio); line-height:1; margin-bottom:0.5rem; text-shadow:0 0 20px rgba(var(--acc-rgb),0.25); }
 .metric-sub { font-size:0.75rem; color:var(--ink-2); font-family:var(--font-ui); }
 @media(max-width:768px){ .mock-metrics { grid-template-columns:repeat(2,1fr); } }
-
 
 /* ===== HERO V2 — CENTERED FUTURISTIC ===== */
 .hero-v2 {
@@ -1172,7 +1168,6 @@ textarea{resize:vertical;min-height:90px;line-height:1.6}
 .demo-load-btn:hover{background:rgba(var(--acc-rgb),.09);border-color:var(--acc);color:var(--lime)}
 .demo-load-btn::before{content:'';font-size:.75rem}
 
-
 /* Required field visual treatment */
 .req{color:var(--crit-tx);font-size:.75rem;vertical-align:super;line-height:0}
 .fg.required-empty input,.fg.required-empty select,.fg.required-empty textarea{border-color:var(--crit-tx)!important}
@@ -1211,7 +1206,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
 
 /* Sidebar section label */
 .sr-sidebar-label{font-family:var(--font-ui);font-size:.75rem;color:var(--ink-2);padding:.3rem .75rem .1rem;margin-top:.5rem}
-
 
 .sr-fw-badge-box{margin:.75rem 1rem;padding:.65rem .95rem;border-radius:var(--r-2);border-left:3px solid var(--info);background:rgba(var(--info-rgb),.07);display:none}
 .sr-fw-badge-label{font-family:var(--font-ui);font-size:.75rem;opacity:.5;margin-bottom:.2rem;}
@@ -1260,40 +1254,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
 .nav-back{color:var(--muted);text-decoration:none;font-size:.8125rem;transition:color .2s}.nav-back:hover{color:var(--lime)}
 
 /* LAYOUT */
-.layout{display:grid;grid-template-columns:272px 1fr;height:100vh;padding-top:3.8rem;position:relative;z-index:1}
 
 /* SIDEBAR */
 .sidebar{background:var(--bg-sunk);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
-.sb-top{padding:1.4rem 1.2rem 1rem;border-bottom:1px solid var(--border)}
-.av-wrap{position:relative;width:48px;height:48px;margin-bottom:.85rem}
-.av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--moss),var(--leaf));border:2px solid rgba(var(--acc-rgb),0.3);display:flex;align-items:center;justify-content:center;color:var(--bg-0)}
-.av-ring{position:absolute;inset:-4px;border-radius:50%;border:1px solid transparent;border-top-color:var(--lime);animation:spin 4s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.av-dot{position:absolute;bottom:1px;right:1px;width:10px;height:10px;background:var(--lime);border-radius:50%;border:2px solid var(--forest)}
-.ai-name{font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:.12rem}
-.ai-name em{font-style:italic;color:var(--lime)}
-.ai-desc{font-size:.75rem;color:var(--muted);line-height:1.5}
 
 /* TABS */
-.sb-tabs{display:flex;border-bottom:1px solid var(--border)}
-.sb-tab{flex:1;padding:.65rem .4rem;text-align:center;font-size:.75rem;font-family:var(--font-ui);color:var(--ink-2);cursor:pointer;transition:all .2s;border-bottom:2px solid transparent}
-.sb-tab.on{color:var(--lime);border-bottom-color:var(--lime)}
-.sb-tab:hover:not(.on){color:var(--muted)}
 
 /* PANELS */
-.sb-panel{display:none;flex:1;overflow-y:auto;padding:.9rem 1.1rem}
-.sb-panel.on{display:block}
-.sb-panel::-webkit-scrollbar{width:3px}.sb-panel::-webkit-scrollbar-thumb{background:rgba(var(--acc-rgb),.18);border-radius:var(--r-1)}
-.plbl{font-family:var(--font-ui);font-size:.75rem;color:var(--acc);margin-bottom:.6rem;margin-top:.7rem}
-.plbl:first-child{margin-top:0}
-.sug{background:rgba(var(--acc-rgb),.03);border:1px solid rgba(var(--acc-rgb),.08);border-radius:var(--r-2);padding:.6rem .8rem;margin-bottom:.38rem;cursor:pointer;transition:all .2s;font-size:.75rem;color:var(--ink-2);line-height:1.4}
-.sug:hover{background:rgba(var(--acc-rgb),.07);border-color:var(--acc);color:var(--cream)}
-.sug::before{content:'→ ';color:var(--lime);font-size:.75rem}
-.etags{display:flex;flex-wrap:wrap;gap:.32rem}
-.etag{background:rgba(var(--acc-rgb),.05);border:1px solid rgba(var(--acc-rgb),.11);color:var(--ink-1);padding:.18rem .58rem;border-radius:var(--r-1);font-size:.75rem;cursor:pointer;transition:all .2s}
-.etag:hover{background:rgba(var(--acc-rgb),.11);color:var(--cream)}
-.hist-item{background:rgba(var(--acc-rgb),.03);border:1px solid rgba(var(--acc-rgb),.07);border-radius:var(--r-2);padding:.6rem .8rem;margin-bottom:.38rem;cursor:pointer;transition:all .2s}
-.hist-item:hover{background:rgba(var(--acc-rgb),.06)}
 .hq{font-size:.75rem;color:var(--ink-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.15rem}
 .ht{font-size:.75rem;color:var(--ink-2);font-family:var(--font-ui)}
 
@@ -1307,56 +1275,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
 .chat{display:flex;flex-direction:column;height:100%;overflow:hidden}
 
 /* TOOLBAR */
-.toolbar{padding:.58rem 1.75rem;border-bottom:1px solid var(--border);background:var(--bg-sunk);display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
-.tbtn{background:rgba(var(--acc-rgb),.05);border:1px solid rgba(var(--acc-rgb),.1);color:var(--ink-2);padding:.32rem .75rem;border-radius:var(--r-1);font-size:.75rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.3rem;font-family:var(--font-ui)}
-.tbtn:hover{background:rgba(var(--acc-rgb),.1);border-color:var(--acc);color:var(--cream)}
-.tbtn.on{background:rgba(var(--acc-rgb),.12);border-color:var(--acc);color:var(--lime)}
-.tsep{width:1px;height:16px;background:var(--border)}
-.flabel{background:rgba(var(--acc-rgb),.05);border:1px solid rgba(var(--acc-rgb),.1);color:var(--ink-2);padding:.32rem .75rem;border-radius:var(--r-1);font-size:.75rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.3rem}
-.flabel:hover{background:rgba(var(--acc-rgb),.1);color:var(--cream)}
 #file-in{display:none}
-.finfo{font-size:.75rem;color:var(--lime);font-family:var(--font-ui);background:rgba(var(--acc-rgb),.08);border:1px solid rgba(var(--acc-rgb),.2);padding:.18rem .55rem;border-radius:var(--r-1);display:none;align-items:center;gap:.3rem}
-.finfo.on{display:flex}
-.frm{cursor:pointer;color:var(--ink-2);margin-left:.15rem}.frm:hover{color:var(--cream)}
 
 /* MESSAGES */
-.msgs{flex:1;overflow-y:auto;padding:1.6rem 2.25rem;display:flex;flex-direction:column;gap:1.1rem;scroll-behavior:smooth}
-.msgs::-webkit-scrollbar{width:4px}.msgs::-webkit-scrollbar-thumb{background:rgba(var(--acc-rgb),.18);border-radius:var(--r-1)}
 
 /* WELCOME */
-.welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center;padding:2rem;animation:fi .5s ease}
 @keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.w-icon{font-size:2.6rem;margin-bottom:1.1rem;filter:drop-shadow(0 0 18px rgba(var(--acc-rgb),.28))}
-.welcome h2{font-family:var(--font-display);font-size:1.9rem;font-weight:700;line-height:1.2;margin-bottom:.55rem}
-.welcome h2 em{font-style:italic;color:var(--lime)}
-.welcome p{font-size:.85rem;color:var(--muted);line-height:1.7;max-width:440px;margin-bottom:1.6rem}
-.wcards{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;width:100%;max-width:500px}
-.wc{background:rgba(var(--acc-rgb),.04);border:1px solid rgba(var(--acc-rgb),.1);border-radius:var(--r-3);padding:.85rem;cursor:pointer;transition:all .2s;text-align:left}
-.wc:hover{background:rgba(var(--acc-rgb),.08);border-color:var(--acc);transform:translateY(-2px)}
-.wc-ic{font-size:1.15rem;margin-bottom:.38rem}
-.wc-t{font-size:.8125rem;font-weight:600;margin-bottom:.12rem}
-.wc-d{font-size:.75rem;color:var(--muted);line-height:1.35}
 
 /* BUBBLES */
-.msg{display:flex;gap:.85rem;animation:mi .28s ease}
 @keyframes mi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.msg.user{flex-direction:row-reverse}
-.mav{width:33px;height:33px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.82rem;margin-top:.12rem}
-.msg.ai .mav{background:linear-gradient(135deg,var(--moss),var(--leaf));border:1.5px solid rgba(var(--acc-rgb),.28)}
-.msg.user .mav{background:rgba(var(--ink-rgb),.07);border:1.5px solid rgba(var(--ink-rgb),.1);font-size:.75rem;font-weight:600}
-.mbody{max-width:76%;display:flex;flex-direction:column;gap:.28rem}
-.msg.user .mbody{align-items:flex-end}
 .mname{font-size:.75rem;font-family:var(--font-ui);color:var(--ink-2);}
-.mbub{padding:.82rem .98rem;border-radius:var(--r-3);font-size:.845rem;line-height:1.68}
-.msg.ai .mbub{background:rgba(var(--ink-rgb),.04);border:1px solid rgba(var(--acc-rgb),.1);border-radius:var(--r-1) var(--r-3) var(--r-3) var(--r-3);color:var(--cream)}
-.msg.user .mbub{background:linear-gradient(135deg,var(--moss),var(--leaf));color:var(--ink-0);border-radius:var(--r-3) var(--r-3) var(--r-1) var(--r-3)}
-.mbub strong{color:var(--lime);font-weight:600}
-.msg.user .mbub strong{color:var(--acc)}
-.mbub h3{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--lime);margin:.45rem 0 .28rem}
-.mbub ul,.mbub ol{padding-left:1.2rem;margin:.3rem 0}
-.mbub li{margin-bottom:.22rem}
-.mbub p{margin-bottom:.38rem}.mbub p:last-child{margin-bottom:0}
-.mbub code{background:rgba(var(--acc-rgb),.1);padding:.08rem .32rem;border-radius:var(--r-2);font-family:var(--font-mono);font-size:.8125rem;color:var(--lime)}
 .mtime{font-size:.75rem;color:var(--ink-2);font-family:var(--font-ui)}
 
 /* SNIPPET CARD */
@@ -1383,46 +1311,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
 @keyframes td{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
 
 /* INPUT */
-.input-area{padding:.9rem 2.25rem 1.1rem;border-top:1px solid var(--border);background:var(--bg-sunk)}
-.tpills{display:flex;gap:.38rem;flex-wrap:wrap;margin-bottom:.65rem}
-.tp{background:rgba(var(--acc-rgb),.05);border:1px solid rgba(var(--acc-rgb),.1);color:var(--ink-2);padding:.22rem .68rem;border-radius:var(--r-1);font-size:.75rem;cursor:pointer;transition:all .2s;font-family:var(--font-ui)}
-.tp:hover{background:rgba(var(--acc-rgb),.1);border-color:var(--acc);color:var(--cream)}
-.irow{display:flex;gap:.6rem;align-items:flex-end}
-.iwrap{flex:1;background:rgba(var(--ink-rgb),.04);border:1px solid rgba(var(--acc-rgb),.15);border-radius:var(--r-3);display:flex;align-items:flex-end;gap:.55rem;padding:.6rem .85rem;transition:border-color .2s,box-shadow .2s}
-.iwrap:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.05)}
-#msg-input{flex:1;background:none;border:none;color:var(--cream);font-family:var(--font-ui);font-size:.845rem;line-height:1.6;outline:none;resize:none;max-height:108px;min-height:22px}
-#msg-input::placeholder{color:var(--ink-2)}
-.ibtns{display:flex;align-items:center;gap:.38rem}
-.voice-btn{width:29px;height:29px;border-radius:50%;background:rgba(var(--acc-rgb),.05);border:1px solid rgba(var(--acc-rgb),.11);color:var(--ink-2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.8125rem;transition:all .2s}
-.voice-btn:hover{background:rgba(var(--acc-rgb),.11);color:var(--lime)}
-.voice-btn.rec{background:rgba(var(--crit-rgb),.14);border-color:var(--crit-tx);color:var(--crit-tx);animation:rp 1s infinite}
 @keyframes rp{0%,100%{box-shadow:0 0 0 0 rgba(var(--crit-rgb),.18)}50%{box-shadow:0 0 0 5px rgba(var(--crit-rgb),0)}}
-.send-btn{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,var(--leaf),var(--lime));border:none;color:var(--forest);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s,box-shadow .2s,opacity .2s;font-size:.95rem}
-.send-btn:hover:not(:disabled){transform:scale(1.08);box-shadow:0 4px 14px rgba(var(--acc-rgb),.32)}
-.send-btn:disabled{opacity:.28;cursor:not-allowed}
-.ifooter{display:flex;justify-content:space-between;align-items:center;margin-top:.45rem;padding:0 .18rem}
-.ihint{font-size:.75rem;color:var(--ink-2);font-family:var(--font-ui)}
 .cc{font-size:.75rem;color:var(--ink-2);font-family:var(--font-ui)}
-.disc{text-align:center;font-size:.75rem;color:var(--ink-2);margin-top:.3rem;font-family:var(--font-ui)}
 
 /* MODAL */
-.moverlay{position:fixed;inset:0;background:var(--scrim);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
-.moverlay.on{display:flex}
 .modal{background:var(--bg-1);border:1px solid rgba(var(--acc-rgb),.2);border-radius:var(--r-3);padding:1.85rem;width:100%;max-width:460px;animation:fi .3s ease}
-.modal-t{font-family:var(--font-display);font-size:1.45rem;font-weight:700;margin-bottom:.38rem}
-.modal-t em{color:var(--lime);font-style:italic}
-.modal-d{font-size:.8rem;color:var(--muted);line-height:1.6;margin-bottom:1.4rem}
-.mbtns{display:flex;gap:.65rem;justify-content:flex-end}
-.mbtn{padding:.65rem 1.4rem;border-radius:var(--r-1);font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;border:none}
-.mbtn.p{background:linear-gradient(135deg,var(--leaf),var(--lime));color:var(--forest)}
-.mbtn.p:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(var(--acc-rgb),.28)}
-.mbtn.s{background:transparent;color:var(--muted);border:1px solid var(--border)}
-.mbtn.s:hover{border-color:var(--ink-2);color:var(--cream)}
 
-@media(max-width:768px){.layout{grid-template-columns:1fr}.sidebar{display:none}.msgs{padding:1.1rem}.input-area{padding:.8rem 1.1rem 1rem}.wcards{grid-template-columns:1fr}.toolbar{padding:.45rem .9rem}}
+@media(max-width:768px){.layout{grid-template-columns:1fr}.sidebar{display:none}}
 
 /* ADVISOR page layout fix */
-#page-advisor .layout{height:calc(100vh - 3.7rem);padding-top:3.7rem}
 #page-issb .app{padding-top:3.8rem}
 
 /* ========== GHG INVENTORY PAGE ========== */
@@ -1584,10 +1481,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
 /* AI commentary */
 .ai-commentary { background:rgba(var(--acc-rgb),0.04); border:1px solid rgba(var(--acc-rgb),0.15); border-radius:var(--r-3); padding:1.25rem; margin-top:1rem; font-size:.82rem; line-height:1.8; color:var(--ink-1); }
 .ai-commentary .ai-label { font-family:var(--font-ui); font-size:.75rem; color:var(--lime); margin-bottom:.6rem; }
-.ai-loading { display:flex; align-items:center; gap:.75rem; color:var(--ink-2); font-size:.8rem; }
-.ai-dots span { display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--lime); animation:dot-pulse 1.2s infinite; margin:0 1px; }
-.ai-dots span:nth-child(2) { animation-delay:.2s; }
-.ai-dots span:nth-child(3) { animation-delay:.4s; }
 @keyframes dot-pulse { 0%,80%,100%{opacity:.2;transform:scale(.8)} 40%{opacity:1;transform:scale(1)} }
 /* Benchmark */
 .benchmark-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:1.25rem 0; }
@@ -1607,7 +1500,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
 .slider-name { font-size:.75rem; color:var(--ink-1); min-width:180px; }
 .slider-val { font-family:var(--font-ui); font-size:.75rem; color:var(--lime); min-width:35px; text-align:right; }
 @media(max-width:768px){ .tool-cards-grid{grid-template-columns:1fr} .t-grid,.t-grid.three,.t-grid.four{grid-template-columns:1fr} .benchmark-grid{grid-template-columns:1fr 1fr} }
-
 
 /* ============================================================
    CLIMATE INTELLIGENCE — CSS
@@ -1740,7 +1632,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
 #tc-climate .tool-badge { border-color:var(--line-2); color:var(--cat-4-tx); background:rgba(var(--ink-rgb),0.07); }
 #tc-tools .tool-badge   { border-color:var(--warn);  color:var(--warn); background:rgba(var(--warn-rgb),0.07); }
 #tc-advisor .tool-badge { border-color:var(--acc); color:var(--acc); background:rgba(var(--acc-rgb),0.07); }
-
 
 .trial-section{text-align:center}.trial-inner{max-width:860px;margin:0 auto}.trial-sub{font-size:.95rem;color:var(--ink-2);line-height:1.75;max-width:600px;margin:0 auto 3rem}.trial-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:3rem;text-align:left}.trial-card{background:var(--bg-sunk);border:1px solid rgba(var(--acc-rgb),.15);border-radius:var(--r-2);padding:1.75rem;transition:border-color .2s}.trial-card:hover{border-color:var(--acc)}.trial-card-icon{font-size:1.75rem;margin-bottom:.75rem}.trial-card-title{font-weight:600;font-size:.9rem;color:var(--ink-0);margin-bottom:.5rem}.trial-card-desc{font-size:.8125rem;color:var(--ink-2);line-height:1.65}.trial-cta-wrap{display:flex;flex-direction:column;align-items:center;gap:1rem}.trial-cta-note{font-size:.8125rem;color:var(--ink-2)}.trial-cta-note a{text-decoration:none}.trial-cta-note a:hover{text-decoration:underline}
 
@@ -1917,30 +1808,20 @@ function loadPdfJs(){
    One treatment, one hairline, no shadow at rest. The corner tick is the
    signature: a 10px bracket at the top-left that marks a panel as an
    instrument readout rather than a web card. */
-.tool-card,.db-card,.ghg-card,.cip-card,.cip-kcard,.fx-mod-card,.fx-seo-card,
-.bench-card,.t-card,.sr-fw-card,.cr-info-card,.axs-std-card,.trial-card,
-.cr-card,.wc,.chk-card,.cip-csa-impact-card{
+.tool-card,.db-card,.ghg-card,.cip-card,.cip-kcard,.fx-mod-card,.fx-seo-card,.bench-card,.t-card,.sr-fw-card,.cr-info-card,.axs-std-card,.trial-card,.cr-card,.chk-card,.cip-csa-impact-card{
   position:relative;border-radius:var(--r-2);
   transition:border-color var(--dur-2) var(--ease),background-color var(--dur-2) var(--ease);
   box-shadow:none;
 }
-.tool-card::before,.db-card::before,.fx-mod-card::before,.bench-card::before,
-.t-card::before,.sr-fw-card::before,.cr-card::before,.wc::before,
-.trial-card::before,.axs-std-card::before{
+.tool-card::before,.db-card::before,.fx-mod-card::before,.bench-card::before,.t-card::before,.sr-fw-card::before,.cr-card::before,.trial-card::before,.axs-std-card::before{
   content:'';position:absolute;top:-1px;left:-1px;width:10px;height:10px;
   border-top:1px solid var(--acc);border-left:1px solid var(--acc);
   opacity:.45;transition:opacity var(--dur-2) var(--ease);pointer-events:none;
 }
-.tool-card:hover,.db-card:hover,.fx-mod-card:hover,.fx-seo-card:hover,
-.bench-card:hover,.t-card:hover,.sr-fw-card:hover,.trial-card:hover,
-.cr-card:hover,.wc:hover,.ghg-card:hover,.cip-card:hover,.cip-kcard:hover,
-.cr-info-card:hover,.axs-std-card:hover{
+.tool-card:hover,.db-card:hover,.fx-mod-card:hover,.fx-seo-card:hover,.bench-card:hover,.t-card:hover,.sr-fw-card:hover,.trial-card:hover,.cr-card:hover,.ghg-card:hover,.cip-card:hover,.cip-kcard:hover,.cr-info-card:hover,.axs-std-card:hover{
   border-color:var(--acc)!important;background-color:var(--bg-1);
 }
-.tool-card:hover::before,.db-card:hover::before,.fx-mod-card:hover::before,
-.bench-card:hover::before,.t-card:hover::before,.sr-fw-card:hover::before,
-.cr-card:hover::before,.wc:hover::before,.trial-card:hover::before,
-.axs-std-card:hover::before{opacity:1}
+.tool-card:hover::before,.db-card:hover::before,.fx-mod-card:hover::before,.bench-card:hover::before,.t-card:hover::before,.sr-fw-card:hover::before,.cr-card:hover::before,.trial-card:hover::before,.axs-std-card:hover::before{opacity:1}
 
 /* ── Chrome: solid, not frosted ──────────────────────────────────────
    A 28px blur at 180% saturation over a data page tints whatever scrolls
@@ -2079,15 +1960,9 @@ nav{padding:0 max(clamp(20px,5vw,72px),calc((100vw - 1600px)/2 + 72px))!importan
   border-radius:var(--r-2)!important}
 
 /* Panels: surface, one hairline, 8px, no shadow at rest, no corner tick. */
-.tool-card,.db-card,.ghg-card,.cip-card,.cip-kcard,.fx-mod-card,.fx-seo-card,
-.bench-card,.t-card,.sr-fw-card,.cr-info-card,.axs-std-card,.trial-card,
-.cr-card,.wc,.chk-card,.cip-csa-impact-card{background-color:var(--bg-1);border-radius:var(--r-3)!important;box-shadow:none!important}
-.tool-card::before,.db-card::before,.fx-mod-card::before,.bench-card::before,
-.t-card::before,.sr-fw-card::before,.cr-card::before,.wc::before,
-.trial-card::before,.axs-std-card::before{display:none}
-.tool-card:hover,.db-card:hover,.fx-mod-card:hover,.fx-seo-card:hover,.bench-card:hover,.t-card:hover,
-.sr-fw-card:hover,.trial-card:hover,.cr-card:hover,.wc:hover,.ghg-card:hover,.cip-card:hover,
-.cip-kcard:hover,.cr-info-card:hover,.axs-std-card:hover{border-color:var(--ink-0)!important}
+.tool-card,.db-card,.ghg-card,.cip-card,.cip-kcard,.fx-mod-card,.fx-seo-card,.bench-card,.t-card,.sr-fw-card,.cr-info-card,.axs-std-card,.trial-card,.cr-card,.chk-card,.cip-csa-impact-card{background-color:var(--bg-1);border-radius:var(--r-3)!important;box-shadow:none!important}
+.tool-card::before,.db-card::before,.fx-mod-card::before,.bench-card::before,.t-card::before,.sr-fw-card::before,.cr-card::before,.trial-card::before,.axs-std-card::before{display:none}
+.tool-card:hover,.db-card:hover,.fx-mod-card:hover,.fx-seo-card:hover,.bench-card:hover,.t-card:hover,.sr-fw-card:hover,.trial-card:hover,.cr-card:hover,.ghg-card:hover,.cip-card:hover,.cip-kcard:hover,.cr-info-card:hover,.axs-std-card:hover{border-color:var(--ink-0)!important}
 
 /* Fields: a white well with a hairline, and a focus ring that is a ring. */
 input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{
@@ -2097,7 +1972,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink-0)!important;
   box-shadow:0 0 0 3px rgba(var(--ink-rgb),.12)!important;outline:none}
 
 /* Field labels: the workspace's — sentence case, not mono capitals. */
-.cip-label,.flabel,.fg label,.lm-field label,.es-field label,.cr-field label,.axs-field label,.t-field label{
+.cip-label,.fg label,.lm-field label,.es-field label,.cr-field label,.axs-field label,.t-field label{
   font-family:var(--font-ui)!important;text-transform:none!important;letter-spacing:0!important;
   font-size:.8125rem!important;font-weight:500!important;color:var(--ink-1)!important}
 
@@ -5794,175 +5669,46 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
 
 <!-- ===== ADVISOR PAGE ===== -->
 <div class="page" id="page-advisor" style="display:none">
-<h1 class="sr-only">Ask ReGenesis, a supervised disclosure assistant</h1>
-<div class="layout">
-
-<!-- SIDEBAR -->
-<aside class="sidebar">
- <div class="sb-top">
- <div class="av-wrap">
- <div class="av"><svg class="mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.2C24.8 8.4 27.2 19 16 28.8C4.8 19 7.2 8.4 16 3.2Z" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M16 28.8L16 11.5M16 22L22.6 16.6M16 22L9.4 16.6M16 15.5L21.4 10.4M16 15.5L10.6 10.4" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><circle cx="16" cy="22" r="1.9" style="fill:currentColor"/><circle cx="16" cy="15.5" r="1.9" style="fill:currentColor"/><circle cx="16" cy="8.9" r="3.3" style="fill:var(--cat-1, currentColor)"/></svg></div>
- <div class="av-ring"></div>
- <div class="av-dot"></div>
- </div>
- <div class="ai-name">Ask <em>ReGenesis</em></div>
- <div class="ai-desc">Answers questions on climate disclosure rules from a public, sourced knowledge base. It drafts and explains; you check and approve.</div>
- </div>
-
- <div class="sb-tabs">
- <div class="sb-tab on" onclick="stab('ask')">Ask</div>
- <div class="sb-tab" onclick="stab('exp')">Expertise</div>
- <div class="sb-tab" onclick="stab('hist')">History</div>
- </div>
-
- <div class="sb-panel on" id="sp-ask" tabindex="0" role="region" aria-label="Suggested questions">
- <div class="plbl">Suggested questions</div>
- <div class="sug" onclick="aq(this)">How do I calculate my Scope 3 emissions?</div>
- <div class="sug" onclick="aq(this)">What are IFRS S2 scenario analysis requirements?</div>
- <div class="sug" onclick="aq(this)">How do I set a science-based emissions target?</div>
- <div class="sug" onclick="aq(this)">Am I in scope for the CSRD after the Omnibus?</div>
- <div class="sug" onclick="aq(this)">What carbon credits should my company buy?</div>
- <div class="sug" onclick="aq(this)">How do I build a net-zero transition plan?</div>
- <div class="sug" onclick="aq(this)">What ESG rating agencies should I target?</div>
- <div class="sug" onclick="aq(this)">How to disclose physical climate risks under IFRS S2?</div>
- <div class="sug" onclick="aq(this)">Generate an IFRS S2 governance disclosure snippet</div>
- <div class="sug" onclick="aq(this)">What is the difference between GRI and TCFD?</div>
- </div>
-
- <div class="sb-panel" id="sp-exp">
- <div class="plbl">Climate disclosure</div>
- <div class="etags">
- <span class="etag" onclick="askQ('Explain IFRS S1 and S2 requirements')">IFRS S1 & S2</span>
- <span class="etag" onclick="askQ('Explain TCFD framework')">TCFD</span>
- <span class="etag" onclick="askQ('Explain CSRD requirements for EU companies')">CSRD</span>
- <span class="etag" onclick="askQ('Explain SEC climate disclosure rules')">SEC Rules</span>
- </div>
- <div class="plbl">Europe-specific</div>
- <div class="etags">
- <span class="etag" onclick="askQ('How do the EU Taxonomy Article 8 turnover, CapEx and OpEx KPIs work?')">EU Taxonomy</span>
- <span class="etag" onclick="askQ('How does SFDR Article 8 and 9 fund classification work?')">SFDR</span>
- </div>
- <div class="plbl">Carbon & emissions</div>
- <div class="etags">
- <span class="etag" onclick="askQ('Explain Scope 1, 2 and 3 emissions with examples')">Scope 1/2/3</span>
- <span class="etag" onclick="askQ('Explain the GHG Protocol corporate standard')">GHG Protocol</span>
- <span class="etag" onclick="askQ('How does SBTi target validation work?')">SBTi</span>
- <span class="etag" onclick="askQ('How do I build a net-zero transition plan?')">Net-zero</span>
- </div>
- <div class="plbl">Carbon markets</div>
- <div class="etags">
- <span class="etag" onclick="askQ('How do voluntary carbon markets work?')">Carbon Credits</span>
- <span class="etag" onclick="askQ('Explain Verra VCS carbon standard')">Verra VCS</span>
- <span class="etag" onclick="askQ('Explain Gold Standard carbon credits')">Gold Standard</span>
- <span class="etag" onclick="askQ('Explain Article 6 of the Paris Agreement')">Article 6</span>
- </div>
- <div class="plbl">ESG ratings</div>
- <div class="etags">
- <span class="etag" onclick="askQ('How does MSCI ESG rating work?')">MSCI ESG</span>
- <span class="etag" onclick="askQ('How does Sustainalytics ESG risk rating work?')">Sustainalytics</span>
- <span class="etag" onclick="askQ('How does S&P SAM corporate sustainability assessment work?')">S&P SAM</span>
- <span class="etag" onclick="askQ('Explain CDP scoring methodology')">CDP</span>
- </div>
- <div class="plbl">Nature & biodiversity</div>
- <div class="etags">
- <span class="etag" onclick="askQ('Explain TNFD nature-related financial disclosures framework')">TNFD</span>
- <span class="etag" onclick="askQ('How do I measure biodiversity impact?')">Biodiversity</span>
- </div>
- </div>
-
- <div class="sb-panel" id="sp-hist">
- <div class="plbl">Recent conversations</div>
- <div id="hist-list"><div style="font-size:.75rem;color:var(--ink-2);text-align:center;padding:1.4rem 0;">No history yet.<br>Start a conversation!</div></div>
- </div>
-
- <div style="padding:.75rem 1rem">
-  <button class="demo-load-btn" onclick="showDemoDrawer('advisor')" style="width:100%;text-align:center">Load an example</button>
- </div>
-</aside>
-
-<!-- CHAT -->
-<div class="chat">
-
- <div class="toolbar">
- <button class="tbtn" id="snip-btn" onclick="toggleSnip()" title="Answers become ready-to-paste disclosure snippets"> IFRS snippet mode</button>
- <div class="tsep"></div>
- <label class="flabel" for="file-in"> Upload report (PDF/TXT)</label>
- <input type="file" id="file-in" accept=".pdf,.txt" onchange="handleFile(event)">
- <div class="finfo" id="finfo">
- <span id="fname"></span>
- <span class="frm" onclick="rmFile()">✕</span>
- </div>
- <div class="tsep"></div>
- <button class="tbtn" onclick="newChat()" title="Save this conversation to History and start fresh">New chat</button>
- <button class="tbtn" onclick="showExport()">Export PDF</button>
- </div>
-
- <div class="msgs" id="msgs" tabindex="0" role="log" aria-label="Conversation">
- <div class="welcome" id="welcome">
- <div class="w-icon"></div>
- <h2>What do you need to know?</h2>
- <p>Ask about a rule, a method or a figure. You can also upload a report and have its gaps listed. Check every answer before you use it.</p>
- <div class="wcards">
- <div class="wc" role="button" tabindex="0" onclick="askQ('What are the key requirements of IFRS S2 and what are the most commonly missed disclosures?')" onkeydown="if(event.key===\'Enter\')this.click()">
- <div class="wc-ic"></div><div class="wc-t">What does IFRS S2 ask for?</div>
- <div class="wc-d">And what companies most often miss</div>
- </div>
- <div class="wc" role="button" tabindex="0" onclick="askQ('How do I calculate and reduce my Scope 3 value chain emissions across all 15 categories?')" onkeydown="if(event.key===\'Enter\')this.click()">
- <div class="wc-ic"></div><div class="wc-t">How do I work out Scope 3?</div>
- <div class="wc-d">All 15 categories, and how to cut them</div>
- </div>
- <div class="wc" role="button" tabindex="0" onclick="askQ('How do carbon credits work and what types should I use for net-zero?')" onkeydown="if(event.key===\'Enter\')this.click()">
- <div class="wc-ic"></div><div class="wc-t">How do carbon credits work?</div>
- <div class="wc-d">What each type can and cannot do</div>
- </div>
- <div class="wc" role="button" tabindex="0" onclick="askQ('Generate a ready-to-use IFRS S2 climate governance disclosure snippet for our annual report')" onkeydown="if(event.key===\'Enter\')this.click()">
- <div class="wc-ic"></div><div class="wc-t">Draft a governance paragraph</div>
- <div class="wc-d">For IFRS S2, ready to edit</div>
- </div>
- </div>
- </div>
- </div>
-
- <div class="input-area">
- <div class="tpills">
- <span class="tp" onclick="askQ('Explain IFRS S2 mandatory scenario analysis requirements in detail')">IFRS S2</span>
- <span class="tp" onclick="askQ('What does ESRS double materiality require that IFRS S2 does not?')">Double materiality</span>
- <span class="tp" onclick="askQ('How do I get emissions targets validated by SBTi step by step?')">SBTi</span>
- <span class="tp" onclick="askQ('What are the key differences between GRI and TCFD reporting?')">GRI or TCFD</span>
- <span class="tp" onclick="askQ('What separates a strong carbon credit project from a weak one?')">Carbon credits</span>
- <span class="tp" onclick="askQ('How do I measure and report biodiversity impact under TNFD?')">TNFD</span>
- </div>
- <div class="irow">
- <div class="iwrap">
- <textarea id="msg-input" maxlength="1000" aria-label="Your question for Ask ReGenesis" placeholder="Type a question" rows="1" onkeydown="hkey(event)" oninput="arz(this);ucc()"></textarea>
- <div class="ibtns">
- <button class="voice-btn" id="vbtn" onclick="toggleVoice()" title="Voice input" aria-label="Voice input"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
- </div>
- </div>
- <button class="send-btn" id="send-btn" aria-label="Send question" onclick="send()" disabled><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
- </div>
- <div class="ifooter">
- <span class="ihint">Enter to send, Shift and Enter for a new line</span>
- <span class="cc" id="cc">0 / 1000</span>
- </div>
- <div class="disc">Answers are AI-generated from public frameworks and the ReGenesis knowledge base. They can be wrong: check every cited source, and verify with a qualified professional before formal reporting.</div>
- </div>
-</div>
-</div>
-
-<!-- EXPORT MODAL -->
-<div class="moverlay" id="exp-modal" role="dialog" aria-modal="true" aria-labelledby="exp-modal-title">
- <div class="modal">
- <div class="modal-t" id="exp-modal-title">Export this conversation</div>
- <div class="modal-d">Saves every question and answer in this conversation as a PDF.</div>
- <div class="mbtns">
- <button class="mbtn s" onclick="hideExport()">Cancel</button>
- <button class="mbtn p" onclick="doExport()">Download PDF</button>
- </div>
- </div>
-</div>
-
-
+ <div class="ask-hero"><div class="ask-in">
+  <div class="ask-lead">
+   <h1>Ask the library</h1>
+   <p class="ask-sub">Answers come only from <b id="ask-n">291</b> passages we have read and sourced, from <b id="ask-s">156</b> sources. Each dot is one of them. You see every passage used, each figure is checked against it, and where we have nothing, it says so.</p>
+   <div id="ask-home">
+    <form id="ask-form" class="ask-form" autocomplete="off">
+     <p class="ask-note" id="ask-note" role="status" hidden></p>
+     <div class="ask-row"><label class="sr-only" for="ask-q">Your question</label>
+      <textarea id="ask-q" rows="1" maxlength="1000" placeholder="Type a question"></textarea>
+      <button type="submit" class="ask-go">Ask</button></div>
+     <div class="ask-opts">
+      <span id="ask-chip" class="ask-chip" hidden></span>
+      <label class="ask-file" for="file-in">Check your own report<input type="file" id="file-in" accept=".pdf,.txt"></label>
+      <label><input type="checkbox" id="ask-draft"> Write it as report text</label>
+      <label id="ask-own-l" hidden><input type="checkbox" id="ask-own"> Use my inventory</label>
+      <span id="ask-ai" hidden>Written answers are on. <button type="button" data-do="noai">Turn off</button></span>
+     </div>
+    </form>
+   </div>
+   <div id="ask-live" class="ask-live" aria-live="polite"></div>
+   <div id="ask-try" class="ask-try"><p>Try one of these</p><ul>
+    <li><button type="button" data-q="When does Group 3 have to report in Australia?">When does Group 3 have to report in Australia?</button></li>
+    <li><button type="button" data-q="Which companies disclose an internal carbon price?">Which companies disclose an internal carbon price?</button></li>
+    <li><button type="button" data-q="What changed in the revised ESRS?">What changed in the revised ESRS?</button></li>
+    <li><button type="button" data-q="Can we be sued over a Scope 3 estimate?">Can we be sued over a Scope 3 estimate?</button></li>
+    <li><button type="button" data-q="Why do financed emissions fall when share prices rise?">Why do financed emissions fall when share prices rise?</button></li>
+    <li><button type="button" data-q="Which grid factor applies in Singapore?">Which grid factor applies in Singapore?</button></li>
+   </ul></div>
+  </div>
+  <div class="ask-side">
+   <div id="ask-map" class="ask-map"></div>
+   <p class="ask-key"><i class="low" aria-hidden="true"></i> No source established, or low confidence <button type="button" data-do="browse">Browse all of it</button></p>
+  </div>
+  <div class="ask-bar"><button type="button" data-do="new">New</button><button type="button" data-do="past">Past conversations</button><button type="button" data-do="print">Save as PDF</button><button type="button" data-do="browse">Browse the library</button></div>
+ </div></div>
+ <div class="ask-thread" id="ask-thread"></div>
+ <div class="ask-dock" id="ask-dock"></div>
+ <p class="ask-small">Answers can be wrong. Check the source before you rely on one, and have a qualified person review anything you report. This is not legal or financial advice.</p>
+ <p class="sr-only" id="ask-say" role="status"></p>
+ <dialog class="ask-read" id="ask-read" aria-label="Library"><button type="button" class="ask-x" data-do="close" aria-label="Close">✕</button><div class="ask-body" tabindex="0"></div></dialog>
 </div>
 
 <!-- ===== SAGE WIDGET ===== -->
@@ -6111,10 +5857,6 @@ canvas { display:block; max-width:100%; }
 .cip-sage-out strong { color:var(--g2); }
 .cip-sage-out em { color:var(--am); font-style:normal; }
 .cip-sage-info { font-family:var(--font-ui); font-size:.75rem; color:var(--tx3); margin-top:.6rem; }
-.cip-think { display:flex; gap:.3rem; align-items:center; padding:.5rem 0; }
-.cip-think span { width:6px; height:6px; border-radius:50%; background:var(--g); animation:cipblink 1.2s infinite; }
-.cip-think span:nth-child(2) { animation-delay:.2s; }
-.cip-think span:nth-child(3) { animation-delay:.4s; }
 @keyframes cipblink { 0%,100%{opacity:.2} 50%{opacity:1} }
 
 /* ── Input fields ────────────────────────────────────────────────── */
@@ -7298,45 +7040,6 @@ window.rgJson = (function(){
   };
 })();
 
-// ── KNOWLEDGE BASE (RAG) ─────────────────────────────────────────────
-// The repo's knowledge/ corpus, compiled to kb.json, is fetched once and
-// retrieved per-question: the top-scoring entries are injected into every
-// Ask ReGenesis prompt so answers are grounded in curated, sourced facts.
-var _RG_KB = null;
-(function rgKbPreload(){
-  try {
-    rgJson('knowledge/kb.json').then(function(d){ _RG_KB = d || { entries: [] }; });
-  } catch(e) { _RG_KB = { entries: [] }; }
-})();
-
-window.rgKbContext = function(tool, text, n) {
-  if (!_RG_KB || !_RG_KB.entries || !_RG_KB.entries.length) return '';
-  n = n || 4;
-  var mkt = localStorage.getItem('rg_market') || 'global';
-  var wset = {};
-  (String(text || '').toLowerCase().match(/[a-z0-9]{3,}/g) || []).forEach(function(w){ wset[w] = 1; });
-  var scored = _RG_KB.entries.map(function(e){
-    var s = 0, kw = 0;
-    if (e.tool === tool) s += 4;
-    else if (tool === 'advisor' || e.tool === 'advisor') s += 1;
-    if (e.market === mkt) s += 2; else if (e.market === 'global') s += 1;
-    e.tags.forEach(function(t){
-      t.toLowerCase().split(/\s+/).forEach(function(w){ if (wset[w]) kw += 3; });
-    });
-    (e.title.toLowerCase().match(/[a-z0-9]{3,}/g) || []).forEach(function(w){ if (wset[w]) kw += 1; });
-    // No keyword overlap → the entry isn't about this question, regardless
-    // of tool/market match (keeps off-topic prompts free of noise).
-    return [kw > 0 ? s + kw : 0, e];
-  }).filter(function(p){ return p[0] > 4; })
-    .sort(function(a, b){ return b[0] - a[0]; })
-    .slice(0, n);
-  if (!scored.length) return '';
-  var block = scored.map(function(p){
-    return '• ' + p[1].title + ': ' + p[1].facts.join(' ') + ' [Source: ' + p[1].source + ']';
-  }).join('\n');
-  return '\n\nKNOWLEDGE BASE — curated, sourced reference notes for this platform. Ground your answer in these where relevant, cite the source domain, and prefer these figures over your own recall:\n' + block;
-};
-
 // ── Data ─────────────────────────────────────────────────────────────
 var _CIP_SC = 'nze';
 var _CIP_MAP = null;
@@ -7518,13 +7221,9 @@ function cipAutoNarrative(key, sc, force) {
     'Paragraph 3 — Strategic Response: Concrete actions the organisation should prioritise under this scenario — capital allocation, hedging, disclosure priorities, and regulatory deadlines.\n\n' +
     'Tone: Board-ready, TCFD-aligned. ~250 words. Use bold for key terms.';
 
-  cipCallSage(prompt, function(reply) {
-    var html = cipFmt(reply);
-    _cipNarrCache[cacheKey] = html;
-    if (reqId === _cipNarrReq) textEl.innerHTML = html;
-  }, function() {
-    if (reqId === _cipNarrReq) textEl.innerHTML = '<em style="color:var(--rd)">Could not generate narrative — check AI connection.</em>';
-  });
+  rgDraft(textEl, prompt, { about: sc.label + ' climate scenario transition and physical risk ' + sec, done: function() {
+    if (reqId === _cipNarrReq) _cipNarrCache[cacheKey] = textEl.innerHTML;
+  } });
 }
 
 window.cipCopyNarrative = function() {
@@ -7573,11 +7272,7 @@ window.cipGenerateTCFD = function() {
     'You have only the name, sector and scenario. For everything about the organisation itself (committees, roles, pay, processes, emissions, targets, spending, results) write ' +
     '[to be completed: what is needed]. Do not state that it has or has done any of them. About 450 words.';
 
-  cipCallSage(prompt, function(reply) {
-    textEl.innerHTML = '<div class="rg-ai-draft">AI-generated draft — review before use</div>' + cipFmt(reply);
-  }, function() {
-    textEl.innerHTML = '<em style="color:var(--rd)">Could not generate disclosure — check AI connection.</em>';
-  });
+  rgDraft(textEl, prompt, { about: fwLabel + ' governance strategy risk management metrics and targets disclosure requirements' });
 };
 
 window.cipCopyTCFD = function() {
@@ -7628,80 +7323,9 @@ window.cipDcCalc = function() {
   set('cip-dc-rate', cut === null || years < 1 ? '—' : Math.round(cut / years).toLocaleString('en-GB'));
 };
 
-// ── Ask ReGenesis: one client for every call site ─────────────────────────
-/* Every request to the AI worker goes through here, so each one gets the
-   same safeguards: a timeout, a refusal to treat an error body as an answer,
-   and a short cool-down so a stuck button cannot hammer the endpoint.
-   Rate limiting, the model allow-list and the system prompt must be enforced
-   by the worker itself; this is the polite client side of that contract. */
-var RG_SAGE_URL = 'https://sageai.suranjan104.workers.dev';
-var _rgSageLast = 0;
-/* Supervision rules added to every assistant request in one place, so no
-   tool can ship a prompt without them. The assistant drafts and explains; it
-   never introduces numbers or citations that are not in front of it. */
-var RG_AI_RULES = '\n\nRules you must follow: (1) Do not invent figures. Only use numbers that appear in the user\'s message or the context provided, and say where each comes from. (2) Cite a standard, paragraph or regulation only if it appears in the context provided; otherwise say "check the standard" rather than guessing a reference. (3) If you are unsure, say so plainly. (4) Your output is a draft for a person to review, not a final disclosure; do not describe it as compliant or assured.';
-var RG_AI_OK = 'rg_ai_ok_v2'; // v2: the wording now says form entries go with a draft
-/* Nothing typed into a tool leaves the browser except through this
-   assistant, so the first use asks once, naming who receives the text. */
-function rgAiConsent() {
-  try { if (localStorage.getItem(RG_AI_OK) === '1') return true; } catch (e) {}
-  var ok = window.confirm('Ask ReGenesis sends text through our server to an AI provider (Groq, running an open-weights Llama model):\n\n• your question and any document text you attach;\n• when you ask for a draft, the entries it is written from, such as your organisation\'s name, figures and ratings.\n\nAnswers can be wrong: check every source before relying on them.\n\nContinue?');
-  if (ok) { try { localStorage.setItem(RG_AI_OK, '1'); } catch (e) {} }
-  return ok;
-}
-window.rgAiConsent = rgAiConsent;
-function rgSageRequest(opts) {
-  if (!rgAiConsent()) return Promise.reject(new Error('Not sent — you chose not to use the assistant.'));
-  try {
-    var body = JSON.parse((opts && opts.body) || '{}');
-    if (typeof body.system === 'string' && body.system.indexOf('Rules you must follow') < 0) {
-      body.system += RG_AI_RULES;
-      opts = Object.assign({}, opts, { body: JSON.stringify(body) });
-    }
-  } catch (e) { /* a non-JSON body is sent as is */ }
-  var now = Date.now();
-  if (now - _rgSageLast < 1500) return Promise.reject(new Error('The assistant is busy — try again in a moment.'));
-  _rgSageLast = now;
-  var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
-  var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 45000) : null;
-  var o = Object.assign({}, opts || {}, ctl ? { signal: ctl.signal } : {});
-  return fetch(RG_SAGE_URL, o).then(function(r) {
-    if (timer) clearTimeout(timer);
-    if (!r.ok) throw new Error('The assistant is unavailable right now (HTTP ' + r.status + ').');
-    return r;
-  }, function(e) {
-    if (timer) clearTimeout(timer);
-    throw new Error(e && e.name === 'AbortError' ? 'The assistant took too long to answer.' : 'The assistant could not be reached.');
-  });
-}
-/** The answer text from any of the worker's response shapes, or an error. */
-function rgSageText(d) {
-  if (d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) return String(d.choices[0].message.content);
-  if (d && d.content && d.content[0] && d.content[0].text) return String(d.content[0].text);
-  if (d && typeof d.response === 'string') return d.response;
-  if (d && typeof d.content === 'string') return d.content;
-  throw new Error('The assistant returned no answer.');
-}
-window.rgSageRequest = rgSageRequest; window.rgSageText = rgSageText;
-
 // ── Ask ReGenesis ─────────────────────────────────────────────────────────
-function cipCallSage(prompt, onOk, onErr) {
-  if (typeof rgLogQuery === 'function') rgLogQuery('climate', '[draft request]');
-  rgSageRequest({
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      model: 'llama-3.3-70b-versatile',
-      max_tokens: 1000,
-      system: 'You are the ReGenesis Impact assistant, climate risk and sustainability AI advisor for ReGenesis Impact. You specialize in TCFD, NGFS, IFRS S2, SBTi, PCAF, and net-zero strategy. Be concise, specific, and professional. Use **bold** for key terms and numbers for key findings.'
-        + (typeof rgKbContext === 'function' ? rgKbContext('climate', prompt) : ''),
-      messages: [{ role: 'user', content: prompt }]
-    })
-  })
-  .then(function(r) { return r.json(); })
-  .then(function(d) { onOk(rgSageText(d)); })
-  .catch(function(e) { if (onErr) onErr(e); });
-}
+/* Searching, answering and drafting live in scripts/ask.js and
+   scripts/ask-ui.js. rgDraft(el, prompt) writes a draft for a tool. */
 
 /* AI output is untrusted: it can echo text from an uploaded PDF, and a
    crafted document can steer it into markup. Every AI formatter on this page
@@ -7713,16 +7337,6 @@ function rgEsc(s) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 window.rgEsc = rgEsc;
-
-function cipFmt(text) {
-  return rgEsc(text)
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-    .replace(/^#{1,3}\s+(.+)$/gm, '<div style="font-weight:600;margin:.6rem 0 .2rem">$1</div>')
-    .replace(/^(\d+)\.\s+/gm, '<strong>$1.</strong> ')
-    .replace(/\n\n/g, '<br><br>')
-    .replace(/\n/g, '<br>');
-}
 
 function cipRunSage(type, org, sec, outKey) {
   var sc = _SC_DATA[_CIP_SC] ? _SC_DATA[_CIP_SC].label : 'IEA NZE 2050';
@@ -7741,19 +7355,8 @@ function cipRunSage(type, org, sec, outKey) {
   var sage = out.closest('.cip-sage');
   var btns = sage ? sage.querySelectorAll('.cip-sage-btn') : [];
   btns.forEach(function(b){ b.disabled = true; });
-  out.innerHTML = '<div class="cip-think"><span></span><span></span><span></span>&nbsp;Ask ReGenesis is analysing…</div>';
-  var t0 = Date.now();
-  cipCallSage(prompt,
-    function(text) {
-      out.innerHTML = '<div class="rg-ai-draft">AI-generated draft — review before use</div>' + cipFmt(text);
-      if (info) info.textContent = 'Generated in ' + ((Date.now()-t0)/1000).toFixed(1) + 's · Ask ReGenesis · llama-3.3-70b';
-      btns.forEach(function(b){ b.disabled = false; });
-    },
-    function(e) {
-      out.innerHTML = '<span style="color:var(--crit-tx)">Ask ReGenesis is unavailable. ' + rgEsc(e && e.message ? e.message : 'Check your network.') + '</span>';
-      btns.forEach(function(b){ b.disabled = false; });
-    }
-  );
+  if (info) info.textContent = '';
+  rgDraft(out, prompt, { always: function() { btns.forEach(function(b){ b.disabled = false; }); } });
 }
 
 window.cipAsk = function(type, outKey) {
@@ -8386,7 +7989,6 @@ document.addEventListener('click', function(e) {
 });
 
 // ── SAFE GLOBALS (no DOM access) ──────────────────────────────
-var _sageInited = false;
 var _amPortfolio = [];
 var _bkPortfolio = [];
 
@@ -8426,7 +8028,7 @@ function showPage(page) {
     pg.classList.remove('active');
   });
   var target = document.getElementById('page-' + page);
-  target.style.display = (page === 'advisor') ? 'flex' : 'block';
+  target.style.display = 'block';
   target.classList.add('active');
 
   // Keep the URL hash in sync so Back/Forward and deep links work.
@@ -8484,10 +8086,6 @@ function showPage(page) {
 
   window.scrollTo(0, 0);
   window.dispatchEvent(new CustomEvent('rg:page', { detail: page }));
-  if (page === 'advisor' && !_sageInited) {
-    _sageInited = true;
-    setTimeout(function() { if (typeof initSage === 'function') initSage(); }, 100);
-  }
   if (page === 'issb') {
     // Resume where the user left off; only first-time visitors see the chooser
     setTimeout(function() {
@@ -9569,18 +9167,6 @@ document.addEventListener('DOMContentLoaded', function() {
    }).join('\n\n');
  };
 
- window.rgLedgerContext = function() {
-   if (!rgLedgerAiOn()) return '';
-   var p = rgLedgerPayload();
-   if (!p) return '';
-   return '\n\nThe user has chosen to share their working inventory with you. Ground your '
-     + 'answer in it and name specific lines and figures rather than giving generic advice. '
-     + 'Data quality tiers are ReGenesis Impact\'s own scheme, not a published standard: '
-     + '1 entity-specific factor with evidence, 2 published factor with evidence, 3 published '
-     + 'factor without evidence, 4 low confidence or unsourced factor, 5 placeholder assumption. '
-     + 'The entity name has been withheld deliberately.\n\n' + p;
- };
-
 /* ── EVIDENCE MODEL ────────────────────────────────────────────────────
     One structure behind the printable pack, the lineage CSV and the JSON
     export, so the three can never disagree. Built from a live recompute and
@@ -9917,180 +9503,6 @@ document.addEventListener('DOMContentLoaded', function() {
    if (!w) { alert('Allow pop-ups to open the evidence pack.'); return; }
    w.document.write(RGPaper.heads(html)); w.document.close();
    if (typeof rgTrack === 'function') rgTrack('pack_export', 'ghg');
- };
-
- /* ── SAGE: EVIDENCE ASSEMBLY AND GROUNDING ─────────────────────────────
-    Sage was one call: prompt in, prose out. This puts two deterministic
-    stages either side of it.
-
-    BEFORE — route the question and assemble the evidence it actually needs.
-    Routing is local and rule-based rather than a second model call: it is
-    cheaper, it cannot hallucinate a route, and a wrong route is debuggable.
-
-    AFTER — check the answer against that evidence. Any figure Sage states
-    that does not appear in what it was given is flagged, in the answer, to
-    the reader.
-
-    That last stage is the point. Everything else in this product refuses to
-    show a number without its provenance; an assistant that quietly invents
-    one would undo that in a sentence. No competitor does this because it
-    requires having the evidence assembled in the first place — which is what
-    the register and the ledger are for. */
- var RG_ROUTES = [
-   { id: 'factor',    test: /emission factor|which factor|factor for|vintage|defra|gwp|ar4|ar5|ar6|source of|where does .* come from/i },
-   { id: 'inventory', test: /my (inventory|emissions|scope|number|figure)|our (inventory|emissions|scope)|data quality|weakest|biggest gap|exposure|dq \d/i },
-   { id: 'assurance', test: /assur|auditor|evidence|assa|issa|limited assurance|reasonable assurance|audit trail/i },
-   { id: 'standards', test: /ghg protocol|corporate standard|iso 14064|iso14064|14064|organi[sz]ational boundary|operational control|financial control|equity share|base year|recalculat|consolidation approach|location.based|market.based|scope 2 guidance/i },
-   { id: 'drafting',  test: /draft|write|disclosure statement|wording|snippet/i },
-   /* Placed last so it only claims a question the others did not. A user
-      asking "what is our Article 8 turnover alignment" wants the ledger, and
-      the inventory route already reaches that; a user asking "when does XBRL
-      tagging become mandatory" wants the regime facts, and nothing else
-      carried them. */
-   { id: 'esrs',      test: /esrs|csrd|omnibus|double materiality|eu taxonomy|article 8|taxonomy.aligned|dnsh|do no significant harm|minimum safeguards|xbrl|esef|tagging|efrag|vsme|green asset ratio|interoperab/i }
- ];
- window.rgSageRoute = function(text) {
-   for (var i = 0; i < RG_ROUTES.length; i++) if (RG_ROUTES[i].test.test(text || '')) return RG_ROUTES[i].id;
-   return 'general';
- };
-
- /* Assembles only what the route needs. Sending everything every time buries
-    the relevant evidence and makes the grounding check meaningless. */
- window.rgSageEvidence = function(text) {
-   var route = rgSageRoute(text);
-   var parts = [];
-   var facts = [];   // numbers the answer is allowed to state
-
-   if ((route === 'factor' || route === 'assurance') && typeof _fxData !== 'undefined' && _fxData) {
-     var q = String(text || '').toLowerCase();
-     var hits = _fxData.factors.filter(function(f) {
-       return (f.name + ' ' + f.category + ' ' + f.source.publisher).toLowerCase()
-         .split(/[^a-z0-9]+/).some(function(w) { return w.length > 3 && q.indexOf(w) >= 0; });
-     }).slice(0, 6);
-     if (hits.length) {
-       parts.push('Factors from our register relevant to this question:\n' + hits.map(function(f) {
-         return '- ' + f.name + ': ' + f.value + ' ' + f.unit + ' · ' + f.source.publisher +
-           (f.vintage ? ' ' + f.vintage : '') + ' · ' + f.confidence + ' confidence' +
-           (f.source.publisher === 'Not established' ? ' · PROVENANCE NOT ESTABLISHED' : '') +
-           (f.note ? '\n  note: ' + f.note : '');
-       }).join('\n'));
-       hits.forEach(function(f) { facts.push(f.value); if (f.vintage) facts.push(f.vintage); });
-     }
-   }
-
-   if (route === 'inventory' || route === 'assurance') {
-     var led = (typeof rgLedgerContext === 'function') ? rgLedgerContext() : '';
-     if (led) {
-       parts.push(led);
-       (String(led).match(/-?\d+(?:\.\d+)?/g) || []).forEach(function(n) { facts.push(Number(n)); });
-     }
-   }
-
-   /* The two accounting standards, from the same data the conformance panel
-      checks against — so Sage cites the requirement the tool tests, not a
-      paraphrase of it from somewhere else. */
-   if ((route === 'standards' || route === 'assurance') && typeof _std !== 'undefined' && _std) {
-     var gpx = _std.ghgProtocol, isox = _std.iso;
-     parts.push(
-       'Accounting standards from our own data files (knowledge/standards/), graded ' + gpx.confidence +
-       ' confidence because ghgprotocol.org and iso.org were unreachable when they were built:\n' +
-       '- ' + gpx.standard + '. Organisational boundary: ' +
-         gpx.boundaries.organizational.map(function(b){ return b.name; }).join(', ') +
-         ' — the choice must be disclosed, not merely made.\n' +
-       '- Required conditions this tool checks: ' +
-         gpx.requirements.filter(function(q){ return q.severity === 'required'; })
-           .map(function(q){ return q.name; }).join('; ') + '.\n' +
-       '- Scope 3 is ' + (gpx.scope3.mandatory ? 'mandatory' : 'optional') + ' under the Corporate Standard itself, across ' +
-         gpx.scope3.categories + ' categories. ' + gpx.scope3.note + '\n' +
-       '- Scope 2: ' + gpx.scope2.note + '\n' +
-       '- ' + isox.part1.standard + ' uses six categories, not three scopes: ' +
-         isox.part1.categories.map(function(c){ return c.code + ' ' + c.name + ' (' + c.scope + ')'; }).join('; ') + '.\n' +
-       '- ' + isox.part1.significance.note + '\n' +
-       '- ' + isox.part3.standard + ': ' +
-         isox.part3.levels.map(function(l){ return l.name + ' — ' + l.note; }).join(' ') + '\n' +
-       '- Differences that matter: ' +
-         isox.differences.map(function(d){ return d.topic + ' — ' + d.why_it_matters; }).join(' ') + '\n' +
-       'Do not describe this tool as certified to either standard. It runs a self-assessment against published summaries.');
-     facts.push(gpx.scope3.categories, isox.part1.categories.length, gpx.requirements.length);
-     var ledS = (typeof rgLedgerContext === 'function') ? rgLedgerContext() : '';
-     if (ledS) {
-       parts.push(ledS);
-       (String(ledS).match(/-?\d+(?:\.\d+)?/g) || []).forEach(function(n) { facts.push(Number(n)); });
-     }
-   }
-
-   /* The European regime facts, assembled from the same data files the tool
-      renders. Sage was previously answering CSRD questions from general
-      knowledge — which is how it would have told someone the simplified set
-      was still pending two months after it was adopted. */
-   if (route === 'esrs' && typeof _esrs !== 'undefined' && _esrs) {
-     var sc = _esrs.scope, sim = sc.simplified_esrs, txn = _esrs.taxonomy, dgt = _esrs.digital;
-     parts.push(
-       'European regime facts from our own data files (knowledge/esrs/), all graded ' + sc.confidence +
-       ' confidence because primary sources were unreachable when they were built:\n' +
-       '- CSRD scope: an EU company is in scope above ' + sc.thresholds.eu_company.employees_over +
-         ' employees AND €' + sc.thresholds.eu_company.net_turnover_over_eur_m +
-         'mn net turnover. Both tests, not either. Non-EU parent groups: €' +
-         sc.thresholds.non_eu_group.eu_turnover_over_eur_m + 'mn of EU-generated turnover.\n' +
-       '- Revised ESRS: ' + sim.status + ', adopted ' + sim.adopted + '. ' +
-         sim.mandatory_datapoint_reduction_percent + '% fewer mandatory datapoints. Applies to financial years ' +
-         'beginning on or after 1 January ' + sim.mandatory_from_fy + '. Reports being prepared now are still filed ' +
-         'against ' + sim.dr_enumeration_set + '.\n' +
-       '- EU Taxonomy Article 8: three KPIs (turnover, CapEx, OpEx). Alignment needs eligibility, substantial ' +
-         'contribution, DNSH and entity-level minimum safeguards. ' + txn.simplification.regulation +
-         ' introduced a ' + txn.simplification.materiality_threshold_percent + '% materiality floor applied per KPI ' +
-         'independently, in force ' + txn.simplification.in_force + '. Financial undertakings report the ' +
-         txn.financial_undertakings.main_kpi + ' instead.\n' +
-       '- Digital tagging: mandatory XBRL tagging is ' + dgt.status.mandate + ' by ' + dgt.status.suspended_by +
-         ', in force ' + dgt.status.suspension_in_force + ', until ' + dgt.status.resumes_when +
-         '. No resumption date exists — do not state one.\n' +
-       '- Value chain cap: ' + sim.value_chain_cap + '\n' +
-       '- Standards: ' + _esrs.count + ' in Set 1. ' +
-         _esrs.standards.filter(function(s){ return Array.isArray(s.drs); })
-           .map(function(s){ return s.code + ' (' + s.dr_count + ' DRs)'; }).join(', ') +
-         '. ESRS S1 has 17 disclosure requirements whose individual names we could not source — say so rather than naming them.');
-     facts.push(sc.thresholds.eu_company.employees_over, sc.thresholds.eu_company.net_turnover_over_eur_m,
-                sc.thresholds.non_eu_group.eu_turnover_over_eur_m, sim.mandatory_from_fy,
-                sim.mandatory_datapoint_reduction_percent, txn.simplification.materiality_threshold_percent,
-                dgt.status.set1_taxonomy_datapoints_over, _esrs.count);
-     _esrs.standards.forEach(function(s){ if (s.dr_count) facts.push(s.dr_count); });
-     var led2 = (typeof rgLedgerContext === 'function') ? rgLedgerContext() : '';
-     if (led2) {
-       parts.push(led2);
-       (String(led2).match(/-?\d+(?:\.\d+)?/g) || []).forEach(function(n) { facts.push(Number(n)); });
-     }
-   }
-
-   return { route: route, context: parts.join('\n\n'), facts: facts };
- };
-
- /* Flags figures the answer states that are not in the evidence. Deliberately
-    conservative: years, small integers and percentages are excluded, because
-    those appear legitimately in prose and flagging them would make the warning
-    noise — and a warning people learn to ignore is worse than none. */
- window.rgSageGroundCheck = function(answer, facts) {
-   if (!facts || !facts.length) return [];
-   var stated = (String(answer).match(/(?<![\w.])\d[\d,]*(?:\.\d+)?/g) || [])
-     .map(function(t) { return Number(t.replace(/,/g, '')); })
-     .filter(function(n) {
-       return isFinite(n) && n >= 100 && !(n >= 1900 && n <= 2100);   // skip years and small counts
-     });
-   var near = function(a, b) { return Math.abs(a - b) <= 0.01 * Math.max(Math.abs(a), Math.abs(b), 1); };
-   var unsupported = stated.filter(function(n) {
-     return !facts.some(function(f) { return near(n, f); });
-   });
-   return unsupported.filter(function(v, i, arr) { return arr.indexOf(v) === i; }).slice(0, 6);
- };
-
- window.rgSageGroundNotice = function(unsupported) {
-   if (!unsupported.length) return '';
-   return '<div style="margin-top:.7rem;padding:.6rem .8rem;border-left:2px solid var(--warn);' +
-     'background:rgba(var(--warn-rgb),.07);font-size:.75rem;line-height:1.6;color:var(--warn)">' +
-     '' + unsupported.map(function(n){ return n.toLocaleString(); }).join(', ') +
-     ' &mdash; not from your register or ledger. the assistant may have produced ' +
-     (unsupported.length === 1 ? 'this figure' : 'these figures') +
-     ' from general knowledge; verify before using ' +
-     (unsupported.length === 1 ? 'it' : 'them') + ' in a disclosure.</div>';
  };
 
  /* ── EVIDENCE RAIL ──────────────────────────────────────────────────────
@@ -12931,393 +12343,6 @@ window.issb_backToForm = function() {
 
 
 
- // ── SAGE AI functions ────────────────────────────────────────
- var _hist = [];
- var HIST_KEY = 'rg_sage_hist';
- var SESS_KEY = 'rg_sage_sessions';
-
- window.msgsEl = function() { return document.getElementById('msgs'); };
- window.inp = function() { return document.getElementById('msg-input'); };
- window.sb_btn = function() { return document.getElementById('send-btn'); };
- window.wel = function() { return document.getElementById('welcome'); };
-
- function _saveHist() {
-   try { localStorage.setItem(HIST_KEY, JSON.stringify(_hist.slice(-40))); } catch(e) {}
- }
- function _renderHist() {
-   var m = window.msgsEl(); if (!m) return;
-   m.innerHTML = '';
-   _hist.forEach(function(msg) {
-     if (msg.role === 'user' && msg.content.indexOf('[UPLOADED REPORT') === 0) {
-       addMsg('user', '📎 <em>Uploaded report (analysed)</em>');
-     } else {
-       addMsg(msg.role === 'assistant' ? 'ai' : 'user', fmt(msg.content));
-     }
-   });
-   var w = window.wel(); if (w) w.style.display = _hist.length ? 'none' : 'flex';
- }
- function _sessions() {
-   try { return JSON.parse(localStorage.getItem(SESS_KEY) || '[]'); } catch(e) { return []; }
- }
- function _renderSessions() {
-   var list = document.getElementById('hist-list'); if (!list) return;
-   var ss = _sessions();
-   if (!ss.length) { list.innerHTML = '<div style="color:var(--ink-2);font-size:.72rem;padding:.5rem 0">No history yet. Start a conversation!</div>'; return; }
-   list.innerHTML = '';
-   ss.forEach(function(s, i) {
-     var d = document.createElement('div');
-     d.style.cssText = 'padding:.55rem .6rem;border:1px solid var(--line-1);border-radius:var(--r-2);margin-bottom:.4rem;cursor:pointer;font-size:.72rem;color:var(--ink-1)';
-     d.textContent = s.title || 'Conversation';
-     d.onclick = function() { _hist = s.hist || []; _saveHist(); _renderHist(); stab('ask'); };
-     list.appendChild(d);
-   });
- }
- window.newChat = function() {
-   if (_hist.length) {
-     var first = '';
-     for (var i = 0; i < _hist.length; i++) {
-       if (_hist[i].role === 'user' && _hist[i].content.indexOf('[UPLOADED REPORT') !== 0) { first = _hist[i].content; break; }
-     }
-     var ss = _sessions();
-     ss.unshift({ title: (first || 'Conversation').slice(0, 60), hist: _hist });
-     try { localStorage.setItem(SESS_KEY, JSON.stringify(ss.slice(0, 10))); } catch(e) {}
-   }
-   clearChat();
-   _renderSessions();
- };
-
- window.initSage = function() {
- // Restore the previous conversation so a reload never loses the chat
- try { _hist = JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); } catch(e) { _hist = []; }
- if (_hist.length) { _renderHist(); }
- else { var w = window.wel(); if(w) w.style.display='flex'; }
- _renderSessions();
- ucc();
- };
-
- window.stab = function(t) {
- document.querySelectorAll('.sb-tab').forEach(function(el, i) {
- el.classList.toggle('on', ['ask','exp','hist'].indexOf(t) === i);
- });
- document.querySelectorAll('.sb-panel').forEach(function(p) { p.classList.remove('on'); });
- var sp = document.getElementById('sp-' + t); if(sp) sp.classList.add('on');
- };
-
- window.toggleSnip = function() {
- var b = document.getElementById('snip-btn');
- if(b) b.classList.toggle('on');
- };
-
- var _fileContext = null; // extracted report text, injected into AI system prompt
-
- window.handleFile = function(e) {
-   var input = (e && e.target) ? e.target : e; // tolerate element or event
-   var f = input && input.files && input.files[0]; if(!f) return;
-   var ext = f.name.split('.').pop().toLowerCase();
-   if (ext !== 'pdf' && ext !== 'txt') {
-     addMsg('ai', 'Only PDF and plain-text files are supported — Word documents can’t be read reliably in the browser. Export to PDF or paste the text instead.');
-     input.value = '';
-     return;
-   }
-   if (f.size > 15 * 1024 * 1024) {
-     addMsg('ai', 'That file is over 15 MB. Try a smaller export — only the first 20 pages are analysed anyway.');
-     input.value = '';
-     return;
-   }
-   var fn = document.getElementById('fname'); if(fn) fn.textContent = f.name;
-   var fi = document.getElementById('finfo'); if(fi) fi.classList.add('on');
-
-   var w = window.wel(); if(w) w.style.display='none';
-   var uploadMsg = addMsg('user', '<strong>' + escHtml(f.name) + '</strong> — Analysing report…');
-
-   function onText(raw) {
-     var text = raw.replace(/\s+/g,' ').trim();
-     // Keep first ~5000 chars to stay within AI context
-     _fileContext = text.length > 5000 ? text.substring(0, 5000) + '… [truncated]' : text;
-     _hist.push({role:'user', content:'[UPLOADED REPORT — ' + f.name + ']\n\n' + _fileContext});
-     _saveHist();
-     sendGapAnalysis(f.name);
-   }
-
-   if (ext === 'pdf') {
-     loadPdfJs().then(function(){
-     var reader = new FileReader();
-     reader.onload = function(ev) {
-       pdfjsLib.getDocument({data: new Uint8Array(ev.target.result), isEvalSupported: false}).promise.then(function(pdf) {
-         var pages = [], total = Math.min(pdf.numPages, 20); // cap at 20 pages
-         for (var i = 1; i <= total; i++) { pages.push(i); }
-         Promise.all(pages.map(function(pg){
-           return pdf.getPage(pg).then(function(p){ return p.getTextContent(); }).then(function(tc){
-             return tc.items.map(function(it){ return it.str; }).join(' ');
-           });
-         })).then(function(texts){ onText(texts.join('\n')); });
-       }).catch(function(){ addMsg('ai', 'Could not extract text from this PDF. Try copy-pasting the text instead.'); });
-     };
-     reader.readAsArrayBuffer(f);
-     }).catch(function(){ addMsg('ai', 'The PDF reader did not load. Check your connection, or paste the text instead.'); });
-   } else {
-     var r = new FileReader();
-     r.onload = function(ev){ onText(ev.target.result); };
-     r.readAsText(f);
-   }
- };
-
- /* Same: called from an inline onclick on the uploaded-report gap analysis. */
- window.sendGapAnalysis = function(filename) {
-   var typing = showTyping();
-   var prompt = 'You have been given the contents of a sustainability/ESG report called "' + filename + '". ' +
-     'Provide a structured ESG Gap Analysis with these exact sections:\n\n' +
-     '**1. Framework Identification** — Which ESG/climate frameworks are referenced or used (e.g. GRI, TCFD, IFRS S2, ESRS, AASB S2, CDP).\n\n' +
-     '**2. Coverage Assessment** — What is disclosed well vs what appears to be missing.\n\n' +
-     '**3. Top 5 Material Gaps** — Specific missing disclosures vs IFRS S2 / TCFD / GRI requirements, with paragraph references.\n\n' +
-     '**4. Quick Wins** — 3 concrete disclosures to add immediately that would most improve compliance and investor confidence.\n\n' +
-     '**5. Regulatory Deadlines** — Based on the apparent market/sector, list the next mandatory reporting deadlines the company faces.\n\n' +
-     'Be specific, professional, and reference exact framework paragraphs where possible.';
-
-   if (typeof rgLogQuery === 'function') rgLogQuery('gap_analysis', '[report upload]');
-   rgSageRequest({
-     method:'POST', headers:{'Content-Type':'application/json'},
-     body: JSON.stringify({
-       model:'llama-3.3-70b-versatile',
-       max_tokens:1400,
-       system: 'You are the ReGenesis Impact assistant, expert AI sustainability advisor for ReGenesis Impact. The user has uploaded an ESG/sustainability report for gap analysis. Analyse it thoroughly and provide actionable, framework-specific recommendations. Cite IFRS S2, GRI, TCFD, ESRS, AASB S2 paragraph numbers where relevant.'
-         + (typeof rgKbContext === 'function' ? rgKbContext('advisor', 'gap analysis disclosure ifrs s2 tcfd gri esrs coverage ' + filename) : ''),
-       messages: _hist.slice(-4) // last 4 messages (includes the uploaded text)
-     })
-   }).then(function(r){ return r.json(); }).then(function(d) {
-     hideTyping(typing);
-     var reply = (d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content) || 'Could not analyse the report.';
-     _hist.push({role:'assistant', content:reply});
-     _saveHist();
-     rgAiFeedbackRow(addMsg('ai', fmt(reply)));
-   }).catch(function(){
-     hideTyping(typing);
-     addMsg('ai', '<span style="color:var(--crit-tx)">Ask ReGenesis is temporarily unavailable — could not analyse the report.</span> <button onclick="sendGapAnalysis(\'' + filename.replace(/['"<>\\\r\n]/g,'') + '\')" style="background:rgba(var(--crit-rgb),.12);border:1px solid rgba(var(--crit-rgb),.35);color:var(--crit-tx);padding:.15rem .55rem;border-radius:var(--r-1);font-size:.75rem;font-family:var(--font-ui);cursor:pointer;margin-left:.4rem">Retry</button>');
-   });
- }
-
- window.rmFile = function() {
-   var fi = document.getElementById('finfo'); if(fi) fi.classList.remove('on');
-   var fu = document.getElementById('file-in'); if(fu) fu.value = '';
-   _fileContext = null;
-   // Also drop the report text from the conversation history, otherwise a
-   // "removed" document keeps influencing every subsequent answer.
-   _hist = _hist.filter(function(m){ return !(m.role === 'user' && m.content.indexOf('[UPLOADED REPORT') === 0); });
-   _saveHist();
- };
-
- // Live character counter + send-button enable. (This slot previously held a
- // copy-to-clipboard helper that was wired to oninput by mistake, silently
- // overwriting the visitor's clipboard on every keystroke.)
- window.ucc = function() {
- var inpEl = window.inp();
- var len = inpEl ? inpEl.value.length : 0;
- var ccEl = document.getElementById('cc');
- if (ccEl) ccEl.textContent = len + ' / 1000';
- var sbEl = window.sb_btn();
- if (sbEl && !window._sageBusy) sbEl.disabled = !(inpEl && inpEl.value.trim());
- };
-
- window.hkey = function(e) {
- if(e.key==='Enter' && !e.shiftKey) { e.preventDefault(); window.send(); }
- };
-
- /* Exposed on window, not left as a bare declaration. This block is inside a
-    closure, so the inline oninput="arz(this)" on the Sage textarea could not
-    see it and threw ReferenceError on every keystroke — which meant the box
-    never grew as you typed. It never surfaced in a page-load audit because the
-    handler only fires on input. */
- window.arz = function(input) {
-   if (!input) return;
-   input.style.height = 'auto';
-   input.style.height = Math.min(input.scrollHeight, 160) + 'px';
- };
-
- function gt() { return Date.now(); }
-
- function addMsg(role, html) {
- var m = window.msgsEl(); if(!m) return;
- var w = window.wel(); if(w) w.style.display='none';
- // Only auto-scroll when the user is already near the bottom, so reading
- // an earlier answer isn't yanked away when a long reply lands.
- var nearBottom = (m.scrollHeight - m.scrollTop - m.clientHeight) < 120;
- var div = document.createElement('div');
- div.className = 'msg ' + role;
- div.innerHTML = '<div class="mav">' + (role==='ai'?'':'') + '</div><div class="mbub">' + html + '</div>';
- m.appendChild(div);
- if (nearBottom || role === 'user') m.scrollTop = m.scrollHeight;
- return div;
- }
-
- // Escape first, then re-introduce only the specific markdown-ish tags below.
- // Without this, both the visitor's own message and the AI's reply (which can
- // echo text from an uploaded report) are inserted via innerHTML verbatim —
- // any <script>/<img onerror> in either would execute in the page.
- function escHtml(s) {
- return String(s == null ? '' : s)
- .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
- .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
- }
-
- function fmt(text) {
- return escHtml(text).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
- .replace(/\*(.+?)\*/g,'<em>$1</em>')
- .replace(/`(.+?)`/g,'<code>$1</code>')
- .replace(/\n/g,'<br>');
- }
-
- // /under AI answers — the signal that drives knowledge-base growth
- // (logged to the events table as ai_feedback; reviewed by the weekly audit)
- function rgAiFeedbackRow(div) {
- if (!div) return;
- var bub = div.querySelector('.mbub'); if (!bub) return;
- var row = document.createElement('div');
- row.style.cssText = 'margin-top:.5rem;display:flex;gap:.4rem;align-items:center';
- [['','helpful','up'],['','not helpful','down']].forEach(function(cfg){
- var b = document.createElement('button');
- b.textContent = cfg[0];
- b.setAttribute('aria-label', 'Mark answer as ' + cfg[1]);
- b.style.cssText = 'background:none;border:1px solid var(--line-1);border-radius:var(--r-1);cursor:pointer;font-size:.75rem;padding:.08rem .5rem;opacity:.55;transition:opacity .2s';
- b.onmouseenter = function(){ b.style.opacity = '1'; };
- b.onmouseleave = function(){ b.style.opacity = '.55'; };
- b.onclick = function(){
- row.innerHTML = '<span style="font-size:.75rem;color:var(--acc);font-family:var(--font-ui)">✓ Feedback recorded — this trains the knowledge base</span>';
- if (typeof rgTrack === 'function') rgTrack('ai_feedback', cfg[2]);
- };
- row.appendChild(b);
- });
- bub.appendChild(row);
- }
-
- function showTyping() {
- return addMsg('ai', '<div class="typing-ind"><span></span><span></span><span></span></div>');
- }
-
- function hideTyping(el) { if(el && el.parentNode) el.parentNode.removeChild(el); }
-
- var _lastPrompt = '';
- window.send = async function() {
- if (window._sageBusy) return; // one request at a time keeps _hist ordered
- var inpEl = window.inp(); if(!inpEl) return;
- var text = inpEl.value.trim(); if(!text) return;
- var sbEl = window.sb_btn();
- _lastPrompt = text;
- inpEl.value = ''; arz(inpEl);
- window._sageBusy = true;
- if(sbEl) sbEl.disabled = true;
- addMsg('user', fmt(text));
- _hist.push({role:'user', content:text});
- _saveHist();
- if (typeof rgLogQuery === 'function') rgLogQuery('advisor', text);
- var snipBtn = document.getElementById('snip-btn');
- var snipMode = !!(snipBtn && snipBtn.classList.contains('on'));
- var typing = showTyping();
- try {
- var res = await rgSageRequest({
- method:'POST',
- headers:{'Content-Type':'application/json'},
- body: JSON.stringify({
- model:'llama-3.3-70b-versatile',
- max_tokens:1000,
- system: 'You are the ReGenesis Impact assistant, expert AI sustainability advisor for ReGenesis Impact. You have deep expertise in ESG frameworks (GRI, SASB, TCFD, ISSB IFRS S1/S2), climate risk, GHG Protocol, PCAF, net-zero strategies, and corporate sustainability reporting. Be concise, professional, and specific. Always cite relevant frameworks.'
-   + (snipMode ? '\n\nSNIPPET MODE: respond with a ready-to-paste disclosure snippet in formal annual-report language, inside a code block, followed by at most two sentences of usage notes.' : '')
-   + (_fileContext ? '\n\nThe user has uploaded a report for analysis. Report extract:\n' + _fileContext.substring(0,2000) : '')
-   + (typeof rgKbContext === 'function' ? rgKbContext('advisor', text) : '')
-   + (typeof rgLedgerContext === 'function' ? rgLedgerContext() : ''),
- messages: _hist
- })
- });
- var d = await res.json();
- hideTyping(typing);
- var reply = (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) ||
- (d.content && d.content[0] && d.content[0].text) || 'I could not generate a response.';
- _hist.push({role:'assistant', content:reply});
- _saveHist();
- rgAiFeedbackRow(addMsg('ai', fmt(reply)));
- } catch(err) {
- hideTyping(typing);
- _hist.pop(); // remove the failed user message so retry sends a clean request
- _saveHist();
- addMsg('ai', '<span style="color:var(--crit-tx)">Ask ReGenesis is temporarily unavailable.</span> <button onclick="window.retrySage()" style="background:rgba(var(--crit-rgb),.12);border:1px solid rgba(var(--crit-rgb),.35);color:var(--crit-tx);padding:.15rem .55rem;border-radius:var(--r-1);font-size:.75rem;font-family:var(--font-ui);cursor:pointer;margin-left:.4rem">Retry</button>');
- }
- window._sageBusy = false;
- var inpEl2 = window.inp(); if(inpEl2) inpEl2.focus();
- ucc();
- };
-
- window.retrySage = function() {
- var inpEl = window.inp(); if(inpEl && _lastPrompt) { inpEl.value = _lastPrompt; window.send(); }
- };
-
- window.askQ = function(q) {
- var inpEl = window.inp(); if(inpEl) { inpEl.value = q; window.send(); }
- };
-
- /* aq() — advisor suggestion chip click handler */
- window.aq = function(el) {
-   var q = el ? el.textContent.trim() : '';
-   if (!q) return;
-   var inpEl = window.inp();
-   if (inpEl) { inpEl.value = q; if (typeof arz === 'function') arz(inpEl); if (typeof ucc === 'function') ucc(); }
-   if (typeof showPage === 'function') showPage('advisor');
-   setTimeout(function(){ if (typeof window.send === 'function') window.send(); }, 80);
- };
-
- /* toggleVoice() — Web Speech API voice input */
- window.toggleVoice = function() {
-   var btn = document.getElementById('vbtn');
-   if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
-     if (btn) { btn.style.opacity = '.35'; btn.title = 'Voice not supported in this browser'; }
-     return;
-   }
-   if (window._voiceRec && window._voiceRec.active) {
-     window._voiceRec.stop(); window._voiceRec.active = false;
-     if (btn) btn.classList.remove('voice-active');
-     return;
-   }
-   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-   var rec = new SR();
-   rec.lang = 'en-US'; rec.interimResults = false; rec.maxAlternatives = 1;
-   rec.active = true;
-   window._voiceRec = rec;
-   if (btn) btn.classList.add('voice-active');
-   rec.onresult = function(e) {
-     var text = e.results[0][0].transcript;
-     var inpEl = window.inp();
-     if (inpEl) { inpEl.value = (inpEl.value ? inpEl.value + ' ' : '') + text; if (typeof arz === 'function') arz(inpEl); if (typeof ucc === 'function') ucc(); }
-   };
-   rec.onend = function() { rec.active = false; if (btn) btn.classList.remove('voice-active'); };
-   rec.onerror = function() { rec.active = false; if (btn) btn.classList.remove('voice-active'); };
-   rec.start();
- };
-
- window.clearChat = function() {
- _hist = [];
- _saveHist();
- rmFile();
- var m = window.msgsEl(); if(m) m.innerHTML='';
- var w = window.wel(); if(w) w.style.display='flex';
- };
-
- window.showExport = function() { var e=document.getElementById('exp-modal'); if(e) e.classList.add('on'); };
- window.hideExport = function() { var e=document.getElementById('exp-modal'); if(e) e.classList.remove('on'); };
-
- window.doExport = function() {
- window.hideExport();
- var msgs = Array.from(document.querySelectorAll('.msg'));
- if (!msgs.length) { addMsg('ai', 'Nothing to export yet — ask a question first, then export the transcript.'); return; }
- var P = RGPaper, date = new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'}), asked = 0, out = '';
- msgs.forEach(function(m) {
-   var isAI = m.classList.contains('ai'), bub = m.querySelector('.mbub');
-   if (!bub) return;
-   if (!isAI) asked++;
-   out += '<div class="turn ' + (isAI ? 'a' : 'q') + '"><div class="who">' + (isAI ? 'Ask ReGenesis' : 'You') + '</div><div class="say">' + bub.innerHTML + '</div></div>';
- });
- P.open(P.head('Ask ReGenesis conversation', 'Ask ReGenesis, ' + date) +
-   P.mast({ status: 'Ask ReGenesis', title: 'Conversation', sub: asked + (asked === 1 ? ' question, ' : ' questions, ') + date, pic: 'trial' }) +
-   '<main class="sheet">' + out + '<p class="foot">Answers are written by an AI assistant from public frameworks and the ReGenesis knowledge base. They can be wrong. Check every cited source, and have a qualified professional verify anything you report.</p></main></body></html>');
- };
-
  // ── TOOLS functions ──────────────────────────────────────────
  window.open_tool = function(type) {
  ['am','bank','scope3'].forEach(function(t) {
@@ -13598,41 +12623,12 @@ window.issb_backToForm = function() {
  /* On window: every "Draft with Ask ReGenesis" button in the report generators
     calls this from an inline onclick, and this block is inside a closure, so
     the buttons were throwing ReferenceError and doing nothing. */
- window.call_sage_ai = async function(wrapperId, textId, prompt) {
+ window.call_sage_ai = function(wrapperId, textId, prompt) {
  var wrapper=document.getElementById(wrapperId); var textEl=document.getElementById(textId);
  if(!wrapper||!textEl) return;
  wrapper.style.display='block';
- textEl.innerHTML='<em style="color:var(--ink-2)">Ask ReGenesis is analysing…</em>';
- if (typeof rgLogQuery === 'function') rgLogQuery('report_draft', '[draft request: ' + textId + ']');
- // Route knowledge-base retrieval by which tool's panel is asking
- var kbTool = /^(am|bk|s3)-/.test(wrapperId) ? 'dd'
-   : /^(issb|gri|sr|assb|cdp)/.test(wrapperId) ? 'issb'
-   : /^ghg/.test(wrapperId) ? 'ghg' : 'advisor';
- var kbCtx = (typeof rgKbContext === 'function') ? rgKbContext(kbTool, prompt) : '';
- // Route, then assemble only the evidence that route needs, then check the
- // answer against it. Opted-in ledger data is included by rgSageEvidence.
- var _ev = (typeof rgSageEvidence === 'function') ? rgSageEvidence(prompt) : { context:'', facts:[] };
- if (_ev.context) kbCtx += '\n\n' + _ev.context;
- try {
- var res=await rgSageRequest({
- method:'POST',headers:{'Content-Type':'application/json'},
- body:JSON.stringify({model:'llama-3.3-70b-versatile',max_tokens:1500,
- system:'You are the ReGenesis Impact assistant, expert ESG and sustainability advisor at ReGenesis Impact. Never state as fact anything about the user\'s organisation that they did not give you: governance bodies, policies, targets, figures, scenario analysis or assurance. Where such a fact is needed, write [to be completed: what is needed].'+kbCtx,
- messages:[{role:'user',content:prompt}]})
- });
- var d=await res.json();
- var text=(d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content)||
- (d.content&&d.content[0]&&d.content[0].text)||'Unable to generate response.';
- textEl.innerHTML='<div class="rg-ai-draft">AI-generated draft — review before use</div>' + rgEsc(text).replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
-   + ((typeof rgSageGroundCheck === 'function')
-      ? rgSageGroundNotice(rgSageGroundCheck(text, _ev.facts)) : '');
- } catch(e) {
- var _p = prompt;
- var _w = wrapperId; var _t = textId;
- textEl.innerHTML='<span style="color:var(--crit-tx)">Ask ReGenesis is temporarily unavailable.</span> <button style="background:rgba(var(--crit-rgb),.12);border:1px solid rgba(var(--crit-rgb),.35);color:var(--crit-tx);padding:.15rem .55rem;border-radius:var(--r-1);font-size:.75rem;font-family:var(--font-ui);cursor:pointer;margin-left:.4rem" onclick="call_sage_ai(this.dataset.w,this.dataset.t,this.dataset.p)" data-w="' + _w + '" data-t="' + _t + '" data-p="">Retry</button>';
- textEl.querySelector('[data-p]').dataset.p = _p;
- }
- }
+ return rgDraft(textEl, prompt);
+ };
 
  // The drafts are written from what the reader rated, and told to add nothing.
 var TOOL_RULE = '\n\nUse only the information above. The ratings are the reader\'s own judgements: explain them, do not add evidence for them. Where something is needed and not given, write [to be completed: what is needed]. Do not invent facts about the company or fund, and do not say that anything complies with a standard, has been verified or has been rated.';
@@ -15057,6 +14053,7 @@ table.fx tr:hover td{background:rgba(var(--acc-rgb),.03)}
 </div>
 </div><!-- /page-assurance -->
 <link rel="stylesheet" href="styles/tools.css">
+<link rel="stylesheet" href="styles/ask.css">
 </main>
 
 <script>
@@ -16190,42 +15187,7 @@ function loadDemoProject(projectId) {
 
   else if (p.tool === 'advisor') {
     showPage('advisor');
-    setTimeout(function(){
-      if (p.conversation && p.conversation.length) {
-        var m = window.msgsEl ? window.msgsEl() : document.getElementById('msgs');
-        if (!m) return;
-        // Hide welcome screen
-        var w = window.wel ? window.wel() : document.getElementById('welcome');
-        if (w) w.style.display = 'none';
-        // Clear existing messages
-        m.querySelectorAll('.msg').forEach(function(el){ el.remove(); });
-        // Inject demo Q&A pairs
-        p.conversation.forEach(function(turn){
-          // User message
-          var uDiv = document.createElement('div');
-          uDiv.className = 'msg user';
-          uDiv.innerHTML = '<div class="mav"></div><div class="mbub">' + turn.q + '</div>';
-          m.appendChild(uDiv);
-          // AI response — convert simple markdown
-          var formatted = turn.a
-            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-            .replace(/\*(.+?)\*/g, '<em>$1</em>')
-            .replace(/`(.+?)`/g, '<code>$1</code>')
-            .replace(/\n/g, '<br>');
-          var aDiv = document.createElement('div');
-          aDiv.className = 'msg ai';
-          aDiv.innerHTML = '<div class="mav"></div><div class="mbub">' + formatted + '</div>';
-          m.appendChild(aDiv);
-        });
-        m.scrollTop = m.scrollHeight;
-        // Update history panel
-        var histList = document.getElementById('hist-list');
-        if (histList) {
-          histList.innerHTML = '<div style="padding:.5rem 0;border-bottom:1px solid rgba(var(--ink-rgb),.06);cursor:pointer;font-size:.75rem;color:var(--ink-1)">Net-Zero Strategy Session<div style="font-size:.75rem;font-family:var(--font-ui);color:var(--ink-2);margin-top:.15rem">Demo · 3 exchanges</div></div>';
-        }
-      }
-      showDemoToast(p.name);
-    }, 300);
+    if (p.conversation) RGAskPage.sample(p);
   }
 }
 
@@ -16750,6 +15712,8 @@ document.addEventListener('DOMContentLoaded', function(){
 <script src="scripts/dots.js" defer></script>
 <script src="scripts/home.js" defer></script>
 <script src="scripts/tools.js" defer></script>
+<script src="scripts/ask.js" defer></script>
+<script src="scripts/ask-ui.js" defer></script>
 <script src="scripts/paper.js" defer></script>
 </body>
 </html>

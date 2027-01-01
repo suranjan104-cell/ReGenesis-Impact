@@ -269,5 +269,30 @@
     "source": "https://ghgprotocol.org/blog/ghg-protocol-announces-key-standard-development-updates-faq-resource",
     "confidence": "high",
     "reviewed": "2027-01"
+  },
+  {
+    "id": "ghg-014",
+    "tool": "ghg",
+    "title": "How to work out a carbon footprint, step by step",
+    "market": "global",
+    "tags": [
+      "carbon footprint",
+      "calculate",
+      "how to start",
+      "first inventory",
+      "ghg inventory",
+      "activity data",
+      "emission factor",
+      "beginner"
+    ],
+    "facts": [
+      "To calculate a company's carbon footprint, first set the boundary: which sites and businesses count, and which scopes. The GHG Protocol Corporate Standard then gives five steps.",
+      "The five steps are: identify the sources of emissions; select a calculation approach; collect activity data and choose emission factors; apply calculation tools; roll the results up to company level.",
+      "The core sum is activity data multiplied by an emission factor. Litres of diesel, kilowatt hours of electricity and kilometres travelled are activity data. Each factor turns one of them into emissions.",
+      "For Scope 1, the standard says many small and medium-sized companies will calculate from the fuel they bought, using published emission factors. Scope 2 is mostly calculated from metered electricity use."
+    ],
+    "source": "https://ghgprotocol.org/corporate-standard",
+    "confidence": "high",
+    "reviewed": "2027-01"
   }
 ]

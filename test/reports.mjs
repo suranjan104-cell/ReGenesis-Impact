@@ -170,7 +170,7 @@ const FIRST = { ifrs2: 'c-name', gri: 'gri-org-name', assb: 'assb-gov-body', cdp
     out.preticked = d.querySelectorAll('#cips-transition input[type=checkbox]:checked').length;
     out.boxWidth = (w.cipNav('transition'), await sleep(100), d.getElementById('tp-m1').getBoundingClientRect().width);
     let outline = '';
-    w.cipCallSage = (p) => { outline = p; };
+    w.rgDraft = (el, p) => { outline = p; };
     w.cipGenerateTCFD();
     out.outline = outline.includes('to be completed') && outline.includes('paragraphs 5-7') && !outline.includes('executive remuneration');
 

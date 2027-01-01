@@ -47,6 +47,11 @@ jobs:
             exit 1
           fi
 
+      # 65 held-out questions, the figure check, the report check and the
+      # answer endpoint's refusals.
+      - name: Test the assistant
+        run: node test/ask.mjs && node test/worker.mjs
+
       - name: Rebuild SEO guides from the knowledge base
         run: node seo/build-guides.mjs
 

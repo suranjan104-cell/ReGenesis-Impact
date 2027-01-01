@@ -59,9 +59,49 @@ for (const f of pages) {
     fail.push(`${f} loads from another host: ${m[1] || m[2] || m[3]}`);
 }
 
+/* POST /api/ask: who may call it, what it sends the model, and how it fails. */
+{
+  const lib = readFileSync(`${ROOT}/knowledge/library.json`, 'utf8'), [one, two] = JSON.parse(lib).passages;
+  const assets = { fetch: async req => new URL(req.url).pathname === '/knowledge/library.json' ? new Response(lib) : env.ASSETS.fetch(req) };
+  const calls = [];
+  const ai = run => ({ run: async (model, input) => { calls.push({ model, input }); return run(model); } });
+  const stream = () => new Response('data: {"choices":[{"delta":{"content":"Yes [1]."}}]}\n\ndata: [DONE]\n\n').body;
+  const post = (body, { AI = ai(stream), origin = ORIGIN, method = 'POST', limit, ...rest } = {}) => worker.fetch(new Request(ORIGIN + '/api/ask', {
+    method, headers: { ...(origin ? { Origin: origin } : {}), 'Content-Type': 'application/json' }, ...(method === 'POST' ? { body: typeof body === 'string' ? body : JSON.stringify(body) } : {}),
+  }), { ASSETS: assets, AI, ...(limit === undefined ? {} : { ASK_LIMIT: { limit: async () => ({ success: limit }) } }), ...rest });
+  const good = { task: 'ask', question: 'What applies?', ids: [one.id, two.id] };
+  const want = async (name, res, status, error) => {
+    res = await res; const body = await res.text();
+    if (res.status !== status) fail.push(`ask, ${name}: expected ${status}, got ${res.status}`);
+    if (error && JSON.parse(body).error !== error) fail.push(`ask, ${name}: expected "${error}", got ${body}`);
+    if (!res.headers.get('x-frame-options') || res.headers.get('cache-control') !== 'no-store') fail.push(`ask, ${name}: missing headers`);
+    return body;
+  };
+  const body = await want('a good question', post(good), 200);
+  if (!body.includes('Yes [1].')) fail.push('ask: the answer was not streamed through');
+  const user = calls[0].input.messages[1].content;
+  if (!user.includes(`[1] ${one.title}`) || !user.includes(`[2] ${two.title}`) || !user.includes('What applies?')) fail.push('ask: passages are not numbered in the order the reader sees');
+  await want('another website', post(good, { origin: 'https://example.com' }), 403, 'origin');
+  await want('no origin', post(good, { origin: '' }), 403, 'origin');
+  await want('GET', post(null, { method: 'GET' }), 405, 'method');
+  await want('the mirror asking first', post(null, { method: 'OPTIONS', origin: 'https://suranjan104-cell.github.io' }), 204);
+  await want('not JSON', post('{'), 400, 'request');
+  await want('no passages', post({ ...good, ids: [] }), 400, 'request');
+  await want('an unknown task', post({ ...good, task: 'constructor' }), 400, 'request');
+  await want('a passage that no longer exists', post({ ...good, ids: [one.id, 'gone'] }), 409, 'library-changed');
+  await want('far too much text', post({ ...good, question: 'x'.repeat(70000) }), 413, 'too-long');
+  await want('too many questions', post(good, { limit: false }), 429, 'busy');
+  await want('no model bound', post(good, { AI: null }), 503, 'unavailable');
+  await want('the daily allowance used up', post(good, { AI: ai(() => { throw new Error('3036: you have used up your daily free allocation'); }) }), 429, 'daily-limit');
+  calls.length = 0;
+  await want('the first model down', post(good, { AI: ai(m => { if (m.endsWith('120b')) throw new Error('3040: capacity'); return stream(); }) }), 200);
+  if (calls.length !== 2) fail.push(`ask: a failed model should hand over to the next one (${calls.length} tried)`);
+  await want('every model down', post(good, { AI: ai(() => { throw new Error('5028: deprecated'); }) }), 503, 'unavailable');
+}
+
 if (fail.length) {
   console.error(`✗ worker — ${fail.length} problem${fail.length > 1 ? 's' : ''}:`);
   for (const f of fail) console.error('  - ' + f);
   process.exit(1);
 }
-console.log(`  ✓ worker — ${urls.length} sitemap URLs answer 200 without redirects; old links, directories and missing pages behave; no page loads code from another host`);
+console.log(`  ✓ worker — ${urls.length} sitemap URLs answer 200 without redirects; old links, directories and missing pages behave; no page loads code from another host; the assistant answers only us and fails with a reason`);

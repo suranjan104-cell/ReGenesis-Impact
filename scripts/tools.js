@@ -23,7 +23,7 @@
   /* The header is sky while the masthead is under it. */
   function sky() {
     if (page === 'home') return;
-    var m = document.querySelector('#page-' + page + ' .tm');
+    var m = document.querySelector('#page-' + page + ' .tm, #page-' + page + ' .ask-hero');
     document.body.classList.toggle('on-sky', !!m && m.offsetParent !== null && m.getBoundingClientRect().bottom > 40);
   }
 

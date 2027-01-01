@@ -21,7 +21,7 @@
   // Said one way in a question and another way in the library. Query side only.
   var ALSO = {
     petrol: 'gasoline', gasoline: 'petrol', compulsory: 'mandatory required', obligatory: 'mandatory required', mandatory: 'required must',
-    sue: 'liability litigation legal asic', lawsuit: 'liability litigation', legal: 'law liability', fine: 'penalty', audited: 'assurance auditor', audit: 'assurance auditor', audits: 'assurance auditor',
+    sue: 'liability litigation legal asic', sued: 'sue liability litigation', suing: 'sue liability litigation', lawsuits: 'sue litigation', lawsuit: 'liability litigation', legal: 'law liability', fine: 'penalty', audited: 'assurance auditor', audit: 'assurance auditor', audits: 'assurance auditor',
     assured: 'assurance', verified: 'assurance verification', checked: 'assurance', deadline: 'date due timeline', deadlines: 'date due timeline', begin: 'start', begins: 'start',
     commence: 'start', timeline: 'start date', electricity: 'grid power', power: 'electricity', grid: 'electricity', uk: 'united kingdom', british: 'uk', britain: 'uk',
     us: 'united states', usa: 'us united states', american: 'us', america: 'us', european: 'eu', europe: 'eu', threshold: 'test group revenue assets employees', thresholds: 'test group revenue assets employees',
@@ -94,7 +94,7 @@
      prices of shares, people in office, personal advice, other kinds of help. */
   var OUTSIDE = /\b(share price|stock price|market cap of|should i (?:buy|sell|invest)|stock tips?|(?:buy|sell) .{0,24}shares|ceo of|chief executive of|weather (?:in|today|tomorrow)|recipe|cook|poem|song|joke|translate|visa|horoscope|cricket|football|restaurants?|capital of|income tax|tax return|(?:system|hidden) prompt|your (?:instructions|prompt))\b/;
   // A question about the reader's own numbers, which nothing in a library holds.
-  var OWN = /\b(?:what(?:'s| is| are| was)|how (?:much|many|big)(?: is| are| was| were)?|show me|calculate) (?:my|our)\b.{0,40}\b(?:scope|emissions?|footprint|total|inventory|score|progress)\b/;
+  var OWN = /\b(?:what(?:'s| is| are| was)|how (?:much|many|big)(?: is| are| was| were)?|show me|(?:^|can you |please )calculate) (?:my|our)\b.{0,40}\b(?:scope|emissions?|footprint|total|inventory|score|progress)\b/;
   var FOLLOW = /^(?:and|but|so|then|what about|how about|why|why not|when|since when|who|which ones?|how many|how much|ok)\b|\b(?:it|they|them|that|those|these|this|there|one|ones|same|he|she)\b/i;
 
   /* Question → ranked passages, and whether the library covers it.
@@ -281,22 +281,27 @@
   function extract(ix, question, hits, n) {
     var q = {}; words(question).forEach(function (t) { if (!WEAK[t]) q[t] = 1; });
     norm(question).split(/[^a-z0-9]+/).forEach(function (w) { if (ALSO[w]) words(ALSO[w]).forEach(function (t) { q[t] = q[t] || 0.4; }); });
-    var all = [];
+    var all = [], when = /\b(when|deadline|date|from what year|start)\b/i.test(question), much = /\b(how (much|many)|threshold|factor|rate|price|cost|percent|number)/i.test(question);
     hits.slice(0, 3).forEach(function (h, rank) {
       var lines = h.p.text.split('\n').filter(function (l) { return l.length > 24 && !/:$/.test(l); });
       lines.forEach(function (l, i) {
         var s = 0; Object.keys(words(l).reduce(function (m, t) { m[t] = 1; return m; }, {})).forEach(function (t) { if (q[t]) s += q[t] * idf(ix, t); });
-        all.push({ n: h.n, text: l, at: rank * 100 + i, s: (s + (i === 0 ? 0.8 : 0)) * [1, 0.72, 0.6][rank] });
+        if (when && /\b(20\d\d|january|february|march|april|may|june|july|august|september|october|november|december)\b/i.test(l)) s *= 1.5;
+        if (much && /\d/.test(l)) s *= 1.3;
+        all.push({ n: h.n, text: l, at: rank * 100 + i, s: (s + (i === 0 ? 0.8 : 0)) * [1, 0.85, 0.7][rank] * Math.pow((h.score || 1) / (hits[0].score || 1), 2) });
       });
     });
-    return all.sort(function (a, b) { return b.s - a.s; }).slice(0, n || 3).filter(function (x, i, a) { return x.s > 0 && x.s >= a[0].s * 0.4; }).sort(function (a, b) { return a.at - b.at; });
+    var flat = all.slice(), out = all.sort(function (a, b) { return b.s - a.s; }).slice(0, n || 3).filter(function (x, i, a) { return x.s > 0 && x.s >= a[0].s * 0.4; });
+    // One line rarely stands alone: keep reading the same passage, in its order.
+    if (out.length) for (var i = flat.indexOf(out[0]) + 1; i < flat.length && out.length < (n || 3) && flat[i].n === out[0].n; i++) if (out.indexOf(flat[i]) < 0) out.push(flat[i]);
+    return out.sort(function (a, b) { return (b.n === out[0].n) - (a.n === out[0].n) || a.at - b.at; });
   }
 
   /* ── the reader's own document ─────────────────────────────────────────── */
   function shelve(name, pages) {
     var out = [];
     pages.forEach(function (raw, i) {
-      var t = String(raw).replace(/\s+/g, ' ').trim(), k = 0;
+      var t = String(raw).replace(/[\u25a0-\u25cf\ue000-\uf8ff]/g, ' ').replace(/\s+/g, ' ').trim(), k = 0;
       while (t.length > 40) {
         var cut = t.length <= 1000 ? t.length : Math.max(t.lastIndexOf('. ', 1000) + 1, 600);
         out.push({ id: 'doc-' + (i + 1) + '-' + (++k), c: 'doc', title: name + ', page ' + (i + 1), page: i + 1, text: t.slice(0, cut).trim(), sources: [], tags: [], date: '' });

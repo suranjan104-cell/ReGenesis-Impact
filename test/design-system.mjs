@@ -156,10 +156,12 @@ const bodySpan = (s, h) => {
   }
   return null;
 };
+// The conversation export moved out of index.html with the rest of Ask ReGenesis.
+const askUi = readFileSync(new URL('../scripts/ask-ui.js', import.meta.url), 'utf8');
 for (const h of BUILDERS) {
-  const span = bodySpan(src, h);
+  const from = src.includes(h) ? src : askUi, span = bodySpan(from, h);
   if (!span) { fail.push(`${h} is gone — if it was renamed, the sweep scripts and this gate must follow`); continue; }
-  const body = src.slice(...span);
+  const body = from.slice(...span);
   const leaked = [...body.matchAll(/var\(--[a-z0-9-]+\)/g)].map(m => m[0]);
   if (leaked.length)
     fail.push(`${h.split(' ')[0]} builds a standalone document but carries ${leaked.length} token `
