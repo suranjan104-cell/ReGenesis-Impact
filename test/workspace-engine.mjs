@@ -59,7 +59,7 @@ const G = [
       check(o.scope3?.date === '2026-01-01' && o.scope3?.derived, `g1 scope 3 from the second period ${o.scope3?.date}`); }],
   ['AU Group 2 by size', { regions: { au: true }, au: { revenueAudM: 300, assetsAudM: 100, employees: 300, nger: 'none' } },
     a => check(reg(a, 'aasb-s2').cohort?.code === 'g2', `expected g2, got ${reg(a, 'aasb-s2').cohort?.code}`)],
-  ['AU Group 3 by size', { regions: { au: true }, au: { revenueAudM: 60, assetsAudM: 30, employees: 50, nger: 'none' } },
+  ['AU Group 3 by size', { regions: { au: true }, au: { revenueAudM: 120, assetsAudM: 60, employees: 50, nger: 'none' } },
     a => { const r = reg(a, 'aasb-s2');
       check(r.cohort?.code === 'g3', `expected g3, got ${r.cohort?.code}`);
       check(r.obligations.some(o => o.kind === 'period' && o.date === '2027-07-01'), 'g3 period 2027-07-01'); }],

@@ -55,32 +55,41 @@
     "facts": [
       "PCAF attribution: financed emissions = (outstanding amount ÷ EVIC or total equity+debt) × borrower/investee emissions.",
       "Data quality scores run 1 (audited, reported emissions) to 5 (economic-activity proxies); portfolios disclose an exposure-weighted average score.",
-      "PCAF Standard v2 (2022) covers seven asset classes including listed equity, business loans, project finance, mortgages, commercial real estate and sovereign debt."
+      "The third edition of the PCAF financed emissions standard (December 2025) covers ten asset classes. It added use-of-proceeds structures, securitisations and structured products, and sub-sovereign debt."
     ],
-    "source": "https://carbonaccountingfinancials.com/standard",
+    "source": "https://carbonaccountingfinancials.com/files/standard-launch-2025/PCAF-PartA-2025-Full-Document-Clean.pdf",
     "confidence": "high",
-    "reviewed": "2026-07"
+    "reviewed": "2027-01"
   },
   {
     "id": "ghg-005",
     "tool": "ghg",
-    "title": "GWP values (IPCC AR6, 100-year)",
+    "title": "Global warming potentials (IPCC AR6, 100-year)",
     "market": "global",
     "tags": [
       "gwp",
       "ar6",
+      "ar5",
       "methane",
-      "refrigerants",
-      "hfc"
+      "refrigerant",
+      "sf6",
+      "n2o",
+      "r-410a",
+      "r-134a",
+      "r-32",
+      "r-404a",
+      "warming potential"
     ],
     "facts": [
-      "AR6 GWP100: CH4 (fossil) ≈ 29.8, N2O ≈ 273, SF6 ≈ 25,200, NF3 ≈ 17,400.",
-      "Common refrigerants: R-410A ≈ 2,088, R-134a ≈ 1,430, R-32 ≈ 675, R-404A ≈ 3,922 — a small leak of R-404A outweighs tonnes of CO2.",
-      "IFRS S2 and most regulators now expect AR5 or AR6 GWP sets, stated explicitly in the methodology note."
+      "AR6 100-year values: methane 29.8 (fossil) and 27.0 (non-fossil), nitrous oxide 273, SF6 24,300, NF3 17,400.",
+      "AR6 refrigerant values: R-134a 1,530, R-32 771, R-404A 4,728, R-407C 1,908, R-410A 2,256, R-22 1,960. The blends are weighted from their components.",
+      "Use 29.8 for methane from fossil fugitives such as gas systems and coal mines. Use 27.0 for all other methane, including methane from burning fossil fuels, where the CO2 is already counted.",
+      "AR5 values, which many 2025 reports still use: methane 28, nitrous oxide 265, SF6 23,500, R-32 677, R-134a 1,300.",
+      "IFRS S2 and AASB S2 ask for values from the latest IPCC assessment, which is AR6. State the edition in your methods note."
     ],
-    "source": "https://www.ipcc.ch/report/ar6/wg1/",
+    "source": "https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20%28August%202024%29.pdf",
     "confidence": "high",
-    "reviewed": "2026-07"
+    "reviewed": "2027-01"
   },
   {
     "id": "ghg-006",
@@ -95,13 +104,14 @@
       "flights"
     ],
     "facts": [
-      "Diesel ≈ 2.68 kgCO2e/litre; petrol ≈ 2.31 kgCO2e/litre; natural gas ≈ 56.1 kgCO2e/GJ (≈2.04 kg/m³).",
-      "Average economy long-haul flight ≈ 0.15–0.20 kgCO2e per passenger-km including radiative forcing; UK DEFRA publishes updated factors every June.",
-      "Landfilled mixed municipal waste ≈ 0.45–0.6 tCO2e per tonne depending on composition."
+      "Values our calculators use, from the UK government's 2024 set: diesel 2.68 kgCO2e per litre, petrol 2.31 kgCO2e per litre, natural gas 56.1 kgCO2e per GJ.",
+      "Waste to landfill: 0.467 tCO2e per tonne in the same register.",
+      "The UK government publishes a new set every June. Use the set for the year your data covers, and state the year.",
+      "Diesel differs by blend: a factor for pump diesel with biofuel mixed in is lower than one for pure mineral diesel. Say which one you used."
     ],
     "source": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
     "confidence": "medium",
-    "reviewed": "2026-07"
+    "reviewed": "2027-01"
   },
   {
     "id": "ghg-007",
@@ -109,20 +119,26 @@
     "title": "SBTi reduction pathways",
     "market": "global",
     "tags": [
-      "sbti",
       "1.5c",
-      "target",
+      "2027",
+      "2028",
+      "net zero standard",
+      "net-zero standard",
       "pathway",
-      "net zero standard"
+      "sbti",
+      "target",
+      "v2",
+      "version 2"
     ],
     "facts": [
       "SBTi's cross-sector 1.5°C pathway requires a minimum 4.2% absolute reduction per year for Scope 1+2 near-term targets.",
       "Scope 3 targets are required when Scope 3 is ≥40% of total emissions; near-term Scope 3 ambition minimum is well-below-2°C (≈2.5%/yr).",
-      "The Net-Zero Standard requires 90–95% absolute reduction by 2050 with residual emissions neutralised by permanent removals."
+      "The Net-Zero Standard requires 90–95% absolute reduction by 2050 with residual emissions neutralised by permanent removals.",
+      "Version 2 of the Corporate Net-Zero Standard was published in June 2026 and opens for validation on 1 February 2027. Until 31 January 2028 companies can choose version 1.3 or version 2. From 1 February 2028 only version 2 applies."
     ],
-    "source": "https://sciencebasedtargets.org/resources/",
+    "source": "https://sciencebasedtargets.org/net-zero",
     "confidence": "high",
-    "reviewed": "2026-07"
+    "reviewed": "2027-01"
   },
   {
     "id": "ghg-009",
@@ -163,5 +179,91 @@
     "source": "https://www.infosys.com/sustainability/",
     "confidence": "medium",
     "reviewed": "2026-07"
+  },
+  {
+    "id": "ghg-011",
+    "tool": "ghg",
+    "title": "Australian electricity factors by state, from 1 July 2026",
+    "market": "au",
+    "tags": [
+      "grid factor",
+      "electricity",
+      "scope 2",
+      "nsw",
+      "victoria",
+      "queensland",
+      "south australia",
+      "western australia",
+      "swis",
+      "tasmania",
+      "northern territory",
+      "nger",
+      "nga factors",
+      "residual mix",
+      "location-based",
+      "market-based"
+    ],
+    "facts": [
+      "Location-based Scope 2 factors in kg CO2-e per kWh: NSW and ACT 0.60, Victoria 0.74, Queensland 0.65, South Australia 0.21, South West WA (SWIS) 0.45, Tasmania 0.21, Northern Territory 0.55.",
+      "The residual mix factor for the market-based method is 0.79 kg CO2-e per kWh in every state and territory.",
+      "A year earlier (from 1 July 2025) they were: NSW and ACT 0.64, Victoria 0.78, Queensland 0.67, South Australia 0.22, SWIS 0.50, Tasmania 0.20, Northern Territory 0.56, residual mix 0.81.",
+      "These are set in Part 6 of Schedule 1 to the NGER (Measurement) Determination 2008. Use the state where the electricity is used. A national average hides a gap of more than three times between states."
+    ],
+    "source": "https://www.legislation.gov.au/F2008L02309/latest/text",
+    "confidence": "high",
+    "reviewed": "2027-01"
+  },
+  {
+    "id": "ghg-012",
+    "tool": "ghg",
+    "title": "UK greenhouse gas conversion factors for 2026",
+    "market": "global",
+    "tags": [
+      "uk",
+      "defra",
+      "desnz",
+      "2026",
+      "electricity",
+      "grid factor",
+      "diesel",
+      "united kingdom",
+      "conversion factors"
+    ],
+    "facts": [
+      "The UK government published its 2026 conversion factors on 11 June 2026. UK grid electricity is 0.13096 kgCO2e per kWh for Scope 2, with transmission and distribution losses of 0.01299 reported in Scope 3.",
+      "The 2025 figure for electricity was 0.177 and the 2024 figure 0.207, so using an old set can overstate UK Scope 2 by a third or more.",
+      "We read the 2026 values in secondary publications, not in the government workbook. Confirm them there before you file."
+    ],
+    "source": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting",
+    "confidence": "medium",
+    "reviewed": "2027-01"
+  },
+  {
+    "id": "ghg-013",
+    "tool": "ghg",
+    "title": "GHG Protocol revision: timeline and Scope 2 proposals",
+    "market": "global",
+    "tags": [
+      "ghg protocol",
+      "revision",
+      "scope 2",
+      "hourly matching",
+      "deliverability",
+      "corporate standard",
+      "iso",
+      "2028",
+      "consultation",
+      "new standard",
+      "update"
+    ],
+    "facts": [
+      "GHG Protocol and ISO are writing one joint corporate standard covering Scopes 1, 2 and 3. A combined public consultation is planned for the second quarter of 2027 and publication for the fourth quarter of 2028.",
+      "The first Scope 2 consultation ran from October 2025 to January 2026. It proposed hourly matching and deliverability for market-based claims: clean power bought in the same hour, on the same grid, as it is used.",
+      "Feedback was divided, and in July 2026 GHG Protocol said it would revise the draft and explore offering more than one reporting approach.",
+      "Nothing has changed yet. The 2004 Corporate Standard and 2015 Scope 2 Guidance still apply to reports you prepare now."
+    ],
+    "source": "https://ghgprotocol.org/blog/ghg-protocol-announces-key-standard-development-updates-faq-resource",
+    "confidence": "high",
+    "reviewed": "2027-01"
   }
 ]

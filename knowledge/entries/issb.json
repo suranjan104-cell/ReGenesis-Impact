@@ -13,13 +13,13 @@
       "strategy"
     ],
     "facts": [
-      "IFRS S2 requires disclosure across four TCFD-aligned pillars: Governance (paras 5–9), Strategy (paras 8–23), Risk Management (paras 24–26), Metrics & Targets (paras 27–37).",
-      "Scope 1, 2 and 3 GHG emissions are mandatory under para 29(a), measured per the GHG Protocol Corporate Standard unless a jurisdiction requires otherwise.",
-      "Scope 2 must be reported location-based, with market-based information disclosed where contractual instruments exist."
+      "IFRS S2 requires disclosure across four pillars taken from TCFD: Governance (paragraphs 5–7), Strategy (paragraphs 8–23), Risk management (paragraphs 24–26), and Metrics and targets (paragraphs 27–37).",
+      "Paragraph 29(a) requires absolute gross Scope 1, 2 and 3 greenhouse gas emissions, measured under the GHG Protocol Corporate Standard (2004) unless a regulator or exchange requires another method.",
+      "Scope 2 must be disclosed location-based, with information about any contractual instruments needed to understand it (paragraph 29(a)(v)). A market-based total is not itself required."
     ],
     "source": "https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s2-climate-related-disclosures/",
     "confidence": "high",
-    "reviewed": "2026-07"
+    "reviewed": "2027-01"
   },
   {
     "id": "issb-002",
@@ -43,43 +43,60 @@
   {
     "id": "issb-003",
     "tool": "issb",
-    "title": "AASB S2 Australian phase-in groups",
+    "title": "AASB S2: which group you are in, and when you start",
     "market": "au",
     "tags": [
       "aasb s2",
-      "australia",
       "group 1",
+      "group 2",
+      "group 3",
       "thresholds",
-      "mandatory"
+      "scope",
+      "start date",
+      "australia",
+      "revenue",
+      "assets",
+      "employees",
+      "nger"
     ],
     "facts": [
-      "Group 1 (two of: revenue ≥ A$500m, assets ≥ A$1bn, employees ≥ 500) reports for financial years starting 1 January 2025.",
-      "Group 2 (two of: A$200m revenue, A$500m assets, 250 employees) starts FYs from 1 July 2026; Group 3 (A$50m revenue, A$25m assets, 100 employees) from 1 July 2027.",
-      "Scope 3, scenario analysis and transition plan statements have a 3-year 'protected statements' regime — only ASIC can take action in that window."
+      "Group 1: financial years starting from 1 January 2025. It applies to entities meeting at least two of: revenue of A$500m or more, gross assets of A$1bn or more, 500 or more employees.",
+      "Group 2: financial years starting from 1 July 2026. It applies to entities meeting at least two of: A$200m revenue, A$500m gross assets, 250 employees. NGER reporters and asset owners with A$5bn or more are also caught.",
+      "Group 3: financial years starting from 1 July 2027. The tests are at least two of: A$100m revenue, A$50m gross assets, 100 employees. The money tests were doubled from A$50m and A$25m by regulations made on 3 December 2026.",
+      "All tests are consolidated: they count the entity and everything it controls. An entity registered under the National Greenhouse and Energy Reporting Act is caught whatever its size."
     ],
-    "source": "https://treasury.gov.au/policy-topics/climate-change/climate-disclosure",
+    "source": "https://www.legislation.gov.au/F2026L01670/asmade/text",
     "confidence": "high",
-    "reviewed": "2026-07"
+    "reviewed": "2027-01"
   },
   {
     "id": "issb-005",
     "tool": "issb",
-    "title": "Singapore SGX climate reporting timeline",
+    "title": "Singapore climate reporting timeline",
     "market": "sg",
     "tags": [
-      "sgx",
       "singapore",
-      "mas",
-      "issb adoption",
-      "mandatory"
+      "sgx",
+      "acra",
+      "sti",
+      "timeline",
+      "large non-listed",
+      "scope 3",
+      "assurance",
+      "fy2028",
+      "fy2030",
+      "small listed"
     ],
     "facts": [
-      "SGX-listed issuers move to mandatory ISSB-aligned climate reporting from FY2025, starting with larger issuers; large non-listed companies (revenue ≥ S$1bn) follow from FY2027.",
-      "Reporting was previously phased comply-or-explain from FY2022 under SGX's sustainability reporting regime, with mandatory climate reporting for finance, agri-food and energy sectors from FY2023."
+      "All SGX-listed issuers report Scope 1 and 2 emissions from FY2025. Straits Times Index (STI) constituents also report the other ISSB-based climate disclosures from FY2025, and Scope 3 from FY2026.",
+      "Listed companies outside the STI got more time in August 2025 for the other ISSB-based disclosures: FY2028 if market capitalisation is S$1bn or more, FY2030 if it is below S$1bn.",
+      "Scope 3 stays voluntary for listed companies outside the STI until further notice.",
+      "Large non-listed companies, with revenue of S$1bn or more and assets of S$500m or more, start from FY2030. The earlier date of FY2027 is out of date.",
+      "External limited assurance over Scope 1 and 2 starts from FY2029 for listed companies."
     ],
-    "source": "https://www.acra.gov.sg/announcements/singapore-to-introduce-mandatory-climate-related-disclosures",
+    "source": "https://www.acra.gov.sg/news-events/news-announcements/887/",
     "confidence": "high",
-    "reviewed": "2026-07"
+    "reviewed": "2027-01"
   },
   {
     "id": "issb-006",
@@ -157,5 +174,128 @@
     "source": "https://www.cdp.net/en/companies/cdp-and-ifrs-foundation",
     "confidence": "high",
     "reviewed": "2026-07"
+  },
+  {
+    "id": "issb-011",
+    "tool": "issb",
+    "title": "IFRS S2 amendments issued December 2025",
+    "market": "global",
+    "tags": [
+      "ifrs s2",
+      "amendments",
+      "december 2025",
+      "scope 3 category 15",
+      "gwp",
+      "jurisdictional relief",
+      "financed emissions"
+    ],
+    "facts": [
+      "The ISSB amended the greenhouse gas requirements of IFRS S2 in December 2025. The amendments take effect for reporting periods beginning on or after 1 January 2027, and can be applied early.",
+      "A company may limit its Scope 3 category 15 disclosure to financed emissions as IFRS S2 defines them.",
+      "Companies may use an industry classification other than GICS when they break down financed emissions.",
+      "There is now relief from using the latest IPCC global warming potentials where a jurisdiction requires different values, and the existing relief from the GHG Protocol applies even if only part of the group is required to use another method."
+    ],
+    "source": "https://www.ifrs.org/news-and-events/news/2025/12/issb-issues-targeted-amendments-ifrs-s2/",
+    "confidence": "high",
+    "reviewed": "2027-01"
+  },
+  {
+    "id": "issb-012",
+    "tool": "issb",
+    "title": "Group 3 thresholds doubled in December 2026",
+    "market": "au",
+    "tags": [
+      "group 3",
+      "thresholds",
+      "change",
+      "large proprietary",
+      "2026 budget",
+      "regulations",
+      "government",
+      "australia"
+    ],
+    "facts": [
+      "The Corporations Amendment (Proprietary Company Thresholds) Regulations 2026 raised the revenue test from A$50m to A$100m and the gross assets test from A$25m to A$50m. The employee test stays at 100.",
+      "The regulations were made on 3 December 2026, took effect on 8 December 2026, and apply to financial years beginning on or after 1 July 2027.",
+      "The same thresholds decide who must prepare a sustainability report under section 292A(3) of the Corporations Act, so the change also removes the smallest entities from Group 3 climate reporting. It can still be disallowed by Parliament.",
+      "Older guides that give Group 3 as A$50m revenue and A$25m assets are out of date."
+    ],
+    "source": "https://www.legislation.gov.au/F2026L01670/asmade/text",
+    "confidence": "high",
+    "reviewed": "2027-01"
+  },
+  {
+    "id": "issb-013",
+    "tool": "issb",
+    "title": "Who can sue over climate statements in Australia",
+    "market": "au",
+    "tags": [
+      "protected statements",
+      "liability",
+      "modified liability",
+      "asic",
+      "litigation",
+      "sue",
+      "scope 3",
+      "scenario analysis",
+      "transition plan",
+      "directors",
+      "forward-looking"
+    ],
+    "facts": [
+      "Statements in a sustainability report about Scope 3 emissions, scenario analysis or a transition plan are protected for financial years starting in the three years from 1 January 2025 (Corporations Act section 1707D).",
+      "In the first 12 months the protection was wider: it covered any climate statement in the report about the future.",
+      "Protection stops private legal action. It does not stop criminal proceedings or action brought by ASIC.",
+      "It covers only statements made to comply with a sustainability standard, and repeats of them that the law requires elsewhere. The same words in an investor presentation are not covered."
+    ],
+    "source": "https://www.legislation.gov.au/C2004A00818/latest/text",
+    "confidence": "high",
+    "reviewed": "2027-01"
+  },
+  {
+    "id": "issb-014",
+    "tool": "issb",
+    "title": "Scenario analysis the Australian law requires",
+    "market": "au",
+    "tags": [
+      "scenario analysis",
+      "two scenarios",
+      "1.5",
+      "2 degrees",
+      "climate change act",
+      "aasb s2",
+      "how many scenarios"
+    ],
+    "facts": [
+      "Where AASB S2 requires scenario analysis, section 296D(2B) of the Corporations Act says it must use at least two scenarios.",
+      "One has warming limited to 1.5°C. The other has warming that well exceeds 2°C. Both point to the temperature goals in the Climate Change Act 2022.",
+      "IFRS S2 itself does not fix the number of scenarios, so a group reporting under both needs to meet the Australian rule."
+    ],
+    "source": "https://www.legislation.gov.au/C2004A00818/latest/text",
+    "confidence": "high",
+    "reviewed": "2027-01"
+  },
+  {
+    "id": "issb-015",
+    "tool": "issb",
+    "title": "ASSB S2 and AASB S2: the new standards board",
+    "market": "au",
+    "tags": [
+      "assb s2",
+      "aasb s2",
+      "external reporting australia",
+      "era",
+      "rename",
+      "australian sustainability standards board",
+      "auasb"
+    ],
+    "facts": [
+      "From 1 December 2026 Australian reporting standards are set by External Reporting Australia through three boards: accounting, auditing and assurance, and a new Australian Sustainability Standards Board (ASSB).",
+      "ASSB S2 is the new name being used for AASB S2. The requirements and the paragraph numbers have not changed.",
+      "Published sources disagree on whether the rename has formally taken effect, so check the standard setter's website before you cite the name in a report."
+    ],
+    "source": "https://www.legislation.gov.au/F2026L01527/latest/text",
+    "confidence": "medium",
+    "reviewed": "2027-01"
   }
 ]

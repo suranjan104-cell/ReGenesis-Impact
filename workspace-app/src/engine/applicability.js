@@ -209,7 +209,8 @@ function csrd(e, scope, transition) {
       year: revised.mandatory_from_fy - 1, derived: true,
       label: `Choose the FY${revised.mandatory_from_fy - 1} basis`,
       why: `Until the revised ESRS bind for FY${revised.mandatory_from_fy} there are ${transition.options.length} `
-        + `routes: ${opts}. Entry into force of the revised act is expected ${transition.entry_into_force.expected}.`,
+        + `routes: ${opts}. ${transition.entry_into_force.date ? `The revised standards have been in force since ${day(transition.entry_into_force.date)}.`
+          : `Entry into force of the revised act is expected ${transition.entry_into_force.expected}.`}`,
       instrument: { label: 'ESRS · FY2026 routes', href: '/#/esrs' },
     });
     r.obligations.push({

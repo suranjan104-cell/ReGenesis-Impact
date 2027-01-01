@@ -97,7 +97,7 @@ SC.push({ id: 'none-apply-light-1280', theme: 'light', width: 1280, entity: ent(
 SC.push({ id: 'mixed-dark-390', theme: 'dark', width: 390, entity: ent({
   regions: { eu: true, au: true, sg: true },
   eu: { kind: 'eu-company', employees: 1500, turnoverEurM: 900, alreadyReporting: false },   // wave 2
-  au: { revenueAudM: 50, assetsAudM: 25, employees: 10, nger: 'none', assetOwnerAumAudBn: null }, // Group 3 lines, exactly
+  au: { revenueAudM: 100, assetsAudM: 50, employees: 10, nger: 'none', assetOwnerAumAudBn: null }, // Group 3 lines, exactly
   sg: { listed: false, sti: false, revenueSgdM: 2000, assetsSgdM: 100 } }) });                // not both → no
 SC[0].palette = true;
 

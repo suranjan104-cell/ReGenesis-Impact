@@ -22,22 +22,28 @@
   {
     "id": "dd-002",
     "tool": "dd",
-    "title": "SFDR fund classifications",
+    "title": "SFDR categories today and under SFDR 2.0",
     "market": "global",
     "tags": [
       "sfdr",
       "article 8",
       "article 9",
-      "eu",
-      "fund"
+      "funds",
+      "sfdr 2.0",
+      "esg basics",
+      "transition",
+      "sustainable",
+      "product categories"
     ],
     "facts": [
-      "SFDR Article 6 = no sustainability claim; Article 8 = promotes E/S characteristics; Article 9 = sustainable investment objective with do-no-significant-harm and PAI reporting.",
-      "Article 9 funds must hold ~100% 'sustainable investments' (per ESMA clarifications), which drove a wave of 2022–23 downgrades to Article 8."
+      "Under the rules that apply today, Article 6 makes no sustainability claim, Article 8 promotes environmental or social characteristics, and Article 9 has sustainable investment as its objective.",
+      "The Council and Parliament reached a provisional deal on SFDR 2.0 on 19 November 2026. It replaces these with three categories: Transition (Article 7), ESG Basics (Article 8) and Sustainable (Article 9).",
+      "Each category needs at least 70% of investments to meet its criteria.",
+      "Formal adoption was expected by the end of January 2027 and the new rules about two years after publication, so around early 2029. Until then today's Articles 8 and 9 still apply."
     ],
-    "source": "https://finance.ec.europa.eu/sustainable-finance/disclosures/sustainability-related-disclosure-financial-services-sector_en",
-    "confidence": "high",
-    "reviewed": "2026-07"
+    "source": "https://www.arendt.com/news-insights/news/sfdr-2-0-council-of-the-eu-and-eu-parliament-reach-provisional-agreement-on-new-sustainability-product-categories/",
+    "confidence": "medium",
+    "reviewed": "2027-01"
   },
   {
     "id": "dd-003",

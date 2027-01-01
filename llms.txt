@@ -41,7 +41,8 @@ follow that are worth knowing before quoting it:
   split on a different principle. The totals reconcile exactly.
 - **Australia AASB S2** phases by group: Group 1 from 1 January 2025, Group 2
   from 1 July 2026, Group 3 from 1 July 2027, each caught by at least two of
-  three size tests.
+  three size tests. The Group 3 money tests doubled in December 2026 to
+  A$100m revenue and A$50m gross assets.
 - **Singapore** requires IFRS S2-aligned disclosure from SGX-listed issuers from
   FY2025; the large non-listed company obligation was **deferred to FY2030** by
   ACRA in August 2025. Sources still quoting FY2027 are out of date.

@@ -278,11 +278,11 @@ if (!/^\d{4}-\d{2}$/.test(transition.reviewed ?? '')) errors.push('transition.js
 
 const eif = transition.entry_into_force || {};
 if (!['expected', 'in force'].includes(eif.status)) errors.push('transition.json: entry_into_force.status must be expected|in force');
-/* A month, not a day. Published summaries disagree on the day and a tool that
-   picks one is asserting something none of its sources support. */
-if (!/^\d{4}-\d{2}$/.test(eif.expected ?? ''))
-  errors.push('transition.json: entry_into_force.expected must be YYYY-MM — the day is not settled and must not be asserted');
-if (!eif.note) errors.push('transition.json: entry_into_force.note required — say why the day is not stated');
+/* While entry into force was only expected, sources disagreed on the day, so a
+   month was all this file could claim. In force, it has a date. */
+if (eif.status === 'in force' ? !/^\d{4}-\d{2}-\d{2}$/.test(eif.date ?? '') : !/^\d{4}-\d{2}$/.test(eif.expected ?? ''))
+  errors.push('transition.json: entry_into_force needs a date (YYYY-MM-DD) once in force, or expected (YYYY-MM) before that');
+if (!eif.note) errors.push('transition.json: entry_into_force.note required — say where the date comes from');
 if (eif.applies_mandatorily_from_fy !== 2027)
   errors.push('transition.json: the revised standards apply mandatorily from FY2027');
 
@@ -341,6 +341,6 @@ console.log(`  scope confidence: ${scope.confidence} · ${scope.sources.length} 
 console.log(`  taxonomy: ${taxonomy.kpis.length} KPIs · ${taxonomy.gates.length} gates · ${taxonomy.objectives.length} objectives · threshold ${taxonomy.simplification.materiality_threshold_percent}%`);
 console.log(`  digital: tagging ${digital.status.mandate}${digital.status.suspended_by ? ' by ' + digital.status.suspended_by : ''}`);
 console.log(`  interop: ${interop.mappings.length} ESRS↔IFRS S2 mappings`);
-console.log(`  transition: ${transition.options.length} FY2026 routes · ${transition.reliefs.named.length} of ${transition.reliefs.count} reliefs named · in force ${transition.entry_into_force.status} ${transition.entry_into_force.expected}`);
+console.log(`  transition: ${transition.options.length} FY2026 routes · ${transition.reliefs.named.length} of ${transition.reliefs.count} reliefs named · ${transition.entry_into_force.status} ${transition.entry_into_force.date || transition.entry_into_force.expected}`);
 console.log(`  cases: ${cases.cases.length} worked examples, ${cases.cases.filter(c => c.taxonomy).length} loadable into the Article 8 engine`);
 console.log(`  benchmark: ${competitors.vendors.length} vendors × ${competitors.capabilities.length} capabilities · ${(competitors.us.honest || []).length} gaps declared against us`);

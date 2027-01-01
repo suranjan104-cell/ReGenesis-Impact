@@ -2,43 +2,58 @@
   {
     "id": "advisor-001",
     "tool": "advisor",
-    "title": "Global disclosure regime map",
+    "title": "Where climate reporting is mandatory: the map at January 2027",
     "market": "global",
     "tags": [
+      "regimes",
       "csrd",
       "esrs",
       "sec",
+      "california",
+      "sb 253",
+      "sb 261",
+      "uk srs",
       "issb adoption",
-      "regimes"
+      "united states",
+      "map",
+      "jurisdictions"
     ],
     "facts": [
-      "EU: CSRD/ESRS applies double materiality with phased scope from FY2024 (large public-interest entities), though the 2025 Omnibus package reduced scope and delayed later waves.",
-      "US: the SEC climate rule (adopted March 2024) was stayed pending litigation and later withdrawn from defence; California SB 253/261 press ahead for large companies doing business there.",
-      "30+ jurisdictions are adopting ISSB standards, including Australia, Singapore, Malaysia, Brazil, UK (endorsement route), Japan and Hong Kong."
+      "EU: the CSRD now covers companies with more than 1,000 employees and more than EUR 450m turnover. The revised ESRS entered into force on 10 November 2026 and bind for financial years from 1 January 2027.",
+      "US: the SEC proposed on 29 May 2026 to rescind its 2024 climate rule in full. No final vote had been reported by mid-December 2026. The rule never took effect.",
+      "California: SB 253 Scope 1 and 2 reports were due on 10 November 2026. On 9 November 2026 the Ninth Circuit let those requirements stand, but found the Scope 3 requirement likely unconstitutional and blocked SB 261 climate risk reports.",
+      "UK: listed companies report against UK SRS S1 and S2 on a comply or explain basis for years from 1 January 2027, with first reports in 2028.",
+      "Australia and Singapore have mandatory regimes based on IFRS S2. See their own entries for thresholds and dates."
     ],
     "source": "https://www.ifrs.org/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/",
     "confidence": "medium",
-    "reviewed": "2026-07"
+    "reviewed": "2027-01"
   },
   {
     "id": "advisor-002",
     "tool": "advisor",
-    "title": "EU CBAM essentials",
+    "title": "EU carbon border levy (CBAM): dates and duties",
     "market": "global",
     "tags": [
       "cbam",
       "eu",
-      "carbon border",
+      "certificates",
+      "imports",
+      "steel",
+      "aluminium",
+      "cement",
       "exporters",
-      "india"
+      "2027"
     ],
     "facts": [
-      "CBAM covers iron & steel, aluminium, cement, fertilisers, electricity and hydrogen; transitional reporting ran from October 2023, with financial obligations (certificate purchase) from 2026.",
-      "Exporters to the EU must report embedded emissions per product using EU methodology — a direct commercial driver for GHG accounting in every exporting steel and aluminium producer."
+      "CBAM covers iron and steel, aluminium, cement, fertilisers, electricity and hydrogen imported into the EU. The paying phase applies to imports from 1 January 2026.",
+      "Certificates go on sale on 1 February 2027. Importers buy them for 2026 imports between then and 30 September 2027.",
+      "The first annual CBAM declaration, covering 2026 imports, is due by 30 September 2027.",
+      "Exporters to the EU are asked by their customers for embedded emissions per product, measured with the EU method."
     ],
-    "source": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en",
-    "confidence": "high",
-    "reviewed": "2026-07"
+    "source": "https://www.epa.ie/our-services/licensing/climate-change/eu-carbon-border-adjustment-mechanism/cbam-certificates/",
+    "confidence": "medium",
+    "reviewed": "2027-01"
   },
   {
     "id": "advisor-003",
@@ -111,11 +126,12 @@
     ],
     "facts": [
       "Route: commit (letter) → develop targets within 24 months → submit for validation (fee-based, booked via SBTi portal) → announce within 6 months of approval → disclose progress annually.",
-      "Common rejection causes: base-year emissions coverage below 95% of Scope 1+2, missing Scope 3 target when ≥40% of footprint, and intensity targets where absolute is required."
+      "Common rejection causes: base-year emissions coverage below 95% of Scope 1+2, missing Scope 3 target when ≥40% of footprint, and intensity targets where absolute is required.",
+      "Companies submitting between 1 February 2027 and 31 January 2028 can be assessed against version 1.3 or version 2 of the Corporate Net-Zero Standard. Check which one your submission uses before you model targets."
     ],
     "source": "https://sciencebasedtargets.org/step-by-step-process",
     "confidence": "high",
-    "reviewed": "2026-07"
+    "reviewed": "2027-01"
   },
   {
     "id": "advisor-007",
@@ -156,5 +172,56 @@
     "source": "https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/",
     "confidence": "high",
     "reviewed": "2026-07"
+  },
+  {
+    "id": "advisor-009",
+    "tool": "advisor",
+    "title": "US climate disclosure: SEC rule and California laws",
+    "market": "global",
+    "tags": [
+      "sec",
+      "united states",
+      "us",
+      "california",
+      "sb 253",
+      "sb 261",
+      "carb",
+      "ninth circuit",
+      "rescission",
+      "scope 3"
+    ],
+    "facts": [
+      "The SEC proposed on 29 May 2026 to rescind its 2024 climate disclosure rule in full. Comments closed on 3 August 2026 and we found no report of a final vote by mid-December 2026.",
+      "The rule was paused during litigation in the Eighth Circuit and never took effect, so it imposes no duties today.",
+      "California SB 253 (revenue above US$1bn): the first Scope 1 and 2 deadline moved from 10 August to 10 November 2026. The Ninth Circuit let it stand on 9 November 2026.",
+      "The same ruling found SB 253's Scope 3 requirement likely unconstitutional and blocked SB 261, the climate risk report law. These are interim rulings, not final ones."
+    ],
+    "source": "https://www.skadden.com/insights/publications/2026/11/ninth-circuit-partially-blocks-california-climate-disclosure-laws",
+    "confidence": "medium",
+    "reviewed": "2027-01"
+  },
+  {
+    "id": "advisor-010",
+    "tool": "advisor",
+    "title": "UK SRS and the FCA rules for listed companies",
+    "market": "global",
+    "tags": [
+      "uk",
+      "united kingdom",
+      "uk srs",
+      "fca",
+      "listed",
+      "comply or explain",
+      "ps26/19",
+      "ifrs s2"
+    ],
+    "facts": [
+      "The UK published its sustainability standards, UK SRS S1 and S2, on 25 February 2026. They are based on IFRS S1 and S2 and are voluntary unless a rule applies them.",
+      "The FCA's final rules (PS26/19, 30 September 2026) ask listed companies to report against them on a comply or explain basis for accounting periods starting on or after 1 January 2027.",
+      "There is a one-year relief for Scope 3 and a two-year relief for topics other than climate. First reports are due in 2028."
+    ],
+    "source": "https://www.icaew.com/insights/viewpoints-on-the-news/2026/oct-2026/fca-finalises-uk-srs-reporting-rules",
+    "confidence": "medium",
+    "reviewed": "2027-01"
   }
 ]

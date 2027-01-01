@@ -1,7 +1,7 @@
 {
   "_comment": [
     "What a CSRD reporter actually applies to a FY2026 report — the live",
-    "question as of September 2026, and one the tool could not previously",
+    "question as of January 2027, and one the tool could not previously",
     "answer because it only knew about two states of the world.",
     "",
     "The final delegated act adopted 3 July 2026 created a third route. A",
@@ -16,8 +16,10 @@
     "on four unsourced factors and ESRS S1's seventeen requirement names."
   ],
   "confidence": "medium",
-  "reviewed": "2026-09",
+  "reviewed": "2027-01",
   "sources": [
+    { "publisher": "EFTA", "title": "EEA-Lex record for Delegated Regulation (EU) 2026/1563", "url": "https://www.efta.int/eea-lex/32026r1563" },
+    { "publisher": "BDO", "title": "Revised ESRSs and EU Voluntary Sustainability Reporting Standard published in Official Journal", "url": "https://www.bdo.global/en-gb/news/ifrs-news/revised-esrss-and-eu-voluntary-sustainability-reporting-standard-published-in-official-journal" },
     { "publisher": "PwC", "title": "Simplified ESRS — final delegated act adopted", "url": "https://viewpoint.pwc.com/gx/en/pwc/in-briefs/2026/ib_int202617.html" },
     { "publisher": "Grant Thornton", "title": "European Commission adopts revised ESRS and voluntary standard", "url": "https://www.grantthornton.global/en/insights/articles/european-commission-adopts-revised-esrs-and-voluntary-standard/" },
     { "publisher": "Position Green", "title": "How the simplified ESRS will be adopted: EU process, timeline, and what companies should watch", "url": "https://www.positiongreen.com/insights/articles/how-the-simplified-esrs-will-be-adopted-eu-process-timeline-and-what-companies-should-watch/" },
@@ -25,9 +27,9 @@
     { "publisher": "Deloitte", "title": "EU sustainability reporting — Omnibus legislative developments and revised ESRS", "url": "https://dart.deloitte.com/USDART/home/publications/deloitte/heads-up/2026/eu-sustainability-reporting-omnibus-esrs-revised" }
   ],
   "entry_into_force": {
-    "status": "expected",
-    "expected": "2026-11",
-    "note": "Scrutiny by the Parliament and the Council runs two months, extendable by two. Entry into force follows publication in the Official Journal and is widely expected in November 2026, but published summaries disagree on the day — one states 10 November, others say only Q4 2026. The month is stated here and the day deliberately is not.",
+    "status": "in force",
+    "date": "2026-11-10",
+    "note": "The revised standards are Delegated Regulation (EU) 2026/1563, published in the Official Journal on 21 September 2026 and in force since 10 November 2026. They can be applied early to FY2026 and must be applied from FY2027.",
     "applies_mandatorily_from_fy": 2027
   },
   "question": "Which ESRS do I apply to a financial year 2026 report?",
@@ -43,9 +45,9 @@
     {
       "code": "revised-early",
       "name": "Early-adopt the revised ESRS in full",
-      "summary": "Apply the revised standards a year before they bind, once the delegated act is in force.",
+      "summary": "Apply the revised standards a year before they bind, now that the delegated act is in force.",
       "suits": "A reporter who wants the 61% cut in mandatory datapoints now, and whose FY2026 process is not yet locked.",
-      "cost": "Depends on the act being in force in time, and gives you one year of reporting that is not comparable with your own FY2025 statement.",
+      "cost": "Gives you one year of reporting that is not comparable with your own FY2025 statement.",
       "reliefs": false
     },
     {

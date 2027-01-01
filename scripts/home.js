@@ -12,15 +12,15 @@
     { id: 's1-natural-gas',  scope: 1, name: 'Natural gas',      act: '8,200 GJ of gas',             amount: 8200,   k: 0.001, fx: '56.1 kg per GJ',       src: 'DEFRA, UK Government GHG Conversion Factors, 2024', conf: 'medium' },
     { id: 's1-diesel-fleet', scope: 1, name: 'Diesel fleet',     act: '310,000 litres of diesel',    amount: 310000, k: 0.001, fx: '2.68 kg per litre',    src: 'DEFRA, UK Government GHG Conversion Factors, 2024', conf: 'medium' },
     { id: 'gwp-r410a',       scope: 1, name: 'Refrigerant leak', act: '60 kg of R-410A',             amount: 0.06,   k: 1,     fx: '2,256 t per tonne',    src: 'IPCC, Sixth Assessment Report, 2021', conf: 'medium' },
-    { id: 's2-grid-au',      scope: 2, name: 'Grid electricity', act: '4,900 MWh',                   amount: 4900,   k: 1,     fx: '0.51 t per MWh',       src: 'DCCEEW, National Greenhouse Accounts Factors, 2024', conf: 'medium' },
+    { id: 's2-grid-au',      scope: 2, name: 'Grid electricity', act: '4,900 MWh',                   amount: 4900,   k: 1,     fx: '0.59 t per MWh',       src: 'DCCEEW, National Greenhouse Accounts Factors, 2026', conf: 'medium' },
     { id: 's3-cat1-spend',   scope: 3, name: 'Purchased goods',  act: 'US$14m spent',         amount: 14,     k: 1,     fx: '350 t per US$m', src: 'No source established', conf: 'low' },
     { id: 's3-cat5-waste',   scope: 3, name: 'Waste',            act: '900 tonnes of waste',         amount: 900,    k: 1,     fx: '0.467 t per tonne',    src: 'DEFRA, UK Government GHG Conversion Factors, 2024', conf: 'low' },
     { id: 's3-cat6-air',     scope: 3, name: 'Flights',          act: '3.6m passenger-km',    amount: 3600000, k: 1,    fx: '0.0001 t per km',      src: 'DEFRA, UK Government GHG Conversion Factors, 2024', conf: 'low' },
     { id: 's3-cat6-hotel',   scope: 3, name: 'Hotel nights',     act: '1,380 nights',                amount: 1380,   k: 1,     fx: '0.031 t per night',    src: 'No source established', conf: 'low' },
     { id: 's3-cat7-commute', scope: 3, name: 'Commuting',        act: '2.6m km',              amount: 2600000, k: 0.001, fx: '0.17 kg per km',      src: 'DEFRA, UK Government GHG Conversion Factors, 2024', conf: 'medium' }
   ];
-  var TONNES = [460, 831, 135, 2499, 4900, 420, 360, 43, 442];
-  var TOTAL = 10090;
+  var TONNES = [460, 831, 135, 2891, 4900, 420, 360, 43, 442];
+  var TOTAL = 10482;
   var FACE = '700 $ "Special Gothic Display"';
   LINES.forEach(function (l, i) { l.t = TONNES[i]; l.weak = l.src === 'No source established'; });
   window.RG_FIGURE = { lines: LINES, total: TOTAL };

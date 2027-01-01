@@ -27,7 +27,7 @@ export const GUIDES = [
     description: 'What IFRS S2 requires: the four pillars, Scope 1–3 rules, transition reliefs and how to build a compliant climate disclosure.',
     tool: 'issb', toolHash: 'issb', toolLabel: 'Build your IFRS S2 report free',
     market: 'Global',
-    kbIds: ['issb-001', 'issb-002', 'issb-009'],
+    kbIds: ['issb-001', 'issb-002', 'issb-011', 'issb-009'],
     intro: 'IFRS S2 is the ISSB’s climate disclosure standard, now adopted or being adopted in 30+ jurisdictions including Australia and Singapore, and interoperable with the ESRS on climate. This guide covers what the standard actually asks for and how to produce a defensible first report.',
     faq: [
       ['Is Scope 3 mandatory under IFRS S2?', 'Yes — paragraph 29(a) requires Scope 1, 2 and 3 measured per the GHG Protocol, but a one-year transition relief lets first-time reporters omit Scope 3 in year one.'],
@@ -41,10 +41,10 @@ export const GUIDES = [
     description: 'AASB S2 Group 1/2/3 thresholds, start dates, protected statements and assurance phasing for Australian entities.',
     tool: 'issb', toolHash: 'issb', toolLabel: 'Check your AASB S2 readiness free',
     market: 'Australia',
-    kbIds: ['issb-003', 'assurance-006', 'climate-005'],
+    kbIds: ['issb-003', 'issb-012', 'issb-013', 'assurance-006', 'ghg-011', 'climate-005'],
     intro: 'Australia’s Treasury Laws Amendment (Financial Market Infrastructure) Act made climate reporting mandatory, phased by entity size from 1 January 2025. Here is who reports when, and what auditors will expect.',
     faq: [
-      ['Which group is my company in?', 'You meet a group if you satisfy any two of its three thresholds. Group 1: revenue ≥ A$500m, assets ≥ A$1bn, employees ≥ 500. Group 2: A$200m / A$500m / 250. Group 3: A$50m / A$25m / 100.'],
+      ['Which group is my company in?', 'You meet a group if you satisfy any two of its three thresholds. Group 1: revenue ≥ A$500m, assets ≥ A$1bn, employees ≥ 500. Group 2: A$200m / A$500m / 250. Group 3: A$100m / A$50m / 100, after the money tests were doubled by regulations made in December 2026.'],
       ['What are protected statements?', 'Scope 3, scenario analysis and transition plan statements get a 3-year regime where only ASIC can take action — private litigation is barred for those disclosures.'],
       ['When is reasonable assurance required?', 'Assurance phases from limited (governance + Scope 1–2 first) to reasonable assurance over all climate disclosures for financial years commencing 1 July 2030.'],
     ],
@@ -56,11 +56,11 @@ export const GUIDES = [
     tool: 'issb', toolHash: 'issb', toolLabel: 'Start your ISSB-aligned report free',
     market: 'Singapore',
     kbIds: ['issb-005', 'climate-010'],
-    intro: 'Singapore moves listed issuers to mandatory ISSB-aligned climate reporting from FY2025, with large non-listed companies following from FY2027, while MAS expects financial institutions to manage environmental risk end-to-end. Here is the combined picture.',
+    intro: 'Singapore moves listed issuers to mandatory ISSB-aligned climate reporting from FY2025, with large non-listed companies following from FY2030, while MAS expects financial institutions to manage environmental risk end-to-end. Here is the combined picture.',
     faq: [
-      ['When does mandatory reporting start?', 'SGX-listed issuers report ISSB-aligned climate disclosures from FY2025; large non-listed companies (revenue ≥ S$1bn) from FY2027.'],
+      ['When does mandatory reporting start?', 'SGX-listed issuers report Scope 1 and 2 from FY2025, and STI constituents the other ISSB-based disclosures too. Other listed companies add those from FY2028 (S$1bn market capitalisation or more) or FY2030. Large non-listed companies (revenue ≥ S$1bn and assets ≥ S$500m) start from FY2030.'],
       ['What do the MAS ERM guidelines require?', 'Board-level accountability for environmental risk, integration into risk frameworks, scenario analysis and disclosure — for banks, insurers and asset managers.'],
-      ['Is assurance required in Singapore?', 'Not yet mandated, but the regulatory roadmap strongly signals it — preparing evidence as if assurance applies is the low-regret move.'],
+      ['Is assurance required in Singapore?', 'Yes, from FY2029 for listed companies: external limited assurance over Scope 1 and 2 emissions. Preparing evidence before then is the low-regret move.'],
     ],
   },
   {

@@ -27,40 +27,40 @@
   },
   {
     "id": "s2-grid-au",
-    "name": "Grid electricity — Australia (NEM average)",
+    "name": "Grid electricity — Australia (national average)",
     "category": "scope2_electricity",
-    "value": 0.51,
+    "value": 0.59,
     "unit": "tCO2e/MWh",
     "basis": "location-based",
     "region": "AU",
     "source": {
       "publisher": "DCCEEW",
-      "document": "National Greenhouse Accounts Factors",
-      "url": "https://www.dcceew.gov.au/climate-change/publications/national-greenhouse-accounts-factors",
+      "document": "National Greenhouse Accounts Factors 2026",
+      "url": "https://www.dcceew.gov.au/climate-change/publications/national-greenhouse-accounts-factors-2026",
       "licence": "CC BY 4.0"
     },
-    "vintage": 2024,
+    "vintage": 2026,
     "editable": true,
     "input_id": "g-elec-ef",
     "applies_to": [
       "ghg_compute:Scope 2 purchased electricity"
     ],
     "confidence": "medium",
-    "reviewed": "2026-08",
-    "note": "Reference value for the market selector. Not a default — the user enters it into g-elec-ef."
+    "reviewed": "2027-01",
+    "note": "Reference value for the market selector, not a default. It replaces 0.51, which was labelled a NEM average but matches no national or state value in the 2024, 2025 or 2026 tables. The 2026 publication refuses automated reading, so 0.59 was taken from several secondary publications that agree. State factors, read in the NGER (Measurement) Determination in force from 1 July 2026: NSW and ACT 0.60, Vic 0.74, Qld 0.65, SA 0.21, SWIS 0.45, Tas 0.21, NT 0.55. Prefer the state factor."
   },
   {
     "id": "s2-grid-sg",
     "name": "Grid electricity — Singapore",
     "category": "scope2_electricity",
-    "value": 0.408,
+    "value": 0.402,
     "unit": "tCO2e/MWh",
     "basis": "location-based",
     "region": "SG",
     "source": {
       "publisher": "Energy Market Authority (Singapore)",
       "document": "Singapore Energy Statistics — grid emission factor",
-      "url": "https://www.ema.gov.sg/resources/singapore-energy-statistics",
+      "url": "https://www.ema.gov.sg/singapore-energy-statistics/Ch02/index2",
       "licence": null
     },
     "vintage": 2024,
@@ -70,14 +70,14 @@
       "ghg_compute:Scope 2 purchased electricity"
     ],
     "confidence": "medium",
-    "reviewed": "2026-08",
-    "note": "Reference value for the market selector."
+    "reviewed": "2027-01",
+    "note": "Reference value for the market selector. EMA gives 0.402 for 2024 and 0.412 for 2023; the 0.408 recorded here before matched neither."
   },
   {
     "id": "s2-grid-gb",
     "name": "Grid electricity — United Kingdom",
     "category": "scope2_electricity",
-    "value": 0.207,
+    "value": 0.131,
     "unit": "tCO2e/MWh",
     "basis": "location-based",
     "region": "GB",
@@ -87,15 +87,15 @@
       "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting",
       "licence": "Open Government Licence v3.0"
     },
-    "vintage": 2024,
+    "vintage": 2026,
     "editable": true,
     "input_id": "g-elec-ef",
     "applies_to": [
       "ghg_compute:Scope 2 purchased electricity"
     ],
     "confidence": "medium",
-    "reviewed": "2026-08",
-    "note": "Reference value for the market selector."
+    "reviewed": "2027-01",
+    "note": "Reference value for the market selector. 0.13096 in the 2026 set (published 11 June 2026), down from 0.177 in 2025 and 0.207 in 2024. Read in secondary publications that agree, not in the government workbook. Transmission and distribution losses are separate (Scope 3)."
   },
   {
     "id": "s2-heat-steam",

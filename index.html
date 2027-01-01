@@ -2990,20 +2990,20 @@ body.rab-on{--rab:44px}
         </div>
         <div class="fig-card" id="fig-card">
           <div class="fig-card-k"><i></i><span id="fc-t">Grid electricity</span></div>
-          <div class="fig-card-v" id="fc-v">2,499 t</div>
-          <div class="fig-card-m" id="fc-m">4,900 MWh × 0.51 t per MWh</div>
-          <div class="fig-card-s" id="fc-s">DCCEEW, National Greenhouse Accounts Factors, 2024</div>
+          <div class="fig-card-v" id="fc-v">2,891 t</div>
+          <div class="fig-card-m" id="fc-m">4,900 MWh × 0.59 t per MWh</div>
+          <div class="fig-card-s" id="fc-s">DCCEEW, National Greenhouse Accounts Factors, 2026</div>
         </div>
       </div>
       <div class="fig-slot" id="fig-slot"></div>
-      <p class="fig-cap"><span id="fig-unit">One dot is one tonne.</span> <span class="fig-cap-x">10,090 tonnes of CO₂e, from an example
+      <p class="fig-cap"><span id="fig-unit">One dot is one tonne.</span> <span class="fig-cap-x">10,482 tonnes of CO₂e, from an example
         company worked out with the factors in our register. <span class="fig-hint">Point at a dot to open it, or scroll to take the total apart.</span></span></p>
     </div>
 
     <div class="fig-steps">
       <div class="fig-step" data-step="1">
         <h2>Open it once, and it is three scopes.</h2>
-        <p>Fuel you burn: 1,426 tonnes. Electricity you buy: 2,499. Everything else you cause: 6,165.
+        <p>Fuel you burn: 1,426 tonnes. Electricity you buy: 2,891. Everything else you cause: 6,165.
           The inventory adds them up and checks itself against the GHG Protocol as you type.</p>
       </div>
       <div class="fig-step" data-step="2">
@@ -3039,13 +3039,13 @@ body.rab-on{--rab:44px}
             <tr><td>1</td><td>Natural gas, 8,200 GJ of gas</td><td>56.1 kg per GJ</td><td>DEFRA, UK Government GHG Conversion Factors, 2024</td><td>Medium</td><td class="n">460</td></tr>
             <tr><td>1</td><td>Diesel fleet, 310,000 litres of diesel</td><td>2.68 kg per litre</td><td>DEFRA, UK Government GHG Conversion Factors, 2024</td><td>Medium</td><td class="n">831</td></tr>
             <tr><td>1</td><td>Refrigerant leak, 60 kg of R-410A</td><td>2,256 t per tonne</td><td>IPCC, Sixth Assessment Report, 2021</td><td>Medium</td><td class="n">135</td></tr>
-            <tr><td>2</td><td>Grid electricity, 4,900 MWh</td><td>0.51 t per MWh</td><td>DCCEEW, National Greenhouse Accounts Factors, 2024</td><td>Medium</td><td class="n">2,499</td></tr>
+            <tr><td>2</td><td>Grid electricity, 4,900 MWh</td><td>0.59 t per MWh</td><td>DCCEEW, National Greenhouse Accounts Factors, 2026</td><td>Medium</td><td class="n">2,891</td></tr>
             <tr><td>3</td><td>Purchased goods, US$14m spent</td><td>350 t per US$m</td><td class="weak">No source established</td><td>Low</td><td class="n">4,900</td></tr>
             <tr><td>3</td><td>Waste, 900 tonnes of waste</td><td>0.467 t per tonne</td><td>DEFRA, UK Government GHG Conversion Factors, 2024</td><td>Low</td><td class="n">420</td></tr>
             <tr><td>3</td><td>Flights, 3.6m passenger-km</td><td>0.0001 t per km</td><td>DEFRA, UK Government GHG Conversion Factors, 2024</td><td>Low</td><td class="n">360</td></tr>
             <tr><td>3</td><td>Hotel nights, 1,380 nights</td><td>0.031 t per night</td><td class="weak">No source established</td><td>Low</td><td class="n">43</td></tr>
             <tr><td>3</td><td>Commuting, 2.6m km</td><td>0.17 kg per km</td><td>DEFRA, UK Government GHG Conversion Factors, 2024</td><td>Medium</td><td class="n">442</td></tr>
-            <tr><td class="dim" colspan="5">Total</td><td class="n dim">10,090</td></tr>
+            <tr><td class="dim" colspan="5">Total</td><td class="n dim">10,482</td></tr>
           </tbody>
         </table>
       </div>
@@ -4774,7 +4774,7 @@ function rgDefaultPeriod() { return 'FY ' + (new Date().getFullYear() - 1); }
  <div class="ghg-field">
  <label for="g-elec-ef">Grid emission factor (tCO₂e/MWh)</label>
  <input type="number" id="g-elec-ef" value="0.716" step="0.001" oninput="ghg_live()">
- <div class="field-hint">Starts at India’s grid factor. For another grid type your own: AU 0.51, GB 0.207, SG 0.408 (sources in the factor register).</div>
+ <div class="field-hint">Starts at India’s grid factor. For another grid type your own: AU 0.59, GB 0.131, SG 0.402 (sources in the factor register).</div>
  </div>
  <div class="ghg-field">
  <label for="g-elec-src">Data source / evidence</label>
@@ -10580,7 +10580,7 @@ document.addEventListener('DOMContentLoaded', function() {
        n: 'Post-Omnibus. Both tests, not either.' },
      { k: 'Revised ESRS', v: sim.status === 'published' ? 'Adopted ' + rgDay(sim.adopted) : 'Pending',
        n: sim.mandatory_datapoint_reduction_percent + '% fewer mandatory datapoints. Applies FY' +
-          sim.mandatory_from_fy + ' onward; scrutiny still running.' },
+          sim.mandatory_from_fy + ' onward. In force since ' + rgDay(sim.in_force) + '.' },
      { k: 'EU Taxonomy Art. 8', v: tx.simplification.materiality_threshold_percent + '% materiality floor',
        n: tx.simplification.regulation + ', in force ' + tx.simplification.in_force + '.' },
      { k: 'XBRL tagging', v: dg.status.mandate === 'suspended' ? 'Suspended' : dg.status.mandate,
@@ -11776,7 +11776,7 @@ document.addEventListener('DOMContentLoaded', function() {
      rgLedger.put({
        key: 'esrs-transition', tool: 'ESRS FY2026 basis',
        title: o.name,
-       period: 'FY2026 · revised ESRS ' + t.entry_into_force.status + ' ' + t.entry_into_force.expected,
+       period: 'FY2026 · revised ESRS ' + t.entry_into_force.status + ' ' + (t.entry_into_force.date || t.entry_into_force.expected),
        figures: { option: o.code, takes_reliefs: !!o.reliefs,
                   reliefs_named: o.reliefs ? r.named.length : 0,
                   reliefs_total: o.reliefs ? r.count : 0 },
@@ -11874,10 +11874,10 @@ document.addEventListener('DOMContentLoaded', function() {
     "s1-lpg": 2.98,
     "s1-natural-gas": 56.1,
     "s1-petrol-fleet": 2.31,
-    "s2-grid-au": 0.51,
-    "s2-grid-gb": 0.207,
+    "s2-grid-au": 0.59,
+    "s2-grid-gb": 0.131,
     "s2-grid-in": 0.716,
-    "s2-grid-sg": 0.408,
+    "s2-grid-sg": 0.402,
     "s2-heat-steam": 0.067,
     "s3-cat1-spend": 350,
     "s3-cat11-use": 180,
@@ -11891,7 +11891,7 @@ document.addEventListener('DOMContentLoaded', function() {
     "s3-cat7-workdays": 240
   };
     var RG_FACTOR_META = {"gwp-co2":{"c":"h","u":0,"a":0},"gwp-r134a":{"c":"m","u":0,"a":0},"gwp-r22":{"c":"m","u":0,"a":0},"gwp-r32":{"c":"m","u":0,"a":0},"gwp-r404a":{"c":"m","u":0,"a":0},"gwp-r407c":{"c":"m","u":0,"a":0},"gwp-r410a":{"c":"m","u":0,"a":0},"s1-diesel-fleet":{"c":"m","u":0,"a":0},"s1-diesel-stationary":{"c":"m","u":0,"a":0},"s1-lpg":{"c":"m","u":0,"a":0},"s1-natural-gas":{"c":"m","u":0,"a":0},"s1-petrol-fleet":{"c":"m","u":0,"a":0},"s2-grid-au":{"c":"m","u":0,"a":0},"s2-grid-gb":{"c":"m","u":0,"a":0},"s2-grid-in":{"c":"m","u":0,"a":0},"s2-grid-sg":{"c":"m","u":0,"a":0},"s2-heat-steam":{"c":"m","u":0,"a":0},"s3-cat1-spend":{"c":"l","u":1,"a":0},"s3-cat11-use":{"c":"l","u":0,"a":1},"s3-cat15-corporate":{"c":"l","u":1,"a":0},"s3-cat15-project":{"c":"l","u":1,"a":1},"s3-cat15-realestate":{"c":"l","u":0,"a":0},"s3-cat5-waste":{"c":"l","u":0,"a":0},"s3-cat6-air":{"c":"l","u":0,"a":0},"s3-cat6-hotel":{"c":"l","u":1,"a":0},"s3-cat7-commute":{"c":"m","u":0,"a":0},"s3-cat7-workdays":{"c":"m","u":0,"a":1}};
-    var RG_FACTOR_SRC = {"gwp-co2":"IPCC","gwp-r134a":"IPCC 2021","gwp-r22":"IPCC 2021","gwp-r32":"IPCC 2021","gwp-r404a":"IPCC 2021","gwp-r407c":"IPCC 2021","gwp-r410a":"IPCC 2021","s1-diesel-fleet":"DEFRA 2024","s1-diesel-stationary":"DEFRA 2024","s1-lpg":"DEFRA 2024","s1-natural-gas":"DEFRA 2024","s1-petrol-fleet":"DEFRA 2024","s2-grid-au":"DCCEEW 2024","s2-grid-gb":"DESNZ 2024","s2-grid-in":"Central Electricity Authority (India) 2024","s2-grid-sg":"Energy Market Authority (Singapore) 2024","s2-heat-steam":"DEFRA 2024","s3-cat1-spend":"Unsourced placeholder","s3-cat11-use":"ReGenesis Impact assumption","s3-cat15-corporate":"Unsourced placeholder","s3-cat15-project":"Unsourced placeholder","s3-cat15-realestate":"PCAF 2022","s3-cat5-waste":"DEFRA 2024","s3-cat6-air":"DEFRA 2024","s3-cat6-hotel":"Unsourced placeholder","s3-cat7-commute":"DEFRA 2024","s3-cat7-workdays":"ReGenesis Impact assumption"};
+    var RG_FACTOR_SRC = {"gwp-co2":"IPCC","gwp-r134a":"IPCC 2021","gwp-r22":"IPCC 2021","gwp-r32":"IPCC 2021","gwp-r404a":"IPCC 2021","gwp-r407c":"IPCC 2021","gwp-r410a":"IPCC 2021","s1-diesel-fleet":"DEFRA 2024","s1-diesel-stationary":"DEFRA 2024","s1-lpg":"DEFRA 2024","s1-natural-gas":"DEFRA 2024","s1-petrol-fleet":"DEFRA 2024","s2-grid-au":"DCCEEW 2026","s2-grid-gb":"DESNZ 2026","s2-grid-in":"Central Electricity Authority (India) 2024","s2-grid-sg":"Energy Market Authority (Singapore) 2024","s2-heat-steam":"DEFRA 2024","s3-cat1-spend":"Unsourced placeholder","s3-cat11-use":"ReGenesis Impact assumption","s3-cat15-corporate":"Unsourced placeholder","s3-cat15-project":"Unsourced placeholder","s3-cat15-realestate":"PCAF 2022","s3-cat5-waste":"DEFRA 2024","s3-cat6-air":"DEFRA 2024","s3-cat6-hotel":"Unsourced placeholder","s3-cat7-commute":"DEFRA 2024","s3-cat7-workdays":"ReGenesis Impact assumption"};
     // Fail loudly rather than compute emissions against a missing factor.
     function EF(id) {
       if (!(id in RG_FACTORS)) throw new Error("unknown emission factor: " + id);

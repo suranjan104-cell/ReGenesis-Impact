@@ -82,22 +82,29 @@
   {
     "id": "assurance-006",
     "tool": "assurance",
-    "title": "Australia assurance phasing (AUASB)",
+    "title": "Australia: what has to be assured, and when",
     "market": "au",
     "tags": [
-      "australia",
+      "assurance",
+      "assa 5010",
       "auasb",
-      "phasing",
-      "climate",
-      "timeline"
+      "limited",
+      "reasonable",
+      "year one",
+      "scope 1",
+      "scope 3",
+      "audit",
+      "australia"
     ],
     "facts": [
-      "AUASB's phased approach: year-one assurance covers governance disclosures and Scope 1–2 (limited), expanding across all climate disclosures, reaching reasonable assurance for FYs commencing from 1 July 2030.",
-      "The auditor of the financial report is expected to conduct the sustainability assurance for consistency of materiality and group scoping."
+      "First-year scope: limited assurance over governance, climate risks and opportunities in the strategy section, and Scope 1 and 2 emissions. Scope 3 is outside it.",
+      "ASSA 5010 phases assurance by financial-year start dates. PwC, KPMG, BDO and Grant Thornton read the first band as years starting from 1 January 2025 to 30 June 2026, so a December year end gets the first-year scope twice.",
+      "Reasonable assurance over the whole sustainability report applies to financial years starting on or after 1 July 2030. Before then the auditing standards decide how much is audited or reviewed (Corporations Act section 1707E).",
+      "The auditor of the financial report also audits the sustainability report."
     ],
-    "source": "https://auasb.gov.au/",
-    "confidence": "high",
-    "reviewed": "2026-07"
+    "source": "https://www.auasb.gov.au/media/yffbehwp/assa-5010-timeline-for-audits-and-reviews-of-information-in-sustainability-reports-under-the-corporations-act-2001.pdf",
+    "confidence": "medium",
+    "reviewed": "2027-01"
   },
   {
     "id": "assurance-007",

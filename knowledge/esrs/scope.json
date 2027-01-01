@@ -71,13 +71,14 @@
   "simplified_esrs": {
     "status": "published",
     "adopted": "2026-07-03",
-    "instrument": "Commission delegated act revising the ESRS, adopted 3 July 2026",
-    "scrutiny": "Two months with the European Parliament and the Council, extendable by a further two. Entry into force is expected on publication in the Official Journal, reported as 20 November 2026 — a date that depends on scrutiny concluding and is therefore not yet certain.",
+    "instrument": "Delegated Regulation (EU) 2026/1563, adopted 3 July 2026",
+    "in_force": "2026-11-10",
+    "scrutiny": "Finished. Published in the Official Journal on 21 September 2026 and in force since 10 November 2026.",
     "mandatory_from_fy": 2027,
     "first_reports": 2028,
     "mandatory_datapoint_reduction_percent": 61,
     "dr_enumeration_set": "ESRS Set 1 (2023) — Delegated Regulation (EU) 2023/2772",
-    "note": "The simplified set was adopted on 3 July 2026 and cuts mandatory datapoints by 61%, moves mandatory requirements into the body of each standard, reduces the granularity of GOV-1, GOV-2 and SBM-1, relocates topical incremental requirements into ESRS 2, and replaces the minimum disclosure requirements with general disclosure requirements. The twelve-standard architecture is retained. It applies to financial years beginning on or after 1 January 2027. Reports being prepared now — FY2025 and FY2026 — are still filed under ESRS Set 1 (2023), which is the set this tool enumerates disclosure requirements against, and it says so rather than showing a preparer a DR list they cannot file against yet.",
+    "note": "The simplified set was adopted on 3 July 2026 and cuts mandatory datapoints by 61%, moves mandatory requirements into the body of each standard, reduces the granularity of GOV-1, GOV-2 and SBM-1, relocates topical incremental requirements into ESRS 2, and replaces the minimum disclosure requirements with general disclosure requirements. The twelve-standard architecture is retained. It applies to financial years beginning on or after 1 January 2027. Reports for FY2026 are filed under ESRS Set 1 (2023) unless the company applies the revised set early. Set 1 is the set this tool enumerates disclosure requirements against, and it says so rather than showing a preparer a DR list they cannot file against yet.",
     "transitional": "Wave-one undertakings get transitional relief: larger ones may omit certain topical standards and phase in anticipated financial effects while still reporting other material topical standards; smaller ones may omit all topical standards until financial year 2027 and report only the cross-cutting standards.",
     "value_chain_cap": "A CSRD reporter may not require a value chain company with 1,000 employees or fewer to provide more sustainability information than the voluntary standard requires. Gross Scope 1, 2 and 3 GHG emissions are carved out of that cap."
   }
