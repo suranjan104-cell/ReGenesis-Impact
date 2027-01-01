@@ -50,9 +50,10 @@ knowledge/
 2. Write each fact so it makes sense alone. The assistant quotes single lines,
    and a line such as "it also applies to them" is useless by itself.
 3. Put the words a beginner would type in `tags`: "small companies", "who has
-   to report", "carbon footprint".
+   to report", "carbon footprint". The tag "who has to report" is special: the
+   search uses it to answer every way of asking that question.
 4. Figures that change (prices, factors, thresholds) carry the date they were
-   true.
+   true, and every amount says what it measures: "assets of A$5bn", not "A$5bn".
 5. Rebuild and test before committing:
 
 ```
@@ -76,6 +77,9 @@ readers ask something new.
    model on Cloudflare Workers AI.
 4. The browser checks every figure, date and paragraph number in the answer
    against the passages, and marks any it cannot find.
+   In a draft it also marks sentences about the organisation that the reader did
+   not supply, and Scope 3 categories given the wrong name. It only catches the
+   obvious ones, so the page never says a draft is clean.
 5. If the model is down or the daily allowance is used up, step 2 stands.
 
 ## How it grows
