@@ -229,7 +229,7 @@
   function holds(e, f) {
     // "1 July" beside the wrong year is wrong, unless the source gives no year.
     if (f.kind === 'date') return e.text.indexOf(f.v[0]) >= 0 && (!f.v[1] || (e.full[f.v[0]] ? !!e.full[f.v[0]][f.v[1]] : !!e.nums[f.v[1]]));
-    if (f.kind === 'name') return e.text.indexOf(f.v[0]) >= 0 || (e.text.indexOf(f.v[0].split(' ')[0] + 's ') >= 0 && !!e.nums[f.v[1]]);
+    if (f.kind === 'name') { var one = f.v[0].split(' ')[0], all = one.replace(/y$/, 'ie') + 's '; return e.text.indexOf(f.v[0]) >= 0 || (e.text.indexOf(all) >= 0 && !!e.nums[f.v[1]]); }
     if (f.kind === 'ref') return e.text.replace(/\s/g, '').indexOf(f.v.replace(/\s/g, '')) >= 0;
     return !!(e.nums[f.v[0]] || e.big[f.v[1]]);
   }

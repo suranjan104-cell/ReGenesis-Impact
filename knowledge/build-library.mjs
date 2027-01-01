@@ -140,10 +140,13 @@ roll('horizon', 'Where “long term” begins', ['time horizon', 'long term', 'm
 const fam = k => count(c => new RegExp(k).test(c.scenario_sources));
 roll('scenarios', 'Which climate scenarios the companies used', ['scenario', 'ngfs', 'ipcc', 'iea', '1.5', 'warming'],
   `${COH}the scenario sources named are IPCC (${fam('IPCC')} of 30), NGFS (${fam('NGFS')} of 30) and IEA (${fam('IEA')} of 30). Most name more than one.\n`
-  + `${count(is('low_case', '1.5C'))} of 30 use a 1.5°C case. The other ${count(c => c.low_case !== '1.5C')} use a case of about 1.8°C as a proxy: ${names(c => c.low_case !== '1.5C')}.`, 'risk');
+  + `A 1.5°C case, ${count(is('low_case', '1.5C'))} of 30: ${names(is('low_case', '1.5C'))}. The other ${count(c => c.low_case !== '1.5C')} use a case of about 1.8°C as a proxy: ${names(c => c.low_case !== '1.5C')}.\n`
+  + `NGFS: ${names(c => /NGFS/.test(c.scenario_sources))}.\nIEA: ${names(c => /IEA/.test(c.scenario_sources))}.`, 'risk');
+const hazard = c => c.hazard_data_source && !/^none/i.test(c.hazard_data_source);
 roll('hazard', 'Which companies name their climate hazard data', ['hazard data', 'physical risk', 'climate data', 'dataset'],
-  `${COH}${count(c => c.hazard_data_source)} of 30 name the hazard or climate data behind their physical risk work.\n`
-  + C.filter(c => c.hazard_data_source).map(c => `${c.company}: ${c.hazard_data_source}.`).join('\n'), 'risk');
+  `${COH}${count(hazard)} of 30 name a hazard, water-stress or national climate-data source behind their physical risk work.\n`
+  + C.filter(hazard).map(c => `${c.company}: ${c.hazard_data_source}.`).join('\n')
+  + `\nThe other ${count(c => !hazard(c))} name no source beyond the scenario pathway: ${names(c => !hazard(c))}.`, 'risk');
 roll('factors', 'Which companies show their emission factors', ['emission factor', 'factor source', 'printed', 'transparency'],
   `${COH}${count(is('factor_source_named', 'yes'))} of 30 name where their emission factors come from.\n`
   + `${count(is('factor_values_printed', 'yes'))} print the factor values behind their main sources: ${names(is('factor_values_printed', 'yes'))}.\n`

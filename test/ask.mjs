@@ -87,6 +87,7 @@ is('a draft that claims compliance', d8('This disclosure by [to be completed: en
 is('what the reader said', d8('We have 40 sites and measured categories 1, 4 and 6.', 'We have 40 sites and measured categories 1, 4 and 6'), { unsaid: 0, renamed: 0 });
 is('what the rules ask for', d8('## What the rules ask for\n- Name the body that oversees climate risks and its reporting lines [1]'), { unsaid: 0, renamed: 0 });
 is('a wrong category name', A.check('We measured Category 6 (Downstream transportation and distribution) and category 1 (purchased goods and services) [1].', S, '').renamed, ['category 6 is business travel']);
+is('categories typed as a list', A.check('We measured category 4 and category 6.', S, 'We measured categories 1, 4 and 6').bad, []);
 is('ISO categories are its own', A.check('ISO 14064-1 category 6 (other sources), category 3 (transportation) [1].', S, '').renamed, []);
 
 /* The commonest first question, and its look-alike about the reader's own data. */
@@ -97,6 +98,11 @@ for (const [q, id] of [['who has to report in Australia', 'issb-003'], ['Who mus
 }
 for (const q of ['who has to report in Brazil', 'Is climate reporting mandatory in India?']) is(`"${q}" covered`, A.search(ix, q).covered, false);
 is('a question about your own total', A.search(ix, 'Calculate my total emissions', {}).why, 'own-data');
+/* A roll-up of the 30 companies must agree with its own list. */
+for (const p of lib.passages.filter(p => p.id.startsWith('roll-'))) {
+  if (/none named|undefined|null|NaN/.test(p.text)) fail.push(`${p.id} lists an empty value`);
+  for (const [line, n, list] of p.text.matchAll(/(?:^|[.,] )(?:[^.:\n]*?)(\d+) of 30[^:.\n]*: ([^\n]*?[a-z!])\.(?= [A-Z]|\n|$)/gm)) { const k = list.split(/, | and /).length; if (k !== +n && !/of 30/.test(list) && /^[A-Z0-9o]/.test(list)) fail.push(`${p.id} says ${n} and lists ${k}: ${line.slice(0, 80)}`); }
+}
 /* The counts printed on the page are the counts in the library. */
 const page = readFileSync(ROOT + 'index.html', 'utf8');
 for (const [id, n] of [['ask-n', lib.count], ['ask-s', lib.sources], ['ed-stat-kb', lib.count]]) is(`index.html #${id}`, page.match(new RegExp(`id="${id}">(\\d+)<`))?.[1], String(n));
