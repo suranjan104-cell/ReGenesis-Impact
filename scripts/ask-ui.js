@@ -48,7 +48,7 @@
   }
 
   /* ── what the check found, in words ────────────────────────────────────── */
-  function verdict(c) {
+  function verdict(c, draft) {
     var n = c.figures, bad = c.bad.length, out = '';
     if (n) {
       var dots = ''; for (var i = 0; i < Math.min(n, 24); i++) dots += '<i' + (i >= Math.min(n, 24) - bad ? ' class="bad"' : '') + '></i>';
@@ -56,8 +56,10 @@
         ? '<b>' + many(bad, 'figure') + ' of ' + n + (bad === 1 ? ' is' : ' are') + ' not in the sources: ' + c.bad.map(esc).join(', ') + '.</b> ' + (bad === 1 ? 'It is' : 'They are') + ' underlined. Do not use ' + (bad === 1 ? 'it' : 'them') + ' until you have checked.'
         : (n === 1 ? 'The one figure here was' : n === 2 ? 'Both figures here were' : 'All ' + n + ' figures here were') + ' found in the sources' + (c.given ? ' or in what you typed' : '') + '.');
     } else out = 'No figures to check in this answer.';
-    if (c.uncited) out += ' ' + many(c.uncited, 'statement') + (c.uncited === 1 ? ' has' : ' have') + ' no source number, so treat ' + (c.uncited === 1 ? 'it' : 'them') + ' as opinion.';
-    return '<p class="ask-check' + (bad ? ' bad' : '') + '">' + out + '</p>';
+    if (c.renamed.length) out += ' <b>Wrong name marked: ' + c.renamed.map(esc).join('; ') + '.</b>';
+    if (draft) out = (n ? out : out.replace('No figures to check in this answer.', '')) + (c.unsaid ? ' <b>' + many(c.unsaid, 'sentence') + (c.unsaid === 1 ? ' says' : ' say') + ' something about the organisation that you did not tell us.</b> Confirm or delete what is marked.' : ' Nothing is said about the organisation that you did not supply.');
+    else if (c.uncited) out += ' ' + many(c.uncited, 'statement') + (c.uncited === 1 ? ' has' : ' have') + ' no source number, so treat ' + (c.uncited === 1 ? 'it' : 'them') + ' as opinion.';
+    return '<p class="ask-check' + (bad || c.renamed.length || (draft && c.unsaid) ? ' bad' : '') + '">' + out + '</p>';
   }
 
   /* ── one turn of the conversation ──────────────────────────────────────── */
@@ -73,8 +75,8 @@
     var src = list(t), NOTE = '<p class="ask-lab">Word for word from the library</p>';
     if (t.state === 'writing') return t.a ? A.html(A.tidy(t.a), src, t.key) : NOTE + quotes(t, src) + '<p class="ask-wait"><span class="ask-dots run" aria-hidden="true"><i></i><i></i><i></i></span> Writing an answer from ' + many(src.length, 'passage') + '</p>';
     if (t.state === 'done') {
-      var c = A.check(t.a, src, given(t));
-      return (t.task === 'draft' ? '<p class="ask-lab">Draft for you to edit</p>' : '') + A.html(c.text, src, t.key) + (t.cut ? '<p class="ask-note">This answer was cut short. Ask a narrower question to get the rest.</p>' : '') + verdict(c)
+      var c = A.check(t.a, src, given(t), t.task === 'draft');
+      return (t.task === 'draft' ? '<p class="ask-lab">Draft for you to edit</p>' : '') + A.html(c.text, src, t.key) + (t.cut ? '<p class="ask-note">This answer was cut short. Ask a narrower question to get the rest.</p>' : '') + verdict(c, t.task === 'draft')
         + '<div class="ask-acts"><button type="button" data-do="copy">Copy with sources</button><button type="button" data-do="up">Useful</button><button type="button" data-do="down">Something is wrong</button></div>';
     }
     if (t.state === 'sample') return '<p class="ask-lab">Sample answer, written by us</p>' + A.html(t.a, [], t.key);
@@ -152,7 +154,7 @@
     if (busy) busy.abort();
     var ctl = busy = new AbortController(), wait = 0;
     t.state = 'writing'; t.a = ''; t.why = ''; draw(t, 'answer'); stop(true);
-    return A.request({ task: t.task, question: (t.task === 'draft' ? 'Write a disclosure paragraph a company could edit and put in its annual report. Subject: ' : '') + (t.about || t.q), ids: list(t).filter(function (p) { return p.c !== 'doc'; }).map(function (p) { return p.id; }),
+    return A.request({ task: t.task, question: (t.task === 'draft' ? 'Write a disclosure paragraph a company could edit and put in its annual report, then a line "## What the rules ask for" and up to four short points on what this disclosure has to cover, each with its passage number. Put passage numbers only in those points. Subject: ' : '') + (t.about || t.q), ids: list(t).filter(function (p) { return p.c !== 'doc'; }).map(function (p) { return p.id; }),
       doc: (t.doc || []).map(function (p) { return { title: p.title, text: p.text }; }), context: t.ctx, earlier: t.earlier }, function (s) {
       t.a = s; if (!wait) wait = requestAnimationFrame(function () { wait = 0; if (t.state === 'writing') draw(t, 'answer'); });
     }, ctl.signal).then(function (r) {
@@ -315,8 +317,8 @@
   /* ── copying and printing ──────────────────────────────────────────────── */
   function plain(t) {
     if (t.state === 'doc') return 'Wording check of ' + t.q + ' against IFRS S2\n\n' + t.audit.map(function (x) { return x.t + ' (paragraph ' + x.p + '): ' + (x.hit ? 'page ' + x.hit.page + ', "' + x.hit.text + '"' : 'not found'); }).join('\n');
-    var src = list(t), c = A.check(t.a, src, given(t));
-    return t.q + '\n\n' + c.text.replace(/\u0001([^\u0002]*)\u0002/g, '$1 (not in the sources)').replace(/\*\*/g, '') + '\n\nSources\n' + src.map(function (p, i) { return c.used[i + 1] ? '[' + (i + 1) + '] ' + p.title + (p.sources[0] ? '. ' + p.sources.map(function (s) { return s.n + ' ' + s.u; }).join('; ') : '') : ''; }).filter(Boolean).join('\n') + '\n\nWritten by an AI model from the ReGenesis Impact library. Check it before you rely on it.';
+    var src = list(t), c = A.check(t.a, src, given(t), t.task === 'draft');
+    return t.q + '\n\n' + c.text.replace(/\u0001([^\u0002]*)\u0002/g, '$1 (not in the sources)').replace(/\u0003/g, '').replace(/\u0004/g, ' [confirm]').replace(/\*\*/g, '') + '\n\nSources\n' + src.map(function (p, i) { return c.used[i + 1] ? '[' + (i + 1) + '] ' + p.title + (p.sources[0] ? '. ' + p.sources.map(function (s) { return s.n + ' ' + s.u; }).join('; ') : '') : ''; }).filter(Boolean).join('\n') + '\n\nWritten by an AI model from the ReGenesis Impact library. Check it before you rely on it.';
   }
   window.doExport = function () {
     if (!turns.length) { note('Ask a question first. Then you can save the conversation.'); return; }
@@ -350,8 +352,8 @@
       src = A.search(ix, opt.about || prompt.slice(0, 900), { market: market(), n: 6 }).hits.map(function (h) { return h.p; });
       return A.request({ task: 'draft', question: prompt, ids: src.map(function (p) { return p.id; }) }, function (s) { el.innerHTML = '<div class="ask-a">' + A.html(A.tidy(s), src, key) + '</div>'; });
     }).then(function (r) {
-      var c = A.check(r.text, src, prompt), used = src.map(function (p, i) { return c.used[i + 1] ? '<li id="' + key + '-' + (i + 1) + '">[' + (i + 1) + '] ' + esc(p.title) + '. ' + links(p) + '</li>' : ''; }).join('');
-      el.innerHTML = '<div class="rg-ai-draft">AI-written draft. Review it before you use it.</div><div class="ask-a">' + A.html(c.text, src, key) + (r.cut ? '<p class="ask-note">The draft was cut short.</p>' : '') + (c.figures ? verdict(Object.assign(c, { uncited: 0 })) : '') + (used ? '<ul class="ask-refs">' + used + '</ul>' : '') + '</div>';
+      var c = A.check(r.text, src, prompt, true), used = src.map(function (p, i) { return c.used[i + 1] ? '<li id="' + key + '-' + (i + 1) + '">[' + (i + 1) + '] ' + esc(p.title) + '. ' + links(p) + '</li>' : ''; }).join('');
+      el.innerHTML = '<div class="rg-ai-draft">AI-written draft. Review it before you use it.</div><div class="ask-a">' + A.html(c.text, src, key) + (r.cut ? '<p class="ask-note">The draft was cut short.</p>' : '') + verdict(c, true) + (used ? '<ul class="ask-refs">' + used + '</ul>' : '') + '</div>';
       track('ask', 'draft'); if (opt.done) opt.done(el);
     }).catch(function (e) {
       el.innerHTML = '<p class="ask-note">' + esc(e.message) + ' Nothing was drafted. <button type="button">Try again</button></p>'; el.querySelector('button').onclick = function () { window.rgDraft(el, prompt, opt); };

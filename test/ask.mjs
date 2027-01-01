@@ -77,8 +77,24 @@ for (const [name, body, type, status, code] of [['daily limit', '{"error":"daily
   if (!e) fail.push(`${name} was returned as an answer`); else if (code && e.code !== code) fail.push(`${name}: code ${e.code}`);
 }
 
+/* ── checking a draft ── */
+const d8 = (answer, given = 'A governance paragraph for a logistics company') => { const r = A.check(answer, S, given, true); return { unsaid: r.unsaid, renamed: r.renamed.length }; };
+is('a draft with gaps', d8('[to be completed: name of the board committee] oversees climate-related risks. It is told about them [to be completed: how often, and by whom].'), { unsaid: 0, renamed: 0 });
+is('a draft that invents', d8('The board receives regular updates on climate strategy and scenario analysis.'), { unsaid: 1, renamed: 0 });
+is('a citation does not excuse it', d8('The board has overall responsibility for overseeing climate strategy [1].'), { unsaid: 1, renamed: 0 });
+is('a draft that claims compliance', d8('This disclosure by [to be completed: entity] is prepared in accordance with IFRS S2.'), { unsaid: 1, renamed: 0 });
+is('what the reader said', d8('We have 40 sites and measured categories 1, 4 and 6.', 'We have 40 sites and measured categories 1, 4 and 6'), { unsaid: 0, renamed: 0 });
+is('what the rules ask for', d8('## What the rules ask for\n- Name the body that oversees climate risks and its reporting lines [1]'), { unsaid: 0, renamed: 0 });
+is('a wrong category name', A.check('We measured Category 6 (Downstream transportation and distribution) and category 1 (purchased goods and services) [1].', S, '').renamed, ['category 6 is business travel']);
+is('ISO categories are its own', A.check('ISO 14064-1 category 6 (other sources), category 3 (transportation) [1].', S, '').renamed, []);
+
 /* The commonest first question, and its look-alike about the reader's own data. */
 is('how to work out a footprint', A.search(ix, 'How do I calculate my carbon footprint?', {}).hits[0].p.id, 'ghg-014');
+for (const [q, id] of [['who has to report in Australia', 'issb-003'], ['Who must report in Singapore?', 'issb-005'], ['who has to report in the UK', 'advisor-010'], ['Which companies have to report in California?', 'advisor-009'], ['are we in scope of AASB S2', 'issb-003'], ['who has to report under CSRD', 'esrs-001']]) {
+  const r = A.search(ix, q), at = r.hits.findIndex(h => h.p.id === id);
+  if (!r.covered || at < 0 || at > 2) fail.push(`"${q}" does not lead with ${id}`);
+}
+for (const q of ['who has to report in Brazil', 'Is climate reporting mandatory in India?']) is(`"${q}" covered`, A.search(ix, q).covered, false);
 is('a question about your own total', A.search(ix, 'Calculate my total emissions', {}).why, 'own-data');
 /* The counts printed on the page are the counts in the library. */
 const page = readFileSync(ROOT + 'index.html', 'utf8');

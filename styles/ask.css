@@ -74,6 +74,7 @@
 .ask-cite::after{content:'';position:absolute;inset:-9px -3px}
 .ask-cite:hover{background:var(--ink-0);color:var(--acc-ink);border-color:var(--ink-0)}
 .ask-bad{background:none;color:var(--heat-tx);font-weight:600;text-decoration:underline wavy var(--heat) 1.5px;text-underline-offset:4px}
+.ask-claim{text-decoration:underline dashed var(--heat) 1.5px;text-underline-offset:4px}
 .ask-todo{background:var(--sky);padding:1px 6px;border-radius:var(--r-1);color:var(--ink-0);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .ask-check{display:block;font-size:.9375rem!important;line-height:1.5!important;padding-top:14px;border-top:1px solid var(--line-2);margin:22px 0 0!important}
 .ask-dots{display:inline-flex;gap:4px;margin-right:10px;vertical-align:.05em}

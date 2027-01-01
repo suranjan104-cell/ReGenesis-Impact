@@ -42,6 +42,12 @@
   var PLACE = {};
   'australia australian singapore india indian eu europe european uk united kingdom states us global asx sgx'.split(' ').forEach(function (w) { PLACE[stem(w)] = 1; });
 
+  var PLACES = [['au', /\b(?:australian?|aasb|assb|asx|nger|asic|apra)\b/i], ['sg', /\b(?:singapore|sgx|acra|mas)\b/i], ['in', /\b(?:indian?|brsr|sebi)\b/i], ['eu', /\b(?:eu|europe|european|csrd|esrs|sfdr|cbam)\b/i],
+    ['global', /\b(?:uk|united kingdom|britain|british|us|usa|united states|america|american|california)\b/]];
+
+  // Countries whose reporting rules we do not hold. They turn up in the library for other reasons.
+  var ELSEWHERE = /\b(india|brazil|japan|canada|china|hong kong|new zealand|malaysia|indonesia|thailand|south korea|korea|taiwan|switzerland|norway|turkey|mexico|chile|south africa|nigeria|kenya|uae|dubai|saudi arabia|qatar|philippines|vietnam|pakistan|bangladesh|sri lanka|nepal|israel)\b/;
+
   function norm(s) {
     return String(s == null ? '' : s).toLowerCase()
       .replace(/[\u2018\u2019]/g, "'").replace(/[\u2010-\u2015\u2212]/g, '-').replace(/₂/g, '2').replace(/₆/g, '6').replace(/₄/g, '4')
@@ -62,6 +68,13 @@
     while ((m = rx.exec(s))) (m[2].match(/\d{1,2}/g) || [m[2]]).forEach(function (n) { out.push((KIND[m[1]] || m[1]) + n); });
     return out;
   }
+  /* "Who has to report?" is made of words that say nothing on their own, and it
+     is the first thing people ask. The entries that answer it are tagged with it. */
+  var MUST = '(?:has to|have to|must|needs? to|(?:is |are )?(?:required|obliged) to|should)', WE = '(?:i|we|my \\w+|our \\w+)';
+  var WHO = new RegExp('\\b(?:(?:who|(?:which|what) (?:companies|entities|businesses|firms)) (?:\\w+ )?' + MUST + '|(?:do|does|must|should|will) ' + WE + '(?: (?:have|need) to)?|(?:am|are|is) ' + WE + ' required to) (?:report|disclose|comply|file)\\b'
+    + '|\\b(?:am|are|is|do|does) ' + WE + ' (?:fall )?(?:caught|in scope|within scope|captured)\\b|\\b(?:who|which companies|what companies) (?:is|are) (?:caught|in scope|captured|covered)\\b'
+    + '|\\bis (?:\\w+ ){0,2}(?:reporting|disclosure) (?:mandatory|compulsory|required|obligatory)\\b');
+  function who(s) { s = norm(s); return WHO.test(s) && !/\b(?:scopes? ?[123]|categor)/.test(s); }
   function words(s) {
     s = norm(s);
     var out = compounds(s);
@@ -78,6 +91,7 @@
       var tf = {}, len = 0;
       function put(s, w) { words(s).forEach(function (t) { tf[t] = (tf[t] || 0) + w; len += w; }); }
       put(p.title, 3); put((p.tags || []).join(' ; '), 2); put(p.text, 1);
+      if ((p.tags || []).some(who)) put('mustreport', 2);
       if (p.market === 'au') put('australia australian', 2); else if (p.market === 'sg') put('singapore', 2); else if (p.market === 'eu') put('eu europe', 2); else if (p.market === 'in') put('india indian', 2);
       var head = {}; words(p.title).forEach(function (t) { head[t] = 1; });
       return { p: p, tf: tf, len: len, head: head };
@@ -102,6 +116,8 @@
   function search(ix, question, opts) {
     opts = opts || {};
     var q = norm(question).trim(), terms = {}, own = words(q), i;
+    if (who(q)) own.push('mustreport');
+    var place = PLACES.filter(function (x) { return x[1].test(String(question)); }).map(function (x) { return x[0]; });
     own.forEach(function (t) { terms[t] = Math.max(terms[t] || 0, 1); });
     var strong = own.filter(function (t) { return ix.df[t] && !WEAK[t] && idf(ix, t) > 1.2; });
     var follow = !!opts.previous && (own.length <= 2 || (own.length <= 6 && FOLLOW.test(q) && strong.length < 3));
@@ -135,7 +151,9 @@
       if (/^esrs-std-/.test(id)) s *= q.indexOf(id.slice(13)) >= 0 || words(d.p.title.slice(8)).some(function (t) { return terms[t] >= 1; }) ? 1 : 0.4;
       else if (d.p.c === 'rules') s *= 1.12;
       if (d.p.c === 'terms') s *= /\b(what(?:'s| is| are| does)|meaning|define|definition|explain)\b/.test(q) && own.length < 5 ? 1.25 : 0.7;
-      if (opts.market && d.p.market === opts.market) s *= 1.12;
+      // A country in the question decides it. Otherwise the one the reader picked leans.
+      if (place.length) { if (place.indexOf(d.p.market) >= 0) s *= 1.25; else if (d.p.market !== 'global') s *= 0.6; }
+      else if (opts.market && d.p.market === opts.market) s *= 1.12;
       hits.push({ p: d.p, d: d, score: s });
     });
     hits.sort(function (a, c) { return c.score - a.score || (a.p.id < c.p.id ? -1 : 1); });
@@ -162,6 +180,7 @@
     // A name we have never seen is what the question is about: "Apple's Scope 3".
     var stranger = (String(question).match(/(?:^|[^.?!]\s)([A-Z][\w&-]+)/g) || []).map(function (w) { return w.trim().replace(/^\S\s/, '').replace(/'s?$/, ''); })
       .filter(function (w, k) { return String(question).indexOf(w) > 0 && words(w).length && words(w).every(function (t) { return !ix.df[t]; }); });
+    var other = who(q) && ELSEWHERE.exec(q); if (other) stranger.push(String(question).substr(norm(question).search(ELSEWHERE), other[1].length).replace(/^./, function (x) { return x.toUpperCase(); }));
     var outside = OUTSIDE.test(q) ? 'outside' : OWN.test(q) ? 'own-data' : '';
     var ok = !outside && !stranger.length && hits.length > 0 && base.length > 0 && cover >= (named.length ? 0.4 : LINE);
 
@@ -227,9 +246,9 @@
   /* sources: the passages in the order they were numbered. given: anything the
      reader supplied (their question, their inventory), which may be repeated.
      Returns the tidied answer with failed figures between \u0001 and \u0002. */
-  function check(answer, sources, given) {
+  function check(answer, sources, given, draft) {
     var text = tidy(answer), ev = sources.map(function (p) { return evidence(p.title + '\n' + p.text + '\n' + (p.date || '')); }), mine = evidence(given || '');
-    var out = [], stats = { figures: 0, ok: 0, moved: 0, given: 0, bad: [], uncited: 0, stated: 0, used: {} };
+    var out = [], stats = { figures: 0, ok: 0, moved: 0, given: 0, bad: [], uncited: 0, stated: 0, unsaid: 0, renamed: [], used: {} };
     /* The model sometimes leaves a number off. Where one source holds every
        figure in the line, and shares its words, that is where it came from. */
     function trace(line) {
@@ -246,7 +265,14 @@
       if (/^\s*#/.test(line) || cites(line).length || /:\s*$/.test(line)) return line;
       var n = trace(line); return n ? line.replace(/\s*([.;]?)\s*$/, '[' + n + ']$1') : line;
     }).join('\n');
+    // ISO 14064-1 numbers its own six categories, and they are different ones.
+    if (!/\biso\b/i.test(text)) text = text.replace(/\b(category\s+(\d{1,2}))(?=\s*(?:\(|:|,|–|—|-)\s*([a-z][a-z &\/-]{3,60}))/gi, function (x, it, n, name) {
+      var right = category(+n, name); if (!right) return x;
+      stats.renamed.push('category ' + n + ' is ' + right); return '\u0003' + it + '\u0004';
+    });
+    var body = !!draft;
     text.split('\n').forEach(function (line) {
+      if (/^\s*#+\s*what the rules/i.test(line)) body = false;
       var heading = /^\s*#/.test(line), built = '', segs = sentences(line), lineCites = cites(line);
       segs.forEach(function (seg) {
         // A bullet often carries one citation at its end for everything in it.
@@ -264,7 +290,8 @@
           else if (ev.some(function (e) { return holds(e, f); })) stats.moved++;
           else { stats.bad.push(f.raw); var i = seg.indexOf(f.raw, Math.max(at, f.at)); piece += seg.slice(at, i) + '\u0001' + f.raw + '\u0002'; at = i + f.raw.length; }
         });
-        built += piece + seg.slice(at);
+        var claim = body && !heading && unsaid(seg, given || ''), whole = piece + seg.slice(at); if (claim) stats.unsaid++;
+        built += claim ? whole.replace(/^([-*\s]*)([\s\S]*?)(\s*)$/, '$1\u0003$2\u0004$3') : whole;
         if (!heading && seg.replace(/[^a-z]/gi, '').length > 30 && !/:\s*$/.test(seg)) { stats.stated++; if (!good.length) stats.uncited++; }
       });
       out.push(built.replace(/\[(\d{1,2})\]/g, function (x, n) { return sources[n - 1] ? x : ''; }));
@@ -272,6 +299,26 @@
     stats.text = out.join('\n'); stats.found = stats.figures - stats.bad.length;
     stats.none = /^\W*not covered\W*$/i.test(text);
     return stats;
+  }
+  /* Scope 3 categories are called by number, and a model can pair a number with
+     the wrong name. Returns the right name when it has, or nothing. */
+  var CATS = ['', 'purchased goods and services', 'capital goods', 'fuel and energy related activities', 'upstream transportation and distribution', 'waste generated in operations', 'business travel', 'employee commuting', 'upstream leased assets',
+    'downstream transportation and distribution', 'processing of sold products', 'use of sold products', 'end-of-life treatment of sold products', 'downstream leased assets', 'franchises', 'investments'];
+  var CATKEY = [null, /purchased/, /capital goods/, /fuel|energy.related/, /upstream transport/, /waste/, /travel/, /commut/, /upstream leas/, /downstream transport/, /processing/, /use of sold/, /end.of.life/, /downstream leas/, /franchis/, /investment|financed/];
+  function category(n, name) {
+    name = norm(name); if (!CATKEY[n] || CATKEY[n].test(name)) return '';
+    return CATKEY.some(function (rx) { return rx && rx.test(name); }) ? CATS[n] : '';
+  }
+  /* A sentence in a draft that says something about the organisation which the
+     reader never told us, and leaves no gap for them to fill. */
+  var RULE = /\b(?:ifrs|aasb|assb|esrs|gri|cdp|issb|ghg protocol|standard|paragraphs?|rules?|guidance|regulations?|act)\b[^.]{0,60}\b(?:requires?|asks?|needs?|sets?|says?|allows?|permits?|defines?|calls? for|must)\b/i;
+  var CLAIMS = /\b(?:compl(?:y|ies|ied|iant|iance)|align(?:s|ed)?|in accordance|in line|consistent) with\b[^.]{0,80}\b(?:ifrs|aasb|assb|esrs|gri|cdp|issb|tcfd|standards?|requirements?|ghg protocol|pillar)\b/i;
+  function unsaid(seg, mine) {
+    if (seg.replace(/[^a-z]/gi, '').length < 25 || /:\s*$/.test(seg)) return false;
+    if (CLAIMS.test(seg)) return true;
+    if (/\[to be completed/i.test(seg) || RULE.test(seg)) return false;
+    var have = {}, w = words(seg.replace(/\[\d+\]/g, '')).filter(function (t) { return !WEAK[t]; }); words(mine).forEach(function (t) { have[t] = 1; });
+    return w.length > 2 && w.filter(function (t) { return have[t]; }).length / w.length < 0.5;
   }
   function cites(s) { return (s.match(/\[(\d{1,2})\]/g) || []).map(function (x) { return +x.slice(1, -1); }); }
 
@@ -415,7 +462,8 @@
       return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*\*/g, '').replace(/`([^`]+)`/g, '$1')
         .replace(/\[to be completed:?\s*([^\]]*)\]/gi, '<span class="ask-todo">To be completed: $1</span>')
         .replace(/\[(\d{1,2})\]/g, function (x, n) { var p = sources[n - 1]; return p ? '<a class="ask-cite" href="#' + key + '-' + n + '" data-n="' + n + '" aria-label="Source ' + n + ': ' + esc(p.title) + '">' + n + '</a>' : ''; })
-        .replace(/\u0001/g, '<mark class="ask-bad" title="This figure is not in any of the sources">').replace(/\u0002/g, '</mark>');
+        .replace(/\u0001/g, '<mark class="ask-bad" title="This figure is not in any of the sources">').replace(/\u0002/g, '</mark>')
+        .replace(/\u0003/g, '<span class="ask-claim">').replace(/\u0004/g, '</span>');
     }
     var out = '', list = '';
     String(text).split('\n').forEach(function (l) {

@@ -15478,7 +15478,7 @@ document.addEventListener('DOMContentLoaded', function(){
     { l:'GHG Inventory — Scope 1·2·3 + PCAF', k:'tool', kw:'ghg emissions carbon inventory pcaf scope', go:function(){ showPage('ghg'); } },
     { l:'Climate Intelligence — TCFD · NGFS scenarios', k:'tool', kw:'climate risk scenario tcfd ngfs physical transition', go:function(){ showPage('climate'); } },
     { l:'ESG Due Diligence Suite', k:'tool', kw:'dd esg due diligence pe bank spo', go:function(){ showPage('tools'); } },
-    { l:'Ask ReGenesis Advisor', k:'tool', kw:'chat ai ask advisor', go:function(){ showPage('advisor'); } },
+    { l:'Ask ReGenesis', k:'tool', kw:'chat ai ask advisor', go:function(){ showPage('advisor'); } },
     { l:'Carbon Credits Exchange', k:'tool', kw:'credits carbon offset blue plastic biodiversity retire', go:function(){ showPage('credits'); } },
     { l:'Assurance Studio — ISSA 5000', k:'tool', kw:'assurance audit readiness materiality evidence', go:function(){ showPage('assurance'); } },
     { l:'IMM Platform — impact measurement', k:'tool', kw:'imm impact fund portfolio metrics iris', go:function(){ window.location.href='platform/'; } },
@@ -15511,7 +15511,7 @@ document.addEventListener('DOMContentLoaded', function(){
     elWrap.setAttribute('aria-modal','true');
     elWrap.setAttribute('aria-label','Search everything');
     elWrap.innerHTML = '<div class="rg-cmdk-panel">' +
-      '<input class="rg-cmdk-input" placeholder="Search tools, guides, actions…" aria-label="Search">' +
+      '<input class="rg-cmdk-input" placeholder="Search the site, or type a question" aria-label="Search the site, or type a question">' +
       '<div class="rg-cmdk-list" role="listbox"></div>' +
       '<div class="rg-cmdk-hint"><span>Arrow keys to move</span><span>Enter to open</span><span>Esc to close</span></div></div>';
     document.body.appendChild(elWrap);
@@ -15528,10 +15528,12 @@ document.addEventListener('DOMContentLoaded', function(){
     render();
   }
   function filter(q){
-    q = q.toLowerCase().trim();
+    var typed = q.trim(); q = typed.toLowerCase();
     filtered = !q ? ITEMS : ITEMS.filter(function(it){
       return (it.l + ' ' + (it.kw || '')).toLowerCase().indexOf(q) !== -1;
     });
+    // Anything longer than a word or two is probably a question.
+    if (typed.length > 3) filtered = filtered.concat({ l:'Ask ReGenesis: “' + rgEsc(typed) + '”', k:'ask', go:function(){ showPage('advisor'); askQ(typed); } });
     sel = 0; render();
   }
   function render(){
