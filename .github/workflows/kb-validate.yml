@@ -6,9 +6,9 @@ name: Knowledge base validation
 
 on:
   push:
-    paths: ['knowledge/**', 'seo/**', 'guides/**']
+    paths: ['knowledge/**', 'seo/**', 'guides/**', 'research/**']
   pull_request:
-    paths: ['knowledge/**', 'seo/**', 'guides/**']
+    paths: ['knowledge/**', 'seo/**', 'guides/**', 'research/**']
   workflow_dispatch:
 
 permissions:
@@ -32,6 +32,18 @@ jobs:
           if ! git diff --quiet knowledge/kb.json; then
             echo "::error::knowledge/kb.json is out of date — run 'node knowledge/build.mjs' and commit the result"
             git diff --stat knowledge/kb.json
+            exit 1
+          fi
+
+      # The library is what Ask ReGenesis answers from. It is compiled from the
+      # entries above, the registers and the published briefings.
+      - name: Rebuild the assistant's library
+        run: node knowledge/build-library.mjs
+
+      - name: Fail if library.json is stale
+        run: |
+          if ! git diff --quiet knowledge/library.json; then
+            echo "::error::knowledge/library.json is out of date — run 'node knowledge/build-library.mjs' and commit the result"
             exit 1
           fi
 
