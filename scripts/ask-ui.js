@@ -57,7 +57,7 @@
         : (n === 1 ? 'The one figure here was' : n === 2 ? 'Both figures here were' : 'All ' + n + ' figures here were') + ' found in the sources' + (c.given ? ' or in what you typed' : '') + '.');
     } else out = 'No figures to check in this answer.';
     if (c.renamed.length) out += ' <b>Wrong name marked: ' + c.renamed.map(esc).join('; ') + '.</b>';
-    if (draft) out = (n ? out : out.replace('No figures to check in this answer.', '')) + (c.unsaid ? ' <b>' + many(c.unsaid, 'sentence') + (c.unsaid === 1 ? ' says' : ' say') + ' something about the organisation that you did not tell us.</b> Confirm or delete what is marked.' : ' Nothing is said about the organisation that you did not supply.');
+    if (draft) out = (n ? out : out.replace('No figures to check in this answer.', '')) + (c.unsaid ? ' <b>' + many(c.unsaid, 'sentence') + (c.unsaid === 1 ? ' says' : ' say') + ' something about the organisation that you did not tell us.</b> Confirm or delete what is marked.' : ' Check every sentence about the organisation: only obvious inventions get marked.');
     else if (c.uncited) out += ' ' + many(c.uncited, 'statement') + (c.uncited === 1 ? ' has' : ' have') + ' no source number, so treat ' + (c.uncited === 1 ? 'it' : 'them') + ' as opinion.';
     return '<p class="ask-check' + (bad || c.renamed.length || (draft && c.unsaid) ? ' bad' : '') + '">' + out + '</p>';
   }

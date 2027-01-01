@@ -290,7 +290,7 @@
           else if (ev.some(function (e) { return holds(e, f); })) stats.moved++;
           else { stats.bad.push(f.raw); var i = seg.indexOf(f.raw, Math.max(at, f.at)); piece += seg.slice(at, i) + '\u0001' + f.raw + '\u0002'; at = i + f.raw.length; }
         });
-        var claim = body && !heading && unsaid(seg, given || ''), whole = piece + seg.slice(at); if (claim) stats.unsaid++;
+        var claim = body && !heading && !/\u0001/.test(piece) && unsaid(seg, given || ''), whole = piece + seg.slice(at); if (claim) stats.unsaid++;
         built += claim ? whole.replace(/^([-*\s]*)([\s\S]*?)(\s*)$/, '$1\u0003$2\u0004$3') : whole;
         if (!heading && seg.replace(/[^a-z]/gi, '').length > 30 && !/:\s*$/.test(seg)) { stats.stated++; if (!good.length) stats.uncited++; }
       });
