@@ -173,7 +173,7 @@ add({ id: 'roll-effects', c: 'companies', market: 'au', title: 'Financial effect
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', '#x27': "'", '#39': "'", rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', ndash: '–', mdash: '—', times: '×', deg: '°', middot: '·', euro: '€', pound: '£', hellip: '…', plusmn: '±', minus: '−' };
 const clean = s => s.replace(/<sup class="cite">.*?<\/sup>/gs, '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '')
   .replace(/&(#?\w+);/g, (m, e) => { if (ENT[e] != null) return ENT[e]; if (/^#\d+$/.test(e)) return String.fromCodePoint(+e.slice(1)); if (/^#x/i.test(e)) return String.fromCodePoint(parseInt(e.slice(2), 16)); errors.push('unknown entity ' + m); return m; })
-  .replace(/\s+/g, ' ').trim();
+  .replace(/\s+/g, ' ').trim().replace(/^In plain English (?=[A-Z])/, '');   // a label above the line, not part of it
 const SKIP = new Set(['sources', 'sources-h', 'corrections', 'contents', 'appendix-a-company-by-company', 'measurement-table', 'risk-table', 'appendix-b-glossary']);
 
 function briefing(slug, short, label, date) {

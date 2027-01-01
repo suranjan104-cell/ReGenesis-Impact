@@ -220,7 +220,7 @@
   function tidy(a) {
     return String(a || '').replace(/【\s*(\d{1,2})[^】]*】/g, '[$1]').replace(/\[(?:source|passage|ref)?\s*(\d{1,2}(?:\s*[,;]\s*\d{1,2})+)\]/gi, function (x, l) { return l.split(/[,;]/).map(function (n) { return '[' + n.trim() + ']'; }).join(''); })
       .replace(/\[(?:source|passage)\s*(\d{1,2})\]/gi, '[$1]').replace(/\s+((?:\[\d{1,2}\])+)/g, '$1').replace(/([.;:,])((?:\[\d{1,2}\])+)/g, '$2$1')
-      .replace(/\u202f|\u00a0/g, ' ').replace(/[\u2010\u2011]/g, '-').trim();
+      .replace(/\u202f|\u00a0/g, ' ').replace(/(\d) %/g, '$1%').replace(/[\u2010\u2011]/g, '-').trim();
   }
   function sentences(line) { return line.match(/(?:[^.!?]|[.!?](?!\s|$))+(?:[.!?]+(?=\s|$))?\s*/g) || []; }
 
