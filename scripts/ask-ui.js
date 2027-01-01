@@ -54,7 +54,7 @@
       var dots = ''; for (var i = 0; i < Math.min(n, 24); i++) dots += '<i' + (i >= Math.min(n, 24) - bad ? ' class="bad"' : '') + '></i>';
       out = '<span class="ask-dots" aria-hidden="true">' + dots + '</span>' + (bad
         ? '<b>' + many(bad, 'figure') + ' of ' + n + (bad === 1 ? ' is' : ' are') + ' not in the sources: ' + c.bad.map(esc).join(', ') + '.</b> ' + (bad === 1 ? 'It is' : 'They are') + ' underlined. Do not use ' + (bad === 1 ? 'it' : 'them') + ' until you have checked.'
-        : (n === 1 ? 'The one figure here was' : 'All ' + n + ' figures here were') + ' found in the sources' + (c.given ? ' or in what you typed' : '') + '.');
+        : (n === 1 ? 'The one figure here was' : n === 2 ? 'Both figures here were' : 'All ' + n + ' figures here were') + ' found in the sources' + (c.given ? ' or in what you typed' : '') + '.');
     } else out = 'No figures to check in this answer.';
     if (c.uncited) out += ' ' + many(c.uncited, 'statement') + (c.uncited === 1 ? ' has' : ' have') + ' no source number, so treat ' + (c.uncited === 1 ? 'it' : 'them') + ' as opinion.';
     return '<p class="ask-check' + (bad ? ' bad' : '') + '">' + out + '</p>';
@@ -135,7 +135,7 @@
       var t = { key: 't' + (Date.now() % 1e8) + (++serial), q: q, at: Date.now(), task: draft ? 'draft' : 'ask', ids: r.hits.map(function (h) { return h.p.id; }), s: r.hits.map(function (h) { return Math.round(h.score * 10) / 10; }), doc: (opt.doc || []).concat(mine), a: '', about: opt.about };
       if (useOwn() && (own || opt.own || /\b(my|our)\b/i.test(q))) t.ctx = ledgerText();
       if (own && !t.ctx && !mine.length) { t.state = 'own'; t.ids = []; }
-      else if (!r.covered && !t.ctx && !t.doc.length && r.why !== 'own-data') { t.state = 'none'; t.stranger = names(q, r.stranger || []); t.ids = r.why === 'outside' || r.coverage < (t.stranger ? 0.6 : 0.34) ? [] : t.ids.slice(0, 3); }
+      else if (!r.covered && !t.ctx && !t.doc.length && r.why !== 'own-data' && !(draft && r.why !== 'outside' && r.hits.length)) { t.state = 'none'; t.stranger = names(q, r.stranger || []); t.ids = r.why === 'outside' || r.coverage < (t.stranger ? 0.6 : 0.34) ? [] : t.ids.slice(0, 3); }
       else t.state = 'found';
       if (before && r.follow) t.earlier = 'Question: ' + before.q + '\nAnswer: ' + before.a.slice(0, 1200);
       turns.push(t); start(); var el = draw(t); light(t);

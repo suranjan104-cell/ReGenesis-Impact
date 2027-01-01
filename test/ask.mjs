@@ -77,6 +77,13 @@ for (const [name, body, type, status, code] of [['daily limit', '{"error":"daily
   if (!e) fail.push(`${name} was returned as an answer`); else if (code && e.code !== code) fail.push(`${name}: code ${e.code}`);
 }
 
+/* The commonest first question, and its look-alike about the reader's own data. */
+is('how to work out a footprint', A.search(ix, 'How do I calculate my carbon footprint?', {}).hits[0].p.id, 'ghg-014');
+is('a question about your own total', A.search(ix, 'Calculate my total emissions', {}).why, 'own-data');
+/* The counts printed on the page are the counts in the library. */
+const page = readFileSync(ROOT + 'index.html', 'utf8');
+for (const [id, n] of [['ask-n', lib.count], ['ask-s', lib.sources], ['ed-stat-kb', lib.count]]) is(`index.html #${id}`, page.match(new RegExp(`id="${id}">(\\d+)<`))?.[1], String(n));
+
 if (fail.length) { console.error(`✗ ask — ${fail.length} problem(s)\n  - ` + fail.join('\n  - ')); process.exit(1); }
 const t = score.test;
 console.log(`  ✓ ask — ${lib.count} passages; held-out questions: ${t.covered} of ${t.n.covered} answered from the right source, ${t.none} of ${t.n.none} correctly declined; figures, citations, streams and the document check behave`);

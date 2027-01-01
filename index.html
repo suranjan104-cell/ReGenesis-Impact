@@ -103,7 +103,7 @@
     "Decarbonisation MACC roadmap",
     "SBTi net zero target setting",
     "Published emission factor register with source, vintage and confidence",
-    "Ask ReGenesis advisory grounded in a sourced knowledge base"
+    "Ask ReGenesis: answers from a sourced library, with every figure checked against its source"
   ],
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Free tier, no sign-up"},
   "creator": {"@type": "Organization", "name": "ReGenesis Impact", "url": "https://regenesisimpact.in"}
@@ -143,7 +143,7 @@
     {
       "@type": "Question",
       "name": "Is the platform free, and where does my data go?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Free, with no sign-up required. Tool inputs are saved in your own browser. Two things can leave your device: what you send to Ask ReGenesis (your question, any document text you attach and, when you ask for a draft, the entries it is written from) goes through our server to an AI provider, and usage analytics are collected only if you allow them. See regenesisimpact.in/privacy.html."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Free, with no sign-up required. Tool inputs are saved in your own browser. Two things can leave your device. If you turn on written answers or ask for a draft, your question, the passages that match it (including any from a report you attached) and the entries a draft is written from go to an AI model run by our host, Cloudflare. Usage analytics are collected only if you allow them. See regenesisimpact.in/privacy.html."}
     }
   ]
 }
@@ -1275,7 +1275,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
 .chat{display:flex;flex-direction:column;height:100%;overflow:hidden}
 
 /* TOOLBAR */
-#file-in{display:none}
 
 /* MESSAGES */
 
@@ -3010,7 +3009,7 @@ body.rab-on{--rab:44px}
         <a class="tl-row" href="#tools" data-k="tools"><canvas aria-hidden="true"></canvas><b>ESG Due Diligence</b><span>Screen a portfolio, pre-check a green bond, or go through Scope 3 suppliers.</span></a>
         <a class="tl-row" href="#credits" data-k="credits"><canvas aria-hidden="true"></canvas><b>Carbon Credit Simulator</b><span>Compare types of credit and practise a retirement. Illustrative: nothing is bought or sold.</span></a>
         <a class="tl-row" href="#assurance" data-k="assurance"><canvas aria-hidden="true"></canvas><b>Assurance Studio</b><span>An ISSA 5000 readiness scan, materiality maths and an evidence pack before fieldwork.</span></a>
-        <a class="tl-row" href="#advisor" data-k="advisor"><canvas aria-hidden="true"></canvas><b>Ask ReGenesis</b><span>Ask a question or upload a report for gap analysis. Answers cite a public knowledge base.</span></a>
+        <a class="tl-row" href="#advisor" data-k="advisor"><canvas aria-hidden="true"></canvas><b>Ask ReGenesis</b><span>Ask a question, or check your own report against IFRS S2. Every answer shows its sources.</span></a>
         <a class="tl-row" href="platform/" data-k="imm"><canvas aria-hidden="true"></canvas><b>IMM Platform</b><span>Impact measurement for funds: IRIS+ metrics, scoring and investor reports.</span></a>
       </div>
       <div class="tl-board" aria-hidden="true"><div class="tl-board-in"><canvas id="tl-canvas"></canvas></div></div>
@@ -3071,8 +3070,9 @@ body.rab-on{--rab:44px}
       </div>
     </div>
     <div class="ev-say" id="traction">
-      <p>Ask ReGenesis, the assistant, answers from a public knowledge base of
-        <b id="ed-stat-kb">sourced</b> entries, each with its citation. There are also
+      <p>Ask ReGenesis, the assistant, answers from a library of
+        <b id="ed-stat-kb">291</b> passages drawn from these entries, our briefings and 30 companies’
+        first reports, each with its citation. There are also
         <b id="ed-stat-guides" data-target="11">11</b> long guides and
         <b id="ed-stat-tools" data-target="9">9</b> free tools.</p>
       <a class="hm-link" href="https://github.com/suranjan104-cell/ReGenesis-Impact/tree/main/knowledge" rel="noopener" target="_blank">Inspect the knowledge base</a>
@@ -3153,8 +3153,8 @@ body.rab-on{--rab:44px}
     <h2 class="hm-h2">Fair questions</h2>
     <div class="fq-list">
       <details><summary>Is it really free?</summary><p>Yes. Every tool works without an account or a card. Paid tiers, now in early access, add cloud sync, your branding on exports and year-on-year features. The free tier is not a trial.</p></details>
-      <details><summary>Where does my data live?</summary><p>What you type into the tools is saved in your browser's local storage, on your device. If you ask Ask ReGenesis a question or for a draft, the question, any document text you attach and the entries the draft is written from are sent through our server to an AI provider. A question you type is logged only if you have allowed analytics; the entries behind a draft are not logged. Details are in the <a href="privacy.html">privacy notice</a>.</p></details>
-      <details><summary>Can I trust the AI's numbers?</summary><p>Ask ReGenesis answers from a public knowledge base where every entry carries a source link and a review date, and you can inspect the whole of it on GitHub. An AI draft still needs a professional's review before you file it.</p></details>
+      <details><summary>Where does my data live?</summary><p>What you type into the tools is saved in your browser's local storage, on your device. Ask ReGenesis searches its library in your browser, and a report you attach is read there too. If you turn on written answers or ask for a draft, your question, the passages that match it and the entries the draft is written from go to an AI model run by our host, Cloudflare. A question you type is logged only if you have allowed analytics; the entries behind a draft are not logged. Details are in the <a href="privacy.html">privacy notice</a>.</p></details>
+      <details><summary>Can I trust the AI's numbers?</summary><p>Ask ReGenesis answers only from a library where every passage carries a source link and a review date. Each figure in an answer is then checked against the passages it came from, and any it cannot find is marked. That does not prove the sentence around a figure is right, so read the source, and have a professional review a draft before you file it.</p></details>
       <details><summary>Which frameworks are covered?</summary><p>ESRS and the CSRD (scoping, double materiality, disclosure requirements), EU Taxonomy Article 8, IFRS S1 and S2, AASB S2, GRI, CDP, TCFD, the GHG Protocol Corporate Standard (all scopes, conformance-checked), ISO 14064-1 category reporting, PCAF financed emissions, NGFS-style scenario screening, reduction target maths and ISSA 5000 assurance readiness.</p></details>
       <details><summary>Is this professional advice?</summary><p>No. It is tooling plus educational guidance. For assurance sign-off or a legal position, use the output as your working draft and involve a qualified professional.</p></details>
       <details><summary>We're a consultancy. Can we use this for clients?</summary><p>Yes, that is the Partner tier: white-label exports and a workspace per client. Talk to us and we will set you up.</p></details>
@@ -10744,10 +10744,6 @@ document.addEventListener('DOMContentLoaded', function() {
    anRenderFx(d, esc);
    anRenderPhasing(d, esc);
    anRenderMatrix(d, esc);
-
-   // The sentence below the charts shares this number, so the two cannot disagree.
-   var kbStat = document.getElementById('ed-stat-kb');
-   if (kbStat && kbCount) kbStat.textContent = String(kbCount);
 
    var foot = document.getElementById('an-foot');
    if (foot) foot.innerHTML =
