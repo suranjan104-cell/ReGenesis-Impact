@@ -58,7 +58,7 @@
     } else out = 'No figures to check in this answer.';
     if (c.renamed.length) out += ' <b>Wrong name marked: ' + c.renamed.map(esc).join('; ') + '.</b>';
     if (draft) out = (n ? out : out.replace('No figures to check in this answer.', '')) + (c.unsaid ? ' <b>' + many(c.unsaid, 'sentence') + (c.unsaid === 1 ? ' says' : ' say') + ' something about the organisation that you did not tell us.</b> Confirm or delete what is marked.' : ' Check every sentence about the organisation: only obvious inventions get marked.');
-    else if (c.uncited) out += ' ' + many(c.uncited, 'statement') + (c.uncited === 1 ? ' has' : ' have') + ' no source number, so treat ' + (c.uncited === 1 ? 'it' : 'them') + ' as opinion.';
+    else if (c.uncited) out += ' ' + many(c.uncited, 'statement') + (c.uncited === 1 ? ' has' : ' have') + ' no source number. Check ' + (c.uncited === 1 ? 'it' : 'them') + ' before relying on ' + (c.uncited === 1 ? 'it' : 'them') + '.';
     return '<p class="ask-check' + (bad || c.renamed.length || (draft && c.unsaid) ? ' bad' : '') + '">' + out + '</p>';
   }
 

@@ -58,7 +58,7 @@ Rules:
 - Write in plain words and short sentences. Do not open with a preamble, and do not close with an offer of more help.`;
 const TASKS = {
   ask: { tokens: 1400, rules: `Task: answer the reader's question.
-- The first sentence gives the answer itself.
+- The first sentence gives the answer itself, and ends with its passage number like every other statement.
 - Then add only what the reader needs, as at most five short points, each on its own line starting with "- ". If the first sentence is the whole answer, stop there.
 - When you give an amount, say what it measures, as the passage does.
 - Keep it under 170 words. No headings and no tables.
@@ -70,6 +70,7 @@ You know nothing about this organisation except what the request above says. So:
 - Write only the sentences the disclosure needs, in short plain sentences. Where a fact about the organisation is missing, the gap itself carries it: [to be completed: what is needed].
 - Right: "[to be completed: name of the board committee] oversees climate-related risks and opportunities. It is told about them [to be completed: how often, and by whom]."
 - Wrong: "The Board's Climate Committee receives regular updates on risk appetite and scenario analysis [to be completed: frequency]." That invents a committee and what it is told, then adds a gap on the end.
+- Answer what the rules ask; do not repeat it. Wrong: "It discloses how it decides whether it has the right skills." Right: "It assesses its climate skills by [to be completed: how, and how often]."
 - Words like "regular", "dedicated", "robust", "integrated", "ensures" and "considers" are claims about the organisation. Leave them out unless the request says so.
 - Never write that the organisation or its report complies with, aligns with, is in line with or is prepared in accordance with a standard.
 - Put a passage number after each statement about a rule, a standard, a method or a factor, and never after a statement about the organisation.
