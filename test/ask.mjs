@@ -96,6 +96,8 @@ for (const [q, id] of [['who has to report in Australia', 'issb-003'], ['Who mus
   const r = A.search(ix, q), at = r.hits.findIndex(h => h.p.id === id);
   if (!r.covered || at < 0 || at > 2) fail.push(`"${q}" does not lead with ${id}`);
 }
+/* What the standard asks for, paragraph by paragraph. */
+for (const [q, id] of [['What does AASB S2 require on governance?', 'issb-016'], ['Do I need a transition plan under AASB S2?', 'issb-018'], ['When can I leave out financial effects numbers?', 'issb-019'], ['what has to be disclosed about risk management', 'issb-021'], ['does ifrs s2 require a climate target', 'issb-023']]) is(`"${q}" leads with`, A.search(ix, q).hits[0].p.id, id);
 for (const q of ['who has to report in Brazil', 'Is climate reporting mandatory in India?']) is(`"${q}" covered`, A.search(ix, q).covered, false);
 is('a question about your own total', A.search(ix, 'Calculate my total emissions', {}).why, 'own-data');
 /* A roll-up of the 30 companies must agree with its own list. */

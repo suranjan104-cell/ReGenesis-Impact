@@ -272,7 +272,7 @@
     });
     var body = !!draft;
     text.split('\n').forEach(function (line) {
-      if (/^\s*#+\s*what the rules/i.test(line)) body = false;
+      if (/^[\s#*_]*what the rules (?:ask|require|say)/i.test(line)) body = false;
       var heading = /^\s*#/.test(line), built = '', segs = sentences(line), lineCites = cites(line);
       segs.forEach(function (seg) {
         // A bullet often carries one citation at its end for everything in it.
@@ -319,9 +319,9 @@
     if (RULE.test(seg)) return false;
     // A gap does not excuse what is claimed around it.
     var gap = /\[to be completed/i.test(seg); seg = seg.replace(/\[to be completed[^\]]*\]/gi, ' ');
-    var have = {}, w = words(seg.replace(/\[\d+\]/g, '')).filter(function (t) { return !WEAK[t]; }); words(mine).forEach(function (t) { have[t] = 1; });
+    var have = {}, w = words(seg.replace(/\[\d+\]/g, '').replace(/\b(?:climate-related|oversees?|overseeing|responsible for|risks?|opportunit(?:y|ies))\b/gi, ' ')).filter(function (t) { return !WEAK[t]; }); words(mine).forEach(function (t) { have[t] = 1; });
     var fresh = w.filter(function (t) { return !have[t]; }).length;
-    return gap ? fresh > 5 : w.length > 2 && fresh / w.length > 0.5;
+    return gap ? fresh > 4 : w.length > 2 && fresh / w.length > 0.5;
   }
   function cites(s) { return (s.match(/\[(\d{1,2})\]/g) || []).map(function (x) { return +x.slice(1, -1); }); }
 
