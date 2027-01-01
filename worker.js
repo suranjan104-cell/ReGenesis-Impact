@@ -58,17 +58,21 @@ Rules:
 const TASKS = {
   ask: { tokens: 1400, rules: `Task: answer the reader's question.
 - The first sentence gives the answer itself.
-- Then add only what the reader needs, as at most five short points, each on its own line starting with "- ".
+- Then add only what the reader needs, as at most five short points, each on its own line starting with "- ". If the first sentence is the whole answer, stop there.
+- When you give an amount, say what it measures, as the passage does.
 - Keep it under 170 words. No headings and no tables.
 - If the passages answer only part of the question, answer that part, then say in one sentence what they do not cover.
 - If the passages do not answer the question at all, reply with exactly these two words and nothing else: NOT COVERED` },
-  draft: { tokens: 2400, rules: `Task: write the draft the reader asks for.
-- You know nothing about the organisation except what the request says. Write the sentences the disclosure needs, and where a fact about the organisation is missing write [to be completed: what is needed].
-- Every sentence about what the organisation has, does, decided, considers or measured contains either a fact from the request or such a gap. That it "considers", "integrates", "regularly reviews" or "monitors" something is a fact too, and so is which sites or entities a figure covers.
-- Right: "[to be completed: name of the board committee] oversees climate-related risks. It is told about them [to be completed: how often, and by whom]." Wrong: "The board receives regular updates on climate strategy."
+  draft: { tokens: 2400, rules: `Task: write the draft the reader asks for, following the drafting rules at the end of their message.`, last: `DRAFTING RULES
+
+You know nothing about this organisation except what the request above says. So:
+- Write only the sentences the disclosure needs, in short plain sentences. Where a fact about the organisation is missing, the gap itself carries it: [to be completed: what is needed].
+- Right: "[to be completed: name of the board committee] oversees climate-related risks and opportunities. It is told about them [to be completed: how often, and by whom]."
+- Wrong: "The Board's Climate Committee receives regular updates on risk appetite and scenario analysis [to be completed: frequency]." That invents a committee and what it is told, then adds a gap on the end.
+- Words like "regular", "dedicated", "robust", "integrated", "ensures" and "considers" are claims about the organisation. Leave them out unless the request says so.
 - Never write that the organisation or its report complies with, aligns with, is in line with or is prepared in accordance with a standard.
-- Put a passage number after each statement about a rule, a standard, a method or a factor. Do not put passage numbers after statements about the organisation.
-- Follow the structure the reader asks for. Use "## " for headings and "- " for lists. No tables.` },
+- Put a passage number after each statement about a rule, a standard, a method or a factor, and never after a statement about the organisation.
+- Follow the structure the request asks for. Use "## " for headings and "- " for lists. No tables.` },
 };
 
 let shelf;                                  // the library, parsed once per isolate
@@ -116,7 +120,7 @@ async function ask(request, env, url) {
       context && "THE READER'S OWN INVENTORY, which they chose to share. Name it as theirs; it has no passage number.\n\n" + context,
       earlier && 'EARLIER IN THIS CONVERSATION, so you can tell what the question refers to. It is not a source.\n\n' + earlier,
       (task === 'ask' ? 'QUESTION\n\n' : 'REQUEST\n\n') + text,
-      'End each statement that comes from a passage with its number in square brackets, like [1].',
+      TASKS[task].last || 'End each statement that comes from a passage with its number in square brackets, like [1].',
     ].filter(Boolean).join('\n\n---\n\n') },
   ];
 

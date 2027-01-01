@@ -327,13 +327,14 @@
       var el = $(t.key).cloneNode(true); el.querySelectorAll('.ask-acts,.ask-offer,.ask-dots,.ask-no,.ask-note button').forEach(function (x) { x.remove(); });
       el.querySelectorAll('button').forEach(function (x) { var b = document.createElement('b'); b.textContent = x.textContent; x.replaceWith(b); });
       el.querySelectorAll('.ask-bad').forEach(function (x) { var u = document.createElement('u'); u.textContent = x.textContent; x.replaceWith(u, ' (not in the sources)'); });
+      el.querySelectorAll('.ask-claim').forEach(function (x) { x.append(' [confirm]'); });
       el.querySelectorAll('.ask-cite').forEach(function (x) { x.replaceWith(' [' + x.textContent + ']'); });
       el.querySelectorAll('[id]').forEach(function (x) { x.removeAttribute('id'); }); el.querySelectorAll('details').forEach(function (x) { x.remove(); });
       var h = el.querySelector('h2'), q = h.textContent; h.remove();
       return '<div class="turn q"><div class="say">' + esc(q) + '</div></div><div class="turn a"><div class="say">' + el.innerHTML + '</div></div>';
     }).join('');
     P.open(P.head('Ask ReGenesis conversation', 'Ask ReGenesis, ' + date) + P.mast({ status: '', title: 'Ask ReGenesis', sub: many(turns.length, 'question') + ', ' + date, pic: 'advisor' })
-      + '<main class="sheet">' + out + '<p class="foot">Answers are written by an AI model from the passages listed, and each figure is checked against them by software. They can still be wrong. Have a qualified person verify anything you report.</p></main></body></html>');
+      + '<main class="sheet"><p class="foot" style="border:0;margin:0 0 4mm;padding:0">Answers are written by an AI model from the passages listed, and each figure is checked against them by software. They can still be wrong. Have a qualified person verify anything you report.</p>' + out + '</main></body></html>');
   };
 
   /* ── drafting, for the buttons in the other tools ──────────────────────── */

@@ -316,9 +316,12 @@
   function unsaid(seg, mine) {
     if (seg.replace(/[^a-z]/gi, '').length < 25 || /:\s*$/.test(seg)) return false;
     if (CLAIMS.test(seg)) return true;
-    if (/\[to be completed/i.test(seg) || RULE.test(seg)) return false;
+    if (RULE.test(seg)) return false;
+    // A gap does not excuse what is claimed around it.
+    var gap = /\[to be completed/i.test(seg); seg = seg.replace(/\[to be completed[^\]]*\]/gi, ' ');
     var have = {}, w = words(seg.replace(/\[\d+\]/g, '')).filter(function (t) { return !WEAK[t]; }); words(mine).forEach(function (t) { have[t] = 1; });
-    return w.length > 2 && w.filter(function (t) { return have[t]; }).length / w.length < 0.5;
+    var fresh = w.filter(function (t) { return !have[t]; }).length;
+    return gap ? fresh > 5 : w.length > 2 && fresh / w.length > 0.5;
   }
   function cites(s) { return (s.match(/\[(\d{1,2})\]/g) || []).map(function (x) { return +x.slice(1, -1); }); }
 

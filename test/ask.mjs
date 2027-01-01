@@ -81,6 +81,7 @@ for (const [name, body, type, status, code] of [['daily limit', '{"error":"daily
 const d8 = (answer, given = 'A governance paragraph for a logistics company') => { const r = A.check(answer, S, given, true); return { unsaid: r.unsaid, renamed: r.renamed.length }; };
 is('a draft with gaps', d8('[to be completed: name of the board committee] oversees climate-related risks. It is told about them [to be completed: how often, and by whom].'), { unsaid: 0, renamed: 0 });
 is('a draft that invents', d8('The board receives regular updates on climate strategy and scenario analysis.'), { unsaid: 1, renamed: 0 });
+is('nor does a gap on the end', d8('It receives regular updates on governance, risk appetite and scenario analysis from senior management [to be completed: frequency].'), { unsaid: 1, renamed: 0 });
 is('a citation does not excuse it', d8('The board has overall responsibility for overseeing climate strategy [1].'), { unsaid: 1, renamed: 0 });
 is('a draft that claims compliance', d8('This disclosure by [to be completed: entity] is prepared in accordance with IFRS S2.'), { unsaid: 1, renamed: 0 });
 is('what the reader said', d8('We have 40 sites and measured categories 1, 4 and 6.', 'We have 40 sites and measured categories 1, 4 and 6'), { unsaid: 0, renamed: 0 });
