@@ -12,7 +12,7 @@
 
   /* ── words ─────────────────────────────────────────────────────────────── */
   var STOP = {};
-  ('a an and are as at be been being but by can could did do does doing done for from had has have having he her his how i if in into is it its '
+  ('not no nor a an and are as at be been being but by can could did do does doing done for from had has have having he her his how i if in into is it its '
     + 'me my of on or our ours shall she should so such than that the their them then there these they this those to too us very was we were what '
     + 'when where which while who whom whose why will with would you your yours about tell explain please give show know need want much many any some '
     + 'get got just also really actually still now mean means work works use used using make made go going say says said thing things way ok hi hello hey '
@@ -30,7 +30,8 @@
     bonds: 'sovereign debt', sovereign: 'debt gdp', loans: 'loan lending', mortgage: 'property loan', offset: 'credit', offsets: 'credits', credits: 'offset',
     relief: 'transition exempt omit', reliefs: 'relief transition', exempt: 'relief', skip: 'relief omit', omit: 'relief', questionnaire: 'value chain cap information', questionnaires: 'value chain cap information', supplier: 'value chain', suppliers: 'value chain',
     tagging: 'xbrl', ixbrl: 'xbrl', tag: 'xbrl', renamed: 'rename', cheaper: 'price', cost: 'price fee', disorderly: 'delayed transition', orderly: 'net zero', horizon: 'long term years',
-    downgrade: 'article', taxonomy: 'alignment', ungc: 'principles', retracted: 'retraction', reliable: 'retraction uncertain', wrong: 'problem weakness', changed: 'change amendment', change: 'amendment', update: 'revised amendment',
+    downgrade: 'article', taxonomy: 'alignment', ungc: 'principles', retracted: 'retraction', reliable: 'retraction uncertain', wrong: 'problem weakness', changed: 'change amendment revised new', change: 'amendment revised', update: 'revised amendment', updates: 'revised amendment', new: 'revised amendment', happening: 'revised change', latest: 'revised new', good: 'quality integrity', best: 'quality', strong: 'quality', weak: 'quality', small: 'threshold sme vsme group size', sme: 'small vsme nonlisted', footprint: 'inventory boundary scope', inventory: 'footprint',
+    write: 'contains template', note: 'notes basis preparation',
     consolidate: 'boundary', consolidation: 'boundary', jv: 'joint venture', ventures: 'venture', cars: 'vehicle', car: 'vehicle', fleet: 'vehicle', flights: 'air travel', flight: 'air travel', hotel: 'nights', commute: 'commuting',
     carbon: '', emissions: '', climate: '', reporting: '', report: '', companies: 'company', company: '', compare: 'difference', difference: 'against'
   };
@@ -56,7 +57,7 @@
   /* "Scope 1 and 2" is two things and neither is the word "scope". The same
      goes for groups, articles, categories, scores and ESRS topics. */
   function compounds(s) {
-    var out = [], m, rx = /\b(scopes?|groups?|articles?|categor(?:y|ies)|cat|scores?|phase|version|wave|method|part|s|e|g)\s?\.?\s?((?:\d{1,2}|i{1,3}v?)(?:(?:\s*(?:,|and|&|or|to|-)\s*)+\d{1,2})*)\b/g;
+    var out = [], m, rx = /\b(scopes?|groups?|articles?|categor(?:y|ies)|cat|scores?|phase|version|wave|method|part|s|e|g)\s?\.?\s?((?:\d{1,2}|i{1,3}v?)(?:(?:\s*(?:,|and|&|or|to|-|\s)\s*)+\d{1,2}(?![\d,.%]))*)\b/g;
     var KIND = { scope: 'scope', scopes: 'scope', group: 'group', groups: 'group', article: 'article', articles: 'article', category: 'category', categories: 'category', cat: 'category', score: 'score', scores: 'score' };
     while ((m = rx.exec(s))) (m[2].match(/\d{1,2}/g) || [m[2]]).forEach(function (n) { out.push((KIND[m[1]] || m[1]) + n); });
     return out;
@@ -78,7 +79,8 @@
       function put(s, w) { words(s).forEach(function (t) { tf[t] = (tf[t] || 0) + w; len += w; }); }
       put(p.title, 3); put((p.tags || []).join(' ; '), 2); put(p.text, 1);
       if (p.market === 'au') put('australia australian', 2); else if (p.market === 'sg') put('singapore', 2); else if (p.market === 'eu') put('eu europe', 2); else if (p.market === 'in') put('india indian', 2);
-      return { p: p, tf: tf, len: len };
+      var head = {}; words(p.title).forEach(function (t) { head[t] = 1; });
+      return { p: p, tf: tf, len: len, head: head };
     });
     var df = {}, total = 0;
     docs.forEach(function (d) { total += d.len; Object.keys(d.tf).forEach(function (t) { df[t] = (df[t] || 0) + 1; }); });
@@ -113,7 +115,8 @@
       return new RegExp('\\b' + c.n.replace(/[^a-z0-9 ]/g, '.') + '\\b').test(asked) || (first.length > 3 && !COMMON[first] && new RegExp('\\b' + first + '\\b').test(asked));
     });
     var many = /\b(which|how many|what (?:share|percentage|proportion)|who (?:uses|reports|audits|assures|discloses)|companies|list)\b/.test(q);
-    var k1 = 1.3, b = 0.6, keys = Object.keys(terms), hits = [];
+    var k1 = 1.3, b = 0.6, keys = Object.keys(terms), hits = [], askedFor = 0;
+    keys.forEach(function (t) { if (terms[t] >= 0.6) askedFor += terms[t] * (WEAK[t] ? 0.3 : 1) * idf(ix, t); });
     ix.docs.forEach(function (d) {
       var s = 0;
       for (i = 0; i < keys.length; i++) {
@@ -121,11 +124,17 @@
         s += terms[keys[i]] * (WEAK[keys[i]] ? 0.4 : 1) * idf(ix, keys[i]) * (f * (k1 + 1)) / (f + k1 * (1 - b + b * d.len / ix.avg));
       }
       if (!s) return;
+      // A title is a statement of what the passage is about.
+      var inHead = 0; keys.forEach(function (t) { if (terms[t] >= 0.6 && d.head[t]) inHead += terms[t] * (WEAK[t] ? 0.3 : 1) * idf(ix, t); });
+      if (askedFor) s *= 1 + BOOST * inHead / askedFor;
       var id = d.p.id, isCo = /^co-/.test(id), isNamed = named.some(function (c) { return c.d === d; });
       if (isNamed) s *= 1.7; else if (isCo) s *= 0.35;
       if (/^roll-/.test(id)) s *= many && !named.length ? 1.45 : named.length ? 0.9 : 0.85;
-      if (d.p.c === 'rules') s *= 1.12;
-      if (d.p.c === 'terms') s *= /\b(what(?:'s| is| are| does)|meaning|define|definition)\b/.test(q) && own.length < 5 ? 1.25 : 0.7;
+      // One-line entries for each ESRS standard match "ESRS" and little else, so
+      // they wait until the question names the standard or its subject.
+      if (/^esrs-std-/.test(id)) s *= q.indexOf(id.slice(13)) >= 0 || words(d.p.title.slice(8)).some(function (t) { return terms[t] >= 1; }) ? 1 : 0.4;
+      else if (d.p.c === 'rules') s *= 1.12;
+      if (d.p.c === 'terms') s *= /\b(what(?:'s| is| are| does)|meaning|define|definition|explain)\b/.test(q) && own.length < 5 ? 1.25 : 0.7;
       if (opts.market && d.p.market === opts.market) s *= 1.12;
       hits.push({ p: d.p, d: d, score: s });
     });
@@ -167,7 +176,7 @@
     return { question: question, covered: ok, why: ok ? '' : outside || 'not-covered', coverage: cover, unseen: unseen, stranger: stranger, follow: follow, hits: out, best: best && best.p };
   }
   var COMMON = { west: 1, rio: 0, karoon: 0, financial: 1, group: 1, national: 1, energy: 1, credit: 1, house: 1, metals: 1, syrah: 0 };
-  var LINE = 0.5;
+  var LINE = 0.5, BOOST = 0.7;
 
   /* ── numbers ───────────────────────────────────────────────────────────── */
   var MONTH = 'january|february|march|april|may|june|july|august|september|october|november|december';

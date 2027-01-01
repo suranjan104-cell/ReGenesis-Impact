@@ -8,7 +8,10 @@
       "scopes",
       "boundary",
       "operational control",
-      "equity share"
+      "equity share",
+      "carbon footprint",
+      "how to start",
+      "first inventory"
     ],
     "facts": [
       "Scope 1 = direct emissions from owned/controlled sources; Scope 2 = purchased energy; Scope 3 = all other value-chain emissions across 15 defined categories.",
@@ -29,7 +32,8 @@
       "categories",
       "value chain",
       "upstream",
-      "downstream"
+      "downstream",
+      "carbon footprint"
     ],
     "facts": [
       "Upstream: 1 purchased goods & services, 2 capital goods, 3 fuel & energy related, 4 upstream transport, 5 waste, 6 business travel, 7 commuting, 8 upstream leased assets.",

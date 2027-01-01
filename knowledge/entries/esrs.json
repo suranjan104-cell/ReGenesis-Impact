@@ -8,7 +8,9 @@
       "csrd",
       "scope",
       "omnibus",
-      "thresholds"
+      "thresholds",
+      "small companies",
+      "who has to report"
     ],
     "facts": [
       "An EU company is in scope only if it exceeds BOTH 1,000 employees AND EUR 450mn net turnover — the Omnibus made this an AND test, taking a large number of previously in-scope companies out.",
