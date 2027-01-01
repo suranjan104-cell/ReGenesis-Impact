@@ -315,21 +315,36 @@
     { p: '29(g)', t: 'Climate in executive pay', all: [/\b(remuneration|incentive|stip|ltip?|bonus)\b/, /\b(climate|emissions?|decarboni)/], any: /./ },
     { p: '33 to 36', t: 'Targets, and progress against them', all: [/\btargets?\b/, /\b(emissions?|net zero|scope|climate)/], any: /\b(base ?line|base year|20[2-5]\d|progress|interim|by 20)/ }
   ];
+  /* Judged a page at a time, because a table and its heading are often split.
+     The quote shown is the sentence that says most, and a contents page or a
+     glossary, which has all the words and says nothing, loses to real text. */
   function audit(ix) {
+    var pages = {};
+    ix.docs.forEach(function (d) { (pages[d.p.page] = pages[d.p.page] || { page: d.p.page, text: '', ids: [] }).text += ' ' + d.p.text; pages[d.p.page].ids.push(d.p.id); });
+    var list = Object.keys(pages).map(function (k) { var g = pages[k]; g.t = norm(g.text); g.dull = (g.t.match(/\bpages? \d+/g) || []).length > 5 || /\b(glossary|definitions|abbreviations)\b/.test(g.t.slice(0, 400)); return g; });
     return ASKS.map(function (a) {
       var best = null;
-      ix.docs.forEach(function (d) {
-        var t = norm(d.p.text); if (!a.all.every(function (r) { return r.test(t); }) || !a.any.test(t) || (a.num && !/\d[\d,.]{2,}/.test(t))) return;
-        var s = a.all.reduce(function (x, r) { return x + (t.match(new RegExp(r.source, 'g')) || []).length; }, 0) + 2 * (t.match(new RegExp(a.any.source, 'g')) || []).length * (a.any.source === '.' ? 0 : 1);
-        if (!best || s > best.s) best = { s: s, page: d.p.page, text: quote(d.p.text, a), id: d.p.id };
+      list.forEach(function (g) {
+        if (!a.all.every(function (r) { return r.test(g.t); }) || !a.any.test(g.t) || (a.num && !/\d[\d,.]{2,}/.test(g.t))) return;
+        var q = quote(g.text, a), s = q.s * 4 + Math.min(6, a.all.reduce(function (x, r) { return x + (g.t.match(new RegExp(r.source, 'g')) || []).length; }, 0)) - (g.dull ? 12 : 0);
+        if (!best || s > best.s) best = { s: s, page: g.page, text: q.text, no: NOT.test(norm(q.text)), ids: g.ids };
       });
       return { p: a.p, t: a.t, hit: best };
     });
   }
+  // "does not apply an internal carbon price" answers the question too.
+  var NOT = /\b(?:do(?:es)? not|did not|has not|have not|is not|are not|no|not yet|nor)\b.{0,60}\b(?:appl|us(?:e|ed|ing)|set|implement|adopt|have|in place|link|includ|disclos|report|develop|carbon price)/;
   function quote(text, a) {
-    var ss = sentences(text), best = '', top = -1;
-    ss.forEach(function (x) { var t = norm(x), s = a.all.filter(function (r) { return r.test(t); }).length * 2 + (a.any.source !== '.' && a.any.test(t) ? 1 : 0); if (s > top && x.length > 20) { top = s; best = x.trim(); } });
-    return best.length > 240 ? best.slice(0, 236).replace(/\s\S*$/, '') + ' …' : best;
+    var best = '', top = -1;
+    sentences(text.replace(/(?:\b\w ){5,}\w?\b/g, function (x) { return x.replace(/ /g, '') + ' '; })).forEach(function (x) {
+      var t = norm(x), s = a.all.filter(function (r) { return r.test(t); }).length * 2 + (a.any.source !== '.' && a.any.test(t) ? 1 : 0) - (x.length > 420 ? 1.5 : 0) + (x.length > 45 ? 0.5 : 0);
+      if (s > top && x.length > 20) { top = s; best = x.trim(); }
+    });
+    if (best.length > 260) {             // keep the part that matched
+      var at = best.toLowerCase().search(a.all[a.all.length - 1]); at = Math.max(0, Math.min(at - 90, best.length - 240));
+      best = (at ? '… ' + best.slice(at).replace(/^\S*\s/, '') : best); best = best.length > 250 ? best.slice(0, 246).replace(/\s\S*$/, '') + ' …' : best;
+    }
+    return { text: best, s: top };
   }
 
   /* ── asking for an answer ──────────────────────────────────────────────── */
