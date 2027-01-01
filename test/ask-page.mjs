@@ -72,7 +72,8 @@ const frame = document.querySelector('iframe');
     // A report of the reader's own.
     n = sent.length;
     const pages = ['The Board oversees climate-related risks and opportunities through its Risk Committee. '.repeat(3), 'Our Scope 1 and Scope 2 greenhouse gas emissions were 12,345 tCO2e in 2026. '.repeat(3)];
-    w.RGAskPage.attach(new w.File([pages.join('\\f')], 'Our report.txt', { type: 'text/plain' }));
+    // In memory: the headless clock skips ahead without waiting for a file read.
+    w.RGAskPage.attach({ name: 'Our report.txt', size: 900, text: () => Promise.resolve(pages.join('\\f')) });
     await till(() => d.querySelector('.ask-doc'));
     out.doc = { sent: sent.length - n, rows: d.querySelectorAll('.ask-doc tbody tr').length, gaps: d.querySelectorAll('.ask-doc .gap').length, board: d.querySelector('.ask-doc tbody td').textContent };
     reply = say('Your report gives 12,345 tCO2e [7].'); t = await ask('What were our Scope 1 and Scope 2 emissions?');
