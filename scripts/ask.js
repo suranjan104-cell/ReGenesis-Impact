@@ -221,6 +221,22 @@
   function check(answer, sources, given) {
     var text = tidy(answer), ev = sources.map(function (p) { return evidence(p.title + '\n' + p.text + '\n' + (p.date || '')); }), mine = evidence(given || '');
     var out = [], stats = { figures: 0, ok: 0, moved: 0, given: 0, bad: [], uncited: 0, stated: 0, used: {} };
+    /* The model sometimes leaves a number off. Where one source holds every
+       figure in the line, and shares its words, that is where it came from. */
+    function trace(line) {
+      var fs = figures(line).filter(function (f) { return !holds(mine, f) || f.kind === 'date'; }), w = words(line).filter(function (t) { return !WEAK[t]; }), best = 0, top = 0;
+      if (!fs.length || w.length < 3) return 0;
+      ev.forEach(function (e, i) {
+        if (!fs.every(function (f) { return holds(e, f); })) return;
+        var have = {}; words(e.text).forEach(function (t) { have[t] = 1; });
+        var s = w.filter(function (t) { return have[t]; }).length / w.length; if (s > top) { top = s; best = i + 1; }
+      });
+      return top >= 0.5 ? best : 0;
+    }
+    text = text.split('\n').map(function (line) {
+      if (/^\s*#/.test(line) || cites(line).length || /:\s*$/.test(line)) return line;
+      var n = trace(line); return n ? line.replace(/\s*([.;]?)\s*$/, '[' + n + ']$1') : line;
+    }).join('\n');
     text.split('\n').forEach(function (line) {
       var heading = /^\s*#/.test(line), built = '', segs = sentences(line), lineCites = cites(line);
       segs.forEach(function (seg) {
@@ -288,14 +304,14 @@
     { p: '6(b)', t: 'Management’s role', all: [/\b(management|executive|ceo|cfo|chief|officer)/, /\bclimate/], any: /\b(responsib|role|delegat|reports? to|controls?|procedures?)/ },
     { p: '10', t: 'The climate risks and opportunities', all: [/\bclimate/, /\b(physical|transition) risks?\b/], any: /\b(opportunit|short|medium|long)[- ]?(term|ies|y)?/ },
     { p: '10(d)', t: 'What short, medium and long term mean', all: [/\b(short|medium|long)[- ]term\b/, /\b(years?|20[2-9]\d)\b/], any: /\b(time horizons?|horizons?|defined?|definition)/ },
-    { p: '14', t: 'Strategy and any transition plan', all: [/\b(transition plan|transition strategy|decarboni[sz]ation (?:plan|strategy|pathway)|climate strategy)\b/], any: /./ },
+    { p: '14', t: 'Strategy and any transition plan', all: [/\b(transition (?:action )?plans?|transition strategy|decarboni[sz]ation (?:plan|strategy|pathway|roadmap)|climate (?:change )?(?:strategy|action plan))\b/], any: /./ },
     { p: '15 to 21', t: 'Financial effects, now and expected', all: [/\bclimate/, /\b(financial position|financial performance|cash flows?|financial effects?|financial impacts?)\b/], any: /\b(current|anticipated|expected|quantif|qualitative|carrying amount)/ },
     { p: '22', t: 'Resilience, tested with scenarios', all: [/\bscenarios?\b/, /\b(resilien|1\.5|2\s?°|ngfs|iea|ssp|rcp|net zero)/], any: /./ },
     { p: '25', t: 'How climate risk is managed', all: [/\brisk management\b/, /\bclimate/], any: /\b(identif|assess|prioriti|monitor|integrat|framework)/ },
-    { p: '29(a)', t: 'Scope 1 and Scope 2 emissions', all: [/\bscope\s?1\b/, /\bscope\s?2\b/], any: /\b(t\s?co2|tco2|kt\s?co2|mt\s?co2|tonnes|co2-?e)/, num: 1 },
+    { p: '29(a)', t: 'Scope 1 and Scope 2 emissions', all: [/\bscopes?\s?1\b/, /\bscopes?\s?(?:2\b|1\s?(?:,|and|&|\+)\s?2\b)/], any: /\b(t\s?co2|tco2|kt\s?co2|mt\s?co2|tonnes|co2-?e)/, num: 1 },
     { p: '29(a)(vi)', t: 'Scope 3 emissions, or the relief used', all: [/\bscope\s?3\b/], any: /\b(t\s?co2|tco2|kt\s?co2|mt\s?co2|tonnes|co2-?e|relief|transitional|categor)/ },
     { p: '29(a)(iii)', t: 'How emissions were measured', all: [/\b(ghg protocol|greenhouse gas protocol|nger|operational control|financial control|equity share)\b/], any: /\b(measure|boundary|method|factors?|approach|calculat)/ },
-    { p: '29(f)', t: 'Internal carbon price', all: [/\b(internal carbon price|shadow (?:carbon )?price|carbon price)\b/], any: /./ },
+    { p: '29(f)', t: 'Internal carbon price, or that there is none', all: [/\b(internal (?:carbon|co2) pric\w+|internal price (?:on|of|for) carbon|shadow (?:carbon )?pric\w+|carbon pric\w+ (?:is |are |was )?(?:applied|used|assum\w+) (?:in|to|for|when) (?:our |its |the )?(?:investment|decision|capital))/], any: /./ },
     { p: '29(g)', t: 'Climate in executive pay', all: [/\b(remuneration|incentive|stip|ltip?|bonus)\b/, /\b(climate|emissions?|decarboni)/], any: /./ },
     { p: '33 to 36', t: 'Targets, and progress against them', all: [/\btargets?\b/, /\b(emissions?|net zero|scope|climate)/], any: /\b(base ?line|base year|20[2-5]\d|progress|interim|by 20)/ }
   ];

@@ -46,6 +46,7 @@ is('a real paragraph', c('See paragraph 29(a)(vi) [1].').bad, []);
 is('a figure from another source', c('It relied on the relief in 82.5% of cases, as the sources show clearly [1].'), { bad: [], ok: 0, moved: 1, given: 0, uncited: 0 });
 is('the reader’s own figure', c('Your 4,120 MWh gives a location-based result for the whole site [2].', 'We used 4,120 MWh').given, 1);
 is('a statement with no source', c('Companies usually disclose this in the annual report alongside governance.').uncited, 1);
+is('a missing source number is worked out', A.check('- The Australian grid factor is 0.59 tCO2e per MWh.', S).text, '- The Australian grid factor is 0.59 tCO2e per MWh[2].');
 is('names are not figures', c('Scope 1, 2 and 3 under IFRS S2, ISSA 5000 and ISO 14064-1 use AR6 and CO2e [1].').bad, []);
 is('list numbers are not figures', c('1. First point about the thresholds [1]\n2. Second point about the factor [2]').bad, []);
 is('scale', c('The cap is US$1,200 million [2].').bad, []);
